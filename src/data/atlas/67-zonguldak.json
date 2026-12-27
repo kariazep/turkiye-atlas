@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 67,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Kömür ocakları, mağaraları, Karadeniz kıyısındaki antik kenti ve bastonuyla bilinir.",
   "intro": "Zonguldak'ın öyküsü taşkömürüyle iç içedir: merkezdeki maden müzesinde ocak galerileri gezilir, Uzun Mehmet Anıtı kömürün bulunuşunu anlatır. Filyos'ta antik Tios'un tiyatrosu ve denize bakan kalesi görülür. Ereğli'de Alemdar gemisinin kopyası, konak müzesi ve Herakles söylencesiyle anılan mağaralar vardır. Devrek'in baston ustaları kızılcık dalını işler. Sofrada malay, Ereğli pidesi ve Devrek'in beyaz baklavası yer alır; Osmanlı çileği, manda yoğurdu ve kestane balı tescillidir.",
@@ -689,7 +689,279 @@
       "verifiedOn": "2026-12-25"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "67-meshur-pideci-hasan-kuru",
+      "name": "Meşhur Pideci Hasan Kuru",
+      "district": "Ereğli",
+      "address": "Müftü Mahallesi, Erdemir Caddesi No:10/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Kapalı Ereğli pidesi, kıymalı ve kuşbaşılı.",
+      "foods": [
+        "67-eregli-pidesi"
+      ],
+      "why": "Karadeniz Ereğli'de, Erdemir Caddesi'ndeki pideci. Hürriyet 2012'de pidesi için öneriyor, Habertürk 2010'da birkaç salona yayılmış işleyişini anlatıyor; obilet 2021'de kıymalı ve kuşbaşılı kapalı Ereğli pidesiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Türkiye Gazetesi",
+        "Hürriyet",
+        "Habertürk",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-plaj-restaurant-musanin-yeri",
+      "name": "Plaj Restaurant Musa'nın Yeri",
+      "district": "Ereğli",
+      "address": "Ereğli girişi, Alaplı-Ereğli arası sahil",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 1959,
+      "hook": "Fırında altı saati aşkın pişen kabak tatlısı, balık ve etli yaprak sarması.",
+      "foods": [],
+      "why": "Karadeniz Ereğli girişinde, deniz kıyısında lokanta. Hürriyet 2012'de fırında uzun pişen kabak tatlısıyla, Habertürk 2010'da kalkanı, etli sarması ve kabak tatlısıyla anlatıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-yosi-restaurant",
+      "name": "Yoşi Restaurant",
+      "district": "Devrek",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "founded": 1997,
+      "hook": "Malay, kabalak ve pırasa mancarı gibi yöre yemekleri.",
+      "foods": [
+        "67-zonguldak-malay"
+      ],
+      "why": "Devrek'te 1997'den beri açık lokanta. Habertürk 2010'da malay, kabalak, pırasa ve ısırgan mancarı ile kazan kebabını burada anlatıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-ferah-lokantasi",
+      "name": "Ferah Lokantası",
+      "district": "Merkez",
+      "address": "Şehir merkezi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "founded": 1930,
+      "hook": "1930'dan kalma esnaf lokantasında tencere yemeği ve pide.",
+      "foods": [],
+      "why": "Zonguldak'ın merkezinde, 1930'dan beri açık esnaf lokantası. Habertürk 2010'da tencere yemekleri ve pidesiyle anlatıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-alaborina",
+      "name": "Alaborina",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "founded": 1998,
+      "hook": "Siparişe göre pişen balık, yanında et yemekleri.",
+      "foods": [],
+      "why": "Zonguldak kentinde 1998'de açılmış büyük balık lokantası. Habertürk 2010'da siparişle pişen balığıyla anlatıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-istanbul-pastanesi",
+      "name": "İstanbul Pastanesi",
+      "district": "Merkez",
+      "address": "Gazipaşa Caddesi No:58",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "founded": 1954,
+      "hook": "Kahvenin yanında Selanik gevreği ve acıbadem kurabiyesi.",
+      "foods": [],
+      "why": "Zonguldak'ın merkezinde, Gazipaşa Caddesi'nde 1954'te açılan aile pastanesi. Halkın Sesi 2014'te sahipleriyle konuşmuş; obilet ve Türkiye Gazetesi de kentin eski pastaneleri arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Halkın Sesi (Zonguldak)",
+        "obilet blog",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-cati-kebap",
+      "name": "Çatı Kebap",
+      "district": "Merkez",
+      "address": "Nizam Caddesi, Arı İşhanı, kat 2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Özel soslu Zonguldak kebabı ve döner.",
+      "foods": [],
+      "why": "Zonguldak'ın merkezinde, bir işhanının ikinci katındaki kebapçı. Habertürk 2010'da Zonguldak kebabı ve döneriyle, obilet 2021'de soslu kebabıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Habertürk",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-guverte-corbaci",
+      "name": "Güverte Çorbacı",
+      "district": "Ereğli",
+      "address": "Orhanlar Mahallesi, Bozhane Sokak No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "tek-yayin",
+      "hook": "Kemik suyuna çorbalar, yanında tencere yemeği ve ızgara.",
+      "foods": [],
+      "why": "Karadeniz Ereğli'nin Meydanbaşı semtindeki çorbacı. obilet 2021'de kemik suyu çorbalarıyla anlatıyor; Türkiye Gazetesi'nin 2025 yazısı aynı bilgiyi yineliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-cakaloglu-degirmen",
+      "name": "Çakaloğlu Değirmen Restoran",
+      "district": "Devrek",
+      "address": "Bostandüzü Yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Doğa içinde taze balık, et yemekleri ve meze.",
+      "foods": [],
+      "why": "Devrek'te, Bostandüzü yolundaki lokanta. obilet 2021'de balığı, etleri ve mezeleriyle anlatıyor; Türkiye Gazetesi'nin 2025 yazısı aynı bilgiyi yineliyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-durak-lokantasi",
+      "name": "Durak Lokantası",
+      "district": "Çaycuma",
+      "address": "Perşembe beldesi, Atatürk Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "founded": 1952,
+      "hook": "1952'den beri tencere yemeği, et döner ve taze kavurma.",
+      "foods": [],
+      "why": "Çaycuma'nın Perşembe beldesinde aile işletmesi esnaf lokantası. Zonguldak'ın Pusula gazetesi Mart 2026'da günlük tabldotu, et döneri ve kavurmasıyla anlatıyor; tek kaynak bu haber. Gitmeden bakılmalı.",
+      "sources": [
+        "Pusula Gazetesi (Zonguldak)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-kilcikk-balik",
+      "name": "Kılçıkk Balık Lokantası",
+      "district": "Merkez",
+      "address": "Bahçelievler Mahallesi, Işık Yönder Caddesi No:27/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Küçük aile işletmesinde günün Karadeniz balığı ve salata.",
+      "foods": [],
+      "why": "Zonguldak'ın Bahçelievler Mahallesi'nde küçük bir aile lokantası. obilet 2021'de taze Karadeniz balığıyla anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-coskunoglu-kasap-izgara",
+      "name": "Coşkunoğlu Kasap Izgara",
+      "district": "Merkez",
+      "address": "Terakki Mahallesi, Bakkaloğlu Caddesi No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Kasap ızgarasında Adana kebap, kuzu küşleme, fırın köfte ve lahmacun.",
+      "foods": [],
+      "why": "Zonguldak'ın Terakki Mahallesi'ndeki kasap ve ızgaracı. obilet 2021'de lahmacunu, Adana kebabı ve kiremitte soslu fırın köftesiyle anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-nazar-i-ala",
+      "name": "Nazar-ı Ala Restoran",
+      "district": "Kozlu",
+      "address": "Fatih Mahallesi, Yeni Ereğli Yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Kozlu'da manzaraya karşı yöre ürünleriyle kahvaltı.",
+      "foods": [],
+      "why": "Kozlu'da, Yeni Ereğli Yolu üzerindeki kahvaltı yeri. obilet 2021'de manzarasını ve yöre ürünlerinden kurulan kahvaltısını anlatıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "67-yakamoz-filyos",
+      "name": "Yakamoz Restoran",
+      "district": "Çaycuma",
+      "address": "Filyos, Belediye Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "tek-yayin",
+      "hook": "Filyos Plajı'nda, deniz kenarında mevsim balığı ve meze.",
+      "foods": [],
+      "why": "Çaycuma'nın Filyos beldesinde, plajın yanındaki balık lokantası. obilet 2021'de mevsim balığı ve mezeleriyle anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "67-devrek-bastonu",

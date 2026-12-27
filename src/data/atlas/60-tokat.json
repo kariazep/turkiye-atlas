@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 60,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Mağarası, hanları, Tokat kebabı, asma yaprağı ve ahşap kalıpla basılan yazmasıyla bilinir.",
   "intro": "Tokat, Danişmendli, Selçuklu ve Osmanlı yapılarını bir arada taşır. Merkezde Gök Medrese, Taşhan ve bedestendeki müze gezilir. Pazar ilçesinde Ballıca Mağarası ile bir Selçuklu kervansarayı, Niksar ve Zile'de birer kale, Sulusaray'da Roma kenti Sebastopolis vardır. Sofrada Tokat kebabı, baklalı dolma ve bat; fırında yağlı ile nohut mayalı çörek öne çıkar. Zile pekmezi, kömesi ve Niksar cevizi tescillidir.",
@@ -465,7 +465,6 @@
         "area": "Tokat ili.",
         "group": "İşlenmiş ve işlenmemiş et ürünleri"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -865,6 +864,8 @@
       "lat": 40.2815753,
       "lon": 36.2908356,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Lokanta, taş duvarlı bir Selçuklu hanının içindedir.",
       "foods": [
         "60-tokat-kebabi"
@@ -877,6 +878,207 @@
         "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "60-saklibahce-restaurant",
+      "name": "Saklıbahçe Restaurant",
+      "district": "Merkez",
+      "address": "Beybağı Mahallesi, Geyras mevkii, Sivas Yolu üzeri",
+      "lat": 40.287989,
+      "lon": 36.5486751,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Sivas Yolu üzerinde Tokat kebabı, bat ve çökelekli pide.",
+      "foods": [
+        "60-tokat-kebabi",
+        "60-tokat-bati"
+      ],
+      "why": "Tokat merkezinde, Sivas Yolu üzerindeki kebapçı. Yeni Şafak'ın gezi yazısı ve enuygun Tokat kebabıyla, bizevdeyokuz kebabın yanında bat, katmer ve çökelekli pidesiyle anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/3996979054"
+      },
+      "sources": [
+        "Yeni Şafak",
+        "bizevdeyokuz",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-pirhan-restaurant",
+      "name": "Pirhan Restaurant",
+      "district": "Merkez",
+      "address": "Yarahmet Mahallesi, Meydan Camii karşısı No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Meydan Camii karşısında kebabın yanında bakla dolması, bat ve pehli pilavı.",
+      "foods": [
+        "60-tokat-kebabi",
+        "60-tokat-baklali-dolma",
+        "60-tokat-bati"
+      ],
+      "why": "Tokat merkezinde, Meydan Camii'nin karşısında yöresel yemek lokantası. bizevdeyokuz Tokat kebabı, bakla dolması ve batla, turna.com bakla dolmasıyla, enuygun Tokat kebabıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "turna.com",
+        "Yeni Şafak",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-mollaoglu",
+      "name": "Mollaoğlu",
+      "district": "Merkez",
+      "address": "Gülbaharhatun Mahallesi, Gaziosmanpaşa Bulvarı 13. Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Tokat kebabı ve döner; patlıcan pehlisi de anılıyor.",
+      "foods": [
+        "60-tokat-kebabi"
+      ],
+      "why": "Tokat merkezinde kebap ve döner lokantası. bizevdeyokuz Tokat kebabı ve döneriyle, enuygun patlıcan pehlisiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-iseri-restaurant",
+      "name": "İşeri Restaurant",
+      "district": "Merkez",
+      "address": "Geyras Mahallesi, Sivas Caddesi No:104",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Geyras'ta çökelekli pide, Tokat kebabı ve kuzu tandır.",
+      "foods": [
+        "60-tokat-kebabi"
+      ],
+      "why": "Tokat merkezinde, Sivas Caddesi üzerinde geniş menülü bir lokanta. bizevdeyokuz çökelekli pide, Tokat kebabı ve kuzu tandırla, enuygun fırın keşkeğiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-hacivat-koftecisi",
+      "name": "Hacivat Köftecisi",
+      "district": "Merkez",
+      "address": "Soğukpınar Mahallesi, Gaziosmanpaşa Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Ev yemekleri; siparişle pehli pilavı ve bakla dolması.",
+      "foods": [
+        "60-tokat-baklali-dolma"
+      ],
+      "why": "Tokat merkezinde ev yemekleri yapan lokanta. bizevdeyokuz siparişle hazırlanan pehli pilavı ve bakla dolmasıyla, enuygun Hacivat Restaurant adıyla patlıcan pehlisiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-liva-restoran",
+      "name": "Liva Restoran",
+      "district": "Merkez",
+      "address": "600 Evler Mahallesi, 600 Evler Kavşağı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Kuzu tandır, Tokat kebabı ve tereyağlı baklava.",
+      "foods": [
+        "60-tokat-kebabi"
+      ],
+      "why": "Tokat merkezinde et ve yöre yemekleri yapan lokanta. bizevdeyokuz kuzu tandır, Tokat kebabı ve baklavasıyla, enuygun yaprak sarmasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-cokeliginoglu-yagli-simit-firini",
+      "name": "Çökeliğinoğlu Yağlı Simit Fırını",
+      "district": "Merkez",
+      "address": "Yeniyurt Mahallesi, 3935. Sokak No:20",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Tokat çöreği, yağlı ve yoğurtmaç çıkaran mahalle fırını.",
+      "foods": [
+        "60-tokat-coregi",
+        "60-tokat-yaglisi"
+      ],
+      "why": "Tokat merkezinde hamur işi fırını. bizevdeyokuz çörek, yağlı ve yoğurtmacıyla, enuygun Tokat çöreğiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-asir-corek",
+      "name": "Asır Çörek",
+      "district": "Merkez",
+      "address": "Kabe-i Mescid Mahallesi, Hacı Münirbey Caddesi No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Ali Paşa Camii'nin arkasında cevizli ve üzümlü Tokat çöreği.",
+      "foods": [
+        "60-tokat-coregi"
+      ],
+      "why": "Tokat merkezinde, Ali Paşa Camii'nin arkasında çörekçi. bizevdeyokuz cevizli ve üzümlü Tokat çöreğiyle, enuygun nohut mayalı çöreğiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "60-peri-konagi",
+      "name": "Peri Konağı Kahvaltı ve Yemek Evi",
+      "district": "Merkez",
+      "address": "Alipaşa Mahallesi, Gaziosmanpaşa Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Eski bir aile konağında bez sucuk, yağlı ve zambak reçelli kahvaltı.",
+      "foods": [
+        "60-tokat-bez-sucuk",
+        "60-tokat-yaglisi"
+      ],
+      "why": "Tokat merkezinde aile konağında kahvaltı yeri. Sabah'ın gezi yazısı su böreği, yağlı, bez sucuk ve çalma pekmezle, bizevdeyokuz zambak reçeliyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Sabah",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

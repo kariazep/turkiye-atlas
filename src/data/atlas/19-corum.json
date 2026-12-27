@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 19,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Hitit başkenti Hattuşa, üç kez kavrulan leblebisi ve İskilip dolmasıyla bilinir.",
   "intro": "Çorum, Hititlerin başkentinin bulunduğu ildir. Boğazkale'de Hattuşa ile Yazılıkaya kaya tapınağı, Alaca'da Alacahöyük, Ortaköy'de Şapinuva gezilir; buluntuların bir bölümü Çorum ve Boğazköy müzelerindedir. İskilip'te kayaya oyulmuş mezarlar, Osmancık'ta Kızılırmak üzerinde II. Bayezid dönemi köprüsü vardır. Sofrada İskilip dolması, kuru mantı, tandır kebabı ve beyaz pişirilen ceviz dolu baklava öne çıkar; leblebi ve Kargı tulum peyniri eve götürülür.",
@@ -765,6 +765,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "On dokuzuncu yüzyıldan kalma konakta çorbadan tatlıya yöre sofrası kurulur.",
       "foods": [
         "19-corum-kuru-mantisi",
@@ -787,6 +789,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "İlçeye gitmeden, Çorum merkezde dolma yemek isteyenler içindir.",
       "foods": [
         "19-iskilip-dolmasi"
@@ -807,6 +811,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
       "founded": 1945,
       "hook": "1945'ten bu yana dört kuşaktır aynı kebabı pişiriyor.",
       "foods": [
@@ -818,6 +824,92 @@
         "Yeni Bakış Haber"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "19-hasan-zahir-et-lokantasi",
+      "name": "Hasan Zahir Et Lokantası",
+      "district": "Merkez",
+      "address": "Samsun Yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "founded": 1958,
+      "hook": "Samsun Yolu üzerinde yalnızca kuzu etiyle çalışan et lokantası.",
+      "foods": [],
+      "why": "Çorum'un Samsun çıkışında bir et lokantası. Forbes Türkiye yalnızca kuzu etiyle çalışmasıyla, Yeni Bakış kaburgası ve kahvaltısıyla anıyor; belediyenin turizm rehberindeki lokanta listesinde de yer alıyor.",
+      "sources": [
+        "Forbes Türkiye",
+        "Yeni Bakış Haber",
+        "Çorum Belediyesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "19-veli-pasa-hani-sosyal-tesisi",
+      "name": "Veli Paşa Hanı Çorum Belediyesi Sosyal Tesisi",
+      "district": "Merkez",
+      "address": "Çepni Mahallesi, Hürriyet 4. Sokak No:36",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Kent müzesinin altındaki handa kıymalı su böreği ve cevizli beyaz baklava.",
+      "foods": [
+        "19-corum-baklavasi"
+      ],
+      "why": "Saat Kulesi yakınındaki eski handa belediyenin işlettiği yöresel lokanta; üst katı Çorum Şehir Müzesi. Forbes Türkiye kıymalı su böreği ve cevizli beyaz baklavasıyla anıyor, il müdürlüğünün gezi rehberi de handaki lokantayı yazıyor.",
+      "sources": [
+        "Forbes Türkiye",
+        "Çorum İl Kültür ve Turizm Müdürlüğü"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "19-ikinci-bahar-lokantasi",
+      "name": "İkinci Bahar Lokantası",
+      "district": "Merkez",
+      "address": "Yavruturna Mahallesi, Kavukçu Sokak No:7",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Kent merkezinde İskilip dolması ve dürüm veren lokanta.",
+      "foods": [
+        "19-iskilip-dolmasi"
+      ],
+      "why": "Çorum merkezinde, Kavukçu Sokak'ta bir lokanta. Yeni Bakış İskilip dolması ve kendine özgü dürümüyle anıyor; belediyenin turizm rehberindeki lokanta listesinde de aynı adresle yer alıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Yeni Bakış Haber",
+        "Çorum Belediyesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "19-ozbeyler-park-iskender",
+      "name": "Özbeyler Park İskender",
+      "district": "Merkez",
+      "address": "Çepni Mahallesi, Çevre Yolu Bulvarı No:219",
+      "lat": 40.5440359,
+      "lon": 34.9270415,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
+      "hook": "Çevre yolunda iskender kebabı yapan yerel lokanta.",
+      "foods": [],
+      "why": "Çorum merkezinde, çevre yolu üzerinde iskender yapan bir lokanta. Yeni Bakış iskenderiyle anıyor; belediyenin turizm rehberinde Özbeyler İskender Kebap adıyla geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/10112400442"
+      },
+      "sources": [
+        "Yeni Bakış Haber",
+        "Çorum Belediyesi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 28,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Karadeniz'deki adası, yaylaları, mavi gölü ve tombul fındığıyla bilinir.",
   "intro": "Giresun'un merkezinde bir kale ile kiliseden çevrilme bir müze, kıyının açığında ise Giresun Adası vardır. Dereli'de Kuzalan Şelalesi, Mavi Göl ve Kümbet Yaylası yer alır. Şebinkarahisar'da bir kale ile dört katlı Meryem Ana Manastırı bulunur. Sofrada Görele'nin pidesi ve dondurması, Çavuşlu'nun ekmeği, fındık ezmeli kadayıf ve ısırgan yer alır; tombul fındık Avrupa Birliği'nde de tescillidir.",
@@ -589,7 +589,197 @@
       "verifiedOn": "2026-12-14"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "28-mustafa-patar",
+      "name": "Mustafa Patar",
+      "district": "Merkez",
+      "address": "Fatih Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Sütlü şerbetli tel kadayıf; fındıklısı ve fındık ezmelisi var.",
+      "foods": [
+        "28-giresun-findik-ezmeli-kadayif"
+      ],
+      "why": "Eski çarşıdaki kadayıfçı, 2004'ten 2024'e uzanan yazılarda fındık ezmeli ve sütlü kadayıfıyla anılıyor. Ayaküstü Lezzetler'in Ağustos 2024 videosunda da geçiyor. Gurman Atlas'ta yer alıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas",
+        "Hürriyet",
+        "Lonely Planet",
+        "YouTube: Ayaküstü Lezzetler",
+        "Pegasus şehir rehberi",
+        "yolcu360"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-cakir-balik-evi",
+      "name": "Çakır Balık Evi",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Balıkçı dükkânının üst katında, alttaki tezgâhtan gelen taze balık.",
+      "foods": [],
+      "why": "Merkezde, balık satan dükkânın üstündeki içkisiz lokanta. Gurman Atlas balığı pişirme becerisini öne çıkarıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-bohca-manti",
+      "name": "Bohça Mantı",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Mantı ve börek ağırlıklı, yöresel tatları güncel sunan lokanta.",
+      "foods": [],
+      "why": "Merkezde mantı ve börek yapan aile işletmesi; yöre yemeklerini yeni bir sunumla veriyor. Gurman Atlas'ta yer alıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-soray-balik-lokantasi",
+      "name": "Şoray Balık Lokantası",
+      "district": "Merkez",
+      "address": "Erikliman",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Karadeniz balığının yanında ısırgan otu çorbası ve mısır ekmeği.",
+      "foods": [
+        "28-giresun-isirgani"
+      ],
+      "why": "Erikliman'daki eski balık lokantası. Habertürk ısırgan çorbasını, Hürriyet balık ve mezelerini, Yolcu360 kış aylarındaki hamsili pilavını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "Habertürk",
+        "yolcu360",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-oz-kukul-pide",
+      "name": "Öz Kukul Pide",
+      "district": "Espiye",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Odun ateşinde ince, çıtır hamurlu pide ve tereyağlı Giresun yağlısı.",
+      "foods": [
+        "28-giresun-yaglisi"
+      ],
+      "why": "Espiye'de, sahil yolu üzerindeki pide salonu. Hürriyet ince ve çıtır hamurunu, Yolcu360 odun ateşinde pişen Giresun yağlısını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "yolcu360"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-espiye-park-pide",
+      "name": "Meşhur Espiye Park Pide",
+      "district": "Espiye",
+      "address": "Adabük Mahallesi, Fatih Bulvarı No:92",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "founded": 1982,
+      "hook": "Büyük porsiyonlu kuşbaşılı kaşarlı, kavurmalı ve karışık pide.",
+      "foods": [],
+      "why": "Espiye'nin 1982'den beri çalışan pidecisi. Hürriyet 2009'da Giresun pidesi için önermiş, yemek.com da ilin pidecileri arasında anlatıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-dogal-dukkan",
+      "name": "Doğal Dükkân",
+      "district": "Tirebolu",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "hook": "Tirebolu çayı ve yörenin öteki ürünlerini satan dükkân.",
+      "foods": [],
+      "why": "Tirebolu'daki yöresel ürün dükkânı; İstanbul Kavacık'ta da dükkânı var. Hürriyet Tirebolu çayı ve yöresel lezzetler için anıyor, Ekonomim Haziran 2025'te Eynesil'deki çay hasadı şenliğine ev sahipliği yaptığını yazıyor.",
+      "sources": [
+        "Hürriyet",
+        "Ekonomim"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-cinaganin-yeri",
+      "name": "Cinağa'nın Yeri",
+      "district": "Keşap",
+      "address": "Kılıçlı Köyü, Yolağzı Mevkii",
+      "lat": 40.9338545,
+      "lon": 38.5690727,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Güveçte kuru fasulye, tandır, haşlama ve fındıklı fırın sütlaç.",
+      "foods": [],
+      "why": "Keşap'ın Kılıçlı Köyü'ndeki lokanta. Habertürk Şubat 2020'de güveçte kuru fasulyesini, tandırını ve etli ekmeğini anlatıyor; obilet hamsili pilavını ve fındıklı fırın sütlacını sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/10072477126"
+      },
+      "sources": [
+        "Habertürk",
+        "obilet blog",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "28-tas-park-pide",
+      "name": "Taş Park Pide",
+      "district": "Görele",
+      "address": "Kumyalı Mahallesi, Mebus Şevketbey Caddesi No:43",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
+      "hook": "Peynirli, kıymalı ve yumurtalı Görele pidesi.",
+      "foods": [
+        "28-gorele-pidesi"
+      ],
+      "why": "Görele'deki pideci. Ayaküstü Lezzetler'in Ağustos 2024 videosunda Görele pidesiyle geçiyor; obilet'in 2020 tarihli yazısı da pidesi için adresiyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "28-tamzara-dokumasi",

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 61,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Kayaya kurulu manastırı, yaylaları, köftesi, kuymağı ve sütlacıyla bilinir.",
   "intro": "Trabzon'un merkezinde surların çevirdiği eski hisarlar, freskli Ayasofya, Kostaki Konağı'ndaki müze ve şehre yukarıdan bakan Boztepe bulunur. Maçka'nın sarp kayalığında Sümela Manastırı, Çaykara'da Uzungöl ile Sultan Murat Yaylası, Düzköy'de Çal Mağarası vardır. Sofrada Akçaabat köftesi, Sürmene pidesi, kuymak, hamsi ve Hamsiköy sütlacı yer alır; Vakfıkebir'in iri somunları ve Tonya'nın tereyağı tescillidir.",
@@ -593,11 +593,13 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
       "hook": "Deniz kenarında, ailece uzun bir öğle yemeğine uygundur.",
       "foods": [
         "61-akcaabat-koftesi"
       ],
-      "why": "Akçaabat'ın Kavaklı Mahallesi'ndeki köfteci, bir yemek sitesinin Akçaabat köftesi listesinde yer alır. Gitmeden bakılmalı.",
+      "why": "Akçaabat'ın Kavaklı Mahallesi'ndeki köfteci, bir yemek sitesinin Akçaabat köftesi listesinde yer alır.",
       "sources": [
         "yemek.com",
         "YouTube: Ayaküstü Lezzetler"
@@ -612,16 +614,20 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
       "hook": "Köfteci üçüncü kuşağın elindedir.",
       "foods": [
         "61-akcaabat-koftesi"
       ],
-      "why": "Akçaabat köftesi için üç ayrı yeme içme rehberinde yer alan köfteci. Gitmeden bakılmalı.",
+      "why": "Akçaabat köftesi için üç ayrı yeme içme rehberinde yer alan köfteci.",
       "sources": [
         "Mynet",
         "Oggusto",
         "yemek.com",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -633,14 +639,17 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
       "hook": "Bir gazete haberinde ilçenin simge mekânlarından biri diye anılır.",
       "foods": [
         "61-akcaabat-koftesi"
       ],
-      "why": "Akçaabat köftesiyle tanınan köfte salonu; 2024 başındaki bir restoran rehberinde ve Şubat 2026 tarihli bir gazete haberinde yer aldı. Gitmeden bakılmalı.",
+      "why": "Akçaabat köftesiyle tanınan köfte salonu; 2024 başındaki bir restoran rehberinde ve Şubat 2026 tarihli bir gazete haberinde yer aldı.",
       "sources": [
         "Haber Gazetesi",
-        "Oggusto"
+        "Oggusto",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -652,16 +661,378 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
       "hook": "Hamsiköy'e çıkmadan, sütlacı şehirde yemek isteyene uygundur.",
       "foods": [
         "61-hamsikoy-sutlaci"
       ],
-      "why": "Ortahisar'daki sütlaççı, bir yemek sitesinin Hamsiköy sütlacı listesinde “Ayasofya” ekiyle, Haziran 2026 tarihli bir festival haberinde ise şubesi belirtilmeden yer alır. Gitmeden bakılmalı.",
+      "why": "Ortahisar'daki sütlaççı, bir yemek sitesinin Hamsiköy sütlacı listesinde “Ayasofya” ekiyle, Haziran 2026 tarihli bir festival haberinde ise şubesi belirtilmeden yer alır.",
       "sources": [
         "Mynet",
-        "yemek.com"
+        "yemek.com",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "61-kofteci-ali",
+      "name": "Köfteci Ali",
+      "district": "Akçaabat",
+      "address": "Söğütlü Mahallesi, Adnan Kahveci Bulvarı No:6/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Köftenin ardından fındıklı baklava da yenen bir Akçaabat köftecisi.",
+      "foods": [
+        "61-akcaabat-koftesi"
+      ],
+      "why": "Akçaabat'ın Söğütlü Mahallesi'ndeki köfteci. Bir yemek sitesi Akçaabat köftesi, piyaz ve fındıklı baklavasıyla anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-cemil-usta-meydan",
+      "name": "Cemil Usta",
+      "district": "Ortahisar",
+      "address": "İskenderpaşa Mahallesi, Atatürk Alanı No:6",
+      "lat": 41.0056912,
+      "lon": 39.7314669,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Meydan'da, eski bir taş binada köfte ve kuymak.",
+      "foods": [
+        "61-akcaabat-koftesi",
+        "61-trabzon-kuymagi"
+      ],
+      "why": "Trabzon'da birden çok şubesi olan köftecinin Meydan'daki yeri; Akçaabat köftesi, kuymak ve fındıklı baklavasıyla anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/2460914686"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Fodor's",
+        "bizevdeyokuz",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-omer-usta-akcaabat-koftecisi",
+      "name": "Ömer Usta Akçaabat Köftecisi",
+      "district": "Ortahisar",
+      "address": "İnönü Mahallesi, Hasan Saka Caddesi No:14",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Köfte közlenmiş domates ve biberle geliyor.",
+      "foods": [
+        "61-akcaabat-koftesi"
+      ],
+      "why": "Trabzon şehir merkezinde, İnönü Mahallesi'nde Akçaabat köftesi yapan köfteci. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-hamsikoy-osman-usta",
+      "name": "Hamsiköy Osman Usta'nın Yeri",
+      "district": "Maçka",
+      "address": "Çıralı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Önce ızgara köfte, sonra sütlaç.",
+      "foods": [
+        "61-hamsikoy-sutlaci"
+      ],
+      "why": "Hamsiköy'de sütlacıyla tanınan lokanta; bir gezi blogu ızgara köftesini de anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-niyazi-usta",
+      "name": "Niyazi Usta",
+      "district": "Maçka",
+      "address": "Hamsiköy, Hamsiköy Köyü Yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Köyün içinde, üstü kızarmış sütlaç.",
+      "foods": [
+        "61-hamsikoy-sutlaci"
+      ],
+      "why": "Hamsiköy'ün içinde sütlaç yapan yer; bir restoran rehberine göre kahvaltı ve yöresel yemek de veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-metin-usta-hamsikoy-sutlaci-meydan",
+      "name": "Metin Usta Hamsiköy Sütlacı",
+      "district": "Ortahisar",
+      "address": "Kemerkaya Mahallesi, Meydan Hamam Sokak No:6/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Fırın sütlacın yanında dondurmalı ve tahinli fındıklı çeşitler.",
+      "foods": [
+        "61-hamsikoy-sutlaci"
+      ],
+      "why": "Trabzon'un Meydan semtinde sütlaç üzerine çalışan tatlıcı; aynı adla Maçka'da da bir yer var. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-dededen-toruna-basarkoy",
+      "name": "Dededen Toruna",
+      "district": "Maçka",
+      "address": "Başarköy, Cami Altı Mahallesi, Küme Evleri",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Dere kenarındaki çardaklarda kahvaltı, kuymak ve fırın sütlaç.",
+      "foods": [
+        "61-hamsikoy-sutlaci",
+        "61-trabzon-kuymagi"
+      ],
+      "why": "Maçka'nın Başarköy'ünde sütlacını kendi üreten lokanta; kuymak, sac kavurma ve köfte de var. Trabzon'da, İnönü Mahallesi'nde de yeri bulunuyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-merkez-ekmek-firini",
+      "name": "Merkez Ekmek Fırını",
+      "district": "Vakfıkebir",
+      "address": "Hürriyet Mahallesi, Hacı Ziya Habiboğlu Caddesi (Tonya yolu üzeri)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Vakfıkebir ekmeğini kendi ilçesinden almak isteyene.",
+      "foods": [
+        "61-vakfikebir-ekmegi"
+      ],
+      "why": "Vakfıkebir'de Tonya yolu üzerindeki ekmek fırını. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-rustunun-firini",
+      "name": "Rüştü'nün Fırını",
+      "district": "Ortahisar",
+      "address": "Pazarkapı Mahallesi, Kalkanoğlu Caddesi No:4",
+      "lat": 41.008039,
+      "lon": 39.7213595,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Taş fırından kıymalı ve peynirli pide, yanında Vakfıkebir ekmeği.",
+      "foods": [
+        "61-vakfikebir-ekmegi"
+      ],
+      "why": "Pazarkapı'daki taş fırın; pidesi ve Vakfıkebir ekmeğiyle anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11012422560"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-yilmaz-pide",
+      "name": "Yılmaz Pide",
+      "district": "Sürmene",
+      "address": "Çarşı Mahallesi, Sahil Caddesi No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Sahil yolunda, hamuru ince açılan pide.",
+      "foods": [
+        "61-surmene-pidesi"
+      ],
+      "why": "Sürmene'de Sahil Caddesi üzerindeki pideci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Ayaküstü Lezzetler'in Haziran 2026 videosunda da geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-tarihi-kalkanoglu-pilavi",
+      "name": "Tarihi Kalkanoğlu Pilavı",
+      "district": "Ortahisar",
+      "address": "Pazarkapı Mahallesi, Tophane Cami Sokak No:3",
+      "lat": 41.0082037,
+      "lon": 39.7210876,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1856,
+      "hook": "Tereyağı ve et suyuyla pişen pilav, yanında kavurma ve kayısı hoşafı.",
+      "foods": [],
+      "why": "Pazarkapı'da 1856'dan beri pilav pişiren lokanta; kuru fasulye ve kavurma da var. Bakanlığın Lezzet Noktaları listesinde yer alıyor. MICHELIN 2027 seçkisinde de var.",
+      "ids": {
+        "osm": "node/6584244515"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Yeni Birlik",
+        "Oggusto",
+        "Hürriyet",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-bordo-mavi-balik",
+      "name": "Bordo Mavi Balık",
+      "district": "Ortahisar",
+      "address": "Boztepe Mahallesi, İpekyolu Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Levrek buğulama, karides güveç ve karalahana sarması.",
+      "foods": [],
+      "why": "Boztepe'deki balık lokantası; levrek ve mezgit gibi balıkların yanında karalahana sarması da veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor. MICHELIN 2027 seçkisinde de var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Oggusto",
+        "yemek.com",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-beton-helva",
+      "name": "Beton Helva",
+      "district": "Ortahisar",
+      "address": "Soğuksu Mahallesi, Vatan Caddesi No:46",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Tahin helvası; kâğıt helva arasında dondurma.",
+      "foods": [],
+      "why": "Trabzon'un helvacısı; tahin helvası ve salepli dondurmasıyla anılıyor. İki rehber Uzun Sokak'taki yerini yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "yemek.com",
+        "bizevdeyokuz",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-muharrem-usta",
+      "name": "Muharrem Usta",
+      "district": "Ortahisar",
+      "address": "Kemerkaya Mahallesi, Hüsnü Aybay Sokak No:4",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "founded": 1940,
+      "hook": "Et dönerin yanında esnaf lokantası yemekleri.",
+      "foods": [],
+      "why": "Maraş Caddesi çevresinde, 1940'tan beri çalışan dönerci; esnaf lokantası yemekleri de var. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-terminal-pide",
+      "name": "Terminal Pide",
+      "district": "Ortahisar",
+      "address": "Sanayi Mahallesi, Terminal Sokak No:4",
+      "lat": 40.9962505,
+      "lon": 39.7529733,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "İnce, çıtır hamurlu pide; yumurtalı ve tereyağlı “yağlama” da yapılıyor.",
+      "foods": [],
+      "why": "Trabzon'un Sanayi Mahallesi'ndeki pideci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Atakan & Cemile'nin Aralık 2026 videosunda da Sanayi şubesi geçiyor.",
+      "ids": {
+        "osm": "node/6410379666"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Atakan & Cemile",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "61-devran-lokantasi",
+      "name": "Devran Lokantası",
+      "district": "Araklı",
+      "address": "Merkez Mahallesi, Yılmaz Cebi Caddesi No:16/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kahvaltıda haşlama suyu; tencere yemeği ve döner.",
+      "foods": [],
+      "why": "Araklı'nın içinde sulu yemek, haşlama ve döner yapan sade lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
