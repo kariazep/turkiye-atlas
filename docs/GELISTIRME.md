@@ -40,8 +40,10 @@ Gözle bakmak için föy üreten betikler `out/` klasörüne ya da ekrana yazar,
 ## Denetim iş akışı
 Pull request açıldığında ya da güncellendiğinde ve `main` dışındaki bir dala gönderimde “Denetim” iş akışı çalışır (`.github/workflows/denetim.yml`). Bağımlılıkları `npm ci` ile kurar, sonra sırayla `npm run lint`, `npm test`, `npm run validate:atlas`, `npm run coverage -- --check`, `npm run build` ve `npm run check:offline` komutlarını çalıştırır. Gizli değişken kullanmaz ve hiçbir şey yayımlamaz. Gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa bu iş akışı da başlamaz; bu yüzden ibareyi dal kayıtlarında değil, yalnızca `main` dalına birleştirme kaydında kullan. Birleştirme çakışması olan pull request'te `pull_request` çalışması başlamaz; dala gönderim çalışması yine başlar. Aynı denetimi elde yapmak için bu komutları depo klasöründe aynı sırayla çalıştır.
 
+İş akışlarındaki eylemler etiketle değil tam commit SHA'sıyla sabitlidir ve yanındaki yorum sürümü gösterir; sürüm yükseltirken SHA (`gh api repos/actions/<eylem>/git/ref/tags/<sürüm>` ile bulunur) ve yorum birlikte değiştirilir.
+
 ## APK nasıl derlenir
-APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde ve elle başlatıldığında sırayla lint, test, web derlemesi ve Android derlemesi çalışır. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
+APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde ve elle başlatıldığında sırayla lint, test, web derlemesi, çevrimdışı denetimi (`npm run check:offline`) ve Android derlemesi çalışır; çevrimdışı denetimi ihlal bulursa APK derlenmez ve sürüm yayımlanmaz. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
 
 İmza için iki gizli değişken gerekir. İkisini de yalnızca depo sahibi, GitHub'da Settings → Secrets and variables → Actions bölümünde tanımlar:
 
