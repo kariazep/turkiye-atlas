@@ -61,6 +61,16 @@ APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `m
 - Her başarılı imzalı çalışma bir GitHub sürümü (Releases) yayımlar: `turkiye-atlasi-0.1.<çalışma no>.apk`.
 - Elle başlatırken (Actions → “APK derle” → Run workflow) isteğe bağlı **`version_name`** girilebilir, ör. `1.0.0`. Yalnızca `X.Y.Z` biçimi kabul edilir; başka bir biçimde ya da bu adla bir sürüm zaten yayımlanmışsa iş ilk adımda durur. Doluysa sürüm adı, sürüm etiketi (`v1.0.0`), yayın adı ve APK dosyasının adı bu değeri alır; boşsa sürüm adı `0.1.<çalışma no>` olur.
 - Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; bu yüzden her yeni APK öncekinin üzerine kurulur.
+- Yayın adımı APK'nın SHA-256 özetini çalışma özetine yazar ve sürüme `turkiye-atlasi-<sürüm>.apk.sha256` dosyası olarak ekler (`sha256sum -c` ile denetlenir). Sürümü adım kendisi oluşturuyorsa özet sürüm notunda da yazar.
+- Yayımlanmış bir APK'nın üzerine yazılmaz. Aynı etikette sürüm zaten varsa (ör. çalışma yeniden başlatıldığında) üç durum vardır:
+  - Sürümdeki APK indirilir; özeti yeni derlenenle aynıysa adım başarıyla geçer, yalnızca eksikse `.sha256` dosyası eklenir.
+  - Özet farklıysa adım hata verir ve hiçbir şey değişmez; yeni bir sürüm adıyla ya da yeni bir çalışmayla yayımlanır.
+  - Sürümde ne APK ne `.sha256` dosyası varsa (ilk deneme yarıda kalmışsa) ikisi de yüklenir.
+- Adım şu durumlarda da hiçbir şeye dokunmadan durur; depo sahibi GitHub'da Releases sayfasında gerekeni yapıp işi yeniden çalıştırır:
+  - Sürüm taslak kalmışsa: taslak silinir.
+  - Sürümde APK yok ama `.sha256` dosyası varsa: o dosya silinir.
+  - APK aynı ama `.sha256` dosyasının içeriği farklıysa: o dosya silinir.
+- Sürüm sorgusu hata verirse adım durur; yalnızca `gh` “release not found” derse sürüm yok sayılır. `gh` bu iletiyi seyrek olarak ağ hatasında da verebilir; o durumda `gh release create` var olan sürümü kendisi reddeder, yayımlanmış dosya yine değişmez.
 
 ## Aylık kontrol
 Atlasın hangi kayıtlarına yeniden bakmak gerektiğini “Aylık kontrol” iş akışı söyler (`.github/workflows/aylik-kontrol.yml`). Üç şeyi denetler:
