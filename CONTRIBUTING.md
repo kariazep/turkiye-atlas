@@ -48,7 +48,7 @@ npm run check:offline
 ## Süreç
 - Değişiklik kendi dalında hazırlanır ve pull request ile gelir. Bir pull request tek konu taşısın.
 - Her öneriyi birleştirmeden önce depo sahibi inceler.
-- Dışarıdan gelen öneriler derleme başlatmaz ve imza anahtarına erişemez. Bu yüzden yukarıdaki komutları kendi bilgisayarında çalıştırman gerekir.
+- Dışarıdan gelen öneriler imza anahtarına erişemez ve APK yayımlamaz. Pull request'te “Denetim” iş akışı yukarıdaki komutları kendiliğinden çalıştırır, ayrıca APK'yı imzasız derleyip izinlerini denetler; ilk kez katkı veriyorsan çalışma depo sahibinin onayını bekleyebilir. Yine de göndermeden önce komutları kendi bilgisayarında çalıştırman önerilir.
 
 ## Katkının lisansı
 Katkı göndererek, katkının bu deponun lisanslarıyla yayımlanmasını kabul edersin: kod için PolyForm Noncommercial 1.0.0 (`LICENSE.md`), kayıt metinleri ve belgeler için Creative Commons BY-NC-SA 4.0 (`LICENSE-CONTENT.txt`). Başkasına ait metin ya da veri gönderme.

@@ -1,0 +1,114 @@
+# Türkiye Atlası: değişiklik birleşmeden önce kodu ve atlas kayıtlarını denetler. Pull request'te ve main dışındaki
+# dallara gönderimde kendiliğinden başlar. Hiçbir şey yayımlamaz, gizli değişken kullanmaz; yetkisi yalnızca kodu okumaktır.
+# İstisna: gönderimin son kaydının iletisinde "[skip ci]" yazıyorsa başlamaz.
+# main dalındaki derleme ve elle başlatılan yayın "apk.yml" dosyasındadır; bu dosya ona dokunmaz. "android" işi APK'yı imzasız derler ve
+# izinlerini denetler; o APK hiçbir yere yayımlanmaz.
+name: Denetim
+
+# paths-ignore yoktur: kapsam tablosu denetimi "docs/KAPSAM.md" dosyasını da okur, yalnızca belge değişse de çalışmalıdır.
+# Açık pull request'i olan dala gönderimde hem push hem pull_request çalışır (iki çalışma); bu bilinen bir ödünleşimdir.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+# Aynı dalda yeni gönderim, süren eski çalışmayı iptal eder.
+concurrency:
+  group: denetim-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  denetim:
+    name: Kodu ve atlası denetle
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    # Hazır adımlar sürüm adıyla değil tam SHA ile sabittir. Adımların sırası pull request şablonundaki listeyle aynıdır.
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.js 24 kur
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Testler
+        run: npm test
+
+      - name: Atlas kayıtlarını doğrula
+        run: npm run validate:atlas
+
+      - name: Kapsam tablosunu denetle
+        run: npm run coverage -- --check
+
+      - name: Web derlemesi
+        run: npm run build
+
+      # Derleme çıktısını ("dist/") okur; bu yüzden derlemeden sonra gelir.
+      - name: Çevrimdışı denetimi
+        run: npm run check:offline
+
+  android:
+    name: Android derlemesi ve APK izin denetimi
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.js 24 kur
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Web derlemesi
+        run: npm run build
+
+      - name: Android projesini eşitle
+        run: npx cap sync android
+
+      # Gradle önbelleği bilerek yoktur: pull request'te yazılan önbellek riskine karşı her derleme temiz başlar.
+      - name: Java 21 kur
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # İmza değişkenleri tanımlı olmadığı için release imzasız derlenir (android/app/build.gradle).
+      - name: İmzasız release derlemesi
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: APK izin denetimi
+        run: |
+          shopt -s nullglob
+          APKS=(android/app/build/outputs/apk/release/*.apk)
+          if [ "${#APKS[@]}" -ne 1 ]; then
+            echo "::error title=APK bulunamadı::android/app/build/outputs/apk/release/ altında tek bir .apk dosyası bekleniyordu, ${#APKS[@]} tane bulundu."
+            exit 1
+          fi
+          npm run check:apk -- "${APKS[0]}"

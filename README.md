@@ -56,12 +56,24 @@ Android 8.0 ya da üstü gerekir; dosya yaklaşık 5 MB. Uygulama Google Play'de
 
 Yeni sürüm aynı adımlarla eskisinin üzerine kurulur, kayıtların yerinde kalır. Uygulamayı silmeden ya da telefon değiştirmeden önce Ayarlar'dan **Yedek al**: uygulama silinince kayıtların da silinir.
 
+**İndirdiğin dosyayı denetlemek (isteğe bağlıdır).** Bilgisayarda dosyanın SHA-256 özetini hesapla ve [sürüm sayfasındaki](https://github.com/kariazep/turkiye-atlas/releases/latest) özetle karşılaştır; aynıysa elindeki, bu deponun yayımladığı dosyanın aynısıdır.
+
+Windows: `certutil -hashfile <dosya> SHA256` · macOS: `shasum -a 256 <dosya>` · Linux: `sha256sum <dosya>`
+
+Sürümler aynı anahtarla imzalanır. İmza sertifikasının SHA-256 özeti `32a5da5c2412cd9726849f7bc9eb1dcac1e1ff6c399da4fe351bf9cff75576ad` (geliştiriciler Android SDK ile gelen `apksigner verify --print-certs` komutuyla görebilir).
+
+**Yeni sürümden haberdar olmak.** Uygulama haber vermez; iki yoldan birini kullanabilirsin:
+
+- GitHub hesabınla bu sayfanın üstündeki **Watch → Custom → Releases** seçimini yap.
+- [Obtainium](https://github.com/ImranR98/Obtainium) uygulamasına bu deponun adresini ekle; yeni sürümleri o izler.
+
 ## Gizlilik
 
 - Hesap, sunucu, reklam ve izleme yok.
 - Uygulama İnternet izni istemez, bu yüzden kendiliğinden hiçbir yere veri gönderemez. Haritalar ve kaynak bağlantıları telefonundaki başka uygulamada açılır.
 - Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.
 - Paylaşmayı ve yedeği yalnızca sen başlatırsın.
+- Güvenlik açığı bulduysan herkese açık issue açma; [güvenlik politikasındaki](SECURITY.md) özel yoldan bildir.
 
 ## Geliştirme
 
