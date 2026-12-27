@@ -46,9 +46,45 @@ APK izin denetimi, derlenen APK'nın kullandığı her iznin `android/izin-liste
 İş akışlarındaki eylemler etiketle değil tam commit SHA'sıyla sabitlidir ve yanındaki yorum sürümü gösterir; sürüm yükseltirken SHA (`gh api repos/actions/<eylem>/git/ref/tags/<sürüm>` ile bulunur) ve yorum birlikte değiştirilir.
 
 ## APK nasıl derlenir
-APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde ve elle başlatıldığında sırayla lint, test, web derlemesi, çevrimdışı denetimi (`npm run check:offline`) ve Android derlemesi çalışır; imzalı derlemede ardından APK izin denetimi (`npm run check:apk`) gelir. Çevrimdışı denetimi ihlal bulursa APK derlenmez ve sürüm yayımlanmaz; izin denetimi ihlal bulursa sürüm yayımlanmaz. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
+APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). İş akışında iki iş vardır; imza anahtarı yalnızca ikincisinde açılır:
 
-İmza için iki gizli değişken gerekir. İkisini de yalnızca depo sahibi, GitHub'da Settings → Secrets and variables → Actions bölümünde tanımlar:
+| | `derle` | `imzala-yayimla` |
+|---|---|---|
+| Ne zaman çalışır | `main` dalına gönderimde ve elle başlatmada | yalnızca elle başlatmada, `derle` başarılı olunca |
+| Yetkisi | kodu okuma (`contents: read`) | sürüm yayımlama (`contents: write`) |
+| Gizli değişken | yok | imza anahtarı ve parolası (`yayin` ortamından, onaydan sonra) |
+| Ne yapar | lint, test, web derlemesi, çevrimdışı denetimi (`npm run check:offline`), imzasız Android derlemesi, APK izin denetimi (`npm run check:apk`), APK'yı çalışma yapıtı olarak yükleme | yapıtı indirme, özet ve hizalama denetimi, `apksigner` ile imzalama, sertifika parmak izi denetimi, sürüm yayımlama |
+
+`imzala-yayimla` depo kodunu indirmez ve çalıştırmaz, paket kurmaz; böylece bir npm paketi ya da depodaki bir betik anahtarı okuyamaz. APK'nın içeriğini yine `derle` işi üretir: bu ayrım anahtarı korur, derlemenin kendisini denetlemez. İmzalanan dosyanın `derle` işinin ürettiği dosya olduğu SHA-256 özetiyle denetlenir.
+
+- `main` dalına gönderim yalnızca derler ve denetler; **sürüm yayımlamaz**. Sürüm adı `0.1.<çalışma no>` olur. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
+- Çevrimdışı ya da izin denetimi ihlal bulursa `derle` durur; imzalama başlamaz, sürüm yayımlanmaz.
+
+### Sürüm yayımlama
+Yayın elle başlatılır: Actions → “APK derle” → Run workflow. Çalışmanın hangi daldan başlayacağı Run workflow penceresinde seçilir; `yayin` ortamında dal kısıtı varsa `main` seçilmelidir ([kurulum](#bir-kerelik-kurulum-depo-sahibi)). `derle` bitince çalışma onay bekler; onaycı çalışma sayfasında **Review deployments** ile `yayin` ortamını onaylar.
+
+- **`version_name`** zorunludur, ör. `1.0.0`. Yalnızca `X.Y.Z` biçimi kabul edilir; başka bir biçimde ya da bu adla bir sürüm zaten yayımlanmışsa iş ilk adımda durur. Sürüm adı, sürüm etiketi (`v1.0.0`), yayın adı ve APK dosyasının adı (`turkiye-atlasi-1.0.0.apk`) bu değeri alır.
+- **`taslak`** işaretlenirse sürüm taslak olarak oluşturulur: herkese görünmez, etiketi de henüz oluşmaz. GitHub'da Releases sayfasından APK'yı indirip telefonda dene; sonra taslağı oradan yayımla (Publish release) ya da sil. Taslağı yayımlamak için işi yeniden çalıştırma. Yeni yayın yapısının ilk denemesini bu seçenekle yap.
+- Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; bu yüzden her yeni APK öncekinin üzerine kurulur.
+- Onayı 3 gün içinde ver: imzasız APK yapıtı bundan sonra silinir ve bütün işlerin yeniden çalıştırılması gerekir. Onay bekleyen çalışma bitmiş sayılmaz; aynı daldaki sonraki çalışmalar (derlemeler dahil) onun arkasında bekleyebilir. Sırada yalnızca en son gelen çalışma bekler; daha önce bekleyen iptal edilir. Yayımlamayacaksan onayı reddet ya da çalışmayı iptal et.
+
+Yayın adımı APK'nın SHA-256 özetini çalışma özetine yazar ve sürüme `turkiye-atlasi-<sürüm>.apk.sha256` dosyası olarak ekler (`sha256sum -c` ile denetlenir). Sürümü adım kendisi oluşturuyorsa özet sürüm notunda da yazar.
+
+Yayımlanmış bir APK'nın üzerine yazılmaz. Aynı etikette yayımlanmış sürüm zaten varsa (ör. çalışma yeniden başlatıldığında) üç durum vardır:
+- Sürümdeki APK indirilir; özeti yeni imzalananla aynıysa adım başarıyla geçer, yalnızca eksikse `.sha256` dosyası eklenir.
+- Özet farklıysa adım hata verir ve hiçbir şey değişmez; yeni bir sürüm adıyla ya da yeni bir çalışmayla yayımlanır.
+- Sürümde ne APK ne `.sha256` dosyası varsa (ilk deneme yarıda kalmışsa) ikisi de yüklenir.
+
+Adım şu durumlarda da hiçbir şeye dokunmadan durur; depo sahibi GitHub'da Releases sayfasında gerekeni yapar:
+- `taslak` seçiliyken aynı etikette APK'sı ve `.sha256` dosyası olmayan yayımlanmış bir sürüm varsa (herkese açık sürüme dosya yüklenmez): yeni bir sürüm adı kullanılır ya da o sürüm ve etiketi silinip iş yeniden çalıştırılır.
+- Sürüm taslak durumdaysa. `taslak` ile bilerek oluşturulmuş deneme taslağıysa: yayımlanır ya da silinir. Yarım kalmış bir oluşturmaysa: silinir ve iş yeniden çalıştırılır.
+- Sürümde APK yok ama `.sha256` dosyası varsa: o dosya silinir ve iş yeniden çalıştırılır.
+- APK aynı ama `.sha256` dosyasının içeriği farklıysa: o dosya silinir ve iş yeniden çalıştırılır.
+
+Sürüm sorgusu hata verirse adım durur; yalnızca `gh` “release not found” derse sürüm yok sayılır. `gh` bu iletiyi seyrek olarak ağ hatasında da verebilir; o durumda `gh release create` var olan sürümü kendisi reddeder, yayımlanmış dosya yine değişmez.
+
+### İmza anahtarı
+`yayin` ortamında iki gizli değişken gerekir; yalnızca depo sahibi tanımlar:
 
 | Gizli değişken | İçeriği |
 |---|---|
@@ -56,21 +92,20 @@ APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `m
 | `ATLAS_KEYSTORE_BASE64` | Parola korumalı PKCS12 anahtar dosyasının base64 hâli |
 
 - Anahtar dosyası depoda durmaz ve iş akışı hiçbir zaman yeni anahtar üretmez. Parola tanımlı, anahtar tanımsızsa iş hata vererek durur.
-- Parola tanımlı değilse yalnızca imzasız hata ayıklama derlemesi çalışır; APK yayımlanmaz. Çatallanmış kopyalarda (fork) durum budur.
+- Parola tanımlı değilse `imzala-yayimla` bunu bildirip başarıyla biter; APK yayımlanmaz. Çatallanmış kopyalarda (fork) durum budur.
 - Resmî sürümler hep aynı anahtarla imzalanır; iş akışı yayımdan önce sertifikanın parmak izini denetler. Bu yüzden yeni sürüm eskisinin üzerine kurulur ve kayıtlar yerinde kalır. Başka bir anahtarla imzalanan APK resmî sürümün üzerine kurulmaz.
-- Her başarılı imzalı çalışma bir GitHub sürümü (Releases) yayımlar: `turkiye-atlasi-0.1.<çalışma no>.apk`.
-- Elle başlatırken (Actions → “APK derle” → Run workflow) isteğe bağlı **`version_name`** girilebilir, ör. `1.0.0`. Yalnızca `X.Y.Z` biçimi kabul edilir; başka bir biçimde ya da bu adla bir sürüm zaten yayımlanmışsa iş ilk adımda durur. Doluysa sürüm adı, sürüm etiketi (`v1.0.0`), yayın adı ve APK dosyasının adı bu değeri alır; boşsa sürüm adı `0.1.<çalışma no>` olur.
-- Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; bu yüzden her yeni APK öncekinin üzerine kurulur.
-- Yayın adımı APK'nın SHA-256 özetini çalışma özetine yazar ve sürüme `turkiye-atlasi-<sürüm>.apk.sha256` dosyası olarak ekler (`sha256sum -c` ile denetlenir). Sürümü adım kendisi oluşturuyorsa özet sürüm notunda da yazar.
-- Yayımlanmış bir APK'nın üzerine yazılmaz. Aynı etikette sürüm zaten varsa (ör. çalışma yeniden başlatıldığında) üç durum vardır:
-  - Sürümdeki APK indirilir; özeti yeni derlenenle aynıysa adım başarıyla geçer, yalnızca eksikse `.sha256` dosyası eklenir.
-  - Özet farklıysa adım hata verir ve hiçbir şey değişmez; yeni bir sürüm adıyla ya da yeni bir çalışmayla yayımlanır.
-  - Sürümde ne APK ne `.sha256` dosyası varsa (ilk deneme yarıda kalmışsa) ikisi de yüklenir.
-- Adım şu durumlarda da hiçbir şeye dokunmadan durur; depo sahibi GitHub'da Releases sayfasında gerekeni yapıp işi yeniden çalıştırır:
-  - Sürüm taslak kalmışsa: taslak silinir.
-  - Sürümde APK yok ama `.sha256` dosyası varsa: o dosya silinir.
-  - APK aynı ama `.sha256` dosyasının içeriği farklıysa: o dosya silinir.
-- Sürüm sorgusu hata verirse adım durur; yalnızca `gh` “release not found” derse sürüm yok sayılır. `gh` bu iletiyi seyrek olarak ağ hatasında da verebilir; o durumda `gh release create` var olan sürümü kendisi reddeder, yayımlanmış dosya yine değişmez.
+
+### Bir kerelik kurulum (depo sahibi)
+Sıra önemlidir. İş akışı olmayan bir ortama başvurursa GitHub o ortamı korumasız olarak kendisi oluşturur; depo düzeyindeki gizli değişkenler de ona açık olur ve imzalama onaysız yapılır.
+
+1. **Ortamı oluştur:** Settings → Environments → New environment, ad `yayin`. **Required reviewers**'ı aç, kendini ekle ve **Save protection rules** düğmesine bas. **Prevent self-review** kapalı kalsın; açılırsa başlattığın yayını onaylayamazsın. Dal kısıtı (“Deployment branches and tags” → “Selected branches and tags” → `main`) senin seçimindir:
+   - Açarsan yayın yalnızca `main` dalından başlatılabilir: iş önce `main`'e birleşmiş olmalı ve Run workflow'da dal olarak `main` seçilmeli. Başka daldan başlatılan çalışmada `derle` çalışır, `imzala-yayimla` ortam kuralına takılıp reddedilir.
+   - Açmazsan bugünkü gibi iş dalından da yayımlayabilirsin. O durumda başka bir daldaki değiştirilmiş bir iş akışına karşı tek engel onaydır; onaylamadan önce çalışmanın hangi daldan ve hangi kayıttan başladığına bak.
+2. **Gizli değişkenleri ortama taşı:** GitHub kayıtlı bir gizli değişkenin değerini göstermez; anahtar dosyasının ve parolanın kendi yedeğin elinde olmalı. Aynı iki adı `yayin` ortamında “Environment secrets” altına ekle, sonra Settings → Secrets and variables → Actions altındaki depo düzeyi kopyalarını sil. Bundan sonra, bu değişiklik birleşene kadar (ve birleşmeden önce açılmış eski dallardan başlatılan çalışmalarda) eski iş akışı parolayı göremez: yalnızca hata ayıklama derlemesi yapar, yeşil biter ve APK yayımlamaz.
+3. **Denetle, sonra pull request'i birleştir.** `gh api repos/kariazep/turkiye-atlas/environments/yayin --jq '.protection_rules'` çıktısında `required_reviewers` görünmeli; görünmüyorsa birleştirme.
+4. İlk yayını `taslak` işaretli başlat ve telefonda dene.
+
+**Geri alma:** iş akışı dosyasını önceki hâline döndür (değişikliği getiren kaydı `git revert` ile geri al) ve iki gizli değişkeni depo düzeyine (Settings → Secrets and variables → Actions) yeniden yaz.
 
 ## Aylık kontrol
 Atlasın hangi kayıtlarına yeniden bakmak gerektiğini “Aylık kontrol” iş akışı söyler (`.github/workflows/aylik-kontrol.yml`). Üç şeyi denetler:
