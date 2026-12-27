@@ -196,6 +196,11 @@
       "url": "https://akmb.gov.tr/"
     },
     {
+      "name": "Atlas Journal (Bulut, 2019)",
+      "class": 2,
+      "url": "https://atlasjournal.net/index.php/atlas/article/view/243"
+    },
+    {
       "name": "Atlas Obscura",
       "class": 3,
       "url": "https://www.atlasobscura.com/"
@@ -706,9 +711,19 @@
       "url": "https://finike.bel.tr/"
     },
     {
+      "name": "FİB Haber",
+      "class": 3,
+      "url": "https://www.fibhaber.com/"
+    },
+    {
       "name": "Fodor's",
       "class": 3,
       "url": "https://www.fodors.com/"
+    },
+    {
+      "name": "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+      "class": 2,
+      "url": "https://dergipark.org.tr/tr/pub/folklor/article/1854702"
     },
     {
       "name": "Folklor/Edebiyat Dergisi",
@@ -829,6 +844,11 @@
       "name": "Gezimanya",
       "class": 3,
       "url": "https://gezimanya.com/"
+    },
+    {
+      "name": "Gezinomi",
+      "class": 3,
+      "url": "https://www.gezinomi.com/"
     },
     {
       "name": "Gezire",
@@ -1406,6 +1426,11 @@
       "url": "https://www.kucukoteller.com.tr/"
     },
     {
+      "name": "Kırşehir Belediyesi",
+      "class": 1,
+      "url": "https://www.kirsehir.bel.tr/"
+    },
+    {
       "name": "Le Petit Journal",
       "class": 3,
       "url": "https://lepetitjournal.com/istanbul"
@@ -1502,11 +1527,6 @@
     },
     {
       "name": "MICHELIN Rehberi",
-      "class": 3,
-      "url": "https://guide.michelin.com/tr/tr"
-    },
-    {
-      "name": "Michelin Rehberi",
       "class": 3,
       "url": "https://guide.michelin.com/tr/tr"
     },
@@ -2104,6 +2124,11 @@
       "url": "https://sg.style.yahoo.com/"
     },
     {
+      "name": "Travel To Eat",
+      "class": 3,
+      "url": "https://traveltoeat.com/"
+    },
+    {
       "name": "TravelTriangle",
       "class": 3,
       "url": "https://traveltriangle.com/blog/"
@@ -2523,6 +2548,11 @@
       "url": "https://yolcu360.com/blog/"
     },
     {
+      "name": "Yolculuk Terapisi",
+      "class": 3,
+      "url": "https://www.yolculukterapisi.com/"
+    },
+    {
       "name": "YouTube: Alp Yollarda",
       "class": 3,
       "url": "https://www.youtube.com/@alpkirsanyollarda"
@@ -2651,6 +2681,11 @@
       "name": "Şanlıurfa Büyükşehir Belediyesi",
       "class": 1,
       "url": "https://www.sanliurfa.bel.tr/"
+    },
+    {
+      "name": "Şehrin Meşhuru",
+      "class": 3,
+      "url": "https://www.sehrinmeshuru.com/"
     },
     {
       "name": "Şırnak İl Kültür ve Turizm Müdürlüğü",

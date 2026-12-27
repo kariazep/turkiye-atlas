@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 18,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Yeraltı tuz şehri, taş darülhadisi, küp peyniri ve sarımsaklı etiyle bilinir.",
   "intro": "Çankırı'nın doğusunda, yerin yaklaşık 150 metre altındaki tuz galerileri gezilir. Şehir merkezinde Selçuklu darülhadisi Taş Mescit, Kanuni adına yapılmış Ulu Cami ve milyonlarca yıllık fosilleriyle müze vardır. Ilgaz'da kaya mezarları ile Kırkpınar Yaylası, Çerkeş'te dokuz dallı bir karaçam görülür. Sofrada sarımsaklı et, tutmaç çorbası ve yumurta tatlısı yer alır; küpecik peyniri, kaya tuzu ve Eldivan kirazı tescillidir.",
@@ -642,6 +642,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Ulu Cami'nin yanı başında, öğle saatlerinde kalabalıklaşan bir esnaf lokantası.",
       "foods": [
         "18-cankiri-sarimsakli-et",
@@ -655,6 +657,109 @@
         "obilet blog"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "18-haci-ali-restoran",
+      "name": "Hacı Ali Restoran",
+      "district": "Merkez",
+      "address": "Buğday Pazarı Mahallesi, Ankara Caddesi No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Sarımsaklı et, sarma ve kapama; üstüne dondurmalı irmik helvası.",
+      "foods": [
+        "18-cankiri-sarimsakli-et"
+      ],
+      "why": "Ankara yolu üzerinde, yoldan geçenlerin de uğradığı lokanta. obilet sarımsaklı et, sarma ve kapamayla, Müthiş Yerler güveç çeşitleri ve yöresel kahvaltıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Müthiş Yerler",
+        "obilet blog",
+        "Gezimanya",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "18-sefkat-lokantasi",
+      "name": "Şefkat Lokantası",
+      "district": "Merkez",
+      "address": "Buğday Pazarı Mahallesi, Elif Caddesi No:20",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Sarımsaklı et ve Çankırı güveci; lahmacun ve pide de çıkıyor.",
+      "foods": [
+        "18-cankiri-sarimsakli-et"
+      ],
+      "why": "Buğday Pazarı Mahallesi'nde, Elif Caddesi üzerinde lokanta. Müthiş Yerler'in Nisan 2026 rehberi sarımsaklı et, güveç ve ev yemekleriyle, obilet lahmacun, pide ve sulu yemekleriyle anıyor.",
+      "sources": [
+        "Müthiş Yerler",
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "18-eyupoglu-kebap",
+      "name": "Eyüpoğlu Kebap",
+      "district": "Merkez",
+      "address": "Atatürk Bulvarı, Birlik Sitesi No:33",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kebap ve pidenin yanında işkembe ve paça çorbası.",
+      "foods": [],
+      "why": "Atatürk Bulvarı üzerinde kebapçı. obilet kebap ve pidesiyle, Gezimanya kebabının yanında işkembe ve paça çorbasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Gezimanya",
+        "enuygun",
+        "biletall blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "18-gokmen-ciftligi-et-mangal",
+      "name": "Gökmen Çiftliği Et Mangal",
+      "district": "Merkez",
+      "address": "Buğday Pazarı Mahallesi, Elif Caddesi No:27/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Izgara et, ekmek arası köfte ve sucuk ekmek.",
+      "foods": [],
+      "why": "Elif Caddesi'nde ızgaracı. obilet ızgaraları, ekmek arası köftesi ve sucuk ekmeğiyle anıyor; enuygun şehir rehberi de adını aynı caddede veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "18-canoglu-pastanesi",
+      "name": "Canoğlu Pastanesi",
+      "district": "Merkez",
+      "address": "Cumhuriyet Mahallesi, Zeki Ömer Defne Sokak, Abalı İş Hanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Keşkül, supangle ve şerbetli tatlılar; fıstıklı prenses baklavası.",
+      "foods": [],
+      "why": "Cumhuriyet Mahallesi'nde pastane. obilet keşkülü, supanglesi ve şerbetli tatlılarıyla anıyor; biletall blogu kahvaltı yerleri arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "biletall blog"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

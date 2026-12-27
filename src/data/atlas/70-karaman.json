@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 70,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Kaya ambarları, Karamanoğlu yapıları ve obrukta olgunlaşan tulum peyniriyle bilinir.",
   "intro": "Karaman, adını taşıyan beyliğin medrese ve camileriyle gezilir: merkezde Hatuniye Medresesi ve Aktekke Camii, Ermenek'te Tol Medrese ve Ulu Cami. Merkezdeki kale Ekim 2026'da ziyarete kapalıydı. Karadağ'ın yamaçlarında Bizans kiliselerinin kalıntıları, Taşkale çevresinde kayaya oyulmuş tahıl ambarları, Manazan ve İncesu mağaraları vardır. Sofrada guymak tatlısı, calla ve şebit pilavı yer alır; Divle peyniri obruk mağarasında olgunlaşır.",
@@ -581,7 +581,7 @@
       "registrationType": null,
       "hook": "Kasap ve fırınlarda bu yemeğe ayrılmış onlarca toprak kap bulunur.",
       "priority": "vakit-varsa",
-      "description": "İri doğranmış kaburga ya da kuzu eti, patlıcan, biber, sarımsak ve domatesle toprak güveçte iç yağı ve tereyağıyla, taş fırında 3-4 saat ağır ağır pişer. Lokantada değil, kasapta hazırlanıp fırında pişirilir; ramazan iftarlarının yemeğidir.",
+      "description": "İri doğranmış kaburga ya da kuzu eti, patlıcan, biber, sarımsak ve domatesle toprak güveçte iç yağı ve tereyağıyla, taş fırında 3-4 saat ağır ağır pişer. Çoğunlukla kasapta hazırlanıp fırında pişirilir; ramazan iftarlarının yemeğidir.",
       "ingredients": [
         "Kaburga ya da kuzu eti",
         "Patlıcan",
@@ -594,17 +594,207 @@
       "whenEaten": "Özellikle ramazanda, iftar sofrasında yenir.",
       "howEaten": "Tırnaklı pideyle yenir; yanında dilimlenmiş soğan, domates ve ayran sunulur.",
       "variants": "Dana kuşbaşıyla yapılan tarifi de vardır.",
-      "howToFind": "2020 tarihli bir habere göre lokantalarda bulunmaz; kasapta hazırlanıp fırında pişer, siparişle alınır.",
+      "howToFind": "2020'de bir haber lokantada bulunmadığını, kasaptan siparişle alındığını yazdı; aynı yıl bir gezi yazısı bir esnaf lokantasını önerdi.",
       "sources": [
         "TRT Haber (Anadolu Ajansı)",
         "Ensonhaber",
         "goturkiye.com",
-        "yemek.com"
+        "yemek.com",
+        "obilet blog"
       ],
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "70-birtat-lokantasi",
+      "name": "Birtat Lokantası",
+      "district": "Merkez",
+      "address": "Tahsin Ünal Mahallesi, 27. Sokak No:13/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Fırın kebabı ile güveçte pişen calla için önerilir.",
+      "foods": [
+        "70-calla"
+      ],
+      "why": "Tahsin Ünal Mahallesi'nde esnaf lokantası. Bir bilet sitesinin 2020 tarihli yazısı fırın kebabı ve calla için öneriyor; bir tur sitesi de yemek yenecek yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Gezinomi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-kosebasi-yemek-evi",
+      "name": "Köşebaşı Yemek Evi",
+      "district": "Merkez",
+      "address": "Külhan Mahallesi, İstasyon Caddesi No:24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Fırında kuru fasulye, patlıcan musakka ve tereyağlı pilav çıkar.",
+      "foods": [],
+      "why": "İstasyon Caddesi'nde ev yemekleri yapan lokanta. İki gezi sitesi Karaman'da yemek yenecek yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog",
+        "Gezinomi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-mim-lokantasi",
+      "name": "Mim Lokantası",
+      "district": "Merkez",
+      "address": "Tahsin Ünal Mahallesi, Şamkapı Caddesi No:83",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Öğle yemeğinde kuzu kavurma ve kuru fasulye-pilav yenir.",
+      "foods": [],
+      "why": "Öğleyin kalabalık olan, erken gidilmesi önerilen esnaf lokantası. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-hanzade-etli-ekmek",
+      "name": "Hanzade Etli Ekmek",
+      "district": "Merkez",
+      "address": "Koçakdede Mahallesi, Kendi Caddesi No:4/C",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "tek-yayin",
+      "hook": "Etli ekmek ayranla gelir; lahmacun ve pide de var.",
+      "foods": [],
+      "why": "Kent merkezinde etli ekmek salonu. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-zeyve-yorem-lokantasi",
+      "name": "Zeyve Yörem Lokantası",
+      "district": "Ermenek",
+      "address": "Yaylapazarı köyü, Zeyve",
+      "lat": 36.4933601,
+      "lon": 32.9400026,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Akarsu kıyısında köy kahvaltısı, taş fırın böreği ve keş salatası.",
+      "foods": [],
+      "why": "Ermenek'in Yaylapazarı köyünde, su kenarında kahvaltı veren köy lokantası. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/10291894103"
+      },
+      "sources": [
+        "obilet blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-chef-borek",
+      "name": "Chef Börek",
+      "district": "Merkez",
+      "address": "1. İstasyon Mahallesi, Gazi Mustafa Kemal Okulu karşısı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "tek-yayin",
+      "hook": "Pastırmalı, kıymalı ve ıspanaklı su böreği ile yoğurtlu Boşnak böreği satılır.",
+      "foods": [],
+      "why": "Kent merkezinde börekçi; su böreğini Adana usulü yapıyor. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-sukret-kofte",
+      "name": "Şükret Köfte & Kokoreç",
+      "district": "Merkez",
+      "address": "Külhan Mahallesi, Kemal Kaynaş Caddesi No:64/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "tek-yayin",
+      "hook": "Izgara köfte ekmek arası yenir; kokoreç de var.",
+      "foods": [],
+      "why": "Kent merkezinde ayaküstü köfteci. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-almila-restaurant",
+      "name": "Almila Restaurant",
+      "district": "Merkez",
+      "address": "Alişahane Mahallesi, 1. İstasyon Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Kebaptan önce lahmacun ve meze, yanında yayık ayranı gelir.",
+      "foods": [],
+      "why": "İstasyon Caddesi'nde akşam yemeği için önerilen kebap lokantası. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-hatira-tantuni",
+      "name": "Hatıra Tantuni",
+      "district": "Merkez",
+      "address": "Tahsin Ünal Mahallesi, 1. Sokak No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Et ya da tavuk tantuni dürüm olarak, limonla yenir.",
+      "foods": [],
+      "why": "Kent merkezinde tantunici. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "70-ozdiyar-kunefe",
+      "name": "Özdiyar Burma Künefe Salonu",
+      "district": "Merkez",
+      "address": "1. İstasyon Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "tek-yayin",
+      "hook": "Künefe, katmer, baklava ve midye tatlısı bulunur.",
+      "foods": [],
+      "why": "İstasyon Caddesi'nde künefeci ve tatlıcı. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "obilet blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "70-taskale-halisi",

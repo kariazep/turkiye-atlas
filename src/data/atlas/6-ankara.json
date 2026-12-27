@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 6,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Anıtkabir'i, Hitit ve Frig eserleri, eski Beypazarı evleri ve ince simidiyle bilinir.",
   "intro": "Ankara'nın eski çekirdeği Ulus'ta, kalenin çevresindedir: Anadolu Medeniyetleri Müzesi, Roma Hamamı, Hacı Bayram ile Arslanhane camileri ve ilk Meclis birbirine yakındır. Çankaya'da Anıtkabir yükselir. İlçelere çıkınca Polatlı'da Frig başkenti Gordion, Beypazarı'nda eski evler ve İnözü Vadisi, Kızılcahamam'da çam ormanı, Nallıhan'da kuş cenneti görülür. Sofrada pilavlı Ankara tava, yaprak döner ve pekmezli simit; ilçelerde kuru, dolma ve turşu vardır.",
@@ -482,7 +482,7 @@
         "date": "2017-12-05",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Yayım günü yazmayan bir rehber Atpazarı ve Hacı Bayram'da birer dönerci anar; etin kuzu olup olmadığı sorulmalı.",
+      "howToFind": "Ulus'ta, Atpazarı ve Hacı Bayram'daki iki dönerci kuzu dönerle anılır; başka yerde etin türü sorulmalı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -805,22 +805,26 @@
       "lat": 39.9379112,
       "lon": 32.8591545,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Üçüncü kuşağın işlettiği lokanta, kente ilk kez gelene Ankara tava önerir.",
       "foods": [
         "6-ankara-tava"
       ],
-      "why": "1950'lerden beri Ulus'ta çalışan esnaf lokantası; Michelin Rehberi 2027 seçkisinde Bib Gourmand aldı, kuzu incik ve günlük tencere yemekleriyle anılıyor. Gitmeden bakılmalı.",
+      "why": "1950'lerden beri Ulus'ta çalışan esnaf lokantası; kuzu incik ve günlük tencere yemekleriyle anılıyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "ids": {
         "osm": "node/12057076369",
         "wikidata": "Q21479838"
       },
       "sources": [
-        "Michelin Rehberi",
+        "MICHELIN Rehberi",
         "Memurlar.net",
         "YouTube: Oğuz Yenihayat",
         "NTV",
         "Pegasus şehir rehberi",
-        "Yetkin Report"
+        "Yetkin Report",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -832,6 +836,8 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "firin",
+      "basis": "kanal",
       "hook": "Simidi, 120 yıllık olduğu söylenen bir tarifle yapar.",
       "foods": [
         "6-ankara-simidi"
@@ -843,6 +849,832 @@
         "YouTube: Oğuz Yenihayat"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "6-meydan-1957",
+      "name": "Meydan 1957",
+      "district": "Altındağ",
+      "address": "Kale Mahallesi, Atpazarı Sokak No:2",
+      "lat": 39.9372887,
+      "lon": 32.8638863,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Bir yaşını doldurmamış erkek kuzu etinden, 24 saat dinlendirilmiş Ankara döneri.",
+      "foods": [
+        "6-ankara-doneri"
+      ],
+      "why": "Kale'nin eteğinde, Atpazarı Sokak'ta dönerci. Eylül 2026 tarihli bir haber onu Ankara döneriyle anıyor; et domates ve soğan suyunda bekletiliyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11111952610"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "NTV",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-kebapci-emin-usta",
+      "name": "Kebapçı Emin Usta",
+      "district": "Altındağ",
+      "address": "Kale Mahallesi, Koyunpazarı Sokak No:48 (Samanpazarı)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1958,
+      "hook": "Izgara köfte, kuzu şiş ve kuru fasulye-pilav; “111” az porsiyonlu üçlü tabaktır.",
+      "foods": [
+        "6-ankara-tava"
+      ],
+      "why": "Samanpazarı'nda, Koyunpazarı Sokak'ta 1958'den beri kebapçı. Hürriyet köfte ve kuzu şişle, Pegasus Ankara tavayla anıyor. Lezzet Noktaları listesinde, MICHELIN ve İncili'nin 2027 seçkilerinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Hürriyet",
+        "Pegasus şehir rehberi",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-meshur-fikret-ankara-tava",
+      "name": "Meşhur Fikret Ankara Tava",
+      "district": "Çankaya",
+      "address": "Eymir Yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Adını yaptığı yemekten alır: Ankara tava.",
+      "foods": [
+        "6-ankara-tava"
+      ],
+      "why": "Eymir yolunda, adıyla Ankara tavaya ayrılmış lokanta. Pegasus şehir rehberi ve enuygun onu Ankara tava yenecek yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-nazim-usta-hacibayram",
+      "name": "Nazım Usta Hacı Bayram Kebapçısı",
+      "district": "Altındağ",
+      "address": "Hacı Bayram Mahallesi, Hacı Bayram Caddesi No:6/C (Ulus)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
+      "founded": 1972,
+      "hook": "Yağlı kuzu döner; pilav üstünde yenmesi önerilir.",
+      "foods": [
+        "6-ankara-doneri"
+      ],
+      "why": "Ulus'ta, Hacı Bayram Camii yakınında 1972'den beri döner yapan kebapçı. yemek.com onu Ankara döneriyle anıyor, çorbasını da sayıyor; Yeni Ankara'nın Haziran 2026 yazısı kuzu dönerini pilav üstünde verdiğini yazıyor.",
+      "sources": [
+        "yemek.com",
+        "Yeni Ankara",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-ozcelik-aspava",
+      "name": "Özçelik Aspava",
+      "district": "Çankaya",
+      "address": "Küçükesat, Esat Caddesi No:110",
+      "lat": 39.9065462,
+      "lon": 32.8665375,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Soslu soğanlı döner dürüm; yanında cacık, soslu patates, salata ve irmik helvası gelir.",
+      "foods": [
+        "6-ankara-doneri"
+      ],
+      "why": "Esat Caddesi'ndeki aspava. yemek.com Ankara döneri, soslu soğanlı dürüm ve ikramlarıyla anlatıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde “Yıldız Aspava (Özçelik Aspava)” adıyla yer alıyor.",
+      "ids": {
+        "osm": "node/2611600068"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-beypazari-tas-mektep",
+      "name": "Tarihi Taş Mektep",
+      "district": "Beypazarı",
+      "address": "Alaaddin Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Eski okul binasında Beypazarı güveci ve yaprak sarması.",
+      "foods": [
+        "6-beypazari-dolmasi"
+      ],
+      "why": "Beypazarı'nda eskiden okul olan, sonra onarılıp yöresel yemek sunmaya başlayan yapı. İHA'nın 2024 haberi yöresel yemekleriyle, enuygun Beypazarı ve Ankara mutfağıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "İHA",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-beypazari-halkevi",
+      "name": "Beypazarı Halkevi",
+      "district": "Beypazarı",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Kahvaltı yalnızca sabah değil, günün her saatinde verilir.",
+      "foods": [],
+      "why": "Beypazarı'nda manzaralı kahvaltı yeri. İHA'nın 2024 haberi 09.00-23.00 arası açık olduğunu ve her saat kahvaltı verdiğini yazıyor; enuygun kahvaltısı ve Osmanlı yemekleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "İHA",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-goksu-lokantasi",
+      "name": "Göksu Lokantası",
+      "district": "Çankaya",
+      "address": "Kızılay, Bayındır-1 Sokak No:22",
+      "lat": 39.9216819,
+      "lon": 32.8570773,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kızılay'ın ortasında, geniş salonlu Türk mutfağı lokantası.",
+      "foods": [],
+      "why": "Kızılay'da Bayındır Sokak'ta Türk mutfağı lokantası; yemek.com sade görünüşünü, geniş salonunu ve 1970-80'leri andıran havasını anlatıyor. Lezzet Noktaları listesinde, MICHELIN ve İncili rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/93807632"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-duveroglu",
+      "name": "Düveroğlu",
+      "district": "Çankaya",
+      "address": "Anıttepe, Gençlik Caddesi No:28/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1963,
+      "hook": "Odun ateşinde Antep lahmacunu ve terbiyeli kuzu şiş.",
+      "foods": [],
+      "why": "1963'te Anıttepe'de kurulan aile işletmesi; Kızılay, Ümitköy ve Bilkent'te de şubesi var. Gurman Atlas lahmacununu ve kuzu şişini anlatıyor. Lezzet Noktaları'nda, MICHELIN ve İncili'nin 2027 seçkilerinde de yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Yeni Ankara",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-uludag-kebapcisi",
+      "name": "Uludağ Kebapçısı",
+      "district": "Altındağ",
+      "address": "Ulus, Denizciler Caddesi No:54",
+      "lat": 39.9344942,
+      "lon": 32.8572277,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1956,
+      "hook": "1956'da aynı caddede açılan kebap ve ızgara lokantası.",
+      "foods": [],
+      "why": "Ulus'ta 1956'dan beri kebapçı; Çayyolu, Panora ve Gaziosmanpaşa'da da şubesi var. Yeni Ankara kentin eski lokantaları arasında sayıyor. Lezzet Noktaları listesinde ve İncili'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/824237315"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "Yeni Ankara",
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-mutlu-doner",
+      "name": "Mutlu Döner",
+      "district": "Çankaya",
+      "address": "Remzi Oğuz Arık Mahallesi, Güvenlik Caddesi No:59/A",
+      "lat": 39.9042944,
+      "lon": 32.8529135,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Çankaya'da, Güvenlik Caddesi üzerinde döner yenen yer.",
+      "foods": [],
+      "why": "Remzi Oğuz Arık Mahallesi'nde, Güvenlik Caddesi üzerinde dönerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. MICHELIN Rehberi'nin 2027 seçkisinde de adı var.",
+      "ids": {
+        "osm": "node/11203817930"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-pecenek-doner",
+      "name": "Peçenek Döner",
+      "district": "Altındağ",
+      "address": "İskitler, Zübeyde Hanım Mahallesi, Seçim Sokak No:69",
+      "lat": 39.9497739,
+      "lon": 32.8447824,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "kanal",
+      "hook": "İnce pide ya da lavaş üstünde, kuyruk yağıyla ağır pişen döner.",
+      "foods": [],
+      "why": "İskitler'de dönerci. yemek.com pide üstü dönerini anlatıyor; Atakan & Cemile'nin Kasım 2026 videosunda geçiyor. Lezzet Noktaları listesinde “Peçenek” adıyla Oğuzlar'daki yer var.",
+      "ids": {
+        "osm": "way/1267247153"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "YouTube: Atakan & Cemile",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-bolu-akin-lokantasi",
+      "name": "Bolu Akın Lokantası",
+      "district": "Yenimahalle",
+      "address": "Macun Mahallesi, 187. Cadde No:8",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Türk mutfağı lokantası; Etlik şubesi kuzu paça ve haşlamayla anılıyor.",
+      "foods": [],
+      "why": "Macun'da lokanta. Oğuz Yenihayat'ın Kasım 2026 videosunda kuzu paça ve haşlamasıyla geçiyor (Etlik şubesi). Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-kebapci-canbolat",
+      "name": "Canbolat Kebap",
+      "district": "Altındağ",
+      "address": "Aydınlıkevler, Şehit Ömer Halisdemir Bulvarı No:110",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Aydınlıkevler'de, bulvar üzerinde kebapçı.",
+      "foods": [],
+      "why": "Aydınlıkevler'deki kebapçı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-baklavaci-hacibaba",
+      "name": "Baklavacı Hacıbaba",
+      "district": "Çankaya",
+      "address": "Balgat, Mevlana Bulvarı (Konya Yolu) No:176/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Konya Yolu üzerinde baklavacı.",
+      "foods": [],
+      "why": "Balgat'ta, Konya Yolu üzerindeki baklavacı. Atakan & Cemile'nin Kasım 2026 videosunda baklavasıyla geçiyor. Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-kalbur",
+      "name": "Kalbur",
+      "district": "Çankaya",
+      "address": "Oran, Rafet Canıtez Caddesi No:23/24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Balık ağırlıklı küçük lokanta; mezeleriyle anılır, yer ayırtmak önerilir.",
+      "foods": [],
+      "why": "Oran Çarşısı'nda küçük balık lokantası. Gurman Atlas mezelerini anlatıyor ve yer ayırtmayı öneriyor. Lezzet Noktaları listesinde, İncili ve Gault&Millau'nun 2027 seçkilerinde de yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-trilye",
+      "name": "Trilye",
+      "district": "Çankaya",
+      "address": "Kazım Özalp Mahallesi, Kuleli Sokak No:32 (Gaziosmanpaşa)",
+      "lat": 39.8940454,
+      "lon": 32.8718349,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Günlük balık, balık kokoreci ve kalamarlı keşkek.",
+      "foods": [],
+      "why": "Gaziosmanpaşa'da balık lokantası. yemek.com günlük balık, balık kokoreci ve deniz ürünü mezeleriyle anıyor. Lezzet Noktaları, Gurman Atlas, MICHELIN, İncili ve Gault&Millau seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/112585692"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Gault&Millau Türkiye",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-taka-balik",
+      "name": "Taka Balık",
+      "district": "Yenimahalle",
+      "address": "Ak Plaza, Yaşam Caddesi No:7/4 (Söğütözü)",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Söğütözü'nde, bir iş merkezinde balık lokantası.",
+      "foods": [],
+      "why": "Söğütözü çevresinde, Yaşam Caddesi'nde balık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor. MICHELIN Rehberi'nin 2027 seçkisinde de adı var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-zigana-pide",
+      "name": "Zigana Pide",
+      "district": "Yenimahalle",
+      "address": "Macun Mahallesi, 201. Cadde No:6",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Macun'da, alışveriş merkezinin karşısında pideci.",
+      "foods": [],
+      "why": "Macun Mahallesi'nde pide salonu. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-ye-an-pide",
+      "name": "Ye-An Pide",
+      "district": "Altındağ",
+      "address": "Zübeyde Hanım Mahallesi, Kazım Karabekir Caddesi, Özer Han No:31",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Kazım Karabekir Caddesi'nde, han içinde pideci.",
+      "foods": [],
+      "why": "Kazım Karabekir Caddesi'ndeki Özer Han'da pide salonu. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-ustunel-koftecisi",
+      "name": "Üstünel Köftecisi",
+      "district": "Altındağ",
+      "address": "Yeni Sanayi, Tunç Caddesi No:86",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Yeni Sanayi'nin içinde kuru köfte yenen dükkân.",
+      "foods": [],
+      "why": "Ulus yakınında, Yeni Sanayi'de köfteci. enuygun kuru köfte için sayıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-kokorecci-haci",
+      "name": "Kokoreççi Hacı",
+      "district": "Altındağ",
+      "address": "Zübeyde Hanım Mahallesi, Kazım Karabekir Caddesi, Kültür Çarşısı No:7/29",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Çarşı içinde küçük bir dükkânda iri kıyım kokoreç.",
+      "foods": [],
+      "why": "Kazım Karabekir Caddesi'ndeki Kültür Çarşısı içinde sade kokoreççi. yemek.com iri kıyım kokoreciyle anlatıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor; Lezzet Noktaları listesinde aynı adla Anıttepe'deki yer var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "İncili Gastronomi Rehberi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-cici-piknik",
+      "name": "Cici Piknik",
+      "district": "Çankaya",
+      "address": "Kızılay, Kumrular Caddesi No:8",
+      "lat": 39.9198647,
+      "lon": 32.8510017,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Kömür ateşinde pişen döner; ekmek arası yenmesi önerilir.",
+      "foods": [
+        "6-ankara-doneri"
+      ],
+      "why": "Kızılay'da dönerci. yemek.com kıyma katılmadan yapılan et dönerini Ankara döneri diye anlatıyor; Yeni Ankara'nın Haziran 2026 yazısı da Ankara döneri durakları arasında sayıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/12508910267"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "Hürriyet",
+        "Yeni Ankara",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-cankaya-lokantasi",
+      "name": "Çankaya Lokantası",
+      "district": "Çankaya",
+      "address": "Hoşdere Caddesi No:228",
+      "lat": 39.8849196,
+      "lon": 32.854666,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1974,
+      "hook": "Odun ateşinde döner ile tencere yemekleri; döner için öğleden önce gidilir.",
+      "foods": [],
+      "why": "Hoşdere Caddesi'nde 1974'ten beri lokanta. yemek.com dönerini, köftesini, tencere yemeklerini ve şekerparesini anlatıyor; Pegasus da döner için sayıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/12851080208"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "Yeni Ankara",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-cicek-lokantasi",
+      "name": "Çiçek Lokantası",
+      "district": "Altındağ",
+      "address": "Ulus, Çankırı Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1968,
+      "hook": "1968'de açılan esnaf lokantası.",
+      "foods": [],
+      "why": "Ulus'ta esnaf lokantası; Söğütözü'nde de şubesi var. Yeni Ankara Ağustos 2025'te tadilatta olduğunu, aynı yerde açılacağını yazdı. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "Yeni Ankara"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-tarihi-merkez-lokantasi",
+      "name": "Tarihi Merkez Lokantası",
+      "district": "Yenimahalle",
+      "address": "Mehmet Akif Ersoy Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1971,
+      "hook": "Oğlak tandır, kaz tiridi ve günlük tencere yemekleri.",
+      "foods": [],
+      "why": "1971'de Demetevler'de açılan lokanta; YDA Park Avenue ve Vega Center'da da şubesi var. Yeni Ankara oğlak tandır ve kaz tiridiyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Yeni Ankara"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-meshur-rumeli-koftecisi",
+      "name": "Meşhur Rumeli Köftecisi",
+      "district": "Altındağ",
+      "address": "Yeni Sanayi, Demir Caddesi No:66/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Yeni Sanayi'de kuru köfte yapan köfteci.",
+      "foods": [],
+      "why": "Kazım Karabekir ile Çankırı caddeleri arasındaki Yeni Sanayi'de köfteci. enuygun kuru köfte için sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-beykoz-iskembecisi",
+      "name": "Beykoz İşkembecisi",
+      "district": "Çankaya",
+      "address": "Güzeltepe Mahallesi, Hoşdere Caddesi No:212",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Hoşdere Caddesi'nde işkembe çorbası.",
+      "foods": [],
+      "why": "Çankaya'da, Hoşdere Caddesi üzerinde işkembeci. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-afitap-meyhane",
+      "name": "Afitap Meyhane",
+      "district": "Çankaya",
+      "address": "Beytepe, Kanuni Sultan Süleyman Bulvarı, 5345. Sokak No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Çok çeşitli mezeleri olan meyhane; Beytepe, Tunus ve Söğütözü'nde yeri var.",
+      "foods": [],
+      "why": "Beytepe'deki şubesi Bakanlığın Lezzet Noktaları listesinde, Tunus şubesi MICHELIN Rehberi'nin 2027 seçkisinde yer alan meyhane. Oggusto'nun Ekim 2026 yazısı meze çeşitleriyle anlatıyor; İncili Gastronomi Rehberi'nde de adı var.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "İncili Gastronomi Rehberi",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-kavurmaci-kemal-usta",
+      "name": "Meşhur Kavurmacı Kemal Usta",
+      "district": "Kahramankazan",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kahramankazan'da et kavurması yenen yer.",
+      "foods": [],
+      "why": "Kahramankazan'da kavurmacı. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-keyfim-et-balik",
+      "name": "Murat Özer Keyfim Et Balık",
+      "district": "Gölbaşı",
+      "address": "İncek, Turgut Özal Bulvarı No:25",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "İncek'te aynı sofrada et ve balık.",
+      "foods": [],
+      "why": "Gölbaşı'nın İncek semtinde, Turgut Özal Bulvarı üzerinde et ve balık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-ozler-doner",
+      "name": "Özler Döner",
+      "district": "Altındağ",
+      "address": "Ulus, Hacı Bayram Mahallesi, Şehit Keskin Sokak No:3",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Yaprak döner; ilk şubesi Etlik'te açılan çok şubeli Ankara dönercisi.",
+      "foods": [],
+      "why": "Ulus'ta dönerci; yemek.com ilk şubesinin Etlik'te olduğunu ve birkaç şubesi bulunduğunu yazıyor, yaprak döneriyle anıyor. Pegasus da döner için sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-kebap-49",
+      "name": "Kebap 49",
+      "district": "Çankaya",
+      "address": "Kavaklıdere, Bülten Sokak No:5",
+      "lat": 39.9073982,
+      "lon": 32.8600659,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Tunalı'da, iki sokağın köşesinde pide yenen yer.",
+      "foods": [],
+      "why": "Tunalı Hilmi'de, Bestekar ile Bülten sokaklarının köşesinde kebapçı; yemek.com pidesiyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/1706183095"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-roma-dondurma",
+      "name": "Roma Dondurma",
+      "district": "Yenimahalle",
+      "address": "Demetlale, İvedik Caddesi No:81/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "İvedik Caddesi'nde dondurmacı.",
+      "foods": [],
+      "why": "Demetlale'de, İvedik Caddesi üzerindeki dondurmacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-oz-kafeterya",
+      "name": "Öz Kafeterya Kayseri Mantıcısı",
+      "district": "Çankaya",
+      "address": "Kızılay, Sakarya Caddesi No:19/12",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kızılay'da Kayseri mantısı, bazlama ve gözleme.",
+      "foods": [],
+      "why": "Sakarya Caddesi'nde sade bir mantıcı. yemek.com Kayseri mantısı, bazlama ve gözlemeyle anlatıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-meshur-inegol-koftecisi",
+      "name": "Meşhur İnegöl Köftecisi",
+      "district": "Yenimahalle",
+      "address": "Yeniçağ Mahallesi, Taşkın Sokak",
+      "lat": 39.9654898,
+      "lon": 32.8115566,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "founded": 1966,
+      "hook": "Tek çeşit sade İnegöl köftesi ve piyaz; kaşarlısı, acılısı yapılmaz.",
+      "foods": [],
+      "why": "Yenimahalle'de 1966'dan beri mahalle köftecisi. Hürriyet'in 2024 yazısı yalnızca sade İnegöl köftesi yapıldığını, Yeni Ankara'nın Kasım 2026 haberi köfte ve piyazını anlatıyor.",
+      "ids": {
+        "osm": "node/1863719068"
+      },
+      "sources": [
+        "Yeni Ankara",
+        "Hürriyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-muslum-kebap",
+      "name": "Müslüm Kebap",
+      "district": "Çankaya",
+      "address": "Çukurambar, 1436. Sokak No:3/A",
+      "lat": 39.904207,
+      "lon": 32.8097747,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Adana, Urfa ve şiş kebap; yanında bol meze.",
+      "foods": [],
+      "why": "Çukurambar'da, Muhsin Yazıcıoğlu Caddesi yakınındaki kebapçı. yemek.com Adana, Urfa ve şiş kebabıyla anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/4436250464"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "6-yelken-balik",
+      "name": "Yelken Balık",
+      "district": "Çankaya",
+      "address": "Kazım Özalp Mahallesi, Reşit Galip Caddesi No:58",
+      "lat": 39.8976065,
+      "lon": 32.8694371,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Bilinen balık çeşitleri, karides ve kalamar.",
+      "foods": [],
+      "why": "Reşit Galip Caddesi'nde balık lokantası. yemek.com bilinen balık çeşitleri, karides ve kalamarla anıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/12435281567"
+      },
+      "sources": [
+        "İncili Gastronomi Rehberi",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

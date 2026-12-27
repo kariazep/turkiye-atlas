@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 40,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Ahilik geleneği, Selçuklu medresesi, çullaması ve Kaman ceviziyle bilinir.",
   "intro": "Kırşehir, Kılıçözü suyunun vadisinde, yaklaşık 990 metre yükseklikte kurulmuştur. Merkezde Cacabey Medresesi, Ahi Evran Camii ve Ahilik Müzesi görülür; güneyde Kızılırmak'ı 13 gözlü bir taş köprü geçer. Kaman'da höyük kazısının buluntularını sergileyen müze ile Japon bahçesi yan yanadır. Mucur'daki Seyfe Gölü'nün suyu yıldan yıla değişir. Çullama, çirleme, höşmerim, Kaman cevizi ve Cemele biberi tescillidir.",
@@ -392,7 +392,6 @@
         "area": "Kırşehir",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -426,7 +425,7 @@
         "area": "Kırşehir ili",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
-      "howToFind": "Ahilik Haftası'nda dağıtılır. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Ahilik Haftası'nda dağıtılır.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -458,7 +457,7 @@
         "area": "Kırşehir ili",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Artık az pişen bir ev yemeğidir; geleneği sürdüren ailelerin sofrasında bulunur. Satıldığı bir yer kaynaklarda bulunamadı.",
+      "howToFind": "Artık az pişen bir ev yemeğidir; geleneği sürdüren ailelerin sofrasında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -493,7 +492,6 @@
         "area": "Kırşehir ili",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -525,7 +523,6 @@
         "area": "Kırşehir ili",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Satıldığı bir yer kaynaklarda bulunamadı.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi"
@@ -643,7 +640,94 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "40-agalar-konagi",
+      "name": "Ağalar Konağı",
+      "district": "Merkez",
+      "address": "Kayabaşı Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Çullama, çirleme ve höşmerim gibi yöre yemekleriyle anılan tarihî bir ev.",
+      "foods": [
+        "40-kirsehir-cullamasi",
+        "40-hosmerim-tatlisi",
+        "40-kirsehir-ahi-helvasi",
+        "40-cirleme-yemegi",
+        "40-kirsehir-ayva-boranisi",
+        "40-sula-kabagi-yemegi",
+        "40-cemele-biberi"
+      ],
+      "why": "Belediyenin Kayabaşı Mahallesi'ndeki tarihî konakta işlettiği lokanta. Anadolu Ajansı 2018'de çullama, çirleme, süla kabağı, ayva boranısı, höşmerim ve Ahi helvası sunulduğunu yazdı; bugünkü yemek listesi sorulmalı. Gitmeden bakılmalı.",
+      "sources": [
+        "Daily Sabah",
+        "Anadolu Ajansı (haberler.com)",
+        "Kırşehir Belediyesi",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "40-hilla-golu-restaurant",
+      "name": "Hılla Gölü Restaurant",
+      "district": "Merkez",
+      "address": "Hılla Gölü kıyısı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Göl kıyısında ızgara çeşitleri yenir.",
+      "foods": [],
+      "why": "Hılla Gölü'nün kıyısında ızgara çeşitleri sunan restoran. Belediye 2021'de kendi işletmeleri arasında ızgaralarıyla andı; bir gezi rehberi de göl kıyısındaki yeri ve ızgarasıyla anlatıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Kırşehir Belediyesi",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "40-kirsehir-besmec",
+      "name": "Kırşehir Besmeç",
+      "district": "Kaman",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "tek-yayin",
+      "hook": "Yalnızca besmeç yapar; ince bulgurlu dana kıymasıyla hazırlanan Kaman yemeği.",
+      "foods": [
+        "40-kaman-besmec"
+      ],
+      "why": "Kaman ilçesinde yalnızca besmeç yapan yer. Bir gezi rehberi besmeci anlatırken yemeğin tadılacağı adres olarak gösteriyor; sokak adresi vermiyor, tek kaynağa dayanıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "40-tandirci-usta",
+      "name": "Tandırcı Usta",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Taş fırında çömlekte kuru fasulye.",
+      "foods": [],
+      "why": "Kent merkezinde taş fırın yemekleri yapan lokanta. Bir gezi rehberi çömlekte kuru fasulye için Ağalar Konağı ile birlikte öneriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "40-oniks-tasi-isleri",

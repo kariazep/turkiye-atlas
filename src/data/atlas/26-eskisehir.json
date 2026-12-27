@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 26,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Odunpazarı'nın cumbalı evleri, Frig anıtları, çiböreği ve lületaşıyla bilinir.",
   "intro": "Eskişehir'de geziye başlamak için iyi bir yer, cumbalı evleriyle Odunpazarı'dır; çağdaş sanat müzesi de bu dokunun içindedir. Tepebaşı'nda Sazova Parkı ve ilk yerli otomobil Devrim'in müzesi vardır. Han'da Friglerin kaya cephesi Yazılıkaya, Sivrihisar'da Pessinus görülür. Sofrada Kırım Tatarlarından gelen çibörek ile balaban kebap, tatlıda met helvası öne çıkar. Lületaşından pipo ve takı yapılır.",
@@ -650,6 +650,8 @@
       "lat": 39.77184,
       "lon": 30.51959,
       "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
       "hook": "Bir yerel gazete, kemik suyuyla hazırlanan kebabı için burayı önerir.",
       "foods": [
         "26-eskisehir-balaban-kebap"
@@ -664,7 +666,8 @@
         "Küre Ansiklopedi",
         "Milli İrade",
         "Anadolu Gazetesi",
-        "Biz Evde Yokuz"
+        "Biz Evde Yokuz",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -676,6 +679,8 @@
       "lat": 39.77498,
       "lon": 30.51891,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
       "hook": "Kentin en bilinen çibörek adreslerinden biri olarak anılır.",
       "foods": [
         "26-eskisehir-cigboregi"
@@ -689,7 +694,8 @@
         "YouTube: İlker Ayrık",
         "Yemek.com",
         "Anadolu Gazetesi",
-        "Milli İrade"
+        "Milli İrade",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -701,6 +707,8 @@
       "lat": 39.77362,
       "lon": 30.52067,
       "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
       "founded": 1875,
       "hook": "Met helvasının yanında haşhaş ezmesi ve yaz helvaları da satılır.",
       "foods": [
@@ -718,7 +726,8 @@
         "İstikbal Gazetesi",
         "Milli İrade",
         "Müthiş Yerler",
-        "Biz Evde Yokuz"
+        "Biz Evde Yokuz",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -726,15 +735,17 @@
       "id": "26-kirim-tatar-kultur-ciborek-evi",
       "name": "Kırım Tatar Kültür Çibörek Evi",
       "district": "Odunpazarı",
-      "address": "Paşa Mahallesi, Şeyh Şemsettin Sokak No:11, Odunpazarı",
+      "address": "Orta Mahallesi, Şeyh Şemsettin Sokak No:15/1",
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
       "hook": "Böreğin yanında Özbek mantısı ve samsa tatlısı da bulunur.",
       "foods": [
         "26-eskisehir-cigboregi"
       ],
-      "why": "Odunpazarı evlerinin arasında Kırım Tatar yemekleri sunan lokanta; kıymalı ve peynirli çiböreğin yanında Özbek mantısı çıkar, börek turşu biberle gelir. Gitmeden bakılmalı.",
+      "why": "Odunpazarı evlerinin arasında Kırım Tatar yemekleri sunan lokanta; kıymalı ve peynirli çiböreğin yanında Özbek mantısı çıkar, börek turşu biberle gelir.",
       "sources": [
         "Oggusto",
         "Yemek.com",
@@ -742,6 +753,365 @@
         "Harbi Yiyorum"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "26-eskisehir-ciborek-evi",
+      "name": "Eskişehir Çibörek Evi",
+      "district": "Odunpazarı",
+      "address": "Akarbaşı Mahallesi, Atatürk Bulvarı No:97",
+      "lat": 39.7647769,
+      "lon": 30.5159237,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Çibörekten önce etli sorpa çorbası içilebilir; mantı da var.",
+      "foods": [
+        "26-eskisehir-cigboregi"
+      ],
+      "why": "Akarbaşı'nda, Atatürk Bulvarı üzerinde çibörekçi. yemek.com çibörek, mantı ve sorpa çorbasıyla anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/5615053124"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-karakedi-bozacisi",
+      "name": "Karakedi Bozacısı",
+      "district": "Odunpazarı",
+      "address": "Arifiye Mahallesi, Köprübaşı Caddesi No:22",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "secki",
+      "founded": 1925,
+      "hook": "Mısırdan yapılan boza; yazın yerini limonata ve dondurma alır.",
+      "foods": [
+        "26-eskisehir-met-helvasi"
+      ],
+      "why": "1925'te helvacılıkla başlayan, bugün dördüncü kuşağın işlettiği bozacı; kentte başka şubeleri de var. Medyascope mısır bozasıyla, Anadolu Gazetesi boza ve met helvasıyla anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Medyascope",
+        "Anadolu Gazetesi",
+        "Oggusto",
+        "YouTube: İlker Ayrık",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-sivrihisar-baklavacisi-zeliha-ana",
+      "name": "Sivrihisar Baklavacısı Zeliha Ana",
+      "district": "Odunpazarı",
+      "address": "Deliklitaş Mahallesi, İbrahim Karaoğlanoğlu Caddesi No:13",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Adı Sivrihisar'ın baklavasından gelen, kent içinde bir tatlıcı.",
+      "foods": [
+        "26-sivrihisar-muska-baklavasi"
+      ],
+      "why": "Deliklitaş'ta, adını Sivrihisar'ın baklavasından alan tatlıcı. Listede yalnızca adı ve adresi yazıyor, çeşitleri yazmıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-fahrettin-usta",
+      "name": "Fahrettin Usta",
+      "district": "Odunpazarı",
+      "address": "Kurtuluş Mahallesi, Ziya Paşa Caddesi, Yolveren Sokak No:46/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "founded": 1979,
+      "hook": "Etler ızgarada, üzerine konan kömür ütüsünün altında pişer; adı ütülü kebaba çıkmış.",
+      "foods": [
+        "26-eskisehir-balaban-kebap"
+      ],
+      "why": "Kurtuluş Mahallesi'nde, 1979'dan beri çalışan balaban kebapçısı. Cumhuriyet eti kömür ütüsüyle pişirmesini haber yaptı; Ayaküstü Lezzetler'in Mart 2024 videosunda balaban köfteyle geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Cumhuriyet",
+        "Müthiş Yerler",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-yunus-usta",
+      "name": "Yunus Usta",
+      "district": "Odunpazarı",
+      "address": "Kurtuluş Mahallesi, Ziya Paşa Caddesi No:35",
+      "lat": 39.7711838,
+      "lon": 30.5289894,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kurtuluş Mahallesi'nde balaban köfte yapan kebapçı.",
+      "foods": [
+        "26-eskisehir-balaban-kebap"
+      ],
+      "why": "Kurtuluş'ta, Ziya Paşa Caddesi üzerinde kebapçı. bizevdeyokuz aynı adreste “Es Balaban Kebap” adıyla balaban için öneriyor, enuygun da balaban köfteyle listeliyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11494446569"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "enuygun",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-gondol-ciborek",
+      "name": "Gondol Çibörek",
+      "district": "Odunpazarı",
+      "address": "Arifiye Mahallesi, Porsuk Bulvarı, İletişim Sokak No:13/B",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "kanal",
+      "hook": "Porsuk kıyısına yakın sokakta kıymalı ve peynirli çibörek.",
+      "foods": [
+        "26-eskisehir-cigboregi"
+      ],
+      "why": "Arifiye'de, Porsuk Bulvarı'na açılan İletişim Sokak'ta çibörekçi. yemek.com kıymalı ve peynirli çeşitlerini anıyor; Atakan & Cemile'nin Kasım 2026 videosunda geçiyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-balkan-met-helvacisi",
+      "name": "Balkan Met Helvacısı",
+      "district": "Odunpazarı",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "hook": "Met helvasını geleneksel yolla yapan eski helvacılardan.",
+      "foods": [
+        "26-eskisehir-met-helvasi"
+      ],
+      "why": "Odunpazarı'nda helvacı; “Tarihi Balkan Helva” adıyla da anılıyor. Medyascope'un Kasım 2026 Eskişehir yazısı geleneksel met helvasıyla anlatıyor, yemek.com paketli met helvası için adını veriyor. Kaynaklar sokak adresi yazmıyor.",
+      "sources": [
+        "Medyascope",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-ayten-usta-aynali-kahve",
+      "name": "Ayten Usta Aynalı Kahve",
+      "district": "Odunpazarı",
+      "address": "Paşa Mahallesi, Kemal Zeytinoğlu Caddesi No:13/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Serpme kahvaltının yanında şerbet çeşitleri.",
+      "foods": [],
+      "why": "Ayten Usta'nın Odunpazarı'ndaki yeri; Uluönder'deki göletli parkta ikinci bir lokantası var. Oggusto serpme kahvaltı ve şerbetlerini anıyor. Atakan & Cemile'nin Kasım 2026 videosunda Ayten Usta adı geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-doyuran-kahvalti-salonu",
+      "name": "Doyuran Kahvaltı Salonu",
+      "district": "Odunpazarı",
+      "address": "İstiklal Mahallesi, Demirciler Sokak No:7/C",
+      "lat": 39.7717969,
+      "lon": 30.5155456,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Menemen ve pastırmalı yumurtayla kahvaltı.",
+      "foods": [],
+      "why": "İstiklal Mahallesi'nde, Demirciler Sokak'ta kahvaltı salonu. Oggusto pastırmalı yumurta ve menemeniyle, yemek.com menemen ve yumurta çeşitleriyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/9731808565"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "yemek.com",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-mazlumlar-muhallebicisi",
+      "name": "Mazlumlar Muhallebicisi",
+      "district": "Tepebaşı",
+      "address": "Eskibağlar Mahallesi, Üniversite Caddesi, Haller Gençlik Merkezi",
+      "lat": 39.7814058,
+      "lon": 30.5088312,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "founded": 1927,
+      "hook": "1970'lerde kapanıp yeniden açıldı; su muhallebisi ve kazandibi sürüyor.",
+      "foods": [],
+      "why": "Haller Gençlik Merkezi'ndeki muhallebici; bugün üçüncü kuşak işletiyor, Atatürk Bulvarı'nda ikinci bir yeri var. Su muhallebisi, kazandibi ve fırın sütlaçla anılıyor; Medyascope'un Kasım 2026 yazısında geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11944330369"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Medyascope",
+        "Anadolu Gazetesi",
+        "Oggusto",
+        "Hürriyet Seyahat",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-kurabiyeci-volkan",
+      "name": "Kurabiyeci Volkan",
+      "district": "Odunpazarı",
+      "address": "Deliklitaş Mahallesi, Savtekin Caddesi No:30",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Çifte kavrulmuş un kurabiyesi ve leblebi kurabiyesi.",
+      "foods": [],
+      "why": "Savtekin Caddesi'nde, ikinci kuşağın işlettiği kurabiyeci. Medyascope'un Kasım 2026 yazısı çifte kavrulmuş un kurabiyesini, yemek.com leblebi kurabiyesini de anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Medyascope",
+        "yemek.com",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-tarihi-odunpazari-tas-firin",
+      "name": "Tarihi Odunpazarı Taş Fırın",
+      "district": "Odunpazarı",
+      "address": "Paşa Mahallesi, Kemal Zeytinoğlu Caddesi No:15",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "founded": 1941,
+      "hook": "Kentten dönerken alınacak haşhaşlı cevizli ekmek.",
+      "foods": [],
+      "why": "Odunpazarı'nın tarihî dokusunda, 1941'den beri çalışan taş fırın. Oggusto haşhaşlı cevizli ve ekşi mayalı ekmeklerini, Hürriyet Seyahat haşhaşlı cevizli ekmeğini anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "Hürriyet Seyahat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-trakya-lokantasi",
+      "name": "Trakya Lokantası",
+      "district": "Odunpazarı",
+      "address": "Deliklitaş Mahallesi, Değirmen Sokak No:10",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 1946,
+      "hook": "Kuzu haşlama, güveçte kavurma ve haftada bir gün ciğer sarma yapan esnaf lokantası.",
+      "foods": [],
+      "why": "Değirmen Sokak'ta, adını kurucularının Gümülcine kökeninden alan esnaf lokantası. Oggusto ciğer sarması ve kuzu haşlamasıyla, Hürriyet Seyahat güveçte kavurmasıyla da anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "Hürriyet Seyahat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-birsen-kebap",
+      "name": "Birsen Kebap",
+      "district": "Tepebaşı",
+      "address": "Bahçelievler Mahallesi, Prof. Dr. Orhan Oğuz Caddesi No:113",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Tepsi kebabı ve lokma kebabın yanında Adana, Urfa ve baklava.",
+      "foods": [],
+      "why": "Bahçelievler'de kebapçı. Esgazete'nin Kasım 2025 yazısı tepsi kebabı, lokma kebap, Adana ve Urfa ile anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Esgazete"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-petifurcu-lalezar",
+      "name": "Petifürcü Lalezar",
+      "district": "Odunpazarı",
+      "address": "Deliklitaş Mahallesi, Savtekin Caddesi No:64",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Savtekin Caddesi'nde petifür yapan pastane.",
+      "foods": [],
+      "why": "Deliklitaş'ta, adını petifürden alan pastane. İlker Ayrık'ın Aralık 2025 Eskişehir videosunda petifürle geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: İlker Ayrık"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "26-eskisehir-tursu-evimiz",
+      "name": "Eskişehir Turşu Evimiz",
+      "district": "Odunpazarı",
+      "address": "Deliklitaş Mahallesi, Değirmen Sokak No:2",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Değirmen Sokak'ta turşu dükkânı.",
+      "foods": [],
+      "why": "Değirmen Sokak'taki turşucu. Habertürk'ün Mayıs 2026 haberi, kentin lezzet noktaları arasında bu turşucunun sahibinin sözlerine yer veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

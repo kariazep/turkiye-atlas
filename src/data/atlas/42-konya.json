@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 42,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Mevlâna'nın türbesi, Selçuklu medreseleri, Çatalhöyük ve etliekmeğiyle bilinir.",
   "intro": "Konya'nın merkezinde Mevlâna'nın türbesi ile Selçuklu çağından kalan medreseler ve camiler gezilir. Ovada Neolitik köyler Çatalhöyük ve Boncuklu Höyük, Beyşehir'de ahşap direkli Eşrefoğlu Camii ile Hitit su anıtı Eflatunpınar vardır. Akşehir Nasreddin Hoca'nın türbesiyle anılır; Karapınar'daki Meke Gölü büyük ölçüde kurumuştur. Sofrada etliekmek, fırın kebabı, tirit ve bamya çorbası öne çıkar; hepsi tescillidir.",
@@ -510,7 +510,7 @@
       "category": "yemek",
       "registered": true,
       "registrationType": "mahreç",
-      "hook": "Selçuklu ilçesinde yalnızca bu yemeği pişiren bir lokanta vardır.",
+      "hook": "Konya'da yalnızca bu yemeği pişiren bir lokanta vardır.",
       "priority": "vakit-varsa",
       "description": "Tescilli (mahreç) yemek: tandır ekmeği lokmaları kuzu haşlamasının suyuyla ıslatılır, üzerine sarımsaklı yoğurt, soğan, domates, biber ve didiklenmiş et konur; sumak, nane ve maydanozla bitirilir.",
       "ingredients": [
@@ -772,10 +772,12 @@
       "id": "42-maruf-turbeonu-lokantasi",
       "name": "Maruf Türbeönü Lokantası",
       "district": "Karatay",
-      "address": "Şehit Nazım Bey Caddesi, Mevlâna Müzesi çevresi, Karatay",
+      "address": "Aziziye Mahallesi, Şehit Nazım Bey Caddesi No:13 (Mevlâna Müzesi çevresi)",
       "lat": 37.8718,
       "lon": 32.5046,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "İşletme müdürü, ziyaretçilere bamya çorbası ve tirit gibi beş Konya lezzeti önerir.",
       "foods": [
         "42-konya-bamya-corbasi",
@@ -784,14 +786,15 @@
         "42-konya-etliekmek",
         "42-konya-yag-somunu"
       ],
-      "why": "Mevlâna Müzesi yakınında esnaf lokantası; Konya'nın 53 lezzet noktasını anlatan Temmuz 2026 haberlerinde işletme müdürünün yemek önerileriyle anılır. Haberler hangi yemeklerin menüde olduğunu açıkça yazmaz. Gitmeden bakılmalı.",
+      "why": "Mevlâna Müzesi yakınında esnaf lokantası; Konya'nın 53 lezzet noktasını anlatan Temmuz 2026 haberlerinde işletme müdürünün yemek önerileriyle anılır. Haberler hangi yemeklerin menüde olduğunu açıkça yazmaz. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Gitmeden bakılmalı.",
       "ids": {
         "osm": "node/10163812917"
       },
       "sources": [
         "Habertürk",
         "Takvim",
-        "OpenStreetMap"
+        "OpenStreetMap",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -803,6 +806,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
       "hook": "Yağ somununun helvalısı da yapılır.",
       "foods": [
         "42-konya-yag-somunu"
@@ -815,6 +820,440 @@
         "enuygun"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "42-ehil-kebap-salonu",
+      "name": "Ehil Kebap Salonu",
+      "district": "Meram",
+      "address": "Yenişehir Mahallesi, İbrahim Sur Sokak No:2/E",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1934,
+      "hook": "Kuzunun ön kol ve boyun eti kaya tuzuyla, meşe odunu ateşinde yaklaşık dört saat pişer.",
+      "foods": [
+        "42-konya-firin-kebabi"
+      ],
+      "why": "Dördüncü kuşağın işlettiği fırın kebapçısı; boyun kebabıyla da anılıyor. Bir restoran rehberi Yazır ve Fevziçakmak şubelerini de sayıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-ali-baba-firin-kebap",
+      "name": "Ali Baba Fırın Kebap Salonu",
+      "district": "Karatay",
+      "address": "Şemsitebrizi Mahallesi, Şeref Şirin Sokak No:5/A",
+      "lat": 37.8725667,
+      "lon": 32.4998428,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "İncik, kaburga ve gerdan fırında yalnızca kaya tuzuyla pişer, kuru soğanla yenir.",
+      "foods": [
+        "42-konya-firin-kebabi"
+      ],
+      "why": "Karatay'da fırın kebabı lokantası; bir yemek yazısı kebabın pide ve soğanla geldiğini yazıyor. Gurman Atlas'ta ve Bakanlığın Lezzet Noktaları listesinde yer alıyor; liste adresini Meram'da gösteriyor.",
+      "ids": {
+        "osm": "node/4451503190"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "yemek.com",
+        "The Konya News",
+        "Habertürk",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-gazyagci-furun-kebapcisi",
+      "name": "Gazyağcı Furun Kebapçısı",
+      "district": "Meram",
+      "address": "Aşkan Mahallesi, Yeni Meram Caddesi No:222",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1891,
+      "hook": "Fırın kebabının yanında bamya çorbası, tirit, bıçakarası ve yağ somunu da var.",
+      "foods": [
+        "42-konya-firin-kebabi",
+        "42-konya-bamya-corbasi",
+        "42-konya-bicakarasi",
+        "42-konya-tiridi",
+        "42-konya-yag-somunu"
+      ],
+      "why": "Yeni Meram Caddesi'nde, kuruluşu 1891'e dayanan fırın kebapçısı; bugün ailenin yeni kuşağı işletiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "The Konya News"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-kebapci-dedeler-1929",
+      "name": "Kebapçı Dedeler 1929",
+      "district": "Karatay",
+      "address": "Aziziye Mahallesi, Aziziye Caddesi No:28",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1929,
+      "hook": "Aziziye Caddesi'nde fırın kebabı yenir.",
+      "foods": [
+        "42-konya-firin-kebabi"
+      ],
+      "why": "Fırın kebabı yapan, kentte birden çok şubesi olan yerel kebapçı; bu adres Aziziye'deki şubenin. Bir restoran rehberi kuruluşunu 1929 olarak veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-haci-sukru-firin-kebap",
+      "name": "Hacı Şükrü Fırın Kebap",
+      "district": "Selçuklu",
+      "address": "Ferhuniye Mahallesi, Müneccimbaşı Sokak No:20",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1907,
+      "hook": "Kuzu, bakır kazanda meşe ateşinde uzun süre pişer; yanında bamya çorbası önerilir.",
+      "foods": [
+        "42-konya-firin-kebabi",
+        "42-konya-bamya-corbasi",
+        "42-konya-tiridi"
+      ],
+      "why": "1907'den beri fırın kebabı yapan lokantanın merkez şubesi. Gurman Atlas'ta yer alıyor; atlas önerisinin merkez için olduğunu, Meram şubesinin farklı olduğunu belirtiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas",
+        "Oggusto",
+        "The Konya News",
+        "Pegasus şehir rehberi",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-kabakci-ali-lokantasi",
+      "name": "Kabakçı Ali Lokantası",
+      "district": "Karatay",
+      "address": "Fevzi Çakmak Mahallesi, Kudüs Caddesi No:56",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Yalnızca tirit yapılır; et sipariş gelince mangala konur.",
+      "foods": [
+        "42-konya-tiridi"
+      ],
+      "why": "Kentin eski tiritçilerinden. Gurman Atlas'ta ve Bakanlığın Lezzet Noktaları listesinde yer alıyor. Buradaki adres 2026 listesinden; önceki yazılar Selçuklu'da, Müneccimbaşı Sokak'taki yeri gösteriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "yemek.com",
+        "Oggusto",
+        "The Konya News"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-tiritci-mithat",
+      "name": "Tiritçi Mithat",
+      "district": "Karatay",
+      "address": "Aziziye Mahallesi, Yusufağa Sokak No:21/A",
+      "lat": 37.8706569,
+      "lon": 32.501163,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1988,
+      "hook": "Satırla kıyılan kuzu eti, pide ve yoğurtla güveçte fırınlanır.",
+      "foods": [
+        "42-konya-tiridi"
+      ],
+      "why": "Aziziye'de tirit salonu; bir gazete yazısı tiridin ardından zerde yendiğini anlatıyor. Gurman Atlas'ta “Mithat Tirit Salonu” adıyla yer alıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/6796545285"
+      },
+      "sources": [
+        "Gurman Atlas",
+        "Oggusto",
+        "The Konya News",
+        "Habertürk",
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-cemo-etliekmek",
+      "name": "Cemo Etliekmek",
+      "district": "Selçuklu",
+      "address": "Feritpaşa Mahallesi, Ahmet Hilmi Nalçacı Caddesi No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Etliekmek ve bıçakarasının yanında tirit, bamya çorbası ve höşmerim bulunur.",
+      "foods": [
+        "42-konya-etliekmek",
+        "42-konya-bicakarasi",
+        "42-konya-bamya-corbasi",
+        "42-konya-tiridi",
+        "42-konya-hosmerimi"
+      ],
+      "why": "Kentte üç şubesi olan etliekmek salonu; bu adres Nalçacı'daki yerin. Selçuklu Belediyesi yanında ve Meram'da da şubesi var. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Oggusto",
+        "Pegasus şehir rehberi",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-havzan-etliekmek",
+      "name": "Havzan Etliekmek",
+      "district": "Meram",
+      "address": "Havzan Mahallesi, Ebu Suud Efendi Caddesi No:5",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Kıymalı, kuşbaşılı, peynirli ve sade kekikli etliekmek çıkar.",
+      "foods": [
+        "42-konya-etliekmek",
+        "42-konya-bicakarasi",
+        "42-konya-bamya-corbasi"
+      ],
+      "why": "Meram'da etliekmek salonu; bıçakarası, bamya çorbası ve ızgara da var. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Bir yemek yazısı aynı adı Yeni Meram Caddesi'ndeki başka bir adresle veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-seranade-etliekmek",
+      "name": "Seranade Etliekmek",
+      "district": "Selçuklu",
+      "address": "Horozluhan Organize Sanayi Bölgesi, Elmalı Caddesi No:254",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Sanayi bölgesinde etliekmek ve küflü peynirli pide yapar.",
+      "foods": [
+        "42-konya-etliekmek"
+      ],
+      "why": "Öğle saatlerinde ve cumartesi kalabalık olan sanayi bölgesi etliekmekçisi; bir restoran rehberine göre pazar günleri kapalı. Gurman Atlas'ta yer alıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Gurman Atlas",
+        "Oggusto",
+        "The Konya News"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-bolu-lokantasi",
+      "name": "Bolu Lokantası",
+      "district": "Karatay",
+      "address": "Aziziye Mahallesi, Selimiye Sokak No:7",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Türbeönü çarşısında etliekmek yenir; bir gazete peynirlisini öneriyor.",
+      "foods": [
+        "42-konya-etliekmek"
+      ],
+      "why": "Mevlana Türbesi'ne yakın çarşı içinde, adı Bolu olsa da etliekmekle anılan lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "The Konya News",
+        "Habertürk",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-halk-etliekmek",
+      "name": "Halk Etliekmek",
+      "district": "Karatay",
+      "address": "Şemsitebrizi Mahallesi, Şerafettin Caddesi No:38/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Etliekmeğin yanında küflü peynir ve pirzola etli “Recai böreği” önerilir.",
+      "foods": [
+        "42-konya-etliekmek",
+        "42-konya-bicakarasi",
+        "42-konya-firin-kebabi",
+        "42-konya-bamya-corbasi"
+      ],
+      "why": "Şerafettin Caddesi'nde etliekmek, bıçakarası, Konya böreği, fırın kebabı ve bamya çorbası bulunan salon. Yerel bir gazete ile bir yemek sitesi adını anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "The Konya News",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-tayyar-atiker-dugun-yemekleri",
+      "name": "Tayyar Atiker Düğün Yemekçisi",
+      "district": "Karatay",
+      "address": "Aziziye Mahallesi, Aziziye Caddesi No:38/E",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Düğün pilavı menüsü, düğün tiridi ve kapama yenir.",
+      "foods": [
+        "42-konya-tiridi"
+      ],
+      "why": "Konya'nın düğün yemeklerini çarşı lokantasında sunuyor; etini, süt ürününü ve bakliyatını yerel üreticiden aldığını söylüyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk",
+        "The Konya News"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-lokmahane",
+      "name": "Lokmahane",
+      "district": "Karatay",
+      "address": "Aziziye Mahallesi, Mengüç Caddesi No:49",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Bamya ve tarhun çorbası, tirit, su böreği ve sac arası.",
+      "foods": [
+        "42-konya-bamya-corbasi",
+        "42-konya-tiridi"
+      ],
+      "why": "Aziziye'de yöre yemekleri lokantası; Meram'da da şubesi var. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Oggusto",
+        "Türkiye Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-arden-corbacisi",
+      "name": "Arden Çorbacısı",
+      "district": "Selçuklu",
+      "address": "Feritpaşa Mahallesi, Ahmet Hilmi Nalçacı Caddesi No:44",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Bamya çorbası ile hamursuz sunulan arabaşı içilir.",
+      "foods": [
+        "42-konya-bamya-corbasi"
+      ],
+      "why": "Nalçacı Caddesi'nde çorbacı; bir yemek sitesi “Arden Çorba & Köfte” adıyla, aynı caddede No:71 adresiyle anlatıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-sultan-somati",
+      "name": "Sultan Somatı",
+      "district": "Karatay",
+      "address": "Aziziye Mahallesi, Mengüç Caddesi No:41",
+      "lat": 37.8678802,
+      "lon": 32.503903,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kahvaltıda güveçte menemen, paçanga böreği, küflü peynir ve köpük helva var.",
+      "foods": [],
+      "why": "Alaaddin'den Mevlana'ya yürürken uğranabilecek, eski Konya havasında lokanta; bir yemek sitesi kahvaltısını anlatıyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/9830151018"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-kofteci-sofu",
+      "name": "Köfteci Sofu",
+      "district": "Selçuklu",
+      "address": "Horozluhan Mahallesi, Hızarcı Sokak No:131",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "founded": 1952,
+      "hook": "Kuzu kıymasından köfte yenir; ardından sütlaç önerilir.",
+      "foods": [],
+      "why": "1952'den beri çalışan, ailenin üçüncü kuşağının işlettiği esnaf köftecisi. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "42-tandirci-emine-abla",
+      "name": "Tandırcı Emine Abla",
+      "district": "Meram",
+      "address": "Melikşah Mahallesi, Melikşah Caddesi No:37",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "founded": 2007,
+      "hook": "Tandır ekmeği ile küflü peynirli ya da kavurmalı tandır böreği yapılır.",
+      "foods": [],
+      "why": "Tandır işine 2007'de başlayan bir kadın işletmecinin fırını; en çok küflü peynirli ve kavurma kaşarlı çeşitler isteniyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Habertürk"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
