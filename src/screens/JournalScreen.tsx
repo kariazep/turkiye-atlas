@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from 'react';
-import { BackupStatusLine } from '../components/BackupStatusLine';
+import { useEffect, useMemo, type ReactNode } from 'react';
+import { BackupStatusLine, showsBackupOnTop } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
 import { Counter } from '../components/Counter';
 import { EmptyArt } from '../components/EmptyArt';
@@ -38,6 +38,11 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
   const source = useAtlas();
   const { prefs } = usePrefs();
   const view = useJournalView();
+  // Parmak izi bütün defteri dolaşır; yalnızca girdiler değişince hesaplanır.
+  const backupOnTop = useMemo(() => showsBackupOnTop(prefs, journal, today), [prefs, journal, today]);
+  // Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir.
+  const backupLine =
+    notice === 'load-failed' ? null : <BackupStatusLine prefs={prefs} journal={journal} today={today} withLink />;
   const ready = status === 'ready';
   const visited = ready ? journalEntries(journal, source) : [];
   const wished = ready ? wishEntries(journal, source) : [];
@@ -61,6 +66,8 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
       {/* Yüklenirken yalnızca başlık: boş defter bir an görünüp kaybolmasın. */}
       {ready ? (
         <>
+          {/* Gecikmiş yedek satırı, defter boş değilse en üstte; öteki durumlarda listenin altında. */}
+          {backupOnTop ? <div className="px-margin pb-3 empty:hidden">{backupLine}</div> : null}
           {/* Dar aralık: yazı büyütülünce "Lezzet" ve "Mekân" sütuna sığsın, sözcük içinden bölünmesin. */}
           <dl aria-label={strings.journal.countersLabel} className="grid grid-cols-5 gap-1 px-margin pb-5">
             <Counter value={counters.places} label={strings.journal.counters.places} />
@@ -100,12 +107,7 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
               </FilteredList>
             </>
           )}
-          {/* Dosya okunamadıysa defter boş görünür; yedekle karşılaştırmak yanlış bilgi verir. */}
-          {notice === 'load-failed' ? null : (
-            <div className="px-margin pt-3 empty:hidden">
-              <BackupStatusLine prefs={prefs} journal={journal} today={today} withLink />
-            </div>
-          )}
+          {backupOnTop ? null : <div className="px-margin pt-3 empty:hidden">{backupLine}</div>}
           <BackupLink />
         </>
       ) : null}

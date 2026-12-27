@@ -1,13 +1,29 @@
 import { useMemo } from 'react';
 import { isEmptyJournal, type Journal } from '../lib/journal/model';
 import { Link } from '../lib/navigation';
-import { backupStatus, type Prefs } from '../lib/prefs/prefs';
+import { backupStatus, type BackupStatus, type Prefs } from '../lib/prefs/prefs';
 import { SETTINGS_ROUTE } from '../lib/route';
 import { formatDateTr } from '../lib/turkish';
 import { strings } from '../strings';
 
 // Değişmiş defterin yedeği bu kadar gün eskiyse satır öne çıkar.
 const OVERDUE_DAYS = 30;
+// Hiç yedek alınmamışken defterde bu kadar kayıt varsa satır öne çıkar.
+const NEVER_BACKED_UP_THRESHOLD = 10;
+
+// Yedek özetindeki "kayıt" sayısıyla aynı tanım.
+const recordCount = (journal: Journal) => Object.keys(journal.entries).length;
+
+const isOverdue = (status: BackupStatus, journal: Journal) =>
+  status.kind === 'never'
+    ? recordCount(journal) >= NEVER_BACKED_UP_THRESHOLD
+    : status.kind === 'changed' && status.days >= OVERDUE_DAYS;
+
+// Defterim'deki yer kararı. Vurgu rengi yalnızca gecikmeye bakar; üste çıkmak için defter ayrıca boş olmamalıdır, çünkü
+// boş defterde yedek alınamaz. Ayarlar okunmadıysa satır üstte gösterilmez.
+export function showsBackupOnTop(prefs: Prefs | null, journal: Journal, today: string): boolean {
+  return prefs !== null && !isEmptyJournal(journal) && isOverdue(backupStatus(prefs, journal, today), journal);
+}
 
 interface BackupStatusLineProps {
   // null: ayarlar henüz okunmadı; satır çizilmez.
@@ -28,14 +44,16 @@ export function BackupStatusLine({ prefs, journal, today, withLink }: BackupStat
   if (!status || (status.kind === 'never' && empty)) {
     return null;
   }
-  const overdue = status.kind === 'changed' && status.days >= OVERDUE_DAYS;
+  const overdue = isOverdue(status, journal);
   const texts = strings.settings.lastBackup;
   const text =
     status.kind === 'changed'
       ? texts.changed(status.days)
       : prefs?.backup
         ? texts.same(formatDateTr(prefs.backup.on))
-        : texts.never;
+        : overdue
+          ? texts.neverMany(recordCount(journal))
+          : texts.never;
   return (
     <div className="flex flex-wrap items-center gap-x-3">
       <p className={`font-sans text-meta ${overdue ? 'text-accent' : 'text-ink-muted'}`}>{text}</p>
