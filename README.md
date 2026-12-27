@@ -1,75 +1,91 @@
+<div align="center">
+
 # Türkiye Atlası
 
-81 il için gezi ve lezzet atlası: gezilecek yerler, yöresel lezzetler ve mekânlar tek bir Android uygulamasında (APK). Gittiğin yeri ve yediğin lezzeti işaretleyip not düşebilirsin; kayıtlar telefonunda kalır.
+**81 ilin gezilecek yerleri, yöresel lezzetleri ve mekânları cebinde.**<br>
+İnternetsiz çalışan Android uygulaması; gittiklerin ve tattıkların yalnızca senin telefonunda kalır.
 
-- Sunucu, hesap ve reklam yok; uygulama hiçbir yere veri göndermez ve İnternet izni istemez.
-- Kaynağı açık, ticari olmayan bir projedir: kod ve içerik herkese açıktır, herkes katkı verebilir, ticari kullanım yasaktır.
-- Capacitor 9 + React + Vite + TypeScript + Tailwind CSS ile yazılır.
+[![Son sürüm](https://img.shields.io/github/v/release/kariazep/turkiye-atlas?label=son%20s%C3%BCr%C3%BCm&color=A93220)](https://github.com/kariazep/turkiye-atlas/releases/latest)
+![Android 8.0 ve üstü](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+[![İnternet izni yok](https://img.shields.io/badge/%C4%B0nternet%20izni-yok-22302B)](#gizlilik)
+[![Lisans: ticari olmayan](https://img.shields.io/badge/lisans-ticari%20olmayan-8A7A5C)](#lisans-ve-kaynaklar)
 
-Uygulamanın ekranları, paylaşma, gezi kitabı, dışa ve içe aktarma ile yedek alma `docs/KULLANIM.md` dosyasında anlatılır.
+[**APK'yı indir**](https://github.com/kariazep/turkiye-atlas/releases/latest) · [Kullanım kılavuzu](docs/KULLANIM.md) · [Hata ya da öneri bildir](https://github.com/kariazep/turkiye-atlas/issues/new) · [Katkı ver](CONTRIBUTING.md)
+
+</div>
+
+<p align="center">
+  <img src="docs/ekran/harita.png" width="32%" alt="Harita ekranı: gidilen 28 il kırmızıya boyanmış Türkiye haritası">
+  <img src="docs/ekran/lezzet.png" width="32%" alt="Antep Baklavası sayfası: malzemeler, nasıl yenir, tescil künyesi">
+  <img src="docs/ekran/il-haritasi.png" width="32%" alt="İzmir haritası: ilçe sınırları ve gezilecek yerlerin işaretleri">
+</p>
+<p align="center">
+  <img src="docs/ekran/yakinimda.png" width="32%" alt="Yakınımda ekranı: 20 km içindeki yerler ve mekânlar, uzaklıklarıyla">
+  <img src="docs/ekran/yer.png" width="32%" alt="Göbeklitepe sayfası, koyu tema: ücret, Müzekart ve yol tarifi düğmeleri">
+  <img src="docs/ekran/pasaport.png" width="32%" alt="Gaziantep'in pasaport damgası ve ildeki ziyaretler, koyu tema">
+</p>
+
+<div align="center"><sub>Üstte gittiğin illerin haritası, bir lezzet ve bir ilin haritası; altta yakınındakiler, bir yer ve pasaport damgası. Ziyaretler örnektir.</sub></div>
+
+## Atlasta ne var
+
+| Yer | Lezzet | Mekân | Hediyelik |
+|:---:|:---:|:---:|:---:|
+| **1.206** | **876** | **1.200** | **136** |
+
+Lezzetlerin 747'si Türk Patent'te tescilli. Her kaydın kaynakları ve son doğrulama tarihi sayfasında yazar; güncelliğinden emin olunamayan kayıtta “Gitmeden bakılmalı” notu durur. Sayılar 27 Aralık 2026 tarihlidir, il il dağılım [kapsam tablosundadır](docs/KAPSAM.md).
+
+## Neler yapabilirsin
+
+- **Yakınındakini bul:** 5 ile 100 km arasında, il sınırına takılmadan, listede ya da haritada.
+- **Ne yenir, nerede yenir, gör:** malzemesi, öyküsü, mevsimi ve bilinen adresleriyle.
+- **Gezi defteri tut:** tarih, puan, not ve kiminle gittiğin; gittiğin iller haritada boyanır.
+- **Pasaportunu doldur:** her ilin damgası, yıl özeti, hedefler ve 10 soruluk yarışma.
+- **Rotanı kur:** istek listenden durakları diz ya da iki il arasında yol üstünde ne var bak; yol tarifi Google Haritalar'da açılır.
+- **Kendi yerlerini ekle:** elle ya da başka bir harita uygulamasından aldığın GPX dosyasıyla.
+- **Paylaş ve sakla:** harita kartı, PDF gezi kitabı, Excel tablosu, GPX noktaları ve yedek dosyası.
+- **Kendine göre ayarla:** koyu tema, büyük yazı, yüksek kontrast ve ana ekran widget'ı.
 
 ## Telefona kurulum
-1. Telefonda bu deponun Releases sayfasını aç ve en yeni APK dosyasını indir.
-2. Android sorarsa, indirdiğin uygulama (tarayıcı ya da Dosyalar) için “bilinmeyen uygulamaları yükle” iznini ver.
-3. İndirilen APK'ya dokun ve kur. Güncellemede aynı adımlar; yeni sürüm eskisinin üzerine kurulur.
 
-## Geliştirme komutları
-Node.js 24 ya da üstü gerekir.
+Android 8.0 ya da üstü gerekir; dosya yaklaşık 5 MB. Uygulama Google Play'de değil, buradan indirilir.
 
-| Komut | Ne yapar |
-|---|---|
-| `npm install` | Bağımlılıkları kurar |
-| `npm run dev` | Uygulamayı tarayıcıda açar |
-| `npm run lint` | Kod denetimi (uyarıya izin yok) |
-| `npm test` | Testleri bir kez çalıştırır |
-| `npm run validate:atlas` | Atlas içerik dosyalarını (`src/data/atlas/`) doğrular |
-| `npm run coverage` | İl dosyalarından kapsam tablosunu (`docs/KAPSAM.md`) yeniden üretir; il dosyası değişince çalıştırılır, yoksa `npm test` hata verir |
-| `npm run coverage -- --check` | Kapsam tablosunun güncel olduğunu denetler, dosyayı değiştirmez |
-| `npm run build` | Tür denetimi ve üretim derlemesi (`dist/`) |
-| `npm run preview` | Derlenmiş sürümü tarayıcıda gösterir |
-| `npm run android:sync` | Derler ve Android projesine aktarır |
-| `npm run check:offline` | Derlemeden sonra: `dist/` içinde izinsiz dış adres ya da ağ çağrısı olmadığını denetler |
-| `npm run check:monthly -- --out <klasör> --state <dosya>` | Eskiyen kayıtları arar ve sonucu `<klasör>/sonuc.json` dosyasına yazar; ağ ister, depoyu değiştirmez (aşağıda “Aylık kontrol”) |
-| `npm run apply:lists` | Resmî listelerden okunan alanları (`data-raw/liste/*.json`) atlasa yazar; `-- --check` yalnızca ayrılıkları gösterir |
-| `npm run match:osm` | Yer ve mekânların OpenStreetMap kimlik adaylarını (`data-raw/kimlik/osm-adaylari.json`) yeniden üretir |
+1. Telefonda [en yeni sürümü](https://github.com/kariazep/turkiye-atlas/releases/latest) aç ve `turkiye-atlasi-….apk` dosyasını indir.
+2. Android sorarsa, dosyayı açtığın uygulamaya “bilinmeyen uygulamaları yükle” iznini ver.
+3. Dosyaya dokun ve kur.
 
-## APK nasıl derlenir
-APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). `main` dalına gönderimde (yalnızca belge değişiklikleri dışında) ve elle başlatıldığında çalışır: lint, test, web derlemesi, Android derlemesi.
+Yeni sürüm aynı adımlarla eskisinin üzerine kurulur, kayıtların yerinde kalır. Uygulamayı silmeden ya da telefon değiştirmeden önce Ayarlar'dan **Yedek al**: uygulama silinince kayıtların da silinir.
 
-İmza için iki gizli değişken gerekir. İkisini de yalnızca depo sahibi, GitHub'da Settings → Secrets and variables → Actions bölümünde tanımlar:
+## Gizlilik
 
-| Gizli değişken | İçeriği |
-|---|---|
-| `ATLAS_KEYSTORE_PASSWORD` | Anahtar dosyasının parolası; en az 12 karakter |
-| `ATLAS_KEYSTORE_BASE64` | Parola korumalı PKCS12 anahtar dosyasının base64 hâli |
+- Hesap, sunucu, reklam ve izleme yok.
+- Uygulama İnternet izni istemez, bu yüzden kendiliğinden hiçbir yere veri gönderemez. Haritalar ve kaynak bağlantıları telefonundaki başka uygulamada açılır.
+- Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.
+- Paylaşmayı ve yedeği yalnızca sen başlatırsın.
 
-- Anahtar dosyası depoda durmaz ve iş akışı hiçbir zaman yeni anahtar üretmez. Parola tanımlı, anahtar tanımsızsa iş hata vererek durur.
-- Parola tanımlı değilse yalnızca imzasız hata ayıklama derlemesi çalışır; APK yayımlanmaz. Çatallanmış kopyalarda (fork) durum budur.
-- Resmî sürümler hep aynı anahtarla imzalanır; iş akışı yayımdan önce sertifikanın parmak izini denetler. Bu yüzden yeni sürüm eskisinin üzerine kurulur ve kayıtlar yerinde kalır. Başka bir anahtarla imzalanan APK resmî sürümün üzerine kurulmaz.
-- Her başarılı imzalı çalışma bir GitHub sürümü (Releases) yayımlar: `turkiye-atlasi-0.1.<çalışma no>.apk`.
-- Elle başlatırken (Actions → “APK derle” → Run workflow) isteğe bağlı **`version_name`** girilebilir, ör. `1.0.0`. Yalnızca `X.Y.Z` biçimi kabul edilir; başka bir biçimde ya da bu adla bir sürüm zaten yayımlanmışsa iş ilk adımda durur. Doluysa sürüm adı, sürüm etiketi (`v1.0.0`), yayın adı ve APK dosyasının adı bu değeri alır; boşsa sürüm adı `0.1.<çalışma no>` olur.
-- Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; bu yüzden her yeni APK öncekinin üzerine kurulur.
+## Geliştirme
 
-## Aylık kontrol
-Atlasın hangi kayıtlarına yeniden bakmak gerektiğini “Aylık kontrol” iş akışı söyler (`.github/workflows/aylik-kontrol.yml`). Üç şeyi denetler:
-- OpenStreetMap'te silinen, kullanım dışı etiketi olan, yeri kayan ya da adı değişen öğeler,
-- iki ayrı ayda “sayfa yok” diyen ya da sunucusu bulunamayan kaynak adresleri,
-- raf ömrü dolan kayıtlar.
+Capacitor 9, React, TypeScript, Vite ve Tailwind CSS. Node.js 24 ya da üstü gerekir.
 
-Sonuç, `aylik-kontrol` etiketli tek konuya (Issues) yazılır; konuyu herkes okuyabilir. Bulgular betiğin çıktısıdır, denetlenmemiştir; kaydı insan düzeltir. İş akışı hiçbir dosyayı ya da dalı değiştirmez. Konuda bir satırın kutusu işaretlenirse o bulgu, nedeni değişene kadar yeniden listelenmez.
+```
+git clone https://github.com/kariazep/turkiye-atlas.git
+cd turkiye-atlas
+npm install
+npm run dev
+```
 
-- **Başlatma:** her ayın 3'ünde, sabah 8 sularında kendiliğinden başlar ve konuyu günceller. Elle başlatmak için: Actions → “Aylık kontrol” → Run workflow. Kipte `deneme` yalnızca çalışmanın özet sayfasına ve günlüğüne yazar, konuya dokunmaz; `yaz` konuyu günceller. Özet sayfası ve günlük de herkese açıktır.
-- **Kırmızı biterse:** neden, çalışmanın sayfasında yazar. Aynı ay yeniden başlatılabilir: konu güncellenir, ayın yorumu yalnızca eksikse yazılır. Çalışma sürerken konu kapatılırsa hiçbir şey yazılmaz ve çalışma kırmızı biter; yeniden başlatmak yeter.
-- **Durdurma:** süren çalışma kendi sayfasında Cancel workflow ile durur. İş akışını kapatmak için Actions → “Aylık kontrol” → sağ üstteki “…” → Disable workflow; yeniden açmak için Enable workflow. Depoda 60 gün hiçbir hareket olmazsa GitHub takvimi kendisi kapatır; aynı yerden açılır. Konuyu kapatmak kontrolü durdurmaz: sonraki çalışma yeni bir konu açar, işaretler kaybolmaz.
+Uygulama tarayıcıda açılır. Bütün komutlar, APK'nın nasıl derlendiği ve aylık kayıt kontrolü [geliştirme rehberindedir](docs/GELISTIRME.md).
 
 ## Katkı
-Yanlış ya da eskimiş kayıt bildirimi, yeni kayıt önerisi ve kod düzeltmesi gönderebilirsin. Kurallar ve adımlar `CONTRIBUTING.md` dosyasındadır.
 
-Kayıtların alanları, kaynak kuralları ve yazım üslubu `docs/ICERIK.md` dosyasında anlatılır.
+Kapanan bir mekânı, yanlış bir bilgiyi ya da eksik bir lezzeti [bildirmen](https://github.com/kariazep/turkiye-atlas/issues/new) yeter; kod bilmen gerekmez. Kayıt eklemek ya da kod göndermek için [katkı rehberine](CONTRIBUTING.md), kayıtların nasıl yazıldığı için [içerik kurallarına](docs/ICERIK.md) bak.
 
-## Lisans
-- Kod: PolyForm Noncommercial 1.0.0 (`LICENSE.md`).
-- Atlas kayıt metinleri ve belgeler: Creative Commons BY-NC-SA 4.0 (`LICENSE-CONTENT.txt`).
-- OpenStreetMap kaynaklı veri ODbL 1.0, Wikidata verisi CC0 olarak kendi lisanslarında kalır.
+## Lisans ve kaynaklar
 
-Ayrıntı ve atıflar `NOTICE.md` dosyasındadır. Ticari kullanım için depo sahibinden ayrıca izin gerekir.
+Kaynağı açık, ticari olmayan bir projedir; ticari kullanım için depo sahibinden izin gerekir.
+
+- **Kod:** [PolyForm Noncommercial 1.0.0](LICENSE.md)
+- **Kayıt metinleri ve belgeler:** [CC BY-NC-SA 4.0](LICENSE-CONTENT.txt)
+- **Veri:** © OpenStreetMap katkıda bulunanlar (ODbL 1.0), Wikidata (CC0 1.0) ve Natural Earth (kamu malı)
+
+Atıfların tamamı [NOTICE.md](NOTICE.md) dosyasındadır.

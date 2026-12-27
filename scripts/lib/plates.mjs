@@ -1,5 +1,5 @@
 // Plaka listesi girdisinin (ör. "44,62,12") saf ayrıştırıcısı ve il başına dosya yolları.
-// "Harita verisi çek" ve "YouTube verisi çek" iş akışlarının betikleri kullanır; ağa çıkmaz.
+// "Harita verisi çek" iş akışının betikleri kullanır; ağa çıkmaz.
 
 // İş akışındaki bash denetimiyle aynı biçim: virgülle ayrılmış bir ya da iki haneli sayılar, boşluksuz.
 export const PLATE_LIST_PATTERN = /^[0-9]{1,2}(,[0-9]{1,2})*$/;
@@ -62,20 +62,6 @@ export function mapPaths(plate) {
 export function districtPaths(plate) {
   isoForPlate(plate);
   return { mapOut: `src/data/districts/${plate}.json`, originOut: `data-raw/ilce/${plate}.json` };
-}
-
-/**
- * YouTube verisi için il başına dosya yolları: terim listesi ve çok illi çalışmadaki çıktı dosyası.
- * @param {number} plate
- * @param {{ termsDir?: string, outDir?: string }} [options]
- * @returns {{ termsFile: string, out: string }}
- */
-export function youtubePaths(plate, { termsDir = 'data-raw/youtube', outDir = 'out/youtube' } = {}) {
-  isoForPlate(plate);
-  return {
-    termsFile: `${termsDir.replace(/\/+$/, '')}/${plate}-terimler.txt`,
-    out: `${outDir.replace(/\/+$/, '')}/${plate}.json`,
-  };
 }
 
 /**

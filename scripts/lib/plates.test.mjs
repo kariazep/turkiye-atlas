@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PLATE_LIST_PATTERN, isoForPlate, mapPaths, parsePlateList, provinceName, youtubePaths } from './plates.mjs';
+import { PLATE_LIST_PATTERN, isoForPlate, mapPaths, parsePlateList, provinceName } from './plates.mjs';
 
 const provinces = JSON.parse(readFileSync('src/data/provinces.json', 'utf8'));
 // Faz 2: Doğu Anadolu'nun Elazığ dışındaki 13 ili.
@@ -117,17 +117,9 @@ describe('il başına yollar', () => {
     expect(new Set(outs).size).toBe(EAST.length * 2);
   });
 
-  it('YouTube terim ve çıktı yolları; klasör sonundaki eğik çizgi tek yazılır', () => {
-    expect(youtubePaths(44)).toEqual({ termsFile: 'data-raw/youtube/44-terimler.txt', out: 'out/youtube/44.json' });
-    expect(youtubePaths(4, { termsDir: 'tmp/t/', outDir: 'tmp/o/' })).toEqual({
-      termsFile: 'tmp/t/4-terimler.txt',
-      out: 'tmp/o/4.json',
-    });
-  });
-
   it('geçersiz plakada yol üretmez', () => {
     expect(() => mapPaths(0)).toThrow();
-    expect(() => youtubePaths(82)).toThrow();
+    expect(() => mapPaths(82)).toThrow();
   });
 
   it('provinceName bulunamayan plakada ve geçersiz listede null döner', () => {

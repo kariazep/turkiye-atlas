@@ -1,0 +1,13 @@
+# Satır sonu her işletim sisteminde LF: testler ve üretilen dosyalar metni harfi harfine karşılaştırır.
+* text=auto eol=lf
+*.bat -text
+*.png binary
+*.jar binary
+
+# Betikle üretilen dosyalar: pull request görünümünde kapalı gelir.
+data-raw/osm/*.json linguist-generated
+data-raw/wikidata/*.json linguist-generated
+data-raw/ilce/*.json linguist-generated
+data-raw/kimlik/*.json linguist-generated
+src/data/districts/*.json linguist-generated
+docs/KAPSAM.md linguist-generated

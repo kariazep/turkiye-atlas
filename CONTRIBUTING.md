@@ -3,14 +3,14 @@
 Türkiye Atlası'na katkı vermek istediğin için teşekkürler. Bu belge neyin nasıl gönderileceğini anlatır.
 
 ## Katkı türleri
-- **Yanlış ya da eskimiş kayıt bildirimi:** kapanmış mekân, yanlış konum, hatalı bilgi. Bir issue (konu) aç; ilin ve kaydın adını, doğrusunu ve dayandığın kaynağı yaz.
+- **Yanlış ya da eskimiş kayıt bildirimi:** kapanmış mekân, yanlış konum, hatalı bilgi. [Bir issue (konu) aç](https://github.com/kariazep/turkiye-atlas/issues/new); ilin ve kaydın adını, doğrusunu ve dayandığın kaynağı yaz.
 - **Yeni kayıt önerisi:** yer, lezzet ya da mekân.
 - **Kod düzeltmesi:** hata giderme, erişilebilirlik, test.
 
 İçerik değişikliklerinde pull request'ten önce issue açman önerilir; böylece kaydın uygunluğu baştan konuşulur.
 
 ## İçerik kuralları
-Bütün içerik kuralları tek belgededir: `docs/ICERIK.md`. Kayıt yazmadan ya da düzeltmeden önce oku. Alanların anlamı ve sınırları, kaynak ve koordinat kuralları, metin üslubu, atlasa girmeyenler ve doğrulayıcının baktıkları orada yazar.
+Bütün içerik kuralları tek belgededir: [docs/ICERIK.md](docs/ICERIK.md). Kayıt yazmadan ya da düzeltmeden önce oku. Alanların anlamı ve sınırları, kaynak ve koordinat kuralları, metin üslubu, atlasa girmeyenler ve doğrulayıcının baktıkları orada yazar.
 
 Yeni kayıt eklerken:
 1. İlin dosyasını `src/data/atlas/` klasöründe bul (ör. `23-elazig.json`).
@@ -30,7 +30,7 @@ Var olan bir kaydı düzeltirken alanın `data-raw/liste/` klasöründe satırı
 - Tasarım değerleri (renk, boşluk, yazı) tema dosyasından, `src/theme.css`'ten okunur.
 
 ## Göndermeden önce
-Node.js 24 ya da üstü gerekir. `npm install` ile bağımlılıkları kurduktan sonra şu komutları sırayla çalıştır; hepsi hatasız bitmeli:
+Node.js 24 ya da üstü gerekir; komutların hepsi [docs/GELISTIRME.md](docs/GELISTIRME.md) dosyasında anlatılır. `npm install` ile bağımlılıkları kurduktan sonra şu komutları sırayla çalıştır; hepsi hatasız bitmeli:
 
 ```
 npm run lint

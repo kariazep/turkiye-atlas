@@ -4,7 +4,7 @@ dist/
 .env.*
 *.log
 .DS_Store
-# Betiklerin yerel çıktıları (ör. YouTube ham verisi); depoya kaydedilmez.
+# Betiklerin yerel çıktıları (ör. föyler, aylık kontrolün sonucu); depoya kaydedilmez.
 out/
 # İmza anahtarı depoya girmez.
 android/keystore/
