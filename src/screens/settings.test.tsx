@@ -330,6 +330,23 @@ describe('geri yükleme onay paneli', () => {
     expect(markup).toContain(esc('Defterindeki 2 kaydın yerine yedekteki 3 kayıt gelir.'));
   });
 
+  const FUTURE = (records: number) => strings.settings.confirmFutureDates(records, '01.01.2027');
+
+  it('ileri tarihli kayıt uyarısı yalnızca sayı sıfırdan büyükken, sayıyla yazar', () => {
+    expect(panel({})).not.toContain(esc('bugünden sonraki'));
+    expect(panel({ future: { records: 0, latestDate: '2027-01-01' } })).not.toContain(esc('bugünden sonraki'));
+    const markup = panel({ future: { records: 3, latestDate: '2027-01-01' } });
+    expect(markup).toContain(`>${esc(FUTURE(3))}</p>`);
+    // Uyarı geri yüklemeyi engellemez.
+    expect(buttonWithText(markup, strings.settings.confirm)).not.toContain(' disabled=""');
+  });
+
+  it('seçilen dosyada ileri tarihli kayıt varsa uyarı panele gelir', async () => {
+    const future: Journal = { schemaVersion: 4, entries: { 'yer:23-x': { visits: [{ date: '2027-01-01' }] } } };
+    expect(await panelForFile(serializeJournal(future))).toContain(`>${esc(FUTURE(1))}</p>`);
+    expect(await panelForFile(serializeJournal(journal))).not.toContain(esc('bugünden sonraki'));
+  });
+
   it('boş yedekte tarih yazılmaz; çalışırken düğmeler pasif', () => {
     const markup = panel({ backup: { records: 0, visits: 0, wishes: 0, latestDate: null }, currentCount: 5, working: true });
     expect(markup).toContain(`>${esc('Yedekte: 0 kayıt, 0 ziyaret, 0 istek')}</p>`);
@@ -352,7 +369,9 @@ describe('durum metinleri', () => {
     expect(restoreErrorMessage('invalid-field')).toBe('Yedek bozuk: geçersiz ziyaret bilgisi. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('invalid-goals')).toBe('Yedek bozuk: geçersiz hedef ya da damga eşiği. Hiçbir şey değişmedi.');
     expect(restoreErrorMessage('invalid-section')).toBe('Yedek bozuk: gezi ya da liste bilgisi geçersiz. Hiçbir şey değişmedi.');
-    expect(restoreErrorMessage('too-large')).toContain("5 MB'ı geçmez");
+    expect(restoreErrorMessage('too-large')).toBe(
+      "Dosya çok büyük; en çok 32 MB'lık yedek geri yüklenebilir. Hiçbir şey değişmedi.",
+    );
   });
 
   it('geri yükleme sonucu ve başarısızlığı', () => {

@@ -3,10 +3,18 @@ import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
 import { useIntro } from '../components/introContext';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
-import { readBackupFile, restorePanelInputs, summarizeJournal, type RestorePanelInputs } from '../lib/backup/backup';
+import {
+  backupText,
+  exceedsBackupLimit,
+  readBackupFile,
+  restorePanelInputs,
+  summarizeJournal,
+  type ParsedBackup,
+  type RestorePanelInputs,
+} from '../lib/backup/backup';
 import { platformExporterDeps } from '../lib/backup/exporter';
 import { useImport } from '../lib/importState';
-import { JOURNAL_SCHEMA_VERSION, isEmptyJournal, todayIso, type ParsedJournalFile } from '../lib/journal/model';
+import { JOURNAL_SCHEMA_VERSION, isEmptyJournal, todayIso } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
 import { useOwnDrafts } from '../lib/ownDrafts';
@@ -35,7 +43,7 @@ const BODY_MUTED = 'font-sans text-body text-ink-muted';
 type RestoreState =
   | { kind: 'idle' }
   | { kind: 'reading' }
-  | { kind: 'confirm' | 'working'; parsed: ParsedJournalFile };
+  | { kind: 'confirm' | 'working'; parsed: ParsedBackup };
 
 // "Ayarlar": yedek al, geri yükle, dışa ve içe aktar, görünüm, telefonda ana ekran widget'ı, yardım, kaynaklar, yenilikler ve sürüm. Alt gezinmede sekme değildir (hiçbir sekme etkin değil);
 // üst satırdaki dişliyle açılır. Son yedeğin günü cihaz ayarlarında durur; durum metinleri yalnızca ekran açıkken kalır.
@@ -66,6 +74,17 @@ export function SettingsScreen() {
       );
       const text = backupOutcomeMessage(outcome);
       setBackupStatus(text === null ? null : { text, tone: 'info' });
+      // Yedek engellenmez: dosya verildikten sonra, geri yüklenemeyecek kadar büyükse aynı satıra eklenir (ekran
+      // okuyucuya tek duyuru). Denetimin kendi hatası, verilmiş yedeği başarısız göstermez.
+      if (text !== null) {
+        try {
+          if (exceedsBackupLimit(backupText(journal.journal))) {
+            setBackupStatus({ text: `${text} ${strings.settings.backupTooLarge}`, tone: 'error' });
+          }
+        } catch {
+          // Boyut ölçülemedi: uyarısız, başarı satırı kalır.
+        }
+      }
     } catch {
       setBackupStatus({ text: strings.settings.backupFailed, tone: 'error' });
     } finally {
@@ -93,7 +112,7 @@ export function SettingsScreen() {
     }
   }
 
-  async function handleConfirm(parsed: ParsedJournalFile) {
+  async function handleConfirm(parsed: ParsedBackup) {
     const next = parsed.journal;
     setRestore({ kind: 'working', parsed });
     try {
@@ -347,7 +366,8 @@ export function BackupButton({
   );
 }
 
-// Onay paneli: yedekte ne var, ne değişecek; eski biçimli yedekte çevrileceği de yazar. Onaylanmadan hiçbir şey değişmez.
+// Onay paneli: yedekte ne var, ne değişecek; eski biçimli yedekte çevrileceği, ileri tarihli kayıt varsa uyarısı da
+// yazar. Onaylanmadan hiçbir şey değişmez.
 export function RestoreConfirmPanel({
   backup,
   sourceVersion,
@@ -355,6 +375,7 @@ export function RestoreConfirmPanel({
   replacesGoals,
   replacesSections,
   replacesOwn,
+  future,
   working,
   onConfirm,
   onCancel,
@@ -378,6 +399,7 @@ export function RestoreConfirmPanel({
       {replacesGoals ? <p className={BODY}>{strings.settings.confirmGoals}</p> : null}
       {replacesSections ? <p className={BODY}>{strings.settings.confirmSections(replacesOwn)}</p> : null}
       {sourceVersion < JOURNAL_SCHEMA_VERSION ? <p className={BODY}>{strings.settings.confirmOldFormat}</p> : null}
+      {future && future.records > 0 ? <p className={BODY}>{strings.settings.confirmFutureDates(future.records, formatDateTr(future.latestDate))}</p> : null}
       <p className={BODY_MUTED}>{strings.settings.confirmSafety}</p>
       <div className="flex items-center gap-6">
         <button type="button" disabled={working} onClick={onConfirm} className={`flex-1 ${PRIMARY_BUTTON}`}>

@@ -13,6 +13,7 @@ import { NEW_PLACE, OwnDraftProvider, createOwnDraftStore } from '../lib/ownDraf
 import { EMPTY_OWN_FORM } from '../lib/ownForm';
 import { EMPTY_PREFS, fingerprint, type Prefs } from '../lib/prefs/prefs';
 import { PrefsProvider, usePrefs } from '../lib/prefs/react';
+import { strings } from '../strings';
 import { SettingsScreen } from './SettingsScreen';
 
 const share = vi.hoisted(() => vi.fn<(request: ShareRequest) => Promise<unknown>>());
@@ -26,6 +27,22 @@ vi.mock('../lib/backup/exporter', async (importOriginal) => ({
     download: () => {},
   }),
 }));
+
+// Boyut sınırı sınamada küçültülebilir: 32 MB'lık defter kurulmaz. undefined: gerçek sınır.
+const limit = vi.hoisted(() => ({ bytes: undefined as number | undefined, fails: false }));
+
+vi.mock('../lib/backup/backup', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/backup/backup')>();
+  return {
+    ...actual,
+    exceedsBackupLimit: (text: string) => {
+      if (limit.fails) {
+        throw new RangeError('Bellek yetmedi');
+      }
+      return actual.exceedsBackupLimit(text, limit.bytes);
+    },
+  };
+});
 
 const NOW = new Date(2026, 11, 22, 15, 30);
 const TODAY = '2026-12-22';
@@ -124,6 +141,76 @@ describe('“Yedek al”', () => {
     expect(share).toHaveBeenCalledTimes(1);
     expect(page.textContent).toContain('Yedek hazırlandı.');
     expect(prefs).toEqual(EMPTY_PREFS);
+  });
+});
+
+describe('“Yedek al”: boyut uyarısı', () => {
+  const WARNING = 'Bu yedek dosyası çok büyük; uygulamanın bu sürümünde geri yüklenemeyebilir.';
+  const SHARED = 'Yedek hazırlandı. Kaydettiğin yeri unutma.';
+
+  afterEach(() => {
+    limit.bytes = undefined;
+    limit.fails = false;
+  });
+
+  // Ekran okuyucuya tek duyuru: iki cümle aynı canlı bölgede.
+  const liveRegions = () => page.descendants().filter((node) => node.nodeName === 'P' && node.textContent.includes(SHARED));
+
+  it('sınırın altındaki yedekte uyarı yok', async () => {
+    share.mockResolvedValue({});
+    start();
+    await tap('Yedek al');
+    expect(page.textContent).toContain(SHARED);
+    expect(page.textContent).not.toContain(WARNING);
+  });
+
+  it('sınırın üstündeki yedek yine verilir ve kaydedilir; başarı satırına ek olarak uyarı yazar', async () => {
+    limit.bytes = 10;
+    share.mockResolvedValue({});
+    start();
+    await tap('Yedek al');
+    expect(share).toHaveBeenCalled();
+    expect(prefs?.backup).toEqual({ on: TODAY, fingerprint: fingerprint(journal) });
+    expect(liveRegions().map((node) => node.textContent)).toEqual([`${SHARED} ${WARNING}`]);
+  });
+
+  it('boyut denetimi hata verirse yedek başarılı sayılır: başarı satırı durur, hata ya da uyarı yazmaz', async () => {
+    limit.fails = true;
+    share.mockResolvedValue({});
+    start();
+    await tap('Yedek al');
+    expect(liveRegions().map((node) => node.textContent)).toEqual([SHARED]);
+    expect(page.textContent).not.toContain(strings.settings.backupFailed);
+    expect(page.textContent).not.toContain(WARNING);
+  });
+
+  it('yedek hazırlanamazsa boyut uyarısı yazılmaz', async () => {
+    limit.bytes = 10;
+    share.mockRejectedValue(new Error('Sharing is not available'));
+    start();
+    await tap('Yedek al');
+    expect(page.textContent).toContain(strings.settings.backupFailed);
+    expect(page.textContent).not.toContain(WARNING);
+  });
+
+  it('sınırın altındaki sonraki yedek önceki uyarıyı temizler', async () => {
+    limit.bytes = 10;
+    share.mockResolvedValue({});
+    start();
+    await tap('Yedek al');
+    expect(page.textContent).toContain(WARNING);
+    limit.bytes = undefined;
+    await tap('Yedek al');
+    expect(page.textContent).toContain(SHARED);
+    expect(page.textContent).not.toContain(WARNING);
+  });
+
+  it('paylaşım iptal edilince uyarı yazılmaz', async () => {
+    limit.bytes = 10;
+    share.mockRejectedValue(new Error('Share canceled'));
+    start();
+    await tap('Yedek al');
+    expect(page.textContent).not.toContain(WARNING);
   });
 });
 

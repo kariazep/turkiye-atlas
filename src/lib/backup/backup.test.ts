@@ -2,12 +2,23 @@
 // yedek → (uygulama silinip kurulur: boş klasör) → geri yükleme → bütün işaret ve notlar aynen geri gelir.
 import { describe, expect, it } from 'vitest';
 import {
+  MAX_CLOSED,
+  MAX_DISTRICT_LENGTH,
+  MAX_LISTS,
+  MAX_LIST_ITEMS,
   MAX_LIST_NAME_LENGTH,
   MAX_NOTE_LENGTH,
   MAX_OWN_NAME_LENGTH,
+  MAX_OWN_PLACES,
+  MAX_RANKED,
+  MAX_RANKINGS,
+  MAX_SECTION_NOTE_LENGTH,
+  MAX_TRIPS,
   MAX_TRIP_NAME_LENGTH,
   MAX_TRIP_STOPS,
+  MAX_VENUE_ID_LENGTH,
   MAX_VISITS,
+  MAX_WITH_LENGTH,
   EMPTY_JOURNAL,
   addVisit,
   createList,
@@ -21,6 +32,7 @@ import {
   type Journal,
 } from '../journal/model';
 import { atlasByPlate } from '../../data/atlas/index';
+import { PLACE_KINDS } from '../../data/atlas/types';
 import {
   V1_FIXTURE_NAMES,
   V2_FIXTURE_NAMES,
@@ -35,11 +47,13 @@ import {
   MAX_BACKUP_BYTES,
   backupFileName,
   backupText,
+  exceedsBackupLimit,
   parseBackup,
   readBackupFile,
   restorePanelInputs,
   summarizeJournal,
   type BackupError,
+  type FutureDates,
 } from './backup';
 
 const TODAY = '2026-12-14';
@@ -66,6 +80,12 @@ const journal: Journal = [
 function rejectReason(text: string, today = TODAY): BackupError | 'ok' {
   const result = parseBackup(text, today);
   return result.ok ? 'ok' : result.error;
+}
+
+// Kabul edilen yedeğin ileri tarih bilgisi; reddedilen dosyada ret nedeni.
+function futureOf(text: string, today = TODAY): FutureDates | BackupError | undefined {
+  const result = parseBackup(text, today);
+  return result.ok ? result.future : result.error;
 }
 
 function withMarks(marks: unknown): string {
@@ -139,8 +159,9 @@ describe('bütün sürümlerin yedeği', () => {
     }
   });
 
-  it('eski biçimli yedekteki ileri tarih reddedilir', () => {
-    expect(rejectReason(v1FixtureText('s1-ileri-tarih.json'))).toBe('future-date');
+  it('eski biçimli yedekteki ileri tarih uyarıyla kabul edilir', () => {
+    expect(parseBackup(v1FixtureText('s1-ileri-tarih.json'), TODAY)).toMatchObject({ ok: true, sourceVersion: 1 });
+    expect(futureOf(v1FixtureText('s1-ileri-tarih.json'))).toEqual({ records: 1, latestDate: '2099-01-01' });
   });
 
   it('1.9.0 – 1.12.0 yedeği (sürüm 2) kabul edilir ve çevrilir; yalnızca sürüm numarası değişir', () => {
@@ -149,7 +170,8 @@ describe('bütün sürümlerin yedeği', () => {
       expect(result, name).toMatchObject({ ok: true, sourceVersion: 2 });
       expect(result.ok && backupText(result.journal), name).toBe(asCurrentVersion(v2FixtureText(name)));
     }
-    expect(rejectReason(v2FixtureText('s2-ileri-tarih.json'))).toBe('future-date');
+    // Bir kayıtta istek, ötekinde ziyaret ileri tarihli.
+    expect(futureOf(v2FixtureText('s2-ileri-tarih.json'))).toEqual({ records: 2, latestDate: '2099-01-02' });
   });
 
   it('1.13.0 yedeği (sürüm 3) kabul edilir ve çevrilir; yalnızca sürüm numarası değişir', () => {
@@ -158,15 +180,15 @@ describe('bütün sürümlerin yedeği', () => {
       expect(result, name).toMatchObject({ ok: true, sourceVersion: 3 });
       expect(result.ok && backupText(result.journal), name).toBe(asCurrentVersion(v3FixtureText(name)));
     }
-    expect(rejectReason(v3FixtureText('s3-ileri-tarih.json'))).toBe('future-date');
+    expect(futureOf(v3FixtureText('s3-ileri-tarih.json'))).toEqual({ records: 2, latestDate: '2099-02-28' });
   });
 
-  it('gezi, rota ve liste yedekle taşınır; ileri tarihli gezi yedeği reddettirmez, ileri tarihli ziyaret reddettirir', () => {
+  it('gezi, rota ve liste yedekle taşınır; ileri tarihli gezi uyarı vermez, ileri tarihli ziyaret verir', () => {
     const planned = createTrip(journal, 'gmja3k2x1', { name: 'Gezi', start: '2027-04-10', end: '2027-04-11', route: { stops: ['yer:23-a'] } });
     const full = createList(planned, 'lmja3k9z0', { name: 'Liste', color: 'teal', items: ['yer:23-a'] });
     const text = backupText(full);
     expect(parseBackup(text, TODAY)).toStrictEqual({ ok: true, journal: full, sourceVersion: 4 });
-    expect(rejectReason(text.replace('"date": "2026-10-01"', '"date": "2026-12-15"'))).toBe('future-date');
+    expect(futureOf(text.replace('"date": "2026-10-01"', '"date": "2026-12-15"'))).toEqual({ records: 1, latestDate: '2026-12-15' });
   });
 
   it('bozuk yeni alan kendi nedeniyle reddedilir', () => {
@@ -184,9 +206,12 @@ describe('bütün sürümlerin yedeği', () => {
     expect(rejectReason(withEntries({ 'yer:a': { visits: [{ trip: 'yok' }] } }))).toBe('invalid-section');
   });
 
-  it('tarihsiz ziyaret ileri tarih sayılmaz; yanındaki ileri tarih yine reddedilir', () => {
-    expect(rejectReason(withEntries({ 'yer:23-x': { visits: [{}, { rating: 5 }] } }))).toBe('ok');
-    expect(rejectReason(withEntries({ 'yer:23-x': { visits: [{}, { date: '2026-12-15' }] } }))).toBe('future-date');
+  it('tarihsiz ziyaret ileri tarih sayılmaz; yanındaki ileri tarih yine sayılır', () => {
+    expect(futureOf(withEntries({ 'yer:23-x': { visits: [{}, { rating: 5 }] } }))).toBeUndefined();
+    expect(futureOf(withEntries({ 'yer:23-x': { visits: [{}, { date: '2026-12-15' }] } }))).toEqual({
+      records: 1,
+      latestDate: '2026-12-15',
+    });
   });
 
   it('hedefler ve damga eşiği yedekle taşınır; bozuksa kendi nedeniyle reddedilir', () => {
@@ -213,9 +238,42 @@ describe('bütün sürümlerin yedeği', () => {
     });
   });
 
-  it('yeni biçimde ileri tarihli ziyaret ve ileri tarihli istek reddedilir', () => {
-    expect(rejectReason(withEntries({ 'yer:23-x': { visits: [{ date: '2026-01-01' }, { date: '2026-12-15' }] } }))).toBe('future-date');
-    expect(rejectReason(withEntries({ 'yer:23-x': { wish: '2026-12-15' } }))).toBe('future-date');
+  it('yeni biçimde ileri tarihli ziyaret ve ileri tarihli istek uyarıyla kabul edilir', () => {
+    const visited = withEntries({ 'yer:23-x': { visits: [{ date: '2026-01-01' }, { date: '2026-12-15' }] } });
+    const wished = withEntries({ 'yer:23-x': { wish: '2026-12-15' } });
+    for (const text of [visited, wished]) {
+      expect(parseBackup(text, TODAY), text).toMatchObject({ ok: true, future: { records: 1, latestDate: '2026-12-15' } });
+    }
+  });
+
+  it('bugünün tarihi ileri sayılmaz', () => {
+    const today = withEntries({ 'yer:23-x': { visits: [{ date: TODAY }] }, 'yer:23-y': { wish: TODAY } });
+    expect(parseBackup(today, TODAY)).not.toHaveProperty('future');
+  });
+
+  it('sayılan kayıttır: aynı kayıttaki iki ileri tarih bir sayılır; en ileri tarih bütün kayıtlardan seçilir', () => {
+    const entries = {
+      'yer:23-x': { visits: [{ date: '2027-03-01' }, { date: '2026-12-15' }, { date: '2026-01-01' }] },
+      'lezzet:23-y': { wish: '2027-01-05' },
+      'mekan:23-z': { visits: [{ date: '2026-01-01' }] },
+    };
+    expect(futureOf(withEntries(entries))).toEqual({ records: 2, latestDate: '2027-03-01' });
+  });
+
+  it('planlanan gezinin ileri tarihi sayılmaz', () => {
+    const planned = createTrip(journal, 'gmja3k2x1', { name: 'Gezi', start: '2027-04-10', end: '2027-04-11' });
+    expect(parseBackup(backupText(planned), TODAY)).not.toHaveProperty('future');
+  });
+
+  it('ileri tarihli kayıt geri yüklenince dosyaya yazılır ve açılışta aynen gelir', async () => {
+    const text = v3FixtureText('s3-ileri-tarih.json');
+    const result = await readBackupFile({ size: text.length, text: async () => text }, TODAY);
+    if (!result.ok) {
+      throw new Error(result.error);
+    }
+    const fresh = createMemoryAdapter();
+    await createJournalStorage(fresh).save(result.journal);
+    expect((await createJournalStorage(fresh).load()).journal).toEqual(result.journal);
   });
 
   it('yeni biçimin ret nedenleri', () => {
@@ -232,6 +290,14 @@ describe('bütün sürümlerin yedeği', () => {
     for (const [entries, error] of cases) {
       expect(rejectReason(withEntries(entries)), JSON.stringify(entries)).toBe(error);
     }
+  });
+});
+
+describe('ileri tarih: ret değil uyarı', () => {
+  it('yalnızca bugünden sonraki tarih sayılır', () => {
+    expect(futureOf(withMarks({ 'yer:23-x': { date: '2026-12-15', note: '' } }))).toEqual({ records: 1, latestDate: '2026-12-15' });
+    expect(futureOf(withMarks({ 'yer:23-x': { date: '2026-12-14', note: '' } }))).toBeUndefined();
+    expect(futureOf(withMarks({ 'yer:23-x': { date: '2028-02-29', note: '' } }), '2028-02-29')).toBeUndefined();
   });
 });
 
@@ -288,12 +354,6 @@ describe('katı doğrulama: dosyanın tamamı reddedilir', () => {
     }
   });
 
-  it('tarih bugünden sonraysa', () => {
-    expect(rejectReason(withMarks({ 'yer:23-x': { date: '2026-12-15', note: '' } }))).toBe('future-date');
-    expect(rejectReason(withMarks({ 'yer:23-x': { date: '2026-12-14', note: '' } }))).toBe('ok');
-    expect(rejectReason(withMarks({ 'yer:23-x': { date: '2028-02-29', note: '' } }), '2028-02-29')).toBe('ok');
-  });
-
   it('not dize değilse ya da 500 karakteri aşıyorsa', () => {
     for (const note of [null, 1, ['a'], { a: 1 }, 'x'.repeat(MAX_NOTE_LENGTH + 1)]) {
       const label = typeof note === 'string' ? `uzunluk ${note.length}` : JSON.stringify(note);
@@ -312,8 +372,8 @@ describe('katı doğrulama: dosyanın tamamı reddedilir', () => {
 });
 
 describe('dosyayı okuma', () => {
-  it('5 MB üstü dosya okunmadan reddedilir', async () => {
-    expect(MAX_BACKUP_BYTES).toBe(5 * 1024 * 1024);
+  it('32 MB üstü dosya okunmadan reddedilir', async () => {
+    expect(MAX_BACKUP_BYTES).toBe(32 * 1024 * 1024);
     let read = false;
     const result = await readBackupFile(
       {
@@ -403,6 +463,117 @@ describe('yedeğin boyutu', () => {
   });
 });
 
+describe('yedek alırken boyut denetimi', () => {
+  it('UTF-8 bayt boyutu sınırdan büyükse aşar; sınıra eşitse aşmaz', () => {
+    // "ğ" iki bayttır: harf sayısı değil bayt sayılır.
+    expect(exceedsBackupLimit('ğğ', 4)).toBe(false);
+    expect(exceedsBackupLimit('ğğ', 3)).toBe(true);
+  });
+
+  it('sınır verilmezse MAX_BACKUP_BYTES kullanılır', () => {
+    expect(exceedsBackupLimit('a'.repeat(MAX_BACKUP_BYTES))).toBe(false);
+    expect(exceedsBackupLimit('a'.repeat(MAX_BACKUP_BYTES + 1))).toBe(true);
+  });
+});
+
+// Değişmez: "çok yoğun defter"in yedeği geri yükleme sınırının altında kalır.
+// Bu sınama her geçerli defteri KAPSAMAZ. Kurduğu defter: atlastaki her kayıt (sayı veriden alınır) beşer ziyaretli,
+// ziyaretin bütün alanları dolu ve notu MAX_NOTE_LENGTH harf (Türkçe harfli); üstüne gezi, liste, kendi yer,
+// sıralama, kapandı notu ve hedef bölümlerinin hepsi modelin üst sınırında.
+// Model sınırları (ya da atlas), bu defteri 32 MB'ın üstüne taşıyacak kadar büyürse sınama kırmızı olur. Bugünkü pay
+// yaklaşık %35'tir; daha küçük büyümeler yeşil kalır.
+// Ziyaret sayısı bilerek 5'te sabittir, MAX_VISITS bu sınamaya bağlı değildir: bütün atlas kayıt başına 50 ziyaretle
+// 150 MB'ı aşar ve modelde kayıt sayısının üst sınırı da olmadığından hiçbir sabit sınır her defteri kapsamaz.
+// O durumun güvencesi, yedek alınırken gösterilen uyarıdır (exceedsBackupLimit).
+describe('değişmez: çok yoğun defterin yedeği geri yüklenebilir', () => {
+  const VISITS_PER_RECORD = 5;
+  const range = (length: number) => Array.from({ length }, (_, index) => index);
+  const id = (prefix: string, index: number) => `${prefix}mja3k${String(index).padStart(3, '0')}`;
+  // Tam istenen uzunlukta Türkçe metin. Uzunluk burada doğrulanır: kısa kalan metin defteri sessizce küçültürdü.
+  const texts = new Map<number, string>();
+  const filled = (length: number): string => {
+    let text = texts.get(length);
+    if (text === undefined) {
+      const sentence = 'Gün batımında çık; ışık güzel, çığlık atan kuşları dinle. ';
+      text = sentence.repeat(Math.ceil(length / sentence.length)).slice(0, length);
+      expect(text).toHaveLength(length);
+      texts.set(length, text);
+    }
+    return text;
+  };
+
+  it(`atlasın her kaydı ${VISITS_PER_RECORD} dolu ziyaretli ve bütün bölümler üst sınırda`, () => {
+    const keys = Object.values(atlasByPlate).flatMap(({ places, foods, venues, buys = [] }) => [
+      ...places.map((record) => `yer:${record.id}`),
+      ...foods.map((record) => `lezzet:${record.id}`),
+      ...venues.map((record) => `mekan:${record.id}`),
+      ...buys.map((record) => `alinir:${record.id}`),
+    ]);
+    const longestFirst = (list: readonly string[]) => [...list].sort((a, b) => b.length - a.length);
+    const stops = longestFirst(keys.filter((key) => key.startsWith('yer:') || key.startsWith('mekan:')));
+    const items = longestFirst(keys.filter((key) => !key.startsWith('alinir:')));
+    const visit = (key: string) => ({
+      date: '2026-08-14',
+      rating: 5 as const,
+      with: filled(MAX_WITH_LENGTH),
+      ...(key.startsWith('lezzet:') && { where: { venue: 'v'.repeat(MAX_VENUE_ID_LENGTH) } }),
+      note: filled(MAX_NOTE_LENGTH),
+      trip: id('g', 0),
+    });
+    const scopes = [...PLACE_KINDS.map((kind) => `yer:${kind}`), ...range(MAX_RANKINGS).map((index) => `liste:${id('l', index)}`)];
+    const kind = [...PLACE_KINDS].sort((a, b) => b.length - a.length)[0];
+    const dense: Journal = {
+      schemaVersion: 4,
+      stamp: { places: 10, foods: 5 },
+      goals: Object.fromEntries(range(201).map((index) => [String(1900 + index), { provinces: 81, places: 500, foods: 500 }])),
+      trips: Object.fromEntries(
+        range(MAX_TRIPS).map((index) => [
+          id('g', index),
+          {
+            name: filled(MAX_TRIP_NAME_LENGTH),
+            start: '2026-07-12',
+            end: '2026-07-16',
+            note: filled(MAX_SECTION_NOTE_LENGTH),
+            route: { stops: stops.slice(0, MAX_TRIP_STOPS), start: 'first' as const, manual: true as const },
+          },
+        ]),
+      ),
+      lists: Object.fromEntries(
+        range(MAX_LISTS).map((index) => [
+          id('l', index),
+          { name: filled(MAX_LIST_NAME_LENGTH), color: 'mustard' as const, items: items.slice(0, MAX_LIST_ITEMS) },
+        ]),
+      ),
+      own: Object.fromEntries(
+        range(MAX_OWN_PLACES).map((index) => [
+          `yer:${id('k', index)}`,
+          {
+            name: filled(MAX_OWN_NAME_LENGTH),
+            province: 23,
+            district: filled(MAX_DISTRICT_LENGTH),
+            kind,
+            lat: 38.44512,
+            lon: 39.31243,
+            note: filled(MAX_SECTION_NOTE_LENGTH),
+          },
+        ]),
+      ),
+      rankings: Object.fromEntries(scopes.slice(0, MAX_RANKINGS).map((scope) => [scope, items.slice(0, MAX_RANKED)])),
+      closed: stops.slice(0, MAX_CLOSED),
+      entries: Object.fromEntries(
+        keys.map((key) => [key, { again: false, visits: range(Math.min(VISITS_PER_RECORD, MAX_VISITS)).map(() => visit(key)) }]),
+      ),
+    };
+    expect(dense.entries[stops[0]].visits?.[0].note).toHaveLength(MAX_NOTE_LENGTH);
+    expect(dense.trips?.[id('g', 0)].note).toHaveLength(MAX_SECTION_NOTE_LENGTH);
+    expect(dense.own?.[`yer:${id('k', 0)}`].note).toHaveLength(MAX_SECTION_NOTE_LENGTH);
+    const text = backupText(dense);
+    expect(exceedsBackupLimit(text)).toBe(false);
+    // Tanımlanan defter modelin kurallarına uyar: sınırın altında olması, geri yüklenebilmesi demektir.
+    expect(parseBackup(text, TODAY).ok).toBe(true);
+  });
+});
+
 describe('onay panelinin girdileri', () => {
   const plain = parseJournalFile(backupText(journal));
   const withGoal = parseJournalFile(backupText(setGoal(journal, 2026, 'foods', 5)));
@@ -437,6 +608,17 @@ describe('onay panelinin girdileri', () => {
       expect(restorePanelInputs(other, journal), JSON.stringify(section)).toMatchObject(expected);
       expect(restorePanelInputs(plain, other.journal), JSON.stringify(section)).toMatchObject(expected);
     }
+  });
+});
+
+describe('onay panelinin girdileri: ileri tarih', () => {
+  it('ileri tarih bilgisi panele taşınır; yoksa alan da yoktur', () => {
+    const result = parseBackup(v3FixtureText('s3-ileri-tarih.json'), TODAY);
+    if (!result.ok) {
+      throw new Error(result.error);
+    }
+    expect(restorePanelInputs(result, journal).future).toEqual({ records: 2, latestDate: '2099-02-28' });
+    expect(restorePanelInputs(parseJournalFile(backupText(journal)), journal)).not.toHaveProperty('future');
   });
 });
 
