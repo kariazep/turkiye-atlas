@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 51,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Kaya manastırı, Selçuklu camisi, Aladağlar'ı ve taş fırında pişen tavasıyla bilinir.",
   "intro": "Niğde'nin merkezinde kale tepesi, 1223 tarihli Alaeddin Camii ve 2026'da yeniden açılan Sungurbey Camii birbirine yakındır. Gümüşler'de kayaya oyulmuş bir manastır, Kemerhisar'da Tyana'nın Roma su kemerleri görülür. Çamardı'dan Aladağlar'a, Ulukışla'dan Bolkar'ın göllerine çıkılır. Sofrada Niğde tavası, Bor söğürmesi ve ramazanda tahinli öne çıkar; Darboğaz'ın kirazı da tescillidir. Arkeoloji müzesi güçlendirme için kapalıdır.",
@@ -658,7 +658,157 @@
       "verifiedOn": "2026-12-25"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "51-tabal-gastronomi-evi",
+      "name": "Tabal Gastronomi Evi",
+      "district": "Merkez",
+      "address": "Ak Medrese karşısı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "founded": 2023,
+      "hook": "Niğde tavası, Bor söğürmesi ve mangır çorbası eski bir konakta sunulur.",
+      "foods": [
+        "51-nigde-tavasi",
+        "51-bor-sogurmesi",
+        "51-mangir-corbasi"
+      ],
+      "why": "Ak Medrese'nin karşısındaki eski Niğde konağında, belediyenin işlettiği ve kadınların çalıştığı lokanta. Sabah'ın Kasım 2026 haberi yöresel yemeklerini sayıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Sabah",
+        "Habertürk (AA)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "51-sofram-restaurant",
+      "name": "Sofram Restaurant",
+      "district": "Merkez",
+      "address": "Aşağı Kayabaşı Mahallesi, Atatürk Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Bor söğürmesini menüsünde tutan, Niğde tavası da veren et lokantası.",
+      "foods": [
+        "51-nigde-tavasi",
+        "51-bor-sogurmesi"
+      ],
+      "why": "Kent merkezinde, Atatürk Bulvarı'ndaki lokanta. 2024 tarihli bir turizm makalesinde işletmecisi Bor söğürmesi ile Niğde tavası sunduklarını söylüyor; bir yemek sitesi et yemekleriyle anıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Güncel Turizm Araştırmaları Dergisi (2024)",
+        "Nefis Yemek Tarifleri",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "51-adanali-ismail-gultekin-usta",
+      "name": "Adanalı İsmail Gültekin Usta",
+      "district": "Merkez",
+      "address": "Aşağı Kayabaşı Mahallesi, Kapıcıoğlu Sokak No:19/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Lahmacun, ciğer ve kebabın yanında Niğde tavası ile Bor söğürmesi de yenir.",
+      "foods": [
+        "51-nigde-tavasi",
+        "51-bor-sogurmesi"
+      ],
+      "why": "Aşağı Kayabaşı'nda bir apartmanın altındaki kebapçı. Turna, Bor söğürmesi ve Niğde tavası için burayı gösteriyor; bir yemek sitesi lahmacun, ciğer ve kebabıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "turna.com",
+        "Güncel Turizm Araştırmaları Dergisi (2024)",
+        "Nefis Yemek Tarifleri",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "51-sehir-lokantasi",
+      "name": "Şehir Lokantası",
+      "district": "Merkez",
+      "address": "Sıralı Mahallesi, Kuba Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Eski PTT karşısında, iskenderiyle anılan bir lokanta.",
+      "foods": [],
+      "why": "Sıralı Mahallesi'nde lokanta. Bir yemek sitesi iskender için öneriyor; 2024 tarihli bir turizm makalesi, 30 yıllık işletmecisiyle görüşülen yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "Güncel Turizm Araştırmaları Dergisi (2024)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "51-kucukoglu-restaurant",
+      "name": "Küçükoğlu Restaurant",
+      "district": "Merkez",
+      "address": "Aşağı Kayabaşı Mahallesi, Öğretmen Okulu 4. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
+      "hook": "İskender ve kebap yenen, Dr. Sami Yağız Caddesi yanında bir lokanta.",
+      "foods": [],
+      "why": "Aşağı Kayabaşı Mahallesi'nde iskender ve kebap lokantası. Bir yemek sitesi iskenderi ve kebabıyla anıyor, Yolcu360 iskender yenecek yerler arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "51-ihlamur-kahvalti",
+      "name": "Ihlamur Kahvaltı",
+      "district": "Merkez",
+      "address": "Aşağı Kayabaşı Mahallesi, Titreyen Sokak No:16",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Ahmetpınarı mevkiinde serpme kahvaltı.",
+      "foods": [],
+      "why": "Aşağı Kayabaşı Mahallesi'nin Ahmetpınarı mevkiinde kahvaltıcı. Bir yemek sitesi serpme kahvaltısıyla anlatıyor, Yolcu360 kahvaltı yerleri arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "51-nigde-yoruk-sofrasi",
+      "name": "Niğde Yörük Sofrası",
+      "district": "Merkez",
+      "address": "Efendibey Mahallesi, Yörük Sokak No:16",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Efendibey Mahallesi'nde serpme kahvaltı sofrası.",
+      "foods": [],
+      "why": "Kent merkezinde, Efendibey Mahallesi'nde kahvaltıcı. Bir yemek sitesi serpme kahvaltısı için öneriyor, Yolcu360 da kahvaltı yerleri arasında sayıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "51-obruk-arisama-halisi",

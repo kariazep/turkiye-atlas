@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 50,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Peribacaları, kaya kiliseleri, yeraltı şehirleri ve testi kebabıyla bilinir.",
   "intro": "Nevşehir, Kapadokya'nın tüf kayaları arasında gezilir. Göreme'de kayaya oyulmuş kiliseler, Paşabağları'nda çok başlı peribacaları, Kaymaklı ve Derinkuyu'da yeraltı şehirleri görülür. Uçhisar ve Ortahisar'da kale denen büyük kayalar yükselir; Hacıbektaş'ta Hacı Bektaş-ı Velî'nin dergâhı müzedir. Avanos'ta Kızılırmak'ın toprağından çömlek yapılır. Sofrada testi kebabı ve nohut mayalı simit, kilerde kabak çekirdeği ve üzüm turşusu yer alır.",
@@ -839,6 +839,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Kadın kooperatifinin mutfağından Ürgüp köftesi ve peravu da çıkar.",
       "foods": [
         "50-urgup-tik-tik-mantisi"
@@ -852,6 +854,439 @@
         "YouTube: Atakan & Cemile"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "50-tavaci-mustafa",
+      "name": "Tavacı Mustafa",
+      "district": "Merkez",
+      "address": "Sümer Mahallesi, Yeni Sanayi 8. Blok",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Sanayi sitesinde toprak kapta tava, yanında yayık ayranı.",
+      "foods": [
+        "50-nevsehir-tava",
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Nevşehir'in sanayi sitesinde salaş bir tavacı; Nevşehir tavasının yanında testi kebabı ve pide de yapıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Atakan & Cemile'nin Aralık 2026 videosunda geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Atakan & Cemile",
+        "YouTube: Ayaküstü Lezzetler",
+        "obilet blog",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-kavruk-kuruyemis",
+      "name": "Kavruk Kuruyemiş",
+      "district": "Ürgüp",
+      "address": "Cumhuriyet Mahallesi, Dumlupınar Caddesi No:8",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "Ürgüp'te kabak çekirdeği ve küçük badem alınan kuruyemişçi.",
+      "foods": [
+        "50-nevsehir-kabak-cekirdegi"
+      ],
+      "why": "Ürgüp'te kuruyemiş dükkânı. Bir gezi yazarı kabak çekirdeğini ve küçük bademini anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Yolculuk Terapisi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-naturel-kuruyemis",
+      "name": "Naturel Kuruyemiş",
+      "district": "Ürgüp",
+      "address": "Duayeri Mahallesi, İstiklal Caddesi No:25",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "hook": "İstiklal Caddesi'nde kabak çekirdeği ve badem satan kuruyemişçi.",
+      "foods": [
+        "50-nevsehir-kabak-cekirdegi"
+      ],
+      "why": "Ürgüp'ün İstiklal Caddesi'nde kuruyemiş dükkânı; bir gezi yazarı kabak çekirdeği ve badem için adını veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Yolculuk Terapisi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-sedef-restaurant",
+      "name": "Sedef Restaurant",
+      "district": "Merkez",
+      "address": "Göreme, Bilal Eroğlu Caddesi No:3",
+      "lat": 38.6437198,
+      "lon": 34.830974,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1989,
+      "hook": "Göreme'de testi kebabının yanında ızgara et ve balık da çıkar.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Göreme'de 1989'dan beri çalışan et lokantası; iki yemek rehberi testi kebabıyla anıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/314408188"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "Nefis Yemek Tarifleri",
+        "obilet blog",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-babayan-evi",
+      "name": "Babayan Evi",
+      "district": "Ürgüp",
+      "address": "İbrahimpaşa köyü, İbrahimpaşa Köyü İç Yolu No:269",
+      "lat": 38.6000547,
+      "lon": 34.8470213,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Köy sofrasında tandır, kuru fasulye ve sarma odun ateşinde, toprak kapta pişer.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "İbrahimpaşa köyünde yöre yemekleri yapan lokanta; tandırda kuzu incik, testi kebabı, kuru fasulye ve sarma sunuyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/3726625343"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Hürriyet Daily News",
+        "Oggusto",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-house-of-memories",
+      "name": "House of Memories",
+      "district": "Merkez",
+      "address": "Uçhisar",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Uçhisar'da bir gün önceden sipariş edilen testi kebabı.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Uçhisar'da testi kebabı yapan lokanta. Bir gezi yazısı kebabın bir gün önceden sipariş edildiğini, 2022'deki taşınma nedeniyle yerinin gitmeden sorulması gerektiğini yazıyor. Atakan & Cemile'nin Aralık 2026 videosunda geçiyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-kadineli-restaurant",
+      "name": "Kadıneli Restaurant",
+      "district": "Merkez",
+      "address": "Uçhisar, Yukarı Mahalle, Fatih Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Mutfağında Uçhisarlı kadınlar çalışır: mantı, sarma, kabak çekirdekli erişte, aside.",
+      "foods": [],
+      "why": "Uçhisar'da bir kalkınma ve dayanışma derneğinin kurduğu, kadınların çalıştığı ev yemekleri lokantası; mantı, yaprak sarma, erişte ve aside tatlısıyla anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "obilet blog",
+        "bizevdeyokuz",
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-goreme-doner",
+      "name": "Göreme Döner",
+      "district": "Merkez",
+      "address": "Camicedit Mahallesi, Hastane Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "hook": "Adına karşın Göreme'de değil, Nevşehir'in içinde; et döner odun ateşinde döner.",
+      "foods": [],
+      "why": "Nevşehir kent merkezinde et dönerci. Bir yemek yazarı odun ateşinde pişen döneri ekmek arası, pilav üstü ve iskender olarak anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Harbi Yiyorum"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-topdeck-cave-restaurant",
+      "name": "Topdeck Cave Restaurant",
+      "district": "Merkez",
+      "address": "Göreme, Hafız Abdullah Efendi Sokak No:15",
+      "lat": 38.6417558,
+      "lon": 34.8276558,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Eski bir ahırdan çevrilen kaya odada, her gün değişen ev yemekleri ve mezeler.",
+      "foods": [],
+      "why": "Göreme'nin ara sokağında on masalık aile lokantası; sabit menüsü yok, mezeler, çorba ve kuzu yemekleri günlük pişiyor, yer sofrası da var. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/4195110890"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "Oggusto",
+        "biletbayi",
+        "Yolculuk Terapisi",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-gorgoli",
+      "name": "Gorgoli",
+      "district": "Ürgüp",
+      "address": "Mustafapaşa, Yılmaz Sokak No:10/2",
+      "lat": 38.5822122,
+      "lon": 34.8985413,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Mustafapaşa'nın muhacir mutfağından mantı, cevizli börek ve kayısı çorbası.",
+      "foods": [],
+      "why": "Mustafapaşa'da yöre mutfağı yapan lokanta; muhacir mantısı, cevizli muhacir böreği, kayısı çorbası ve pekmezli kayısı tatlısıyla anılıyor. MICHELIN Rehberi'nin 2027 seçkisinde ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "way/1354283379"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "TGRT Haber",
+        "Hürriyet",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-montana-cafe-restaurant",
+      "name": "Montana Cafe & Restaurant",
+      "district": "Merkez",
+      "address": "Uçhisar, Aşağı Mahalle, Adnan Menderes Caddesi No:11/1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Buğday aşı, yoğurtlu et çorbası, etli sarma ve kuru kaymak bir arada.",
+      "foods": [],
+      "why": "Uçhisar'da yöre yemeklerini güncel sunumla yapan lokanta; buğday aşı, yoğurtlu et çorbası, erişte, etli yaprak sarma ve kuru kaymakla anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-ziggy-cafe",
+      "name": "Ziggy Cafe",
+      "district": "Ürgüp",
+      "address": "Musa Efendi Mahallesi, Tevfik Fikret Caddesi No:24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Eski bir konakta zeytinyağlılar, fava, yer elması ve pastırmalı börek.",
+      "foods": [],
+      "why": "Ürgüp'te restore edilmiş eski bir konakta meze ağırlıklı lokanta; zeytinyağlı dolma, yer elması, fava ve pastırmalı börekle anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "biletbayi",
+        "bizevdeyokuz",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-muhittin-usta",
+      "name": "Muhittin Usta",
+      "district": "Merkez",
+      "address": "Bahçelievler Mahallesi, Üstad Necip Fazıl Kısakürek Bulvarı No:23",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 2019,
+      "hook": "Kent merkezinde Adana kebap, kuzu ciğer ve lahmacun.",
+      "foods": [],
+      "why": "Nevşehir'de 2019'da açılan Adana usulü kebap salonu; Adana kebap, kuzu ciğer, çöp şiş ve lahmacun yapıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "FİB Haber"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-seyyah-han",
+      "name": "Seyyah Han",
+      "district": "Avanos",
+      "address": "Çavuşin köyü, 2. Küme, Maltepe Sokak No:144",
+      "lat": 38.6663928,
+      "lon": 34.8408929,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Teraslı taş yapıda testi kebabı, kuzu incik ve gerdan.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Avanos'un Çavuşin köyünde, manzaralı terası olan et lokantası; testi kebabı, dana kaburga, kuzu incik ve gerdanla anılıyor. Üç gezi ve yemek sitesinde adı geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/5951109785"
+      },
+      "sources": [
+        "biletbayi",
+        "bizevdeyokuz",
+        "Onedio",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-fatimanin-sofrasi",
+      "name": "Fatıma'nın Sofrası",
+      "district": "Avanos",
+      "address": "Bahçelievler Mahallesi, Mithat Dülge Caddesi No:2/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Aile sofrasında mantı, testi kebabı, etli kuru fasulye ve aside.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Avanos'ta bir ailenin işlettiği ev yemekleri lokantası; mantı, testi kebabı, yaprak sarma ve etli kuru fasulyeyle anılıyor. İki yemek ve gezi yazarı adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "Harbi Yiyorum"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-tandir-restaurant",
+      "name": "Tandır Restaurant",
+      "district": "Ürgüp",
+      "address": "Ortahisar, Manzara ve Kültür Parkı No:126",
+      "lat": 38.6213975,
+      "lon": 34.8597111,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "founded": 2011,
+      "hook": "Gün batımına bakan yerde kuzu incik, erişte; testi kebabı önceden söylenir.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Ortahisar'da 2011'den beri çalışan, gün batımı manzaralı lokanta; kuzu tandır, incik, ev eriştesi ve testi kebabıyla anılıyor. Testi kebabını birkaç saat önceden haber vermek gerekiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/9796044115"
+      },
+      "sources": [
+        "bizevdeyokuz",
+        "biletbayi",
+        "Yolculuk Terapisi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-bizim-ev",
+      "name": "Bizim Ev",
+      "district": "Avanos",
+      "address": "Orta Mahalle, 201. Sokak No:1",
+      "lat": 38.7179515,
+      "lon": 34.8435053,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "İki eski Avanos evinde pastırmalı kuru fasulye, Avanos mantısı ve ciğer.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Avanos'un içinde iki eski evden oluşan lokanta; Avanos mantısı, pastırmalı kuru fasulye, içli köfte, ciğer ve testi kebabıyla anılıyor. İki gezi yazısında geçiyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/196170479"
+      },
+      "sources": [
+        "biletbayi",
+        "Yolculuk Terapisi",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-istanbullu-bozacinin-yeri",
+      "name": "İstanbullu Bozacının Yeri",
+      "district": "Ürgüp",
+      "address": "Ortahisar, Ulus Meydanı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "yazili",
+      "hook": "Ortahisar meydanında boza ve salep; kışın sobada kestane.",
+      "foods": [],
+      "why": "Ortahisar'da boza ve salep için gidilen bozacı; çay ve Türk kahvesi de var, kışın sobada kestane olur. Üç gezi ve yemek yazısında adı geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "bizevdeyokuz",
+        "Harbi Yiyorum",
+        "biletbayi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "50-tandir-house",
+      "name": "Tandır House Restaurant",
+      "district": "Ürgüp",
+      "address": "Dereler Mahallesi, Dereler Sokak No:18",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Testi kebabı, kuzu tandır ve tandır çorbası.",
+      "foods": [
+        "50-nevsehir-testi-kebabi"
+      ],
+      "why": "Ürgüp merkezinde tandır yemekleri yapan lokanta. TGRT Haber'in Ağustos 2024 tarihli köşe yazısı testi kebabı, kuzu tandır ve incik kebabıyla, yemek.com tandır yemekleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "TGRT Haber",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 58,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Selçuklu medreseleri, Divriği'nin taş kapıları, gölleri ve köftesiyle bilinir.",
   "intro": "Sivas'ın merkezinde Selçuklu ve İlhanlı yapıları birbirine yakındır; Ulu Cami, Buruciye ve Çifte Minareli'de onarım sürer. Sivas Kongresi'nin toplandığı bina müzedir. Divriği'de UNESCO listesindeki cami ve darüşşifa, Gürün'de Gökpınar, Zara ile Hafik'te iki göl, Kangal'da balıklı kaplıca bulunur. Şarkışla'nın Sivrialan köyünde Âşık Veysel'in evi gezilir. Sofrada etle tuzdan yapılan köfte, taş fırın kellesi, katmer ve üzümlü Divriği pilavı vardır.",
@@ -766,7 +766,288 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "58-kofteci-ahmet-usta",
+      "name": "Köfteci Ahmet Usta",
+      "district": "Merkez",
+      "address": "Toptancılar Sitesi, 53-7. Sokak, 15. Blok No:50",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Seyyar arabada başlayan köftecilik bugün Toptancılar Sitesi'nde sürüyor.",
+      "foods": [
+        "58-sivas-koftesi"
+      ],
+      "why": "Kentte “Kirli Ahmet” diye de anılan köfteci. Sivas köftesinin yanında kuzu tandır ve günün çorbası yazılıyor. 2026'da yayımlanan bir esnaf lokantası araştırmasında, bir yemek sitesinde ve iki gezi rehberinde adı geçiyor.",
+      "sources": [
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+        "yemek.com",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-kofteci-izzet-usta",
+      "name": "Köfteci İzzet Usta",
+      "district": "Merkez",
+      "address": "Gültepe Mahallesi, Sultan Şehir Bulvarı Sitesi, Z Blok",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "İnce köfte sıcak pide, soğan ve domatesle gelir, yanında ayran içilir.",
+      "foods": [
+        "58-sivas-koftesi"
+      ],
+      "why": "Gültepe'de Sivas köftesi yapan köfteci; ayranını kendisi hazırlıyor. 2026'da yayımlanan bir esnaf lokantası araştırmasında, bir yemek sitesinde ve bir gezi sitesinde adı geçiyor.",
+      "sources": [
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-akin-kelle",
+      "name": "Akın Kelle",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "yazili",
+      "hook": "Kahvaltıda kelle yenen, yüz yılı aşkın geçmişi olduğu yazılan bir lokanta.",
+      "foods": [
+        "58-sivas-kellesi"
+      ],
+      "why": "Yüz yılı aşkın süredir kente hizmet verdiği yazılan kelleci. 2026'da yayımlanan bir esnaf lokantası araştırması onu kentin saygın kellecileri arasında sayıyor; bir yemek sitesi de kelle için adını veriyor.",
+      "sources": [
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-eren-kellecisi",
+      "name": "Eren Kellecisi",
+      "district": "Merkez",
+      "address": "Çarşıbaşı Mahallesi, Nalbantlar Caddesi No:24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "yazili",
+      "hook": "Çarşıbaşı'nda sabah kahvaltısında kuzu kellesi yenir.",
+      "foods": [
+        "58-sivas-kellesi"
+      ],
+      "why": "Nalbantlar Caddesi'nde kuzu kellesi satan esnaf lokantası. 2026'da yayımlanan bir araştırma onu kentin saygın kellecileri arasında sayıyor; bir yemek sitesi kelle kahvaltısı için gitmiş.",
+      "sources": [
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-mucahit-etli-pide",
+      "name": "Mücahit Etli Pide ve Kebap Salonu",
+      "district": "Merkez",
+      "address": "Küçükminare Mahallesi, 27. Müftülük Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "İnce hamurlu etli pide taş fırından salatayla çıkar.",
+      "foods": [
+        "58-sivas-koftesi"
+      ],
+      "why": "Meydan Camii yakınında etli pide (etli ekmek) salonu; kebap ve Sivas köftesi de yapıyor. 2026'da yayımlanan bir esnaf lokantası araştırmasında, bir yemek sitesinde ve bir şehir rehberinde adı geçiyor.",
+      "sources": [
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+        "yemek.com",
+        "Pegasus şehir rehberi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-ascibasi",
+      "name": "Aşçıbaşı",
+      "district": "Merkez",
+      "address": "Gültepe Mahallesi, Erzincan-Erzurum Çevre Yolu No:14",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Pehli, kuzu kavurma ve kuru fasulyenin ardından hurma tatlısı yenir.",
+      "foods": [],
+      "why": "Çevre yolunda, açık mutfaklı esnaf lokantası; tencere yemekleriyle tatlılar bir arada. Lokanta üzerine 2019'da ayrı bir makale yazılmış; 2026'daki esnaf lokantası araştırması da onu kentin önemli işletmeleri arasında sayıyor.",
+      "sources": [
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+        "yemek.com",
+        "Atlas Journal (Bulut, 2019)",
+        "Pegasus şehir rehberi",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-has-doner",
+      "name": "Has Döner",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "kanal",
+      "hook": "Büyük et döneriyle bir YouTube bölümüne konu olmuş.",
+      "foods": [],
+      "why": "Babadan oğula geçen meslekle işletilen dönerci. Milliyiyici'nin Ağustos 2021 videosunda geçiyor; 2026'da yayımlanan Sivas esnaf lokantaları araştırmasında da adı var.",
+      "sources": [
+        "YouTube: Milliyiyici",
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-lezzetci-corbacim",
+      "name": "Lezzetçi Çorbacım",
+      "district": "Merkez",
+      "address": "",
+      "lat": 39.7496215,
+      "lon": 37.0200188,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "yazili",
+      "hook": "Baba oğul işletilen esnaf lokantasında çorba içilir.",
+      "foods": [],
+      "why": "Mesleğin babadan oğula geçtiği çorbacı. 2026'da yayımlanan Sivas esnaf lokantaları araştırmasında çorbacılar arasında sayılıyor; bir şehir rehberi ve bir gezi sitesi de çorba için adını veriyor.",
+      "ids": {
+        "osm": "node/6080978697"
+      },
+      "sources": [
+        "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
+        "Pegasus şehir rehberi",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-lezzetci",
+      "name": "Lezzetçi",
+      "district": "Merkez",
+      "address": "Sularbaşı Mahallesi, Aliağa Camii Sokak No:10",
+      "lat": 39.7509242,
+      "lon": 37.0168755,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Sivas köftesi, etli ekmek ve Sivas kebabı aynı sofrada bulunur.",
+      "foods": [
+        "58-sivas-koftesi"
+      ],
+      "why": "Sularbaşı'nda kebap ve yöre yemekleri yapan lokanta; “Lezzetçi Sivas Mutfağı” diye de anılıyor. Bir yemek sitesi Sivas köftesi, bir gezi sitesi Sivas kebabı için adını veriyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "way/1413591904"
+      },
+      "sources": [
+        "yemek.com",
+        "turna.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-mis-kebap",
+      "name": "Mis Kebap",
+      "district": "Merkez",
+      "address": "Halil Rıfat Paşa Mahallesi, Atölye Camii Sokak No:3/E",
+      "lat": 39.7428296,
+      "lon": 37.009538,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "yazili",
+      "hook": "Dana etinden döneriyle bilinir.",
+      "foods": [],
+      "why": "Halil Rıfat Paşa Mahallesi'nde dönerci ve kebapçı. Bir yemek sitesi et döneri, bir gezi sitesi Sivas kebabı için adını veriyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/7026259687"
+      },
+      "sources": [
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-sehitler-pide-salonu",
+      "name": "Sivas Şehitler Pide Salonu",
+      "district": "Merkez",
+      "address": "Çarşıbaşı Mahallesi, Hikmet Işık Caddesi No:12",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Çarşıbaşı'nda sabah yediden başlayarak pide ve lahmacun çıkar.",
+      "foods": [],
+      "why": "Çarşıbaşı'nda pide, lahmacun ve fırın ürünleri yapan salon. Bir yemek sitesi pide, bir gezi sitesi Sivas ketesi için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-cicekli-simit-sarayi",
+      "name": "Çiçekli Simit Sarayı",
+      "district": "Merkez",
+      "address": "Yeni Mahalle, Çiçekli Caddesi No:8/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "yazili",
+      "hook": "Dışı gevrek, içi yumuşak kazan simidi burada alınır.",
+      "foods": [],
+      "why": "Çiçekli Caddesi'nde simit ve unlu mamul fırını. Bir yemek sitesi de bir gezi sitesi de kazan simidi için adını veriyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "58-pisi-kahvalti",
+      "name": "Pişi Kahvaltı",
+      "district": "Merkez",
+      "address": "Kızılırmak Mahallesi, Vatan Caddesi No:16/D",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Bahçede serpme kahvaltı, pişi ve gözleme yenir.",
+      "foods": [],
+      "why": "Kızılırmak Mahallesi'nde bahçeli kahvaltıcı; menemen, sahanda yumurta ve lorlu gözleme de var. Bir yemek sitesinin kahvaltı listesinde ve bir gezi sitesinde adı geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "58-sivas-kemik-taragi",

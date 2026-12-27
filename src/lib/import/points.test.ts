@@ -133,7 +133,7 @@ describe('benzer kayıt', () => {
     const food = atlasByPlate[23].foods[0];
     expect(await similarTo({ name: food.name, ...EMPTY_SPOT })).toEqual({ by: 'name', isOwn: false, key: `lezzet:${food.id}`, name: food.name });
     // Aynı ad başka ilde benzer sayılmaz.
-    expect(await similarTo(at(39.92, 32.85, 'Harput Kalesi'))).toBeNull();
+    expect(await similarTo(at(39.6, 32.6, 'Harput Kalesi'))).toBeNull();
     expect(await similarTo({ name: 'Bambaşka', ...EMPTY_SPOT })).toBeNull();
     expect(await similarTo({ name: "'", ...EMPTY_SPOT }, own("'", { lat: 38.4, lon: 39.4 }))).toBeNull();
   });

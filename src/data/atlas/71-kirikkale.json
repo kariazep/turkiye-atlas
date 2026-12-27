@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 71,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Keskin tavası, Çeşnigir Köprüsü ve Kapulukaya'nın göl kıyısıyla tanınır.",
   "intro": "Kırıkkale'de Kızılırmak, Karakeçili'de 13. yüzyıldan kalan bir taş köprünün altından geçer; yanındaki tepede Hitit izleri veren Büklükale kazılır. Kapulukaya Baraj Gölü'nün kıyısında piknik yapılır, yürünür. Hasandede, Koçubaba ve Haydardede'deki türbeler ziyaret edilir. Keskin bozlak ve abdallık geleneğiyle anılır. Sofrada kuzu pirzolalı Keskin tava, dövme tokmak köfte ve kahvaltılık omaç vardır; Kılıçlar soğanı, Delice tuzu ve Hasandede üzümü tescillidir.",
@@ -405,5 +405,160 @@
       "verifiedOn": "2026-12-20"
     }
   ],
-  "venues": []
+  "venues": [
+    {
+      "id": "71-kebapci-halil",
+      "name": "Kebapçı Halil",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Kuzu etiyle Keskin tava, zırh kebabı ve şiş.",
+      "foods": [
+        "71-kirikkale-keskin-tava"
+      ],
+      "why": "Kent merkezinde kebapçı. Ocak 2024 tarihli bir ajans haberi Keskin tavanın burada yapılışını anlatıyor; bir gezi rehberi de zırh kebabı ve terbiyeli şişleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "İHA",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "71-vural-alabalik",
+      "name": "Vural Alabalık",
+      "district": "Bahşılı",
+      "address": "Kızılırmak kıyısı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Kızılırmak kıyısında kiremitte alabalık ve kadife balığı.",
+      "foods": [],
+      "why": "Bahşılı tarafında, Kızılırmak kıyısında balık lokantası. Bir gezi rehberi kiremitte tereyağlı alabalık ve kadife balığıyla anıyor; Nisan 2025 tarihli bir köşe yazısı da il gezisinde uğranan yerler arasında sayıyor.",
+      "sources": [
+        "TGRT Haber",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "71-izzet-i-ikram-sofrasi",
+      "name": "İzzet'i İkram Sofrası",
+      "district": "Merkez",
+      "address": "Bankalar Caddesi civarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Öğlen fırın yemekleri, sulu ev yemekleri ve Keskin tava.",
+      "foods": [
+        "71-kirikkale-keskin-tava"
+      ],
+      "why": "Kent merkezinde, Bankalar Caddesi dolayında esnaf lokantası. Bir gezi rehberi Keskin tavanın merkezde yenebileceği yerlerden biri olarak ve öğle saatindeki fırın yemekleriyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "71-sultan-sofrasi",
+      "name": "Sultan Sofrası",
+      "district": "Keskin",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "İlçesinde Keskin tava pişiren fırın lokantası.",
+      "foods": [
+        "71-kirikkale-keskin-tava"
+      ],
+      "why": "Keskin'deki yerel fırın lokantalarından. Bir gezi rehberi Keskin tavayı kendi ilçesinde tatmak için bu lokantayı örnek veriyor; adres ve başka ayrıntı yazmıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "71-keskin-gastronomi-evi",
+      "name": "Keskin Gastronomi Evi",
+      "district": "Keskin",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "tek-yayin",
+      "hook": "Keskin tava, adını aldığı ilçede tadılır.",
+      "foods": [
+        "71-kirikkale-keskin-tava"
+      ],
+      "why": "Keskin'de yöre yemeği sunan gastronomi evi. Nisan 2025 tarihli bir köşe yazısında yazar Keskin tavayı burada tattığını anlatıyor; adres vermiyor, her gün açık olup olmadığı bilinmiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "71-kopru-restoran",
+      "name": "Köprü Restoran",
+      "district": "Karakeçili",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "tek-yayin",
+      "hook": "Çeşnigir Köprüsü gezisinden önce kahvaltı durağı.",
+      "foods": [],
+      "why": "Karakeçili'de kahvaltı yapılan restoran. Nisan 2025 tarihli bir köşe yazısında yazar burada kahvaltı edip Çeşnigir Köprüsü'ne geçtiğini anlatıyor; adres ve yemek listesi yok. Gitmeden bakılmalı.",
+      "sources": [
+        "TGRT Haber"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "71-cigerci-haci-usta",
+      "name": "Ciğerci Hacı Usta",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "tek-yayin",
+      "hook": "Yaprak ciğer, mezelerle birlikte gelir.",
+      "foods": [],
+      "why": "Kent merkezinde ciğerci. Bir gezi rehberi yaprak ciğeri ve yanında gelen mezeleriyle anıyor; cadde adı vermiyor, tek kaynağa dayanıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "71-meshur-cengiz-yildirim-aspava",
+      "name": "Meşhur Cengiz Yıldırım Aspava",
+      "district": "Merkez",
+      "address": "Zafer Caddesi civarı",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "tek-yayin",
+      "hook": "SSK dürüm ve ikramlarla gelen döner.",
+      "foods": [],
+      "why": "Kent merkezinde, Zafer Caddesi dolayında ikramlı dönerci. Bir gezi rehberi SSK dürümü ve ikramlı döner menüsüyle anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ]
 }

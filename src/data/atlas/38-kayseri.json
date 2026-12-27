@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 38,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Erciyes'i, Selçuklu yapıları, Kültepe tabletleri, mantısı ve pastırmasıyla bilinir.",
   "intro": "Kayseri'nin merkezinde kale, Hunat Hatun Külliyesi, Gevher Nesibe Darüşşifası ve Döner Kümbet gezilir. Tekir Yaylası'nda Erciyes'in kayak pistleri, kentin kuzeydoğusunda Asurlu tüccarların kenti Kültepe vardır. Yeşilhisar'da Soğanlı'nın kaya kiliseleri; Yeşilhisar, Develi ve Yahyalı arasında Sultan Sazlığı; Aladağlar'da Kapuzbaşı Şelaleleri görülür. Sofrada mantı, yağlama, pöç kebabı ve Develi cıvıklısı öne çıkar; pastırması Avrupa Birliği'nde de tescillidir.",
@@ -755,7 +755,7 @@
         "area": "Kayseri ili",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "2017 ve 2018 tarihli iki yazı Vatan Caddesi'ndeki bir lokantayı önerir; biri, öğleden sonra üç gibi bitebildiğini yazar.",
+      "howToFind": "İki eski yazı Vatan Caddesi'ndeki lokantayı önerir; 2026 listesi Esenyurt adresini verir. Öğleden sonra bitebilir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "yemek.com",
@@ -928,7 +928,464 @@
       "verifiedOn": "2026-12-25"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "38-elmacioglu-iskender",
+      "name": "Elmacıoğlu İskender",
+      "district": "Melikgazi",
+      "address": "Gültepe Mahallesi, Şehit Üsteğmen Mustafa Şimşek Bulvarı No:56",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "doner",
+      "basis": "secki",
+      "founded": 1959,
+      "hook": "İskenderin yanında yağlama, mantı ve etli yaprak sarma da yenir.",
+      "foods": [
+        "38-kayseri-yaglamasi",
+        "38-kayseri-mantisi"
+      ],
+      "why": "Gültepe'deki yerel iskenderci; Millet Caddesi'nde çarşı şubesi de var. Yolcu360 yağlamasıyla, yemek.com mantısı ve yaprak sarmasıyla anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Atakan & Cemile",
+        "yolcu360 blog",
+        "yemek.com",
+        "Oggusto",
+        "Posta",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-gubate-restaurant",
+      "name": "Gubate Restaurant",
+      "district": "Talas",
+      "address": "Mevlana Mahallesi, Mehmet Akif Ersoy Caddesi, Aydın Sitesi No:22/C",
+      "lat": 38.7009497,
+      "lon": 35.5530715,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kayseri mantısıyla Çerkes hamur işleri aynı sofrada; serpme kahvaltısı da var.",
+      "foods": [
+        "38-kayseri-mantisi"
+      ],
+      "why": "Talas'ta Kayseri ve Çerkes mutfağını birlikte sunan lokanta. yemek.com mantı, tepsi mantısı ve patatesli psihalive ile anıyor. Lezzet Noktaları listesinde ve Gault&Millau'nun 2027 Türkiye seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "way/1087091659"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gault&Millau Türkiye",
+        "YouTube: Atakan & Cemile",
+        "yemek.com",
+        "yolcu360 blog",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-bagdat-poc-tandir",
+      "name": "Bağdat Pöç Tandır",
+      "district": "Melikgazi",
+      "address": "Esenyurt Mahallesi, Mehmet Özhaseki Bulvarı No:108",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Öğleden sonra bitebilen pöç, mumbar dolması, ardından nevzine.",
+      "foods": [
+        "38-kayseri-poc-kebabi",
+        "38-kayseri-nevzinesi"
+      ],
+      "why": "Pöç, pöç çorbası ve kuzu tandır yapan kebapçı. Yolcu360 pöç kebabıyla anıyor; 2018 tarihli Posta yazısı Vatan Caddesi'ndeki dükkânı anlatıyor. Bakanlığın 2026 Lezzet Noktaları listesi Esenyurt'taki adresi veriyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yolcu360 blog",
+        "YouTube: Ayaküstü Lezzetler",
+        "Posta",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-bereket-develi-civiklisi",
+      "name": "Bereket Develi Cıvıklısı",
+      "district": "Melikgazi",
+      "address": "Gültepe Mahallesi, Şehit Üsteğmen Mustafa Şimşek Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Kıtır tabanlı Develi cıvıklısı ve cevizli pide; yoğurdu ev yapımı.",
+      "foods": [
+        "38-develi-civiklisi"
+      ],
+      "why": "Gültepe'de Develi cıvıklısı yapan pideci; Talas'ta da şubesi anılıyor. Yolcu360 ve bizevdeyokuz bu yemekle öneriyor, Ayaküstü Lezzetler'in 2026 videolarında geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler",
+        "yolcu360 blog",
+        "bizevdeyokuz",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-mutfak-sanatlari-merkezi",
+      "name": "Mutfak Sanatları Merkezi",
+      "district": "Melikgazi",
+      "address": "Erenköy Mahallesi, 3470. Sokak No:66, Recep Tayyip Erdoğan Millet Bahçesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Millet bahçesinde klasik mantı, tepsi mantısı ve piruhi.",
+      "foods": [
+        "38-kayseri-mantisi"
+      ],
+      "why": "Büyükşehir Belediyesi şirketi Kaytur'un lokantası; mutfak eğitimi de veriliyor. yemek.com klasik mantı, tepsi mantısı ve piruhiyle anıyor. Lezzet Noktaları listesinde ve MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "MICHELIN Rehberi",
+        "Ekonomi Gazetesi",
+        "yemek.com",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-mulhem-kayseri-mutfagi",
+      "name": "Mülhem Kayseri Mutfağı",
+      "district": "Melikgazi",
+      "address": "Cumhuriyet Mahallesi, Kaleiçi Çarşısı No:1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kayseri Kalesi'nin içinde, belediyenin yöresel yemek sofrası.",
+      "foods": [],
+      "why": "Kayseri Kalesi'nin içinde, Büyükşehir Belediyesi şirketi Kaytur'un işlettiği yöresel mutfak lokantası. Ekonomi Gazetesi ve Yeni Birlik Gazetesi 2026'da geleneksel Kayseri yemekleriyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Ekonomi Gazetesi",
+        "Yeni Birlik Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-cemens-magaza",
+      "name": "Çemen's Mağaza",
+      "district": "Melikgazi",
+      "address": "Melikgazi Mahallesi, Aşık Veysel Bulvarı No:22, Mix Yaşam Merkezi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Yağ mantısı ve tepsi mantısı, tandır böreği, ardından nevzine.",
+      "foods": [
+        "38-kayseri-mantisi",
+        "38-kayseri-nevzinesi"
+      ],
+      "why": "Mix Yaşam Merkezi'nde yöresel yemek ve ürün sunan yer; Posta ve Dünya “Çemen's Mutfak” adıyla anıyor. Yolcu360 yağ ve tepsi mantısı, tandır böreği ve nevzineyle öneriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yolcu360 blog",
+        "Dünya",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-altindede-unlu-mamulleri",
+      "name": "Altındede Unlu Mamulleri",
+      "district": "Kocasinan",
+      "address": "Sahabiye Mahallesi, İstasyon Caddesi 40/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "firin",
+      "basis": "secki",
+      "hook": "Tahinli pideyle katmerin yanında elde açılmış şebitle yağlama.",
+      "foods": [
+        "38-kayseri-yaglamasi"
+      ],
+      "why": "İstasyon Caddesi'ndeki pide fırını ve pastane. Bizevdeyokuz yağlama, tahinli pide ve katmerle, 2018 tarihli Posta yazısı tahinli pideyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "bizevdeyokuz",
+        "Posta",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-yildirim-pide-firini",
+      "name": "Yıldırım Pide Fırını",
+      "district": "Kocasinan",
+      "address": "Fevzi Çakmak Mahallesi, Billur Caddesi No:11",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Küçük fırında kıymalı pide, kuşbaşılı pide ve cıvıklı.",
+      "foods": [
+        "38-develi-civiklisi"
+      ],
+      "why": "Fevzi Çakmak'taki küçük pide fırını. Oggusto Develi cıvıklısı ve kuşbaşılı pideyle, Posta kıymalı ve peynirli pideyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "Posta",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-kebapci-sakir",
+      "name": "Kebapçı Şakir",
+      "district": "Melikgazi",
+      "address": "Cumhuriyet Mahallesi, Tennuri Caddesi No:7/D",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "founded": 1926,
+      "hook": "1926'dan beri sac kebabı; üstüne cevizli, tahinli kadayıf.",
+      "foods": [],
+      "why": "Tennuri Caddesi'ndeki eski kebapçı; Oggusto Kocasinan'da ikinci bir adres de veriyor. Posta ve Oggusto sac kebabı ve cevizli tahinli kadayıfla, Oggusto köfteyle de anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Oggusto",
+        "Posta",
+        "YouTube: Milliyiyici"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-tursucu-bayram-usta",
+      "name": "Turşucu Bayram Usta",
+      "district": "Melikgazi",
+      "address": "Cumhuriyet Mahallesi, Vatan Caddesi No:17",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "secki",
+      "founded": 1974,
+      "hook": "Muzdan yumurtaya, kozalaktan balığa 85'i aşkın turşu; suyu da içilir.",
+      "foods": [],
+      "why": "Vatan Caddesi'ndeki turşucu; daha önce Kayseri Kalesi'ndeymiş. Haber7 turşu çeşitlerini, Oggusto turşu suyunu, Posta ketesini de anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Haber7",
+        "Oggusto",
+        "Posta"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-tokana-yoresel-lezzetler",
+      "name": "Tokana Yöresel Lezzetler",
+      "district": "Talas",
+      "address": "Kiçiköy Mahallesi, Ali Saip Paşa Caddesi No:119",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Ayvalı, tahinli yaprak sarma gibi ev yemekleri.",
+      "foods": [],
+      "why": "Talas Belediyesi'nin açtığı yöresel yemek lokantası, Kiçiköy'de. Yolcu360 ayvalı tahinli yaprak sarma ve ev usulü yemeklerle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yolcu360 blog",
+        "Ekonomi Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-kafkas-mutfak",
+      "name": "Kafkas Mutfak",
+      "district": "Talas",
+      "address": "Han Mahallesi, Çöl Sokak No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Talas'ta Çerkes kahvaltısı.",
+      "foods": [],
+      "why": "Talas'ın Han Mahallesi'nde Çerkes mutfağından kahvaltı sunan yer. Ekonomi Gazetesi'nin Kayseri yazısı günü burada Çerkes kahvaltısıyla açıyor; mekânın yemeklerini tek tek saymıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Ekonomi Gazetesi"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-elvan-lokantasi",
+      "name": "Elvan Lokantası",
+      "district": "Kocasinan",
+      "address": "Sahabiye Mahallesi, Teoman Sokak No:8",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Sahabiye Mahallesi'nde, Teoman Sokak'taki lokanta.",
+      "foods": [],
+      "why": "Kocasinan'da, Sahabiye Mahallesi'ndeki lokanta; okunan kaynaklar belirli bir yemeğini yazmıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Ayaküstü Lezzetler'in Ocak 2026 Kayseri videosunda geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-saray-kelle-tava-paca",
+      "name": "Saray Kelle Tava Paça Salonu",
+      "district": "Melikgazi",
+      "address": "Cumhuriyet Mahallesi, Eski Postane Geçidi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Eski Postane Geçidi'nde kelle, tava ve paça.",
+      "foods": [],
+      "why": "Cumhuriyet Mahallesi'nde kelle ve paça salonu; yemekleri adından biliniyor, ayrıntısı okunan kaynaklarda yok. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-altinsaray-poc-tandir",
+      "name": "Altınsaray Pöç Tandır",
+      "district": "Melikgazi",
+      "address": "Cumhuriyet Mahallesi, Nazmi Toker Caddesi No:18",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "kanal",
+      "hook": "Odun ateşinde 16-18 saat pişen pöç, yanında kuzu dolması ve kelle.",
+      "foods": [
+        "38-kayseri-poc-kebabi"
+      ],
+      "why": "Kent merkezindeki sade pöç lokantası; yemek gün içinde tükenebiliyor. Posta, Dünya ve Oggusto pöç ve kuzu dolmasıyla anıyor; Ayaküstü Lezzetler'in Ocak ve Şubat 2026 videolarında geçiyor.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Oggusto",
+        "Posta",
+        "Dünya",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-kirk-kasik-manti-evi",
+      "name": "Kırk Kaşık Mantı Evi",
+      "district": "Talas",
+      "address": "Bahçelievler Mahallesi, Bahçelievler Caddesi, Zümrüt Apartmanı No:4/D",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Küçük salonda klasik mantı, tepsi mantısı ve yağlama.",
+      "foods": [
+        "38-kayseri-mantisi",
+        "38-kayseri-yaglamasi"
+      ],
+      "why": "Talas, Bahçelievler'de yöresel yemeklere odaklanan küçük mantı evi. yemek.com klasik Kayseri mantısı, tepsi mantısı ve yağlamayla anıyor; Atakan & Cemile'nin Aralık 2026 Kayseri videosunda geçiyor.",
+      "sources": [
+        "YouTube: Atakan & Cemile",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-yaglamanti",
+      "name": "YağlaMantı",
+      "district": "Talas",
+      "address": "Mevlana Mahallesi, Mehmet Akif Ersoy Caddesi No:26/D",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Yağlama, üç çeşit mantı ve kurşun aşı çorbası.",
+      "foods": [
+        "38-kayseri-yaglamasi",
+        "38-kayseri-mantisi",
+        "38-kayseri-kursun-asi-corbasi"
+      ],
+      "why": "Talas'ta menüsü yağlama ve mantı çevresinde kurulu lokanta. yemek.com yağlama, Kayseri mantısı, tepsi ve yağ mantısıyla, Yolcu360 kurşun aşı çorbasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-sultan-sofrasi",
+      "name": "Sultan Sofrası",
+      "district": "Melikgazi",
+      "address": "Camikebir Mahallesi, Park Bulvarı No:31",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "founded": 2001,
+      "hook": "Domatesli suyuyla küçük mantı, kuru fasulye ve paça çorbası.",
+      "foods": [
+        "38-kayseri-mantisi"
+      ],
+      "why": "Park Bulvarı'ndaki esnaf lokantası. Bizevdeyokuz Kayseri mantısıyla, Posta mercimek ve paça çorbasıyla, Oggusto kuru fasulye ve mantısıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Oggusto",
+        "Posta",
+        "bizevdeyokuz",
+        "yolcu360 blog"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "38-pastirmaci-hayrullah",
+      "name": "Pastırmacı Hayrullah",
+      "district": "Melikgazi",
+      "address": "Camikebir Mahallesi, Park Caddesi, Kaytim İşhanı No:17/A",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "founded": 1934,
+      "hook": "Kent merkezinde 1934'ten beri pastırma ve sucuk.",
+      "foods": [
+        "38-kayseri-pastirmasi",
+        "38-kayseri-sucugu"
+      ],
+      "why": "Kent merkezinde pastırma ve sucuk satan dükkân. Posta'nın 2018 tarihli Kayseri yazısı pastırma ve sucuğuyla, Pegasus şehir rehberi pastırmasıyla anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Posta",
+        "Pegasus şehir rehberi (ne alınır)"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "38-bunyan-el-halisi",

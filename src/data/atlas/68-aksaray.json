@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 68,
-  "updatedOn": "2026-12-25",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Ihlara Vadisi, Selçuklu hanları, Eğri Minare ve Hasan Dağı ile bilinir.",
   "intro": "Aksaray'da ufku güneydoğudaki Hasan Dağı kaplar. Melendiz Çayı'nın açtığı Ihlara Vadisi'nde kaya kiliseleri arasında yürünür; vadinin kuzey ucunda Selime'nin kaya manastırı vardır. Sultan Hanı ve Ağzıkara Han, Selçuklu kervan yollarından kalır. Aşıklı Höyük ile Acemhöyük daha eski yerleşimleri, Saratlı ise yeraltı şehirlerini gösterir. Sofrada kuzu etli Aksaray tava ve tulum kebabı, şerbetli pide, inceelek tatlısı ve Eşmekaya yoğurdu bulunur.",
@@ -663,16 +663,144 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
       "hook": "Baharatlı, cızırdayarak gelen sac tavasıyla anılır.",
       "foods": [
-        "68-aksaray-tava"
+        "68-aksaray-tava",
+        "68-aksaray-tulum-kebabi"
       ],
-      "why": "Şehir merkezinde et yemekleri ve tavasıyla anılan lokanta; MICHELIN Rehberi Türkiye 2027 listesinde yer alır. Aralık 2025'te güncellenen bir gezi yazısında Aksaray tava için önerilir. Hangi tava çeşidinin verildiği kesin değil. Gitmeden bakılmalı.",
+      "why": "Şehir merkezinde et yemekleriyle anılan lokanta; MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor. Şehrin Meşhuru'nun Haziran 2026 tarihli rehberi Aksaray tava ve tulum kebabı için, bir gezi yazısı da tava için öneriyor.",
       "sources": [
         "MICHELIN Rehberi",
-        "Turna"
+        "Turna",
+        "Şehrin Meşhuru"
       ],
       "verifiedOn": "2026-12-25"
+    },
+    {
+      "id": "68-mustafa-chef-restaurant",
+      "name": "Mustafa Chef Restaurant",
+      "district": "Merkez",
+      "address": "",
+      "lat": 38.3660528,
+      "lon": 34.0242879,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Kent merkezinde Türk mutfağı lokantası.",
+      "foods": [],
+      "why": "Aksaray merkezde Türk mutfağı lokantası. Gazete Oksijen'in Aralık 2026 haberi rehbere yeni giren yerler arasında sayıyor. Menüsü okunan kaynaklarda yazmıyor. MICHELIN Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/9994158287"
+      },
+      "sources": [
+        "MICHELIN Rehberi",
+        "Gazete Oksijen",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "68-kmu-kardesler-mehmet-usta",
+      "name": "KMU Kardeşler Mehmet Usta",
+      "district": "Merkez",
+      "address": "Taşpazar Mahallesi, 854. Sokak",
+      "lat": 38.3644264,
+      "lon": 34.0127147,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Beyran, Konya usulü fırın kebabı ve etli ekmek aynı sofrada.",
+      "foods": [],
+      "why": "Taşpazar Mahallesi'nde et lokantası. Şehrin Meşhuru'nun Haziran 2026 yazısı beyran ve fırın kebabıyla, bir yemek sitesi etli ekmeğiyle anıyor.",
+      "ids": {
+        "osm": "node/10214299917"
+      },
+      "sources": [
+        "Şehrin Meşhuru",
+        "Nefis Yemek Tarifleri",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "68-bizim-oltu-cag-kebap",
+      "name": "Bizim Oltu Cağ Kebap",
+      "district": "Merkez",
+      "address": "Pamucak Mahallesi, 905. Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Odun ateşinde yatık dönen kuzu etinden cağ kebabı.",
+      "foods": [],
+      "why": "Pamucak Mahallesi'ndeki cağ kebapçısı. Şehrin Meşhuru'nun Haziran 2026 yazısı kent merkezinde cağ kebabı için öneriyor, bir yemek sitesi de aynı kebapla anıyor.",
+      "sources": [
+        "Şehrin Meşhuru",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "68-kurtulus-borek-salonu",
+      "name": "Kurtuluş Börek Salonu",
+      "district": "Merkez",
+      "address": "Kurtuluş Mahallesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Şerbetli pide, kıymalı pide, sıkma ve kapak böreği yapılır.",
+      "foods": [
+        "68-aksaray-serbetli-pidesi"
+      ],
+      "why": "Kent merkezinde börekçi. Şehrin Meşhuru'nun Haziran 2026 yazısı sıkma ve kapak böreğiyle, 2020 tarihli bir yemek yazısı kıymalı ve şerbetli pidesiyle anıyor.",
+      "sources": [
+        "Şehrin Meşhuru",
+        "Nefis Yemek Tarifleri"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "68-saban-usta-etli-ekmek",
+      "name": "Şaban Usta Etli Ekmek",
+      "district": "Merkez",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "yazili",
+      "hook": "Bıçak arası, ince ve çıtır etli ekmek.",
+      "foods": [],
+      "why": "Aksaray merkezde etli ekmekçi. Turna ile Şehrin Meşhuru'nun Haziran 2026 yazısı etli ekmek için burayı gösteriyor; ikisi de adres vermiyor.",
+      "sources": [
+        "Şehrin Meşhuru",
+        "turna.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "68-aslan-restaurant",
+      "name": "Aslan Restaurant",
+      "district": "Güzelyurt",
+      "address": "Ihlara Vadisi, Belisırma Köyü",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Vadinin ortasındaki köyde fırında alabalık, köfte ve kiremit pidesi.",
+      "foods": [],
+      "why": "Ihlara Vadisi'nde, Belisırma Köyü'ndeki lokanta. 2014 tarihli bir gezi yazısı fırında alabalığını, 2020 tarihli bir yemek yazısı kiremit pidesini anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Nefis Yemek Tarifleri",
+        "Travel To Eat"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [
