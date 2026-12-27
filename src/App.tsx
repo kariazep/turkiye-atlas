@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ScreenErrorBoundary } from './components/ErrorBoundary';
 import { IntroProvider } from './components/Intro';
 import { lazyScreen } from './components/lazyScreen';
 import { MarkSheetProvider } from './components/MarkSheet';
@@ -89,7 +90,9 @@ export function App({ prefsController }: { prefsController?: PrefsController }) 
                           <IntroProvider>
                             <StatusBarScrim />
                             <QuizProvider>
-                              <CurrentScreen />
+                              <ScreenErrorBoundary>
+                                <CurrentScreen />
+                              </ScreenErrorBoundary>
                             </QuizProvider>
                           </IntroProvider>
                         </MarkSheetProvider>
