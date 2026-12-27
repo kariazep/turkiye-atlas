@@ -9,7 +9,7 @@ Süreç belgeleri bu depoda tutulmaz. Katkı kuralları `CONTRIBUTING.md`'dedir.
 Capacitor 9 + React + Vite + TypeScript + Tailwind CSS. Sürümler kurulumdan önce resmî belgeden doğrulanır.
 
 ## Komutlar
-Node.js 24 gerekir. `npm run dev` (tarayıcıda aç), `npm run lint`, `npm test`, `npm run build`, `npm run android:sync` (derle ve Android'e aktar). APK, GitHub Actions'taki “APK derle” iş akışında derlenir; ayrıntı README.md'de.
+Node.js 24 gerekir. `npm run dev` (tarayıcıda aç), `npm run lint`, `npm test`, `npm run build`, `npm run android:sync` (derle ve Android'e aktar). APK, GitHub Actions'taki “APK derle” iş akışında derlenir; ayrıntı `docs/GELISTIRME.md`'de.
 
 ## Kurallar
 - Tasarım değerleri yalnızca tema dosyasından (`src/theme.css`) okunur.

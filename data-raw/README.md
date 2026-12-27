@@ -46,8 +46,6 @@ Her sorgu sunucu başına en çok iki kez (15 sn arayla) denenir; bir ile yenide
 
 Sayılar: `node scripts/district-report.mjs` (ilçe sayısı, boyut, eşleşmeyen adlar, ilçesinden uzak kayıtlar; `--plates 23,34` ile yalnızca o iller).
 
-YouTube terim eşleşmesi (`scripts/youtube/`) büyük-küçük harf ve i/İ/ı farkına duyarsızdır, sözcük başında olmalıdır ve ardından Türkçe ek gelebilir (“Elazığlı”, “Erzurumdaki”). 4 harf ve daha kısa terimlerde kesme işaretsiz yalnızca -lı ve -da/-dan ekleri kabul edilir; böylece “Muşamba”, “karşı”, “Vanilya” eşleşmez, “Muş'ta”, “Karslı”, “Vanlı” eşleşir.
-
 ## Sunucular
 Ana Overpass sunucusu yoğun ya da hatalıysa betik, OSM vikisindeki listeden ikinci bir herkese açık sunucuya geçer; yanıt veren sunucu OSM dosyasındaki `servers` alanında yazılıdır.
 
@@ -60,8 +58,3 @@ OpenStreetMap verisi (`osm/`, `ilce/` ve ondan türeyen `kimlik/`) © OpenStreet
 Wikidata verisi CC0 1.0 lisanslıdır (Wikidata, CC0 1.0).
 Bu veri yalnızca başvuru içindir; atlas notları kendi cümlelerimizle yazılır.
 Bu klasör uygulamaya paketlenmez; uygulama kodu buradan hiçbir şey içe aktarmaz.
-
-## YouTube
-Bu depoda YouTube veri çekimi iş akışı yoktur. `youtube/kanallar.json` (kaynak kanallar), `youtube/<plaka>-terimler.txt` (video başlığında ya da açıklamasında aranan sözcükler; elle yazılır) ve `scripts/` altındaki YouTube araçları (`fetch-youtube.mjs`, `read-log-data.mjs`, `youtube/`) başvuru olarak durur.
-
-Ham YouTube API verisi hiçbir zaman herkese açık bir yerde tutulmaz: depoya, iş akışı yapıtına ya da iş günlüğüne konmaz. Video açıklamalarından yalnızca yer ve mekân adları seçilir; notlar kendi cümlelerimizle yazılır, hiçbir şey kopyalanmaz.

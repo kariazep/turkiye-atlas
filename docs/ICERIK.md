@@ -223,7 +223,7 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 | `yazili` | Yazılı: birbirinden bağımsız iki yazılı kaynağı var |
 | `tek-yayin` | Tek yayın: kurumlu tek bir yayına dayanıyor |
 
-`secki` yolunun kaynakları kütükteki şu adlarla yazılır: `Türkiye Kültür Yolu Festivali Lezzet Noktaları`, `Gurman Atlas`, `MICHELIN Rehberi`, `Gault&Millau Türkiye`, `İncili Gastronomi Rehberi`. `kanal` yolunda kanalın adı `YouTube: ` ile başlar.
+`secki` yolunun kaynakları kütükteki şu adlarla yazılır: `Türkiye Kültür Yolu Festivali Lezzet Noktaları`, `Gurman Atlas`, `MICHELIN Rehberi`, `Gault&Millau Türkiye`, `İncili Gastronomi Rehberi`. `kanal` yolunda kanalın adı `YouTube: ` ile başlar; kanal listesi, kütükte (`src/data/sources.json`) bu önekle duran adlardır.
 
 **Lezzet türü (`category`)**
 

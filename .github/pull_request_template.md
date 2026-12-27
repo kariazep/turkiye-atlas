@@ -9,6 +9,7 @@
 - [ ] `npm run lint`
 - [ ] `npm test`
 - [ ] `npm run validate:atlas`
+- [ ] `npm run coverage -- --check`
 - [ ] `npm run build`
 - [ ] `npm run check:offline`
 - [ ] Metinler kendi cümlelerimle yazıldı; gizli değer ya da kişisel veri yok.
