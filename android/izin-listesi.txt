@@ -9,4 +9,22 @@
 # yok sayılır; aynı izin iki kez yazılamaz. Açıklama ayrı satıra yazılır: satırın sonuna "#" ile yorum eklenmez,
 # eklenirse satırın tamamı izin adı sayılır ve denetim hata verir.
 #
-# INTERNET ve ACCESS_NETWORK_STATE izinleri buraya yazılamaz: uygulama hiçbir sunucuya bağlanmaz.
+# INTERNET izni buraya yazılamaz: uygulama hiçbir sunucuya bağlanmaz.
+
+# Yakınımda ve "Bulunduğum yeri yaz" için yaklaşık konum; kaynak manifestte bildirilir.
+android.permission.ACCESS_COARSE_LOCATION
+
+# Aynı özellikler için kesin konum; kaynak manifestte bildirilir.
+android.permission.ACCESS_FINE_LOCATION
+
+# Konum eklentisinin kitaplığından (io.ionic.libs:iongeolocation-android) gelir. Yalnızca bağlantı durumunu okur,
+# INTERNET olmadan veri gönderemez; kitaplık buna konum için ağın kullanılabilir olup olmadığına bakarken başvurur
+# (Play Hizmetleri olmayan cihazdaki yedek konum yolu dahil). Depo sahibinin 27.12.2026 kararıyla listede.
+android.permission.ACCESS_NETWORK_STATE
+
+# Aynı kitaplıktan gelir. Android 17'nin konum düğmesi özelliğinin bildirimidir, tek başına veriye erişim vermez.
+# Depo sahibinin 27.12.2026 kararıyla listede.
+android.permission.USE_LOCATION_BUTTON
+
+# AndroidX'in eklediği, uygulamaya özel, imza düzeyinde izin; APK bunu hem tanımlar hem kullanır.
+tr.kisisel.turkiyeatlasi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
