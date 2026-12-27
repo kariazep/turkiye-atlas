@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 77,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Raylarla kaydırılan köşkü, Termal'in hamamları, yaylaları ve kivisiyle bilinir.",
   "intro": "Yalova'da merkezdeki Yürüyen Köşk, bir çınar kesilmesin diye kaydırılmış bir evdir; kent müzesi ile kâğıt müzesi de merkezdedir. Termal'de kaplıcaların yanında Atatürk için yapılan ahşap köşk ve Kurşunlu Hamam durur. Çınarcık'ta Erikli Çifte Şelale ile Delmece Yaylası, Altınova'da flamingoların kışladığı Hersek Lagünü ve Bizans'tan kalan Çobankale vardır. Tescilli ürünlerinden kivi güzün, aronya yaz sonunda toplanır; kestane balının petekleri haziranda alınır.",
@@ -368,7 +368,113 @@
       "verifiedOn": "2026-12-21"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "77-yalova-sutlusu",
+      "name": "Yalova Sütlüsü",
+      "district": "Merkez",
+      "address": "Süleyman Bey Mahallesi, Cengiz Koçal Caddesi No:9/A",
+      "lat": 40.658468,
+      "lon": 29.27188,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "hook": "Baklava yufkası sütlü şerbetle ıslanır, arasına Antep fıstığı girer.",
+      "foods": [],
+      "why": "Kent merkezinde, adını taşıdığı sütlü yufka tatlısını yapan dükkân. Ayaküstü Lezzetler'in Ocak 2024 Yalova videosunda geçiyor; yemek.com tatlısını, enuygun böreğini de anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/4460205592"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com",
+        "enuygun",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "77-sepetcioglu-restaurant",
+      "name": "Sepetçioğlu Restaurant",
+      "district": "Merkez",
+      "address": "Yalova-Bursa yolu 6. km",
+      "lat": 40.6034018,
+      "lon": 29.2701364,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "yazili",
+      "hook": "Bursa yolunda kuyu kebabı, ardından dondurmalı irmik helvası ya da kabak tatlısı.",
+      "foods": [],
+      "why": "Yalova-Bursa yolunun 6. kilometresinde et lokantası. yemek.com közde patatesli kuyu kebabını, turna.com yöre yemeklerini anıyor; enuygun kahvaltı için de sayıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/5356029321"
+      },
+      "sources": [
+        "yemek.com",
+        "enuygun",
+        "turna.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "77-birce-kahvalti-bahce",
+      "name": "Birçe Kahvaltı & Bahçe",
+      "district": "Merkez",
+      "address": "Safranyolu Caddesi, Safran köyü yolu",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Serpme kahvaltının yanına mıhlama, kavurmalı yumurta ya da çibörek istenebilir.",
+      "foods": [],
+      "why": "Kent merkezine bağlı Safran'ın yolunda bahçeli kahvaltıcı; yemek.com ile enuygun'un Yalova kahvaltı yazılarında geçiyor. Tek kişilik kahvaltı tabağı da var. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "77-safransisco-bahce",
+      "name": "Safransisco Bahçe",
+      "district": "Merkez",
+      "address": "Safran Mahallesi, Yeşiltepe 2. Cadde No:25",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Kahvaltıya pişi, sigara böreği, ev reçeli ve menemen çıkar.",
+      "foods": [],
+      "why": "Yalova'nın Safran Mahallesi'nde bahçeli kahvaltıcı; yemek.com ile enuygun'un Yalova kahvaltı yazılarında geçiyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "77-doktorun-evi-restaurant",
+      "name": "Doktor'un Evi Restaurant",
+      "district": "Termal",
+      "address": "Üvezpınar Mahallesi, Dr. Asuman Bey Caddesi No:65",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "yazili",
+      "hook": "Termal'in Üvezpınar'ında kuymaklı, kavurmalı yumurtalı kahvaltı.",
+      "foods": [],
+      "why": "Termal'in Üvezpınar Mahallesi'nde lokanta; yemek.com menemeni ve kavurmalı yumurtayı, enuygun kuymağı ve sigara böreğini anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "77-cinarcik-isi",

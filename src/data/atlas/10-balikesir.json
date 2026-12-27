@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 10,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Ayvalık, Kaz Dağı, Kuş Gölü, höşmerim, Susurluk tostu ve zeytinyağıyla bilinir.",
   "intro": "Balıkesir'in güneybatısında Ayvalık ve Cunda, eski Rum kiliseleri ve Şeytan Sofrası'ndan izlenen gün batımıyla öne çıkar. Edremit'te Kaz Dağı'nın göleti ve şelalesi, kuzeyde Bandırma'nın Kuşcenneti ile Erdek yakınındaki Kyzikos vardır. Kent merkezinde Zağnos Paşa Camii ve Kuvâ-yi Milliye Müzesi görülür. Sofrada tirit, tatlıda höşmerim, yol üstünde Susurluk tostu ile ayranı bulunur. Sındırgı'nın Yağcıbedir halısı tescillidir.",
@@ -425,7 +425,7 @@
         "area": "Balıkesir ili Susurluk ilçesi",
         "group": "Yemekler ve çorbalar"
       },
-      "howToFind": "Susurluk ilçe merkezindeki tostçularda yenir.",
+      "howToFind": "Susurluk ilçe merkezindeki tostçularda ve yol üstündeki tesislerde yenir.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Küre Ansiklopedi",
@@ -763,12 +763,14 @@
       "lat": 39.9157,
       "lon": 28.15995,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Tost ekmeğini her gün kendisi hazırlar.",
       "foods": [
         "10-susurluk-tostu",
         "10-susurluk-ayrani"
       ],
-      "why": "Susurluk tostuyla anılan tostçu; ekmeğe salça sürülüp Mihaliç peyniri ve isteğe göre sucukla basılan tost, domates ve acı biberle gelir. Gitmeden bakılmalı.",
+      "why": "Susurluk tostuyla anılan tostçu; ekmeğe salça sürülüp Mihaliç peyniri ve isteğe göre sucukla basılan tost, domates ve acı biberle gelir.",
       "ids": {
         "osm": "node/9921997771"
       },
@@ -790,11 +792,13 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Tiritin yanında tencere yemeği, çorba ve zeytinyağlı da bulunur.",
       "foods": [
         "10-tirit"
       ],
-      "why": "Tencere yemekleri ve çorbalarıyla bilinen esnaf lokantası; tirit için gidilir. Gitmeden bakılmalı.",
+      "why": "Tencere yemekleri ve çorbalarıyla bilinen esnaf lokantası; tirit için gidilir.",
       "sources": [
         "yemek.com",
         "Politikam",
@@ -811,6 +815,8 @@
       "lat": null,
       "lon": null,
       "role": "satis",
+      "kind": "tatli",
+      "basis": "yazili",
       "hook": "Kent merkezinde klasik höşmerim almak isteyenlerin uğradığı tatlıcıdır.",
       "foods": [
         "10-hosmerim-tatlisi"
@@ -830,11 +836,13 @@
       "lat": 39.64894,
       "lon": 27.8804,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
       "hook": "Zağnos Paşa Camii gezisinden çıkınca karşıda tirit yenir.",
       "foods": [
         "10-tirit"
       ],
-      "why": "Bir kent gazetesi ile bir gezi sitesinin tirit için önerdiği çarşı lokantası. Gitmeden bakılmalı.",
+      "why": "Bir kent gazetesi ile bir gezi sitesinin tirit için önerdiği çarşı lokantası.",
       "ids": {
         "osm": "node/11381987269",
         "wikidata": "Q135583000"
@@ -843,7 +851,8 @@
         "Politikam",
         "enuygun",
         "OpenStreetMap",
-        "Wikidata"
+        "Wikidata",
+        "YouTube: İlker Ayrık"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -855,6 +864,8 @@
       "lat": null,
       "lon": null,
       "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
       "hook": "Malzemesi bol tutulan tostuyla önerilir.",
       "foods": [
         "10-ayvalik-tostu"
@@ -875,6 +886,8 @@
       "lat": 39.31841,
       "lon": 26.69243,
       "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
       "hook": "Fırınlanmış höşmerim de yapan bir tatlıcıdır.",
       "foods": [
         "10-ayvalik-lor-tatlisi"
@@ -891,6 +904,313 @@
         "Wikidata"
       ],
       "verifiedOn": "2026-12-26"
+    },
+    {
+      "id": "10-tellioglu-degirmen",
+      "name": "Tellioğlu Değirmen",
+      "district": "Karesi",
+      "address": "Yeniköy, Bursa Yolu 17. km",
+      "lat": 39.7505174,
+      "lon": 28.0007202,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Bursa yolu üzerinde tirit, Balıkesir mantısı ve höşmerim yenen lokanta.",
+      "foods": [
+        "10-tirit",
+        "10-hosmerim-tatlisi"
+      ],
+      "why": "Bursa yolunun 17. kilometresinde, doğa içinde bir yer. Yerel basın burayı tirit, mantı ve höşmerimle anıyor; ızgara, ev yemeği ve pide de var. Ayaküstü Lezzetler'in Eylül 2025 videosunda kahvaltısıyla geçiyor.",
+      "ids": {
+        "osm": "node/6009174190"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Politikam",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-mega-yildiz-aile-lokantasi",
+      "name": "Mega Yıldız Aile Lokantası",
+      "district": "Altıeylül",
+      "address": "Gümüşçeşme Mahallesi, Cumalı Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Tencere yemeklerinin yanında tirit de çıkaran aile lokantası.",
+      "foods": [
+        "10-tirit"
+      ],
+      "why": "Altıeylül'ün Gümüşçeşme Mahallesi'nde ev yemekleri, çorba ve ızgara sunan lokanta. Yerel gazete Politikam adını tirit için önerilen yerler arasında verdi; bir yemek sitesi ile bir gezi sitesi de anıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "Politikam",
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-hosmerimcim-toygar",
+      "name": "Höşmerimcim",
+      "district": "Karesi",
+      "address": "Toygar Mahallesi, Mehmet Akif Ersoy Caddesi No:57/59-1",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Balıkesir'in peynirli tatlısı höşmerimin satıldığı tatlıcı.",
+      "foods": [
+        "10-hosmerim-tatlisi"
+      ],
+      "why": "Toygar Mahallesi'ndeki bu şubenin adresi bir yemek sitesinin Balıkesir yazısında veriliyor. Yerel gazete Politikam da adını Mayıs 2026'da höşmerim için önerilen yerler arasında, şube belirtmeden andı.",
+      "sources": [
+        "Politikam",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-imren-pastanesi-ayvalik",
+      "name": "İmren Pastanesi",
+      "district": "Ayvalık",
+      "address": "Fevzipaşa-Vehbibey Mahallesi, Talatpaşa Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "founded": 1954,
+      "hook": "Lor tatlısı, sakızlı dondurma ve sakızlı kurabiye yapan pastane.",
+      "foods": [
+        "10-ayvalik-lor-tatlisi"
+      ],
+      "why": "Ayvalık'ta, Talatpaşa Caddesi'ndeki pastane 1954'ten beri çalışıyor. Bir gezi rehberi 2026'da sakızlı dondurması, lor tatlısı ve lor kurabiyesiyle, bir gezi blogu da lor tatlısı ve sakızlı kurabiyesiyle andı.",
+      "sources": [
+        "Oggusto",
+        "bizevdeyokuz",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-cunda-karadeniz-pastanesi",
+      "name": "Cunda Karadeniz Pastanesi",
+      "district": "Ayvalık",
+      "address": "Cunda, Mithatpaşa Mahallesi, Çarşı Caddesi",
+      "lat": 39.3318008,
+      "lon": 26.6587057,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "yazili",
+      "hook": "Cunda'da lor tatlısı, lor kurabiyesi ve bademli muhallebi.",
+      "foods": [
+        "10-ayvalik-lor-tatlisi"
+      ],
+      "why": "Cunda'nın Çarşı Caddesi'ndeki pastane; kaynaklar kapı numarasını 8 ya da 10 yazıyor. Gazete Oksijen 2025'te bademli muhallebi ile badem ve lor kurabiyesini, bir gezi rehberi 2026'da lor tatlısını ve sakızlı kurabiyesini andı.",
+      "ids": {
+        "osm": "node/8083463078"
+      },
+      "sources": [
+        "Gazete Oksijen",
+        "Oggusto",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-yasa-dinlenme-tesisleri",
+      "name": "Yasa Dinlenme Tesisleri",
+      "district": "Susurluk",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Yol üstünde, sucuğuyla bilinen tesiste Susurluk tostu.",
+      "foods": [
+        "10-susurluk-tostu"
+      ],
+      "why": "Susurluk'taki yol lokantası sucuklu tostuyla biliniyor; döner, mantı, çorba ve ızgara da var. Politikam Mayıs 2026'da Susurluk tostu için önerilen yerler arasında, bir gezi blogu da tost yazısında andı.",
+      "sources": [
+        "Politikam",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-lokanta-bahar-edremit",
+      "name": "Lokanta Bahar",
+      "district": "Edremit",
+      "address": "Kapıcıbaşı Mahallesi, Şehit Tanju Baytekin Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Mantı, keşkek, sura ve zeytinyağlılarla yöre mutfağı yapan lokanta.",
+      "foods": [],
+      "why": "Edremit'te ot, sebze ve mantarı öne çıkaran, hamur işlerini taş fırında pişiren lokanta. MICHELIN Rehberi'nin 2027 seçkisinde ve Gurman Atlas'ta yer alıyor; Oggusto 2024'te akşam servisi olmadığını yazdı.",
+      "sources": [
+        "MICHELIN Rehberi",
+        "Gurman Atlas",
+        "Oggusto",
+        "Politikam"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-cumhuriyet-lokantasi-edremit",
+      "name": "Cumhuriyet Lokantası",
+      "district": "Edremit",
+      "address": "Camivasat Mahallesi, İnönü Caddesi",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Elbasan tava, kuzu tandır ve zeytinyağlılar çıkaran lokanta.",
+      "foods": [],
+      "why": "Edremit merkezde, İnönü Caddesi'nde ev yemeği, çorba ve döner de çıkaran lokanta. Gault&Millau Türkiye'nin 2027 seçkisinde yer alıyor; Oggusto'nun Haziran 2026 yazısında Elbasan tavasıyla anılıyor.",
+      "sources": [
+        "Gault&Millau Türkiye",
+        "Oggusto",
+        "YouTube: Ayaküstü Lezzetler"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-aslanboga-kokorec",
+      "name": "Aslanboğa Kokoreç",
+      "district": "Karesi",
+      "address": "Paşaalanı Mahallesi, Çengel Caddesi No:87",
+      "lat": 39.6670469,
+      "lon": 27.904635,
+      "role": "yeme-icme",
+      "kind": "corba",
+      "basis": "secki",
+      "hook": "Kent merkezinde, Paşaalanı'nda çalışan kokoreççi.",
+      "foods": [],
+      "why": "Karesi'nin Paşaalanı Mahallesi'nde, Çengel Caddesi'ndeki kokoreççi. Gault&Millau Türkiye'nin 2027 seçkisinde sokak lezzeti başlığıyla yer alıyor; bir yemek sitesi de Balıkesir yazısında kokoreci için andı.",
+      "ids": {
+        "osm": "node/10716147505"
+      },
+      "sources": [
+        "Gault&Millau Türkiye",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-tiflipasa-helvacisi",
+      "name": "Tıflıpaşa Helvacısı",
+      "district": "Edremit",
+      "address": "Soğanyemez Mahallesi, 23028 Sokak No:4/A",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "hook": "Acı bademli yaz helvası, ballı, tahinli ve susamlı helva satan helvacı.",
+      "foods": [],
+      "why": "Edremit'te tahinini de satan helvacı; susamlı helva ve lokma da var. Adres Oggusto'nun Haziran 2026 yazısından; aynı sitenin 2024 yazısı Gazicelal'i gösteriyor. Ayaküstü Lezzetler'in Ağustos 2022 videosunda da geçiyor.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-kardesler-guvec-salonu",
+      "name": "Kardeşler Güveç Salonu",
+      "district": "Bigadiç",
+      "address": "",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "kanal",
+      "hook": "Bigadiç güveci için gidilen güveççi.",
+      "foods": [],
+      "why": "Bigadiç'in kendi adıyla anılan güvecini yapan salon. Ayaküstü Lezzetler'in Eylül 2025 videosunda geçiyor; yerel gazete Politikam da Mayıs 2026'da Bigadiç güveci için önerilen yerler arasında adını verdi.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Politikam",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-aranan-kofteci",
+      "name": "Aranan Köfteci",
+      "district": "Ayvalık",
+      "address": "Fevzipaşa-Vehbibey Mahallesi, Talatpaşa Caddesi No:26",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "kanal",
+      "hook": "Köftenin yanında piyaz veren köfteci.",
+      "foods": [],
+      "why": "Ayvalık merkezde, Talatpaşa Caddesi'nde köfte ile piyaz sunan köfteci. Oğuz Yenihayat'ın Ayvalık videosunda geçiyor; bir gezi blogunun Ayvalık yazısında da adresiyle anılıyor. Gitmeden bakılmalı.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "bizevdeyokuz"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-tik-mustafanin-yeri",
+      "name": "Tik Mustafa'nın Yeri",
+      "district": "Ayvalık",
+      "address": "Fevzipaşa Mahallesi, Cumhuriyet Caddesi No:6",
+      "lat": 39.3194525,
+      "lon": 26.6931404,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "yazili",
+      "hook": "Papalina, Girit ezmesi, deniz börülcesi ve sıcak otlar.",
+      "foods": [],
+      "why": "Ayvalık merkezde balık ve meze lokantası. Gazete Oksijen 2025'te mezeleri ve balığı için önerdi, bir gezi rehberi 2026'da papalinasını andı; bir gezi blogu da Girit ezmesi, deniz börülcesi ve sıcak ot tabağını yazıyor.",
+      "ids": {
+        "osm": "node/11166617806"
+      },
+      "sources": [
+        "Gazete Oksijen",
+        "Oggusto",
+        "bizevdeyokuz",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "10-lal-girit-mutfagi",
+      "name": "Lal Girit Mutfağı",
+      "district": "Ayvalık",
+      "address": "Cunda, Namık Kemal Mahallesi, Ayvalık Caddesi No:20",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "yazili",
+      "hook": "Girit böreği, enginar dolması ve sütte patlıcan gibi Girit yemekleri.",
+      "foods": [],
+      "why": "Cunda'da Girit mutfağı yapan küçük lokanta. Gazete Oksijen 2025'te Girit böreği, patlıcan ve enginar dolması için önerdi; bir yemek sitesi karamelize soğanlı favasını, bir gezi blogu enginar dolmasını ve sütte patlıcanını anıyor.",
+      "sources": [
+        "Gazete Oksijen",
+        "yemek.com",
+        "bizevdeyokuz",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
     }
   ],
   "buys": [

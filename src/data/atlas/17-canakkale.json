@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 17,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-27",
   "contentLevel": 2,
   "tagline": "Troya'sı, Boğaz'daki savaş anıtları ve iki adasıyla bilinir.",
   "intro": "Çanakkale'de Boğaz'ın bir yanında Troya, öbür yanında Gelibolu Yarımadası'nın anıtları ve kaleleri vardır. Tevfikiye'deki ören yeri ile Troya Müzesi birbirine yakındır; Şehitler Abidesi ve Conkbayırı Eceabat'tadır. Güneyde, dik bir tepede Assos'un Athena Tapınağı durur. Bozcaada'da kale ve bağlar, Gökçeada'da Rum köyü Zeytinliköy gezilir. Sofrada Ezine peyniri, tatlıda Gelibolu'nun peynir helvası öne çıkar.",
@@ -591,7 +591,7 @@
         "area": "Çanakkale ili Gelibolu ilçesi.",
         "group": "Fırıncılık ve pastacılık mamulleri, hamur işleri, tatlılar"
       },
-      "howToFind": "Gelibolu'nun eski çarşısında bir tatlıcıda, Çanakkale merkezde de peynir helvacılarında bulunur.",
+      "howToFind": "Gelibolu ilçe merkezindeki ve Çanakkale merkezdeki peynir helvacılarında bulunur.",
       "sources": [
         "Türk Patent Coğrafi İşaretler Portalı",
         "Sabah",
@@ -791,7 +791,454 @@
       "verifiedOn": "2026-12-26"
     }
   ],
-  "venues": [],
+  "venues": [
+    {
+      "id": "17-tarihi-zafer-peynir-helvacisi",
+      "name": "Tarihi Zafer Peynir Helvacısı",
+      "district": "Gelibolu",
+      "address": "Yazıcızade Mahallesi, Atatürk Caddesi No:33",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Gelibolu ilçe merkezinde, adını taşıdığı peynir helvasını satan tatlıcı.",
+      "foods": [
+        "17-gelibolu-peynir-helvasi"
+      ],
+      "why": "Gelibolu ilçe merkezinde, Atatürk Caddesi'nde peynir helvası yapan tatlıcı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Oğuz Yenihayat'ın Eylül 2026 videosunda da peynir helvasıyla geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Ayaküstü Lezzetler",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-helvaci-kadir-usta",
+      "name": "Helvacı Kadir Usta",
+      "district": "Merkez",
+      "address": "Namık Kemal Mahallesi, Arap İbrahim Paşa Caddesi No:24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Peynir helvası taze ya da fırınlanmış olarak yenir.",
+      "foods": [],
+      "why": "Çanakkale merkezde peynir helvasıyla anılan helvacı; bir gezi yazısı helvanın koyun sütü peyniriyle yapıldığını yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor, üç gezi kanalının videosunda da geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Oğuz Yenihayat",
+        "YouTube: Alp Yollarda",
+        "YouTube: Ayaküstü Lezzetler",
+        "Habertürk",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-babalik-tekin-peynir-helvacisi",
+      "name": "Babalık Tekin Peynir Helvacısı",
+      "district": "Merkez",
+      "address": "Kemalpaşa Mahallesi, Yalı Caddesi No:47",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kent merkezinde, Yalı Caddesi üzerinde peynir helvası satar.",
+      "foods": [],
+      "why": "Çanakkale merkezde, Kemalpaşa Mahallesi'nde peynir helvası yapan helvacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Oğuz Yenihayat'ın Eylül 2026 videosunda da peynir helvası için geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Oğuz Yenihayat",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-yukselogullari-peynircilik",
+      "name": "Yükseloğulları Peynircilik",
+      "district": "Ezine",
+      "address": "Ali Saim Kayaalp Bulvarı",
+      "lat": null,
+      "lon": null,
+      "role": "satis",
+      "kind": "urun",
+      "basis": "yazili",
+      "founded": 1953,
+      "hook": "Ezine peynirini 1953'ten beri ilçede üreten ailenin satış yeridir.",
+      "foods": [
+        "17-ezine-peyniri"
+      ],
+      "why": "Ezine'de peynir üreten aile işletmesi; bir yemek sitesi ilçe merkezinde peynir alınacak üretici satış yerleri arasında, bir gezi rehberi bulvardaki adresiyle anıyor. İki yazılı kaynakla girdi. Gitmeden bakılmalı.",
+      "sources": [
+        "yemek.com",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-maruf-kahvalti",
+      "name": "Maruf Kahvaltı",
+      "district": "Merkez",
+      "address": "Barbaros Mahallesi, Prof. Dr. Ahmet Taner Kışlalı Sokak No:24",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Kahvaltıya Ezine peyniri, kaygana, börek ve pancar reçeli gelir.",
+      "foods": [
+        "17-ezine-peyniri"
+      ],
+      "why": "Barbaros Mahallesi'nde yöresel kahvaltı salonu; Ezine ve tulum peynirinin yanında yaprak sarma, humus, kuymak ve peynir kızartması sunuyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-dogan-pastanesi",
+      "name": "Doğan Pastanesi",
+      "district": "Merkez",
+      "address": "Kayserili Ahmet Paşa Caddesi, Muhtaroğlu Apartmanı 11/2",
+      "lat": 40.1514688,
+      "lon": 26.4044472,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "hook": "Kordon'da, Boğaz'a karşı Ezine peynirli kahvaltı, su böreği ve tatlı yenir.",
+      "foods": [
+        "17-ezine-peyniri"
+      ],
+      "why": "Truva Atı'nın yakınında, Kordon'daki köklü pastane; serpme kahvaltısında Ezine, kaşar ve çeçil peyniri, börek ve simit var, vitrininde tatlılar duruyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/5868488673"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-sardalye",
+      "name": "Sardalye",
+      "district": "Merkez",
+      "address": "Mustafa Kemal Paşa Mahallesi, Küçük Hamam Sokak No:24/B",
+      "lat": 40.1473876,
+      "lon": 26.4030068,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Ekmek arası balık ve midye tava yenir, yanında turşu suyu içilir.",
+      "foods": [],
+      "why": "Küçük Hamam Sokak'ta ayaküstü de yenen küçük balıkçı; kızarmış ya da ızgara balık, midye ve kalamar satıyor, öğlen sıra olabiliyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Oğuz Yenihayat'ın Eylül 2026 videosunda geçiyor.",
+      "ids": {
+        "osm": "node/5222641921"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Oğuz Yenihayat",
+        "yemek.com",
+        "Fodor's",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-yalova-restaurant",
+      "name": "Yalova Restaurant",
+      "district": "Merkez",
+      "address": "Kemalpaşa Mahallesi, Gümrük Sokak No:7",
+      "lat": 40.1494015,
+      "lon": 26.4002657,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "founded": 1940,
+      "hook": "Boğaz'a bakan terasta ızgara ahtapot, kum midyesi ve sardalyalı mezeler yenir.",
+      "foods": [],
+      "why": "Boğaz'a bakan balık lokantası; 1940'tan beri çalışıyor, 2016'da Bozcaada'da ikinci yerini açtı. MICHELIN Rehberi'nin 2027 seçkisinde, Gault&Millau Türkiye'de, Gurman Atlas'ta ve Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/6506623986"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Gurman Atlas",
+        "MICHELIN Rehberi",
+        "Gault&Millau Türkiye",
+        "Hürriyet",
+        "Fodor's",
+        "Oggusto",
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-cevahir-ev-yemekleri",
+      "name": "Cevahir Ev Yemekleri",
+      "district": "Merkez",
+      "address": "Kemalpaşa Mahallesi, Fetvane Sokak No:16",
+      "lat": 40.1492555,
+      "lon": 26.4012293,
+      "role": "yeme-icme",
+      "kind": "lokanta",
+      "basis": "secki",
+      "hook": "Fetvane Sokak'ta ev yemeği yapan lokantadır.",
+      "foods": [],
+      "why": "Kemalpaşa Mahallesi'nde ev yemekleri lokantası. Bakanlığın Lezzet Noktaları listesinde Cevahir Lokantası adıyla, aynı sokakta yer alıyor.",
+      "ids": {
+        "osm": "node/10049569619"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-duzenli-borek",
+      "name": "Düzenli Börek",
+      "district": "Merkez",
+      "address": "Barbaros Mahallesi, Plaj Caddesi No:17",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "pide",
+      "basis": "secki",
+      "hook": "Kıymalı, ıspanaklı ya da peynirli börek bir bardak sütle yenir.",
+      "foods": [],
+      "why": "Seyyar arabada başlayıp dükkâna geçen aile işi börekçi; bir gazete yazısı 2017'de yaklaşık elli yıllık olduğunu ve tezgâhta torunun durduğunu yazıyordu. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler",
+        "Hürriyet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-uskup-ciger",
+      "name": "Üsküp Ciğer",
+      "district": "Merkez",
+      "address": "Kemalpaşa Mahallesi, Tekke Sokak No:2",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kebap",
+      "basis": "secki",
+      "hook": "Kemalpaşa Mahallesi'nin Tekke Sokağı'nda ciğer yenir.",
+      "foods": [],
+      "why": "Çanakkale merkezde, Kemalpaşa Mahallesi'nde ciğerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Oğuz Yenihayat'ın Eylül 2026 tarihli Çanakkale videosunda da ciğer için geçiyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Oğuz Yenihayat"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-vahitin-yeri",
+      "name": "Vahit'in Yeri",
+      "district": "Bozcaada",
+      "address": "Cumhuriyet Mahallesi, Ayazma mevkii",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "secki",
+      "hook": "Ayazma Plajı'ndan sonra kalamar, ahtapot salatası ve Girit ezmesi yenir.",
+      "foods": [],
+      "why": "Bozcaada'nın Ayazma mevkiinde bahçeli meyhane; meze çeşitleri ve deniz ürünleriyle, gün batımına bakan masalarıyla anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler",
+        "Oggusto",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-cicek-pastanesi-bozcaada",
+      "name": "Çiçek Pastanesi",
+      "district": "Bozcaada",
+      "address": "Cumhuriyet Mahallesi, Meserret Sokak No:15",
+      "lat": 39.8339232,
+      "lon": 26.0712057,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "secki",
+      "founded": 1959,
+      "hook": "Adanın damla sakızlı bademli kurabiyesi ve Paskalya çöreği bulunur.",
+      "foods": [],
+      "why": "Bozcaada merkezinde 1959'dan beri çalışan pastane ve fırın; damla sakızlı bademli kurabiyesiyle anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/4833807753"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler",
+        "Oggusto",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-cinaralti-bozcaada",
+      "name": "Çınaraltı",
+      "district": "Bozcaada",
+      "address": "Çınarçarşı Caddesi No:46",
+      "lat": 39.8349378,
+      "lon": 26.0701194,
+      "role": "yeme-icme",
+      "kind": "icecek",
+      "basis": "kanal",
+      "founded": 1969,
+      "hook": "Çınarın gölgesinde patlıcanlı börek yenir, damla sakızlı kahve içilir.",
+      "foods": [],
+      "why": "Bozcaada iskelesinin yakınında 1969'dan beri aynı ailenin işlettiği çay ve kahve bahçesi; patlıcanlı böreği ve sakızlı muhallebisiyle anılıyor. Ayaküstü Lezzetler'in Haziran 2022 videosunda ve iki yazılı kaynakta geçiyor.",
+      "ids": {
+        "osm": "node/4833807785"
+      },
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Oggusto",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-imroz-poseidon",
+      "name": "İmroz Poseidon",
+      "district": "Gökçeada",
+      "address": "Kaleköy, Belgüzar Hanım Sokak No:42",
+      "lat": 40.2335867,
+      "lon": 25.8969063,
+      "role": "yeme-icme",
+      "kind": "balik",
+      "basis": "secki",
+      "hook": "Yukarı Kaleköy terasında ahtapot ızgara, karides güveç ve oğlak pirzolası yenir.",
+      "foods": [],
+      "why": "Gökçeada'nın Yukarı Kaleköy'ünde, Semadirek Adası'na bakan açık terasta deniz ürünü ve meze lokantası; gün batımı için yazın yer ayırtmak gerekiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/4323232773"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "YouTube: Ayaküstü Lezzetler",
+        "Oggusto",
+        "yemek.com",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-barba-yorgo-taverna",
+      "name": "Barba Yorgo Taverna",
+      "district": "Gökçeada",
+      "address": "Tepeköy, Tepeköy İç Yolu No:189",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "meyhane",
+      "basis": "kanal",
+      "hook": "Oğlak tandır önceden söylenir; yanında ahtapot salatası ve ev şarabı gelir.",
+      "foods": [],
+      "why": "Gökçeada'nın Tepeköy'ünde canlı müzikli Rum tavernası; oğlak tandırı, yaprak ciğeri ve kendi ev şaraplarıyla anılıyor, en yoğun zamanı yaz geceleri. Ayaküstü Lezzetler'in Eylül 2023 videosunda ve 2026 tarihli bir ada rehberinde geçiyor.",
+      "sources": [
+        "YouTube: Ayaküstü Lezzetler",
+        "Oggusto"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-doyuranlar-gozleme",
+      "name": "Doyuranlar Gözleme Ayran Çay",
+      "district": "Eceabat",
+      "address": "Kemalpaşa Mahallesi, Kabatepe Küme Evler",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kahvalti",
+      "basis": "secki",
+      "hook": "Eceabat-Kabatepe yolunda gözleme, ayran ve menemen molası verilir.",
+      "foods": [],
+      "why": "Eceabat ile Kabatepe arasındaki yol üstünde, köylü kadınların işlettiği çay bahçesi; gözlemenin yanında kahvaltı tabağı, köfte ve menemen de çıkarıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "Lonely Planet"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-zeus-dondurma",
+      "name": "Zeus Dondurma",
+      "district": "Ayvacık",
+      "address": "Adatepe Köyü",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "tatli",
+      "basis": "kanal",
+      "hook": "Keçi sütlü, melisalı ve yaban mersinli dondurma satılır.",
+      "foods": [],
+      "why": "Kazdağları eteğindeki Adatepe köyünde dondurmacı; meyveli ve otlu çeşitleriyle anılıyor. Oğuz Yenihayat'ın Eylül 2026 videosunda geçiyor.",
+      "sources": [
+        "YouTube: Oğuz Yenihayat",
+        "yemek.com"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-kofteci-akif",
+      "name": "Köfteci Akif",
+      "district": "Biga",
+      "address": "Mücteba Şallı Sokak",
+      "lat": null,
+      "lon": null,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "yazili",
+      "hook": "Köfte ve piyazın ardından kaymaklı peynir tatlısı yenir.",
+      "foods": [],
+      "why": "Biga ilçesinde köfte ve piyaz yapan köfteci; bir gazete yazısı 2017'de yaklaşık elli yıllık olduğunu söylüyordu, bir gezi rehberi de Biga köftesi için anıyor. İki yazılı kaynakla girdi. Gitmeden bakılmalı.",
+      "sources": [
+        "Hürriyet",
+        "enuygun"
+      ],
+      "verifiedOn": "2026-12-27"
+    },
+    {
+      "id": "17-kofteci-cemil",
+      "name": "Köfteci Cemil",
+      "district": "Biga",
+      "address": "Güvemalan köyü",
+      "lat": 40.2861054,
+      "lon": 27.4693614,
+      "role": "yeme-icme",
+      "kind": "kofte",
+      "basis": "secki",
+      "hook": "Biga'nın Güvemalan köyünde köfte.",
+      "foods": [],
+      "why": "Biga'nın Güvemalan köyünde köfteci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; başka bir yazılı kaynak bulunamadı, ne yendiği adından anlaşılıyor.",
+      "ids": {
+        "osm": "node/12883779881"
+      },
+      "sources": [
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
+      ],
+      "verifiedOn": "2026-12-27"
+    }
+  ],
   "buys": [
     {
       "id": "17-canakkale-el-halisi",
