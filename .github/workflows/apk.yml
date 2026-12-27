@@ -42,8 +42,8 @@ jobs:
         shell: bash
     steps:
       # Girilen sürüm adı yalnızca X.Y.Z biçiminde kabul edilir; değilse iş burada durur. Girdi betiğe doğrudan
-      # yazılmaz, ortam değişkeniyle okunur. İlk denemede aynı adla bir sürüm zaten varsa da durur (yeniden
-      # çalıştırma dışında yayımlanmış bir sürümün APK'sı sessizce değişmesin).
+      # yazılmaz, ortam değişkeniyle okunur. İlk denemede aynı adla bir sürüm zaten varsa da durur. Yeniden
+      # çalıştırmada bu denetim atlanır; yayın adımı yayımlanmış APK'yı değiştirmez.
       - name: Sürüm adını denetle
         env:
           INPUT_VERSION: ${{ inputs.version_name }}
@@ -208,28 +208,107 @@ jobs:
         if: steps.imza.outputs.tanimli == 'true'
         run: npm run check:apk -- android/app/build/outputs/apk/release/app-release.apk
 
+      # Yayımlanmış bir APK'nın üzerine yazılmaz. APK'nın SHA-256 özeti sürüme dosya olarak eklenir, yeni sürümün
+      # notuna da yazılır.
       - name: Sürümü yayımla
         if: steps.imza.outputs.tanimli == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${ATLAS_VERSION}"
-          OUT="$RUNNER_TEMP/turkiye-atlasi-${VERSION}.apk"
+          TAG="v${VERSION}"
+          APK_NAME="turkiye-atlasi-${VERSION}.apk"
+          SUM_NAME="${APK_NAME}.sha256"
+          OUT="${RUNNER_TEMP}/${APK_NAME}"
+          SUM_FILE="${RUNNER_TEMP}/${SUM_NAME}"
           cp android/app/build/outputs/apk/release/app-release.apk "$OUT"
-          # Aynı çalışma yeniden çalıştırılırsa sürüm zaten vardır: APK'yı onun üzerine yükle.
-          if gh release view "v${VERSION}" > /dev/null 2>&1; then
-            gh release upload "v${VERSION}" "$OUT" --clobber
+          HASH_LINE=$(sha256sum < "$OUT")
+          SHA256="${HASH_LINE%% *}"
+          # "sha256sum -c" ile denetlenebilen biçim: özet, iki boşluk, dosya adı.
+          printf '%s  %s\n' "$SHA256" "$APK_NAME" > "$SUM_FILE"
+          echo "APK SHA-256: ${SHA256}"
+
+          # gh "release not found" derse sürüm yok sayılır, başka her hatada iş durur. gh bu iletiyi seyrek olarak
+          # ağ hatasında da verebilir; o durumda "release create" var olan sürümü kendisi reddeder, yayımlanmış
+          # dosya değişmez.
+          ERROR_FILE="${RUNNER_TEMP}/yayin-hata.txt"
+          # Yanıtın ilk satırı taslak bilgisi, sonraki satırlar dosya adlarıdır.
+          if INFO=$(gh release view "$TAG" --json isDraft,assets --jq '.isDraft, .assets[].name' 2> "$ERROR_FILE"); then
+            RELEASE_EXISTS=true
+            IS_DRAFT="${INFO%%$'\n'*}"
+            ASSETS="${INFO#"$IS_DRAFT"}"
+          elif grep -Fxq "release not found" "$ERROR_FILE"; then
+            RELEASE_EXISTS=false
           else
-            gh release create "v${VERSION}" "$OUT" \
+            cat "$ERROR_FILE" >&2
+            echo "::error title=Sürüm sorgulanamadı::${TAG} sürümünün var olup olmadığı öğrenilemedi. Hiçbir şey değiştirilmedi."
+            exit 1
+          fi
+
+          # Taslak, yarım kalmış bir oluşturmanın artığıdır; kendiliğinden yayımlanmaz ve silinmez.
+          if [ "$RELEASE_EXISTS" = "true" ] && [ "$IS_DRAFT" != "false" ]; then
+            echo "::error title=Taslak sürüm var::${TAG} için yarım kalmış bir taslak sürüm var. Depo sahibi GitHub'da Releases sayfasından bu taslağı silsin, sonra işi yeniden çalıştırsın. Hiçbir şey değiştirilmedi."
+            exit 1
+          fi
+
+          RESULT="Yayımlandı"
+          if [ "$RELEASE_EXISTS" = "false" ]; then
+            NOTES=$(printf '%s\n\nAPK SHA-256 özeti: `%s`' \
+              "Türkiye Atlası ${VERSION}. APK'yı telefona indirip kur; önceki sürümün üzerine kurulur." "$SHA256")
+            if ! gh release create "$TAG" "$OUT" "$SUM_FILE" \
               --target "$(git rev-parse HEAD)" \
               --title "Türkiye Atlası ${VERSION}" \
-              --notes "Türkiye Atlası ${VERSION}. APK'yı telefona indirip kur; önceki sürümün üzerine kurulur."
+              --notes "$NOTES"; then
+              echo "::error title=Sürüm oluşturulamadı::${TAG} sürümü oluşturulamadı; yayımlanmamış olabilir ya da zaten vardır. Var olan dosyalar değiştirilmedi. Releases sayfasını denetle: taslak kaldıysa sil, sonra işi yeniden çalıştır."
+              exit 1
+            fi
+          elif grep -Fxq -- "$APK_NAME" <<< "$ASSETS"; then
+            # Yayımlanmış APK indirilip özeti yeni derlenenle karşılaştırılır.
+            DOWNLOAD_DIR=$(mktemp -d "${RUNNER_TEMP}/yayin.XXXXXX")
+            if ! gh release download "$TAG" --pattern "$APK_NAME" --dir "$DOWNLOAD_DIR"; then
+              echo "::error title=APK indirilemedi::${TAG} sürümündeki ${APK_NAME} indirilemedi, karşılaştırma yapılamadı. Sürümde hiçbir şey değiştirilmedi."
+              exit 1
+            fi
+            HASH_LINE=$(sha256sum < "${DOWNLOAD_DIR}/${APK_NAME}")
+            PUBLISHED_SHA256="${HASH_LINE%% *}"
+            if [ "$PUBLISHED_SHA256" != "$SHA256" ]; then
+              echo "Yayımlanmış APK SHA-256: ${PUBLISHED_SHA256}"
+              echo "::error title=Yayımlanmış APK farklı::${TAG} sürümündeki APK yeni derlenenden farklı. Yayımlanmış APK değiştirilmez; yeni bir sürüm adıyla ya da yeni bir çalışmayla yayımla."
+              exit 1
+            fi
+            if grep -Fxq -- "$SUM_NAME" <<< "$ASSETS"; then
+              # Var olan özet dosyasında özet ve dosya adı alanları karşılaştırılır; satır sonu farkı sayılmaz.
+              if ! gh release download "$TAG" --pattern "$SUM_NAME" --dir "$DOWNLOAD_DIR"; then
+                echo "::error title=Özet dosyası indirilemedi::${TAG} sürümündeki ${SUM_NAME} indirilemedi, içeriği denetlenemedi. Sürümde hiçbir şey değiştirilmedi."
+                exit 1
+              fi
+              PUBLISHED_SUM=$(tr -d '\r' < "${DOWNLOAD_DIR}/${SUM_NAME}" | awk 'NF { print $1, $2 }')
+              if [ "$PUBLISHED_SUM" != "${SHA256} ${APK_NAME}" ]; then
+                echo "::error title=Özet dosyası farklı::${TAG} sürümündeki ${SUM_NAME} dosyasının içeriği yayımlanmış APK ile uyuşmuyor. Hiçbir şey değiştirilmedi. Depo sahibi bu dosyayı Releases sayfasından elle silsin, sonra işi yeniden çalıştırsın."
+                exit 1
+              fi
+            elif ! gh release upload "$TAG" "$SUM_FILE"; then
+              echo "::error title=Özet dosyası yüklenemedi::${TAG} sürümü yayımlanmış durumda ve APK değişmedi, ama ${SUM_NAME} eksik ya da yarım olabilir. Releases sayfasını denetle, sonra işi yeniden çalıştır."
+              exit 1
+            fi
+            RESULT="Zaten yayımlanmış"
+          elif grep -Fxq -- "$SUM_NAME" <<< "$ASSETS"; then
+            echo "::error title=APK yok, özet dosyası var::${TAG} sürümünde APK yok ama ${SUM_NAME} var. Depo sahibi sürümdeki bu dosyayı elle silsin, sonra işi yeniden çalıştırsın. Hiçbir şey değiştirilmedi."
+            exit 1
+          else
+            # İlk deneme yarıda kalmış: sürüm var, APK ve özet dosyası yok.
+            if ! gh release upload "$TAG" "$OUT" "$SUM_FILE"; then
+              echo "::error title=Dosyalar yüklenemedi::${TAG} sürümü yayımlanmış durumda, ama APK ve özet dosyası eksik ya da yarım olabilir. Releases sayfasını denetle, sonra işi yeniden çalıştır."
+              exit 1
+            fi
           fi
           {
             echo ""
-            echo "## Yayımlandı"
+            echo "## ${RESULT}"
             echo ""
-            echo "Sürüm v${VERSION}: turkiye-atlasi-${VERSION}.apk"
+            echo "Sürüm ${TAG}: ${APK_NAME}"
+            echo ""
+            echo "APK SHA-256 özeti: \`${SHA256}\`"
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Başarı ya da hata fark etmez: çözülmüş anahtar dosyası çalışma sonunda silinir.
