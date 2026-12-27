@@ -1,7 +1,7 @@
 // APK izin denetimi (D0-04). Kullanım: npm run check:apk -- <apk yolu> [--list <dosya>]
 // Derlenmiş (birleşik manifestli) APK'nın izinlerini "aapt2 dump permissions" ile okur ve izin listesiyle
 // (varsayılan: android/izin-listesi.txt) karşılaştırır:
-//   - INTERNET ve ACCESS_NETWORK_STATE hiçbir koşulda bulunamaz; listede yazmaları da hatadır;
+//   - INTERNET hiçbir koşulda bulunamaz; listede yazması da hatadır;
 //   - APK'nın kullandığı her izin listede olmalıdır; listede olup APK'da olmayan izin yalnızca uyarıdır;
 //   - APK'nın tanımladığı izinler (permission:) yalnızca gösterilir, listeye bakılmaz: bir izni tanımlamak
 //     uygulamaya yetki kazandırmaz; uygulama onu ayrıca kullanıyorsa zaten "uses-permission" olarak denetlenir;
@@ -20,7 +20,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Karşılaştırma harfe duyarlıdır, çünkü Android izin adları harfe duyarlıdır; farklı harfle yazılan ad ağ izni vermez ve listede olmadığı için zaten hata olur.
-export const FORBIDDEN_PERMISSIONS = ['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE'];
+export const FORBIDDEN_PERMISSIONS = ['android.permission.INTERNET'];
 
 const USE_SUFFIX = String.raw`(?: maxSdkVersion='\d+')?(?: usesPermissionFlags='neverForLocation')?$`;
 // "optional-permission" satırı, android:required="false" verilen iznin ikinci satırıdır.

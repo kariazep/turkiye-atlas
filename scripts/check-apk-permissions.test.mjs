@@ -90,31 +90,32 @@ describe('evaluatePermissions', () => {
     expect(check(clean)).toEqual({ errors: [], unused: [] });
   });
 
-  it.each(['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE'])(
-    '%s listede yazsa da hatadır',
-    (name) => {
-      const text = `${clean}uses-permission: name='${name}'\n`;
-      expect(check(text).errors).toEqual([`Yasak izin APK'da var: ${name}`]);
-      expect(check(text, list(COARSE, FINE, OWN, name)).errors).toEqual([
-        expect.stringContaining('yasak izin listeye yazılamaz'),
-        `Yasak izin APK'da var: ${name}`,
-      ]);
-    },
-  );
+  const INTERNET = 'android.permission.INTERNET';
 
-  describe.each(['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE'])(
-    '%s her biçimde yasaktır',
-    (name) => {
-      it.each([
-        `uses-permission-sdk-23: name='${name}'`,
-        `optional-permission: name='${name}'`,
-        `uses-permission: name='${name}' maxSdkVersion='28'`,
-        `uses-permission: name='${name}' usesPermissionFlags='neverForLocation'`,
-      ])('%s', (line) => {
-        expect(check(`${clean}${line}\n`).errors).toEqual([`Yasak izin APK'da var: ${name}`]);
-      });
-    },
-  );
+  it('INTERNET listede yazsa da hatadır', () => {
+    const text = `${clean}uses-permission: name='${INTERNET}'\n`;
+    expect(check(text).errors).toEqual([`Yasak izin APK'da var: ${INTERNET}`]);
+    expect(check(text, list(COARSE, FINE, OWN, INTERNET)).errors).toEqual([
+      expect.stringContaining('yasak izin listeye yazılamaz'),
+      `Yasak izin APK'da var: ${INTERNET}`,
+    ]);
+  });
+
+  it.each([
+    `uses-permission-sdk-23: name='${INTERNET}'`,
+    `optional-permission: name='${INTERNET}'`,
+    `uses-permission: name='${INTERNET}' maxSdkVersion='28'`,
+    `uses-permission: name='${INTERNET}' usesPermissionFlags='neverForLocation'`,
+  ])('INTERNET her biçimde yasaktır: %s', (line) => {
+    expect(check(`${clean}${line}\n`).errors).toEqual([`Yasak izin APK'da var: ${INTERNET}`]);
+  });
+
+  it('ACCESS_NETWORK_STATE yasak değildir; liste kuralına uyar', () => {
+    const name = 'android.permission.ACCESS_NETWORK_STATE';
+    const text = `${clean}uses-permission: name='${name}'\n`;
+    expect(check(text).errors).toEqual([`İzin listede yok: ${name}`]);
+    expect(check(text, list(COARSE, FINE, OWN, name))).toEqual({ errors: [], unused: [] });
+  });
 
   it('listede olmayan izin hatadır', () => {
     expect(check(`${clean}uses-permission: name='android.permission.CAMERA'\n`).errors).toEqual([
@@ -242,6 +243,24 @@ describe('parseAllowList', () => {
     expect(list(FINE, FINE).errors).toEqual([`İzin listesi, satır 2: yinelenen izin: ${FINE}`]);
     expect(list('android.permission.INTERNET').errors).toEqual([
       'İzin listesi, satır 1: yasak izin listeye yazılamaz: android.permission.INTERNET',
+    ]);
+  });
+});
+
+describe('android/izin-listesi.txt', () => {
+  // Liste sessizce genişlemesin: yeni izin bu testte de yazılmalıdır.
+  it('tam olarak onaylanan beş izni içerir', () => {
+    const { permissions, errors } = parseAllowList(
+      readFileSync(new URL('../android/izin-listesi.txt', import.meta.url), 'utf8'),
+    );
+    expect(errors).toEqual([]);
+    expect(permissions).not.toContain('android.permission.INTERNET');
+    expect([...permissions].sort()).toEqual([
+      'android.permission.ACCESS_COARSE_LOCATION',
+      'android.permission.ACCESS_FINE_LOCATION',
+      'android.permission.ACCESS_NETWORK_STATE',
+      'android.permission.USE_LOCATION_BUTTON',
+      'tr.kisisel.turkiyeatlasi.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
     ]);
   });
 });
