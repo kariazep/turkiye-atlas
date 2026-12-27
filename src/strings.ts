@@ -1360,12 +1360,16 @@ export const strings = {
     backupLabel: 'YEDEK',
     backupIntro:
       "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+    backupUnencrypted:
+      'Yedek dosyası şifresizdir; notların ve kendi eklediğin yerler içinde açık metin olarak durur. Kaydedeceğin yeri buna göre seç.',
     backup: 'Yedek al',
     backupWorking: 'Yedek hazırlanıyor…',
     backupEmpty: 'Yedeklenecek kayıt yok.',
-    // Son yedek satırı: Ayarlar'da düğmenin, Defterim'de listenin altında.
+    // Son yedek satırı: Ayarlar'da düğmenin, Defterim'de listenin altında; gecikmişse ve defter boş değilse Defterim'de sayaçların üstünde.
     lastBackup: {
       never: 'Henüz yedek almadın.',
+      neverMany: (records: number) =>
+        `${records} kaydın var ve hiç yedek almadın. Telefon değişir ya da uygulama silinirse kayıtlar geri gelmez.`,
       same: (date: string) => `Son yedek: ${date}. Defterin yedekle aynı.`,
       // "Son yedek 12 gün önce. …"; 0 gün "bugün", 1 gün "dün".
       changed: (days: number) =>

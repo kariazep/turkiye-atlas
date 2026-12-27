@@ -139,6 +139,7 @@ export function SettingsScreen() {
       <section className="flex flex-col gap-3 px-margin pb-6">
         <LabelLine>{strings.settings.backupLabel}</LabelLine>
         <p className={BODY}>{strings.settings.backupIntro}</p>
+        <p className={BODY}>{strings.settings.backupUnencrypted}</p>
         <BackupButton
           empty={isEmptyJournal(journal.journal)}
           loading={!ready}

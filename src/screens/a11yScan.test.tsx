@@ -1084,6 +1084,13 @@ const SCREENS: Record<Route['name'], Case[]> = {
       'gecikmiş yedek',
       draw(<JournalScreen />, { prefs: { schemaVersion: 1, backup: { on: '2026-01-01', fingerprint: '1a2b3c4d' } } }),
     ],
+    [
+      'hiç yedek yok, 10 kayıt',
+      draw(<JournalScreen />, {
+        prefs: EMPTY_PREFS,
+        journal: readyState(journalWith(visitsOf(34, 'yer', Array<string>(10).fill('2026-01-01')))),
+      }),
+    ],
     ['kaydetme hatası', draw(<JournalScreen />, { journal: { ...withJournal, saveState: 'error' } })],
     [
       'geri al çubuğu',
@@ -1748,6 +1755,8 @@ describe('taranan ekranlar', () => {
     expect(texts('journal: kaydetme hatası', 'button')).toContain(strings.journal.retrySave);
     expect(texts('journal: geri al çubuğu', 'button')).toContain(strings.undo.action);
     expect(texts('journal: gecikmiş yedek', 'a')).toContain(strings.settings.backup);
+    expect(texts('journal: hiç yedek yok, 10 kayıt', 'a')).toContain(strings.settings.backup);
+    expect(texts('journal: hiç yedek yok, 10 kayıt', 'p')).toContain(strings.settings.lastBackup.neverMany(10));
     expect(texts('nearby: süzgeçle boş', 'p')).toContain('20 KM İÇİNDE 0 KAYIT');
     const missing = SCREENS.record.filter(([state]) => texts(`record: ${state}`, 'h1')[0] === strings.record.notFoundTitle);
     expect(missing.map(([state]) => state)).toEqual(['bulunamadı']);

@@ -32,6 +32,14 @@ function render(node: ReactNode, prefs: Prefs | undefined, state: JournalState =
   );
 }
 
+// İstenen sayıda kaydı olan defter.
+const withRecords = (count: number): Journal =>
+  Array.from({ length: count }).reduce<Journal>(
+    (of, _, index) => addVisit(of, 'yer', `23-kayit-${index}`, '2026-10-01'),
+    EMPTY_JOURNAL,
+  );
+const neverMany = (count: number) => `>${strings.settings.lastBackup.neverMany(count)}</p>`;
+
 // Bugünden geriye doğru gün (ekranlar gerçek bugünü kullanır).
 function daysAgo(days: number): string {
   const now = new Date();
@@ -51,6 +59,23 @@ describe('satırın metni', () => {
       expect(markup).not.toContain('text-accent');
       expect(markup).not.toMatch(BACKUP_LINK);
     }
+  });
+
+  it('yedek yokken 9 kayıtta soluk satır; 10 kayıtta vurgulu, sayılı metin ve bağlantı', () => {
+    const below = line(EMPTY_PREFS, withRecords(9));
+    expect(below).toContain('>Henüz yedek almadın.</p>');
+    expect(below).not.toContain('text-accent');
+    expect(below).not.toContain('<a ');
+    for (const count of [10, 11]) {
+      const markup = line(EMPTY_PREFS, withRecords(count));
+      expect(markup).toContain(neverMany(count));
+      expect(/<p [^>]*>/.exec(markup)?.[0]).toContain('text-accent');
+      expect(markup).toMatch(BACKUP_LINK);
+    }
+    const settings = line(EMPTY_PREFS, withRecords(10), false);
+    expect(settings).toContain(neverMany(10));
+    expect(settings).toContain('text-accent');
+    expect(settings).not.toContain('<a ');
   });
 
   it('kaydı olmayan ama hedefi ya da eşiği olan defterde satır çizilir; gecikmişse bağlantısıyla', () => {
@@ -129,12 +154,44 @@ describe('satırın yeri', () => {
     expect(markup).not.toMatch(BACKUP_LINK);
   });
 
-  it("Defterim'de listenin altında, Ayarlar bağlantısının hemen üstünde ve bağlantılı", () => {
-    const markup = render(<JournalScreen />, changedSince(daysAgo(40)));
-    const at = markup.indexOf('>Son yedek 40 gün önce. Sonrasında değişiklik var.</p>');
-    expect(at).toBeGreaterThan(markup.indexOf(`aria-label="${strings.journal.listLabel}"`));
+  it("Defterim'de gecikmiş satır sayaçların üstünde, bağlantılı ve tek", () => {
+    const cases = [
+      [changedSince(daysAgo(40)), journal, '>Son yedek 40 gün önce. Sonrasında değişiklik var.</p>'],
+      [EMPTY_PREFS, withRecords(10), neverMany(10)],
+    ] as const;
+    for (const [prefs, of, text] of cases) {
+      const markup = render(<JournalScreen />, prefs, readyState(of));
+      const counters = markup.indexOf(`aria-label="${strings.journal.countersLabel}"`);
+      expect(counters).toBeGreaterThan(-1);
+      expect(markup.indexOf(text)).toBeGreaterThan(-1);
+      expect(markup.indexOf(text)).toBeLessThan(counters);
+      expect(markup.split(text)).toHaveLength(2);
+      expect(markup.match(/>Yedek al<\/a>/g)).toHaveLength(1);
+    }
+  });
+
+  it("Defterim'de boşaltılmış defterin gecikmiş satırı listenin altında, tek ve bağlantısız", () => {
+    const markup = render(<JournalScreen />, saved(daysAgo(40), journal), readyState(EMPTY_JOURNAL));
+    const text = '>Son yedek 40 gün önce. Sonrasında değişiklik var.</p>';
+    const at = markup.indexOf(text);
+    expect(at).toBeGreaterThan(markup.indexOf(`>${strings.journal.emptyTitle}</h2>`));
     expect(at).toBeLessThan(markup.indexOf(`>${strings.journal.backupLink}</a>`));
-    expect(markup).toMatch(BACKUP_LINK);
+    expect(markup.split(text)).toHaveLength(2);
+    expect(markup).not.toMatch(BACKUP_LINK);
+  });
+
+  it("Defterim'de gecikmemiş satır listenin altında, Ayarlar bağlantısının üstünde ve tek", () => {
+    const cases = [
+      [changedSince(daysAgo(10)), journal, '>Son yedek 10 gün önce. Sonrasında değişiklik var.</p>'],
+      [EMPTY_PREFS, journal, '>Henüz yedek almadın.</p>'],
+    ] as const;
+    for (const [prefs, of, text] of cases) {
+      const markup = render(<JournalScreen />, prefs, readyState(of));
+      const at = markup.indexOf(text);
+      expect(at).toBeGreaterThan(markup.indexOf(`aria-label="${strings.journal.listLabel}"`));
+      expect(at).toBeLessThan(markup.indexOf(`>${strings.journal.backupLink}</a>`));
+      expect(markup.split(text)).toHaveLength(2);
+    }
   });
 
   it('yedek yokken iki ekranda da "Henüz yedek almadın."; boş defterde ikisinde de yok', () => {
@@ -162,6 +219,7 @@ describe('satırın yeri', () => {
       for (const notice of ['from-previous', 'migration-blocked'] as const) {
         expect(render(screen, EMPTY_PREFS, readyState(journal, notice))).toContain('>Henüz yedek almadın.</p>');
       }
+      expect(render(screen, EMPTY_PREFS, readyState(withRecords(10), 'load-failed'))).not.toMatch(/yedek almadın|>Yedek al<\/a>/);
     }
   });
 });

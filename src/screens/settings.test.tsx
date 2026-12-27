@@ -10,6 +10,9 @@ import { provinces, type Province } from '../data/provinces';
 import { JournalReplaceError, LOADING_STATE, readyState, type JournalState } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit, createList, createTrip, serializeJournal, setGoal, setStampThreshold, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
+import { EMPTY_PREFS } from '../lib/prefs/prefs';
+import { PrefsProvider } from '../lib/prefs/react';
 import { readBackupFile, restorePanelInputs } from '../lib/backup/backup';
 import { v1FixtureText, v2FixtureText, v3FixtureText } from '../lib/journal/fixtures.testHelper';
 import { appVersion } from '../lib/version';
@@ -158,6 +161,29 @@ describe('Ayarlar ekranı', () => {
     expect(main).toContain(esc(strings.app.versionLabel(appVersion)));
     // Onay paneli dosya seçilmeden görünmez.
     expect(main).not.toContain(esc(strings.settings.confirmTitle));
+  });
+
+  it('şifresiz uyarısı tanıtımın altında ayrı paragraf, "Yedek al" düğmesinin üstünde', () => {
+    const main = mainRegion(render(<SettingsScreen />));
+    const intro = main.indexOf(`>${esc(strings.settings.backupIntro)}</p>`);
+    const warning = main.indexOf(`>${esc(strings.settings.backupUnencrypted)}</p>`);
+    expect(intro).toBeGreaterThan(-1);
+    expect(warning).toBeGreaterThan(intro);
+    expect(warning).toBeLessThan(main.indexOf(`>${strings.settings.backup}</button>`));
+  });
+
+  it('10 kayıt ve hiç yedek yokken son yedek satırında bağlantı yok', () => {
+    const many = journalWith(visitsOf(34, 'yer', Array<string>(10).fill('2026-01-01')));
+    const main = mainRegion(
+      render(
+        <PrefsProvider initialPrefs={EMPTY_PREFS}>
+          <SettingsScreen />
+        </PrefsProvider>,
+        readyState(many),
+      ),
+    );
+    expect(main).toContain(`>${esc(strings.settings.lastBackup.neverMany(10))}</p>`);
+    expect(main).not.toContain(`>${strings.settings.backup}</a>`);
   });
 
   it('dosya seçici: düğmenin arkasında gizli input, tür süzgeci yok', () => {
