@@ -8,7 +8,10 @@ import { findStateLine, shortKey, writeStateLine } from './state.mjs';
 
 // GitHub'ın sınırı 65.536 harftir.
 export const MAX_BODY_LENGTH = 60_000;
+// Bölümlerin satır sınırı. Raf ömründe il başına tek satır vardır; süresi dolan kaydı olan her il görünsün diye sınırı il sayısıdır.
 export const MAX_ROWS = 30;
+export const MAX_SHELF_ROWS = 81;
+const ROW_STEP = 5;
 const MAX_NAMES = 5;
 
 const MANUAL_CHECK_URL = 'https://ci.turkpatent.gov.tr/';
@@ -176,11 +179,12 @@ const SECTIONS = [
 ];
 
 // Bölümün paragrafları: başlık, pay, liste, kalan sayı, notlar.
-function sectionBlocks({ check, title, share, hidden, notes }, { findings, checks }, { ticked, maxRows }) {
+function sectionBlocks({ check, title, share, hidden, notes }, { findings, checks }, { ticked, limits }) {
   const status = checks[check];
   const rows = findings
     .filter((finding) => finding.check === check)
     .sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status));
+  const maxRows = limits[check];
   const open = rows.filter((finding) => finding.status !== 'fixed');
   const shown = rows.slice(0, maxRows).map((finding) => findingRow(finding, ticked));
   const isRead = status.status === 'read';
@@ -214,14 +218,19 @@ const page = (blocks) => `${blocks.join('\n\n')}\n`;
 
 export const issueTitle = ({ month }) => `Aylık kontrol: ${monthLabel(month)}`;
 
+// Denenecek sınırlar, en genişten: önce yalnızca raf ömrünün satırları öteki bölümlerinkine iner, sonra üçü birlikte sıfıra.
+const ROW_LIMITS = [];
+for (let shelf = MAX_SHELF_ROWS; shelf > MAX_ROWS; shelf -= ROW_STEP) ROW_LIMITS.push({ osm: MAX_ROWS, links: MAX_ROWS, shelf });
+for (let rows = MAX_ROWS; rows >= 0; rows -= ROW_STEP) ROW_LIMITS.push({ osm: rows, links: rows, shelf: rows });
+
 /**
  * Konunun gövdesi; son satırı durum satırıdır ve hiç kesilmez. ticked: işaretli yazılacak kutuların kısa özetleri.
  * Sınıra sığmazsa bölümlerin satırları azaltılır; satırsız da sığmıyorsa hata verir, gövde yarım yazılmaz.
  */
 export function issueBody(result, ticked = new Set()) {
   const stateLine = writeStateLine(result.state.next);
-  for (let maxRows = MAX_ROWS; maxRows >= 0; maxRows -= 5) {
-    const body = page([...reportBlocks(result, { ticked, maxRows }), stateLine]);
+  for (const limits of ROW_LIMITS) {
+    const body = page([...reportBlocks(result, { ticked, limits }), stateLine]);
     if (body.length <= MAX_BODY_LENGTH) return body;
   }
   throw new Error(`Konunun gövdesi ${groupThousands(MAX_BODY_LENGTH)} harfe sığmıyor`);
@@ -288,7 +297,7 @@ export function runSummary(result, mode) {
     `## ${issueTitle(result)}${isTrial ? ' (deneme)' : ''}`,
     ...(isTrial ? ['Deneme: konuya dokunulmadı. Kipte “yaz” seçilseydi konuya bu metin yazılırdı; bekleyen adresler ve sayılar yalnızca bu sayfadadır.'] : []),
     ...(state.reset === null ? [] : [RESET_NOTES[state.reset]]),
-    ...reportBlocks(result, { ticked: new Set(), maxRows: MAX_ROWS }),
+    ...reportBlocks(result, { ticked: new Set(), limits: ROW_LIMITS[0] }),
     '### Bekleyen adresler',
     ...(pending.length === 0
       ? ['yok']

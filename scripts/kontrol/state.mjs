@@ -5,10 +5,11 @@
 //   gone: { url, firstOn, code, confirmed } — "sayfa yok" diyen adresler (links.mjs, advanceGone)
 // Bulgu anahtarı "denetim|neden|hedef"tir: osm|closed:disused|yer:23-x, links|gone|https://…, shelf|stale|mekan:23-y.
 import { createHash } from 'node:crypto';
-import { deflateRawSync, inflateRawSync } from 'node:zlib';
+import { brotliCompressSync, brotliDecompressSync, constants, inflateRawSync } from 'node:zlib';
 import { CLOSED_TAGS, MAX_SHIFT_M } from './osm.mjs';
 
-const VERSION = 1;
+// Yazılan sürüm. Okuyucu 1. sürümü de tanır: konudaki eski satır "baktım"larıyla okunur.
+const VERSION = 2;
 const LINE_START = '<!-- aylik-kontrol-durum:';
 const LINE = /^<!-- aylik-kontrol-durum:(\d+) ([A-Za-z0-9+/]+=*) -->$/;
 // Açılmış durumun sınırı; bütün kayıtlar aynı anda bulgu olsa da 300 KB'ı geçmez.
@@ -17,11 +18,12 @@ const MAX_STATE_BYTES = 1_000_000;
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 const DAY = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const WEB_ADDRESS = /^https?:\/\/[^\s<>"`\\]+$/;
-const RECORD = '(?:yer|lezzet|mekan|alinir):([1-9]\\d?)-[a-z0-9-]+';
-const RECORD_KEY = new RegExp(
-  `^(?:osm\\|(?:missing|moved|renamed|closed:(?:${CLOSED_TAGS.join('|')}))|shelf\\|stale)\\|${RECORD}$`,
-);
+const RECORD_KEY_START = `(?:osm\\|(?:missing|moved|renamed|closed:(?:${CLOSED_TAGS.join('|')}))|shelf\\|stale)\\|(?:yer|lezzet|mekan|alinir):`;
+const RECORD_KEY = new RegExp(`^${RECORD_KEY_START}([1-9]\\d?)-[a-z0-9-]+$`);
 const LINK_KEY_START = 'links|gone|';
+const MOVED_KEY_START = 'osm|moved|';
+// Anahtarın 2. sürümde ayrı yazılan başı; kapalı liste olduğu için kısadır.
+const KEY_START = new RegExp(`^(?:links\\|gone\\||${RECORD_KEY_START})`);
 
 export const emptyState = () => ({ month: null, commented: null, findings: [], gone: [] });
 
@@ -41,6 +43,69 @@ export function shortKey(key) {
 }
 
 // --- Durum satırı ---
+//
+// 1. sürüm: [month, commented, findings, gone]; bulgu [key, since, fixed, checked, meters], adres [url, firstOn, code, confirmed].
+// 2. sürüm aynı satırların sütunlarıdır; benzer değerler yan yana gelince satır kısalır:
+//   [month, commented, heads, headOf, targets, meters, goneHeads, goneHeadOf, goneUrls]
+//   heads: yinelenmeyen [anahtarın başı, since, fixed, checked]; headOf[i] i. bulgunun heads'teki yeri, targets[i] anahtarının kalanı
+//   meters: yalnızca kaymaların metresi, bulgu sırasıyla; goneHeads: yinelenmeyen [firstOn, code, confirmed]
+
+const isMovedKey = (key) => key.startsWith(MOVED_KEY_START);
+
+// Yinelenmeyen satırlar ve her satırın onların arasındaki yeri.
+function tableOf(rows) {
+  const ids = rows.map((row) => JSON.stringify(row));
+  const unique = [...new Set(ids)];
+  const placeOf = new Map(unique.map((id, place) => [id, place]));
+  return [unique.map((id) => JSON.parse(id)), ids.map((id) => placeOf.get(id))];
+}
+
+function toColumns([month, commented, findings, gone]) {
+  // Tanınmayan anahtarın başı boş kalır; geri okuma onu reddeder.
+  const starts = findings.map(([key]) => KEY_START.exec(key)?.[0] ?? '');
+  const [heads, headOf] = tableOf(findings.map(([, since, fixed, checked], index) => [starts[index], since, fixed, checked]));
+  const targets = findings.map(([key], index) => key.slice(starts[index].length));
+  // Yanlış yerdeki metre de yazılır: sayı tutmaz, geri okuma satırı reddeder.
+  const meters = findings.filter(([key, , , , value]) => isMovedKey(key) || value !== 0).map((row) => row[4]);
+  const [goneHeads, goneHeadOf] = tableOf(gone.map(([, ...head]) => head));
+  return [month, commented, heads, headOf, targets, meters, goneHeads, goneHeadOf, gone.map(([url]) => url)];
+}
+
+const isRowOf = (row, length) => Array.isArray(row) && row.length === length;
+const isHead = (row) => isRowOf(row, 4) && typeof row[0] === 'string' && KEY_START.exec(row[0])?.[0] === row[0];
+const isGoneHead = (row) => isRowOf(row, 3);
+
+// Üç sütun birbirini tutuyor mu: her metnin bir başı vardır, o baş tablodadır.
+const isTable = (heads, places, texts, isValidHead) =>
+  [heads, places, texts].every(Array.isArray) &&
+  heads.every(isValidHead) &&
+  places.length === texts.length &&
+  places.every((place) => Number.isInteger(place) && place >= 0 && place < heads.length) &&
+  texts.every((text) => typeof text === 'string');
+
+// Sütunları 1. sürümün satırlarına açar; tutmuyorsa null. Hiçbir metin denetimden önce kurulmaz: kısa bir satır, uzun bir başı
+// binlerce hedefle çarparak belleği dolduramaz. Alanların kendisi, 1. sürümdeki gibi, sonra denetlenir.
+function toRows(columns) {
+  if (!isRowOf(columns, 9)) return null;
+  const [month, commented, heads, headOf, targets, meters, goneHeads, goneHeadOf, goneUrls] = columns;
+  if (!isTable(heads, headOf, targets, isHead) || !isTable(goneHeads, goneHeadOf, goneUrls, isGoneHead)) return null;
+  if (!isRowOf(meters, headOf.filter((place) => isMovedKey(heads[place][0])).length)) return null;
+  const nextMeters = meters.values();
+  const findings = headOf.map((place, index) => {
+    const [start, since, fixed, checked] = heads[place];
+    return [`${start}${targets[index]}`, since, fixed, checked, isMovedKey(start) ? nextMeters.next().value : 0];
+  });
+  return [month, commented, findings, goneHeadOf.map((place, index) => [goneUrls[index], ...goneHeads[place]])];
+}
+
+const LIMIT = { maxOutputLength: MAX_STATE_BYTES };
+const pack = (columns) =>
+  brotliCompressSync(JSON.stringify(columns), { params: { [constants.BROTLI_PARAM_MODE]: constants.BROTLI_MODE_TEXT } }).toString('base64');
+// Sürüm → sıkışmış içerikten 1. sürümün satırları. Açılamayan içerik hata fırlatır.
+const UNPACK = new Map([
+  [1, (data) => JSON.parse(inflateRawSync(data, LIMIT).toString('utf8'))],
+  [2, (data) => toRows(JSON.parse(brotliDecompressSync(data, LIMIT).toString('utf8')))],
+]);
 
 // Yazılan satır geri okunur; okunamıyorsa hata verir. Yoksa "baktım"lar bir sonraki ay sessizce silinirdi.
 export function writeStateLine({ month, commented, findings, gone }) {
@@ -50,7 +115,7 @@ export function writeStateLine({ month, commented, findings, gone }) {
     findings.map(({ key, since, fixed, checked, meters }) => [key, since, fixed ?? 0, checked ? 1 : 0, meters ?? 0]),
     gone.map(({ url, firstOn, code, confirmed }) => [url, firstOn, code, confirmed ? 1 : 0]),
   ];
-  const line = `${LINE_START}${VERSION} ${deflateRawSync(JSON.stringify(rows), { level: 9 }).toString('base64')} -->`;
+  const line = `${LINE_START}${VERSION} ${pack(toColumns(rows))} -->`;
   if (readStateLine(line).reset !== null) throw new Error('Durum satırı geri okunamıyor');
   return line;
 }
@@ -69,16 +134,14 @@ const isKey = (value) =>
 // Metre yalnızca kaymada vardır ve bulgu sayılan eşiği aşar.
 const isMeters = (value, key) => Number.isInteger(value) && (parseFindingKey(key).reason === 'moved' ? value > MAX_SHIFT_M : value === 0);
 const isFinding = (row) =>
-  Array.isArray(row) &&
-  row.length === 5 &&
+  isRowOf(row, 5) &&
   isKey(row[0]) &&
   isMonth(row[1]) &&
   (row[2] === 0 || isMonth(row[2])) &&
   isFlag(row[3]) &&
   isMeters(row[4], row[0]);
 const isGone = (row) =>
-  Array.isArray(row) &&
-  row.length === 4 &&
+  isRowOf(row, 4) &&
   isAddress(row[0]) &&
   typeof row[1] === 'string' &&
   DAY.test(row[1]) &&
@@ -104,14 +167,15 @@ export function readStateLine(line) {
   if (line === null) return { state: emptyState(), reset: 'missing' };
   const broken = { state: emptyState(), reset: 'broken' };
   const [, version, data] = LINE.exec(line.trimEnd()) ?? [];
-  if (Number(version) !== VERSION) return broken;
+  const unpack = UNPACK.get(Number(version));
+  if (unpack === undefined) return broken;
   let rows;
   try {
-    rows = JSON.parse(inflateRawSync(Buffer.from(data, 'base64'), { maxOutputLength: MAX_STATE_BYTES }).toString('utf8'));
+    rows = unpack(Buffer.from(data, 'base64'));
   } catch {
     return broken;
   }
-  if (!Array.isArray(rows) || rows.length !== 4) return broken;
+  if (!isRowOf(rows, 4)) return broken;
   const [month, commented, findings, gone] = rows;
   if (![month, commented].every((value) => value === null || isMonth(value))) return broken;
   if (!isListOf(findings, isFinding) || !isListOf(gone, isGone) || !linksHaveRows(findings, gone)) return broken;

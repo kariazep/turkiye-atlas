@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { deflateRawSync } from 'node:zlib';
+import { brotliCompressSync, deflateRawSync } from 'node:zlib';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { getSourceRegistry } from '../../src/data/sources.ts';
 import { fakeClock } from './fakeClock.testHelper.mjs';
@@ -62,6 +62,9 @@ const RESULT = sampleResult({ findings: [OSM, LINK] });
 const commentedMonth = (body) => readStateLine(findStateLine(body)).state.commented;
 // Yorumu önceden yazılmış ayın sonucu.
 const withState = (extra) => ({ ...RESULT, state: { reset: null, next: { ...RESULT.state.next, ...extra } } });
+// Elle kurulan durum satırları: 1. sürümün satırları, 2. sürümün sütunları.
+const packV1 = (rows) => `<!-- aylik-kontrol-durum:1 ${deflateRawSync(JSON.stringify(rows)).toString('base64')} -->`;
+const packV2 = (columns) => `<!-- aylik-kontrol-durum:2 ${brotliCompressSync(JSON.stringify(columns)).toString('base64')} -->`;
 const tick = (body, { key }) => body.replace(new RegExp(`^- \\[ \\](.*${shortKey(key)})`, 'm'), '- [x]$1');
 
 describe('kip', () => {
@@ -381,12 +384,12 @@ describe('aydan aya, bütün adımlar', () => {
   // Dört aday; ilki izlenen kale. Yanıtta bir öğenin eksikliği güven sınırını aşmasın diye dolgu satırları var.
   const CASTLE = { key: 'yer:23-harput-kalesi', osm: 'way/97700117', name: 'Harput Kalesi', nameMatches: true, ...POINT };
   const FILLER = ['yer:1-taskopru', 'yer:23-harput-ulu-camii', 'mekan:23-balakgazi-tesisleri'].map((key, index) => ({ key, osm: `node/${index + 1}`, name: 'Ad', nameMatches: false, ...POINT }));
-  const [DEAD] = [...getSourceRegistry().values()].flatMap(({ url }) => url ?? []);
+  const [DEAD, OTHER_DEAD] = [...getSourceRegistry().values()].flatMap(({ url }) => url ?? []);
   const ROW = 'Harput Kalesi';
 
   // İş akışının bir çalışması: oku, denetle, özetle, yaz. tags: kalenin haritadaki etiketleri; dead: DEAD'in durum kodu;
-  // between: yazma adımından önce olan biten.
-  async function month(day, { tags = {}, dead = 200, mode = 'yaz', between = () => {} } = {}) {
+  // otherDead: OTHER_DEAD'inki; between: yazma adımından önce olan biten.
+  async function month(day, { tags = {}, dead = 200, otherDead = 200, mode = 'yaz', between = () => {} } = {}) {
     const out = mkdtempSync(join(dir, 'ay-'));
     const candidatesPath = join(out, 'kimlik.json');
     writeFileSync(candidatesPath, JSON.stringify({ records: [CASTLE, ...FILLER] }));
@@ -394,7 +397,7 @@ describe('aydan aya, bütün adımlar', () => {
     await step(['read', '--state', join(out, 'durum.json')], env);
     const { clock, run } = fakeClock(`${day}T05:17:00Z`);
     const overpass = fakeOverpass([osmElement(CASTLE.osm, { ...POINT, tags: { name: CASTLE.name, ...tags } }), ...FILLER.map(({ osm }) => osmElement(osm, POINT))]);
-    const request = async ({ url }) => ({ status: url === DEAD ? dead : 200 });
+    const request = async ({ url }) => ({ status: { [DEAD]: dead, [OTHER_DEAD]: otherDead }[url] ?? 200 });
     await run(runMonthlyCheck(['--out', out, '--state', join(out, 'durum.json')], { clock, fetchImpl: overpass.fetchImpl, request, candidatesPath, log: () => {} }));
     const result = join(out, 'sonuc.json');
     const [summary] = await step(['summary', '--result', result], env);
@@ -406,7 +409,7 @@ describe('aydan aya, bütün adımlar', () => {
     const issue = server.issues.at(-1);
     const changed = issue.body.replace(new RegExp(`^- \\[ \\](.*${text})`, 'm'), '- [x]$1');
     expect(changed).not.toBe(issue.body);
-    issue.body = changed.replaceAll('\n', '\r\n');
+    issue.body = changed.replace(/\r?\n/g, '\r\n');
   };
   const counts = (body) => /^\*\*(.*)\*\*$/m.exec(body)[1];
 
@@ -476,14 +479,66 @@ describe('aydan aya, bütün adımlar', () => {
     expect(server.issues).toEqual(before);
   });
 
-  it('elle bozulmuş durum satırı bir sonraki çalışmayı düşürmez: sıfırdan başlar, işaretler uygulanır, satır yenilenir', async () => {
+  it('1. sürüm satırlı konu: “baktım”lar, adreslerin sayaçları ve ayın yorumu yeni sürüme aynen geçer', async () => {
+    server = await startFakeGitHub();
+    const tags = { name: 'Başka Ad', disused: 'yes' };
+    const [closed, renamed] = ['closed:disused', 'renamed'].map((reason) => `osm|${reason}|${CASTLE.key}`);
+    await month('2027-02-03', { tags, dead: 404, otherDead: 404 });
+    // Eski programın bıraktığı gövde: biri önceden bakılmış üç bulgu, biri iki ayda sayılmış, biri bekleyen iki adres.
+    const old = packV1([
+      '2027-02',
+      '2027-02',
+      [[closed, '2027-01', 0, 0, 0], [renamed, '2027-02', 0, 0, 0], [`links|gone|${DEAD}`, '2027-02', 0, 1, 0]],
+      [[DEAD, '2027-01-03', 404, 1], [OTHER_DEAD, '2027-02-03', 404, 0]],
+    ]);
+    const [issue] = server.issues;
+    issue.body = issue.body.replace(findStateLine(issue.body), old);
+    tickRow(shortKey(closed));
+    tickRow(shortKey(renamed));
+
+    const entry = (key, since, checked) => ({ key, since, fixed: null, checked, meters: null });
+    const seen = [entry(closed, '2027-01', true), entry(renamed, '2027-02', true), entry(`links|gone|${DEAD}`, '2027-02', true)];
+    const row = (url, firstOn, confirmed) => ({ url, firstOn, code: 404, confirmed });
+    const stateOf = ({ body }) => readStateLine(findStateLine(body));
+
+    // Aynı ay: durum yalnızca iki yeni "baktım" kadar değişir, ikinci yorum yazılmaz.
+    const again = await month('2027-02-20', { tags, dead: 404, otherDead: 404 });
+    expect(again.summary).not.toContain('sıfırdan');
+    expect(findStateLine(again.body)).toMatch(/^<!-- aylik-kontrol-durum:2 /);
+    expect(counts(again.body)).toBe('Bu ay yeni 0 bulgu · düzelen 0 · geçen aydan süren 0 · baktıkların 3');
+    expect(stateOf(again)).toEqual({
+      state: { month: '2027-02', commented: '2027-02', findings: seen, gone: [row(DEAD, '2027-01-03', true), row(OTHER_DEAD, '2027-02-03', false)] },
+      reset: null,
+    });
+    expect(server.comments).toHaveLength(1);
+
+    // Sonraki ay 2. sürümden okunur: bekleyen adresin ikinci ayı dolar.
+    const march = await month('2027-03-03', { tags, dead: 404, otherDead: 404 });
+    expect(march.summary).not.toContain('sıfırdan');
+    expect(counts(march.body)).toBe('Bu ay yeni 1 bulgu · düzelen 0 · geçen aydan süren 0 · baktıkların 3');
+    expect(march.body).toContain(`](${OTHER_DEAD})`);
+    expect(stateOf(march)).toEqual({
+      state: {
+        month: '2027-03',
+        commented: '2027-03',
+        findings: [...seen, entry(`links|gone|${OTHER_DEAD}`, '2027-03', false)],
+        gone: [row(DEAD, '2027-01-03', true), row(OTHER_DEAD, '2027-02-03', true)],
+      },
+      reset: null,
+    });
+    expect(server.comments).toHaveLength(2);
+  });
+
+  // Biçimi doğru, metresi olmayan bir kayma.
+  it.each([
+    ['1. sürüm', packV1(['2027-02', '2027-02', [[`osm|moved|${CASTLE.key}`, '2027-02', 0, 0, 0]], []])],
+    ['2. sürüm', packV2(['2027-02', '2027-02', [['osm|moved|yer:', '2027-02', 0, 0]], [0], ['23-harput-kalesi'], [], [], [], []])],
+  ])('elle bozulmuş durum satırı (%s) bir sonraki çalışmayı düşürmez: sıfırdan başlar, işaretler uygulanır, satır yenilenir', async (_, broken) => {
     server = await startFakeGitHub();
     await month('2027-02-03', { tags: { disused: 'yes' } });
     tickRow(ROW);
-    // Biçimi doğru, metresi olmayan bir kayma.
-    const rows = ['2027-02', '2027-02', [[`osm|moved|${CASTLE.key}`, '2027-02', 0, 0, 0]], []];
     const [issue] = server.issues;
-    issue.body = issue.body.replace(findStateLine(issue.body), `<!-- aylik-kontrol-durum:1 ${deflateRawSync(JSON.stringify(rows)).toString('base64')} -->`);
+    issue.body = issue.body.replace(findStateLine(issue.body), broken);
     const march = await month('2027-03-03', { tags: { disused: 'yes' } });
     expect(march.summary).toContain('durum satırı okunamadı, kontrol sıfırdan başladı');
     expect(counts(march.body)).toBe('Bu ay yeni 0 bulgu · düzelen 0 · geçen aydan süren 0 · baktıkların 1');
