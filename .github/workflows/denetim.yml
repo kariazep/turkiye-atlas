@@ -1,7 +1,7 @@
 # Türkiye Atlası: değişiklik birleşmeden önce kodu ve atlas kayıtlarını denetler. Pull request'te ve main dışındaki
 # dallara gönderimde kendiliğinden başlar. Hiçbir şey yayımlamaz, gizli değişken kullanmaz; yetkisi yalnızca kodu okumaktır.
 # İstisna: gönderimin son kaydının iletisinde "[skip ci]" yazıyorsa başlamaz.
-# main dalındaki yayın işi "apk.yml" dosyasındadır; bu dosya ona dokunmaz. "android" işi APK'yı imzasız derler ve
+# main dalındaki derleme ve elle başlatılan yayın "apk.yml" dosyasındadır; bu dosya ona dokunmaz. "android" işi APK'yı imzasız derler ve
 # izinlerini denetler; o APK hiçbir yere yayımlanmaz.
 name: Denetim
 

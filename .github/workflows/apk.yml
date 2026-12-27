@@ -1,4 +1,7 @@
 # Türkiye Atlası: APK'yı derler, imzalar ve GitHub sürümü olarak yayımlar.
+# İki iş vardır. "derle" depo kodunu ve npm paketlerini çalıştırır; gizli değişkeni ve yazma yetkisi yoktur, APK'yı
+# imzasız derler. "imzala-yayimla" imza anahtarını kullanan tek iştir; depo kodunu indirmez ve çalıştırmaz, yalnızca
+# elle başlatmada ve "yayin" ortamının kuralları geçilince çalışır.
 name: APK derle
 
 on:
@@ -9,15 +12,19 @@ on:
       - '**.md'
   workflow_dispatch:
     inputs:
-      # Elle başlatmada isteğe bağlı sürüm adı (ör. ilk sürüm için 1.0.0). Boşsa 0.1.<çalışma no>.
+      # Yayın yalnızca elle başlatılır ve sürüm adı zorunludur (X.Y.Z). main'e gönderimde yalnızca derleme yapılır.
       version_name:
-        description: "Sürüm adı, ör. 1.0.0 (boş bırakılırsa 0.1.<çalışma no>)"
-        required: false
-        default: ""
+        description: "Sürüm adı (X.Y.Z), ör. 1.0.0"
+        required: true
         type: string
+      taslak:
+        description: "Taslak sürüm oluştur (herkese görünmez; telefonda denemek için)"
+        required: false
+        default: false
+        type: boolean
 
-permissions:
-  contents: write
+# Yetki yalnızca iş düzeyinde verilir; yetkisi yazılmayan iş hiçbir yetki almaz.
+permissions: {}
 
 # Aynı dalda aynı anda tek çalışma: iki yayın birbirine karışmasın.
 concurrency:
@@ -25,25 +32,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  apk:
-    name: APK derle ve yayımla
+  derle:
+    name: APK derle (imzasız)
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # Sürüm adı tek yerde tanımlanır; web derlemesi, APK, sürüm etiketi ve yayın adı bunu kullanır.
-    # Elle başlatmada version_name doluysa o (ilk adımda biçimi denetlenir), değilse 0.1.<çalışma no>.
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.apk.outputs.sha256 }}
+    # Sürüm adı tek yerde tanımlanır; web derlemesi ve APK bunu kullanır. Elle başlatmada version_name (ilk adımda
+    # biçimi denetlenir), main'e gönderimde 0.1.<çalışma no> (yalnızca derleme; yayımlanmaz).
     # Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; ilk adımda bir kez hesaplanır
     # (ATLAS_VERSION_CODE) ve her derleme bir öncekinden büyük kalır.
     env:
       ATLAS_VERSION: ${{ inputs.version_name && inputs.version_name || format('0.1.{0}', github.run_number) }}
-      # İmzalayan sertifikanın beklenen SHA-256 özeti. Bu değer gizli değildir; her APK'dan okunabilir.
-      ATLAS_CERT_SHA256: 32a5da5c2412cd9726849f7bc9eb1dcac1e1ff6c399da4fe351bf9cff75576ad
     defaults:
       run:
         shell: bash
     steps:
       # Girilen sürüm adı yalnızca X.Y.Z biçiminde kabul edilir; değilse iş burada durur. Girdi betiğe doğrudan
-      # yazılmaz, ortam değişkeniyle okunur. İlk denemede aynı adla bir sürüm zaten varsa da durur. Yeniden
-      # çalıştırmada bu denetim atlanır; yayın adımı yayımlanmış APK'yı değiştirmez.
+      # yazılmaz, ortam değişkeniyle okunur. İlk denemede aynı adla yayımlanmış bir sürüm zaten varsa da durur.
+      # Yeniden çalıştırmada bu denetim atlanır; yayın adımı yayımlanmış APK'yı değiştirmez.
+      # Bu işin yetkisi contents: read'dir; taslaklar yalnızca yazma yetkisiyle listelendiği için bu denetime
+      # güvenilmez. Taslak sürüm denetimi "imzala-yayimla" işindeki yayın adımındadır.
       - name: Sürüm adını denetle
         env:
           INPUT_VERSION: ${{ inputs.version_name }}
@@ -54,6 +65,10 @@ jobs:
           ATLAS_VERSION_CODE=$(( GITHUB_RUN_NUMBER + 1000 ))
           echo "ATLAS_VERSION_CODE=${ATLAS_VERSION_CODE}" >> "$GITHUB_ENV"
           if [ -z "${INPUT_VERSION}" ]; then
+            if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+              echo "::error title=Sürüm adı boş::Elle başlatmada version_name zorunludur (X.Y.Z, ör. 1.0.0)."
+              exit 1
+            fi
             echo "Sürüm adı girilmedi; sürüm ${ATLAS_VERSION}, sürüm kodu ${ATLAS_VERSION_CODE}."
             exit 0
           fi
@@ -69,6 +84,8 @@ jobs:
 
       - name: Kodu al
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Node.js 24 kur
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -104,6 +121,87 @@ jobs:
           java-version: 21
           cache: gradle
 
+      # İmza ortam değişkenleri tanımlı olmadığı için release imzasız derlenir (android/app/build.gradle).
+      - name: İmzasız release derlemesi
+        working-directory: android
+        run: |
+          ./gradlew assembleRelease --no-daemon \
+            -PatlasVersionCode="${ATLAS_VERSION_CODE}" \
+            -PatlasVersionName="${ATLAS_VERSION}"
+
+      # Özet iş çıktısı olarak verilir; imzalama işi indirdiği dosyayı bununla karşılaştırır.
+      - name: İmzasız APK'yı bul ve özetini çıkar
+        id: apk
+        run: |
+          shopt -s nullglob
+          APKS=(android/app/build/outputs/apk/release/*.apk)
+          if [ "${#APKS[@]}" -ne 1 ]; then
+            echo "::error title=APK bulunamadı::android/app/build/outputs/apk/release/ altında tek bir .apk dosyası bekleniyordu, ${#APKS[@]} tane bulundu."
+            exit 1
+          fi
+          # Ad iş çıktısına yazılmadan önce denetlenir; satır sonu ya da boşluk içeren ad kabul edilmez.
+          if ! [[ "${APKS[0]##*/}" =~ ^[A-Za-z0-9._-]+\.apk$ ]]; then
+            echo "::error title=APK adı beklenmiyor::APK dosyasının adında harf, rakam, nokta, alt çizgi ve tire dışında karakter var."
+            exit 1
+          fi
+          HASH_LINE=$(sha256sum < "${APKS[0]}")
+          SHA256="${HASH_LINE%% *}"
+          echo "yol=${APKS[0]}" >> "$GITHUB_OUTPUT"
+          echo "sha256=${SHA256}" >> "$GITHUB_OUTPUT"
+          {
+            echo "## İmzasız APK derlendi"
+            echo ""
+            echo "Sürüm ${ATLAS_VERSION}, sürüm kodu ${ATLAS_VERSION_CODE}."
+            echo ""
+            echo "İmzasız APK SHA-256 özeti: \`${SHA256}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # Birleşik manifestteki izinler listeye (android/izin-listesi.txt) uymuyorsa iş durur, imzalama başlamaz.
+      # Denetim burada, imzasız APK üzerinde yapılır: betik depo kodudur ve imzalama işinde depo kodu çalışmaz.
+      # İmza izinleri değiştirmez.
+      - name: APK izin denetimi
+        env:
+          APK: ${{ steps.apk.outputs.yol }}
+        run: npm run check:apk -- "$APK"
+
+      # "overwrite": bütün işler yeniden çalıştırılırsa aynı adlı eski yapıt yenisiyle değiştirilir.
+      - name: İmzasız APK'yı yapıt olarak yükle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: imzasiz-apk
+          path: ${{ steps.apk.outputs.yol }}
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  # Depo kodu çalıştırmaz: depo kopyası alınmaz, paket kurulmaz. Dışarıdan tek eylem yapıtı indiren eylemdir;
+  # zipalign, apksigner, gh ve Java çalıştırıcıda hazır gelir.
+  imzala-yayimla:
+    name: İmzala ve yayımla
+    needs: derle
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # İmza gizli değişkenleri bu ortamda durur; onaycı kuralı ortam ayarındadır (docs/GELISTIRME.md).
+    environment: yayin
+    permissions:
+      contents: write
+    env:
+      ATLAS_VERSION: ${{ inputs.version_name }}
+      # İmzalayan sertifikanın beklenen SHA-256 özeti. Bu değer gizli değildir; her APK'dan okunabilir.
+      ATLAS_CERT_SHA256: 32a5da5c2412cd9726849f7bc9eb1dcac1e1ff6c399da4fe351bf9cff75576ad
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Sürüm adı dosya adlarına ve sürüm etiketine girer; yazma yetkili bu işte yeniden denetlenir.
+      - name: Sürüm adını yeniden denetle
+        run: |
+          if ! [[ "${ATLAS_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error title=Sürüm adı geçersiz::version_name yalnızca X.Y.Z biçiminde olabilir (ör. 1.0.0). Hiçbir şey yayımlanmadı."
+            exit 1
+          fi
+
       - name: İmza parolasını denetle
         id: imza
         env:
@@ -119,12 +217,6 @@ jobs:
           fi
           echo "tanimli=true" >> "$GITHUB_OUTPUT"
 
-      # Parola yoksa: yalnızca Android derlemesinin çalıştığını kanıtla, APK yayımlama.
-      - name: Hata ayıklama derlemesi (imzasız)
-        if: steps.imza.outputs.tanimli == 'false'
-        working-directory: android
-        run: ./gradlew assembleDebug --no-daemon
-
       - name: İmza yok bildirimi
         if: steps.imza.outputs.tanimli == 'false'
         run: |
@@ -136,7 +228,58 @@ jobs:
             echo "Android derlemesi başarıyla çalıştı; imzalı APK ve sürüm yayımı parola tanımlanınca başlar."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Parola varsa: anahtar dosyası gizli değişkenden çözülür. Anahtar depoda durmaz ve burada asla üretilmez;
+      - name: İmzasız APK'yı indir
+        if: steps.imza.outputs.tanimli == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: imzasiz-apk
+          path: ${{ runner.temp }}/imzasiz
+
+      - name: İndirilen APK'nın özetini denetle
+        id: indirilen
+        if: steps.imza.outputs.tanimli == 'true'
+        env:
+          EXPECTED_SHA256: ${{ needs.derle.outputs.sha256 }}
+        run: |
+          shopt -s nullglob
+          APKS=("${RUNNER_TEMP}"/imzasiz/*.apk)
+          if [ "${#APKS[@]}" -ne 1 ]; then
+            echo "::error title=APK bulunamadı::İndirilen yapıtta tek bir .apk dosyası bekleniyordu, ${#APKS[@]} tane bulundu."
+            exit 1
+          fi
+          # Ad iş çıktısına yazılmadan önce denetlenir; satır sonu ya da boşluk içeren ad kabul edilmez.
+          if ! [[ "${APKS[0]##*/}" =~ ^[A-Za-z0-9._-]+\.apk$ ]]; then
+            echo "::error title=APK adı beklenmiyor::İndirilen dosyanın adında harf, rakam, nokta, alt çizgi ve tire dışında karakter var. İmzalanmadı."
+            exit 1
+          fi
+          HASH_LINE=$(sha256sum < "${APKS[0]}")
+          SHA256="${HASH_LINE%% *}"
+          if [ "$SHA256" != "$EXPECTED_SHA256" ]; then
+            echo "Beklenen SHA-256: ${EXPECTED_SHA256}"
+            echo "İndirilen SHA-256: ${SHA256}"
+            echo "::error title=İndirilen APK farklı::İndirilen APK'nın özeti derleme işinin bildirdiğiyle uyuşmuyor. İmzalanmadı."
+            exit 1
+          fi
+          echo "yol=${APKS[0]}" >> "$GITHUB_OUTPUT"
+
+      # Hizalama imzadan ÖNCE doğru olmalıdır: imzadan sonra dosya değiştirilirse imza bozulur. Android Gradle eklentisi
+      # hizalı çıktı verir; hizalı değilse derleme zincirinde beklenmeyen bir şey var demektir, bu yüzden burada
+      # kendiliğinden hizalanmaz, iş durur.
+      - name: Hizalamayı denetle
+        if: steps.imza.outputs.tanimli == 'true'
+        env:
+          APK: ${{ steps.indirilen.outputs.yol }}
+        run: |
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
+          ZIPALIGN="${BUILD_TOOLS_DIR}zipalign"
+          if ! "$ZIPALIGN" -c -P 16 -v 4 "$APK" > "$RUNNER_TEMP/hizalama.txt" 2>&1; then
+            grep -v '(OK' "$RUNNER_TEMP/hizalama.txt" || true
+            echo "::error title=APK hizalı değil::zipalign denetimi geçmedi. APK imzalanmadı."
+            exit 1
+          fi
+          echo "APK hizalı."
+
+      # Anahtar dosyası gizli değişkenden çözülür. Anahtar depoda durmaz ve burada asla üretilmez;
       # yeni bir anahtarla imzalanan APK kurulu sürümün üzerine kurulmaz.
       - name: İmza anahtarını gizli değişkenden çöz
         if: steps.imza.outputs.tanimli == 'true'
@@ -144,7 +287,7 @@ jobs:
           ATLAS_KEYSTORE_BASE64: ${{ secrets.ATLAS_KEYSTORE_BASE64 }}
         run: |
           if [ -z "${ATLAS_KEYSTORE_BASE64}" ]; then
-            echo "::error title=İmza anahtarı tanımlı değil::ATLAS_KEYSTORE_BASE64 gizli değişkeni boş. Depo sahibi bu değişkeni Settings → Secrets and variables → Actions altında tanımlamalı."
+            echo "::error title=İmza anahtarı tanımlı değil::ATLAS_KEYSTORE_BASE64 gizli değişkeni boş. Depo sahibi bu değişkeni Settings → Environments → yayin → Environment secrets altında tanımlamalı."
             exit 1
           fi
           KEYSTORE="$RUNNER_TEMP/atlas.p12"
@@ -160,28 +303,52 @@ jobs:
           fi
           echo "İmza anahtarı hazır."
 
-      - name: İmzalı APK derle
+      # Anahtar bilgisi android/app/build.gradle ile aynıdır: PKCS12, takma ad "atlas", depo ve anahtar parolası aynı.
+      # Parola komut satırına yazılmaz; apksigner ortam değişkeninden okur. İmza şemaları araç varsayılanına
+      # bırakılmaz: yayımlanmış sürümlerle aynı biçimde yalnızca v2 açıktır (minSdk 26). Ayrı ".idsig" dosyası oluşmaz.
+      - name: APK'yı imzala
         if: steps.imza.outputs.tanimli == 'true'
-        working-directory: android
         env:
+          APK: ${{ steps.indirilen.outputs.yol }}
           ATLAS_KEYSTORE_PASSWORD: ${{ secrets.ATLAS_KEYSTORE_PASSWORD }}
         run: |
-          export ATLAS_KEYSTORE_FILE="${RUNNER_TEMP}/atlas.p12"
-          ./gradlew assembleRelease --no-daemon \
-            -PatlasVersionCode="${ATLAS_VERSION_CODE}" \
-            -PatlasVersionName="${ATLAS_VERSION}"
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
+          APKSIGNER="${BUILD_TOOLS_DIR}apksigner"
+          mkdir -p "$RUNNER_TEMP/imzali"
+          if ! "$APKSIGNER" sign \
+            --ks "$RUNNER_TEMP/atlas.p12" \
+            --ks-type pkcs12 \
+            --ks-key-alias atlas \
+            --ks-pass env:ATLAS_KEYSTORE_PASSWORD \
+            --key-pass env:ATLAS_KEYSTORE_PASSWORD \
+            --v1-signing-enabled false \
+            --v2-signing-enabled true \
+            --v3-signing-enabled false \
+            --v4-signing-enabled false \
+            --out "$RUNNER_TEMP/imzali/app-release.apk" \
+            "$APK"; then
+            echo "::error title=APK imzalanamadı::apksigner imzalamayı tamamlayamadı. Anahtar dosyasını, parolasını ve takma adını (atlas) denetle."
+            exit 1
+          fi
+          echo "APK imzalandı."
 
       - name: İmzayı doğrula
         if: steps.imza.outputs.tanimli == 'true'
         run: |
-          APK=android/app/build/outputs/apk/release/app-release.apk
+          APK="$RUNNER_TEMP/imzali/app-release.apk"
           if [ ! -f "$APK" ]; then
             echo "::error title=APK bulunamadı::İmzalı APK oluşmadı: $APK"
             exit 1
           fi
           BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)
           APKSIGNER="${BUILD_TOOLS_DIR}apksigner"
-          "$APKSIGNER" verify --print-certs "$APK" > "$RUNNER_TEMP/imza.txt"
+          if ! "$APKSIGNER" verify --verbose --print-certs "$APK" > "$RUNNER_TEMP/imza.txt"; then
+            cat "$RUNNER_TEMP/imza.txt"
+            echo "::error title=İmza doğrulanamadı::apksigner verify imzayı geçerli bulmadı. Sürüm yayımlanmadı."
+            exit 1
+          fi
+          SCHEMES=$(grep '^Verified using' "$RUNNER_TEMP/imza.txt" | tr -d '\r' || true)
+          echo "$SCHEMES"
           SHA_LINE=$(grep "certificate SHA-256 digest" "$RUNNER_TEMP/imza.txt" | head -n 1 || true)
           if [ -z "$SHA_LINE" ]; then
             echo "::error title=İmza doğrulanamadı::apksigner çıktısında SHA-256 satırı yok."
@@ -200,20 +367,24 @@ jobs:
             echo ""
             echo "\`${SHA_LINE}\`"
             echo ""
+            echo "İmza şemaları:"
+            echo ""
+            echo '```'
+            echo "${SCHEMES}"
+            echo '```'
+            echo ""
             echo "Bu parmak izi her sürümde aynı kalmalı; değişirse güncelleme eskisinin üzerine kurulmaz."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      # Birleşik manifestteki izinler listeye (android/izin-listesi.txt) uymuyorsa sürüm yayımlanmaz.
-      - name: APK izin denetimi
-        if: steps.imza.outputs.tanimli == 'true'
-        run: npm run check:apk -- android/app/build/outputs/apk/release/app-release.apk
-
       # Yayımlanmış bir APK'nın üzerine yazılmaz. APK'nın SHA-256 özeti sürüme dosya olarak eklenir, yeni sürümün
-      # notuna da yazılır.
+      # notuna da yazılır. Bu işte depo kopyası yoktur: gh depoyu GH_REPO'dan öğrenir, etiketin göstereceği kayıt GITHUB_SHA'dır.
+      # "taslak" seçiliyse yeni sürüm taslak olarak oluşturulur; etiket, taslak yayımlanınca oluşur.
       - name: Sürümü yayımla
         if: steps.imza.outputs.tanimli == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TASLAK: ${{ inputs.taslak }}
         run: |
           VERSION="${ATLAS_VERSION}"
           TAG="v${VERSION}"
@@ -221,7 +392,7 @@ jobs:
           SUM_NAME="${APK_NAME}.sha256"
           OUT="${RUNNER_TEMP}/${APK_NAME}"
           SUM_FILE="${RUNNER_TEMP}/${SUM_NAME}"
-          cp android/app/build/outputs/apk/release/app-release.apk "$OUT"
+          cp "${RUNNER_TEMP}/imzali/app-release.apk" "$OUT"
           HASH_LINE=$(sha256sum < "$OUT")
           SHA256="${HASH_LINE%% *}"
           # "sha256sum -c" ile denetlenebilen biçim: özet, iki boşluk, dosya adı.
@@ -245,9 +416,10 @@ jobs:
             exit 1
           fi
 
-          # Taslak, yarım kalmış bir oluşturmanın artığıdır; kendiliğinden yayımlanmaz ve silinmez.
+          # Taslak ya "taslak" seçeneğiyle bilerek oluşturulmuştur ya da yarım kalmış bir oluşturmanın artığıdır; ikisi
+          # buradan ayırt edilemez. Taslak kendiliğinden yayımlanmaz, değiştirilmez ve silinmez.
           if [ "$RELEASE_EXISTS" = "true" ] && [ "$IS_DRAFT" != "false" ]; then
-            echo "::error title=Taslak sürüm var::${TAG} için yarım kalmış bir taslak sürüm var. Depo sahibi GitHub'da Releases sayfasından bu taslağı silsin, sonra işi yeniden çalıştırsın. Hiçbir şey değiştirilmedi."
+            echo "::error title=Taslak sürüm var::${TAG} için bir taslak sürüm var; hiçbir şey değiştirilmedi. GitHub'da Releases sayfasından bak. 'taslak' seçeneğiyle oluşturduğun deneme taslağıysa: telefonda denediysen oradan yayımla (işi yeniden çalıştırma), beğenmediysen sil. Yarım kalmış bir oluşturmaysa: taslağı sil. Yeniden oluşturmak için sildikten sonra işi yeniden çalıştır."
             exit 1
           fi
 
@@ -255,8 +427,13 @@ jobs:
           if [ "$RELEASE_EXISTS" = "false" ]; then
             NOTES=$(printf '%s\n\nAPK SHA-256 özeti: `%s`' \
               "Türkiye Atlası ${VERSION}. APK'yı telefona indirip kur; önceki sürümün üzerine kurulur." "$SHA256")
-            if ! gh release create "$TAG" "$OUT" "$SUM_FILE" \
-              --target "$(git rev-parse HEAD)" \
+            DRAFT_ARGS=()
+            if [ "${TASLAK}" = "true" ]; then
+              DRAFT_ARGS=(--draft)
+              RESULT="Taslak oluşturuldu"
+            fi
+            if ! gh release create "$TAG" "$OUT" "$SUM_FILE" "${DRAFT_ARGS[@]}" \
+              --target "${GITHUB_SHA}" \
               --title "Türkiye Atlası ${VERSION}" \
               --notes "$NOTES"; then
               echo "::error title=Sürüm oluşturulamadı::${TAG} sürümü oluşturulamadı; yayımlanmamış olabilir ya da zaten vardır. Var olan dosyalar değiştirilmedi. Releases sayfasını denetle: taslak kaldıysa sil, sonra işi yeniden çalıştır."
@@ -297,6 +474,11 @@ jobs:
             exit 1
           else
             # İlk deneme yarıda kalmış: sürüm var, APK ve özet dosyası yok.
+            # "taslak" seçiliyken herkese açık bir sürüme dosya yüklenmez.
+            if [ "${TASLAK}" = "true" ]; then
+              echo "::error title=Sürüm zaten yayımlanmış::${TAG} sürümü yayımlanmış durumda ve APK'sı yok. 'taslak' seçiliyken yayımlanmış bir sürüme dosya yüklenmez. Hiçbir şey değiştirilmedi. Depo sahibi yeni bir sürüm adıyla yeni bir çalışma başlatsın; aynı adı kullanacaksa Releases sayfasından bu sürümü ve etiketini silip işi yeniden çalıştırsın."
+              exit 1
+            fi
             if ! gh release upload "$TAG" "$OUT" "$SUM_FILE"; then
               echo "::error title=Dosyalar yüklenemedi::${TAG} sürümü yayımlanmış durumda, ama APK ve özet dosyası eksik ya da yarım olabilir. Releases sayfasını denetle, sonra işi yeniden çalıştır."
               exit 1
@@ -309,6 +491,10 @@ jobs:
             echo "Sürüm ${TAG}: ${APK_NAME}"
             echo ""
             echo "APK SHA-256 özeti: \`${SHA256}\`"
+            if [ "$RESULT" = "Taslak oluşturuldu" ]; then
+              echo ""
+              echo "Taslak oluşturuldu; telefonda denedikten sonra GitHub'da Releases sayfasından yayımla ya da sil."
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Başarı ya da hata fark etmez: çözülmüş anahtar dosyası çalışma sonunda silinir.
