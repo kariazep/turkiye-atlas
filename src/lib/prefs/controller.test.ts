@@ -6,7 +6,7 @@ import { createJournalController, readyState } from '../journal/controller';
 import { EMPTY_JOURNAL, addVisit, serializeJournal, updateVisit, type Journal } from '../journal/model';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter, type FileAdapter } from '../journal/storage';
 import { restoreAndRecord, takeBackup } from './backupActions';
-import { NEW_PREFS_FILE, PREFS_FILE, createPrefsController } from './controller';
+import { NEW_PREFS_FILE, PREFS_FILE, PREVIOUS_PREFS_FILE, createPrefsController } from './controller';
 import { EMPTY_PREFS, backupStatus, fingerprint, isPrefsText, parsePrefs, serializePrefs, type Prefs } from './prefs';
 import { addStop, moveStop, removeStops, type RouteContext } from './savedRoute';
 
@@ -217,11 +217,44 @@ function cutAt(memory: ReturnType<typeof createMemoryAdapter>, step: number) {
   return { adapter, state };
 }
 
+// İşi yapıp hata bildiren eklenti: verilen sıradaki değiştiren işlem (yazma, taşıma, silme) gerçekleşir ama hata verir.
+function lieAt(memory: ReturnType<typeof createMemoryAdapter>, step: number) {
+  let count = 0;
+  const state = { lied: false };
+  const run = async (work: () => Promise<void>) => {
+    await work();
+    if (count++ === step) {
+      state.lied = true;
+      await failing();
+    }
+  };
+  const adapter: FileAdapter = {
+    ...memory,
+    writeText: (name, text) => run(() => memory.writeText(name, text)),
+    rename: (from, to) => run(() => memory.rename(from, to)),
+    remove: (name) => run(() => memory.remove(name)),
+  };
+  return { adapter, state };
+}
+
 describe('ayar dosyası kesilmeye dayanıklı yazılır', () => {
   const searching = (...recentSearches: string[]): Prefs => ({ ...recorded, recentSearches });
   const old = searching('palu');
   const first = searching('harput', 'palu');
   const second = searching('elazig', 'harput', 'palu');
+  const older = searching('mazgirt');
+  // Diskteki dosyalar, ad → metin.
+  const disk = (current?: Prefs | string, unfinished?: Prefs | string, previous?: Prefs | string) =>
+    Object.fromEntries(
+      [
+        [PREFS_FILE, current],
+        [NEW_PREFS_FILE, unfinished],
+        [PREVIOUS_PREFS_FILE, previous],
+      ].flatMap(([name, value]) =>
+        value === undefined ? [] : [[name as string, typeof value === 'string' ? value : serializePrefs(value as Prefs)]],
+      ),
+    );
+  const filesOf = (memory: ReturnType<typeof createMemoryAdapter>) => Object.fromEntries(memory.files);
 
   // Uygulamanın yeniden açılışı: diskteki dosyalardan okunan ayar.
   const reopen = async (memory: FileAdapter) => {
@@ -248,8 +281,8 @@ describe('ayar dosyası kesilmeye dayanıklı yazılır', () => {
     expect(step).toBeGreaterThan(3);
   };
 
-  it('yeni dosyaya yazar, geri okur, eskisini kaldırır, adını değiştirir; defter dosyalarına dokunmaz', async () => {
-    const memory = createMemoryAdapter({ [PREFS_FILE]: serializePrefs(old) });
+  it('yeni dosyaya yazar, geri okur, asılı önceki yapar, yeniyi asıl yapar; defter dosyalarına dokunmaz', async () => {
+    const memory = createMemoryAdapter(disk(old, undefined, older));
     const calls: string[] = [];
     const prefs = createPrefsController({
       ...memory,
@@ -269,27 +302,103 @@ describe('ayar dosyası kesilmeye dayanıklı yazılır', () => {
       `read ${PREFS_FILE}`,
       `write ${NEW_PREFS_FILE}`,
       `read ${NEW_PREFS_FILE}`,
-      `remove ${PREFS_FILE}`,
+      `remove ${PREVIOUS_PREFS_FILE}`,
+      `rename ${PREFS_FILE} ${PREVIOUS_PREFS_FILE}`,
       `rename ${NEW_PREFS_FILE} ${PREFS_FILE}`,
     ]);
-    expect([...memory.files]).toStrictEqual([[PREFS_FILE, serializePrefs(first)]]);
+    expect(filesOf(memory)).toStrictEqual(disk(first, undefined, old));
   });
 
-  it('her adımda tek kesinti: sonraki açılış ya eski ya yeni ayarı tam okur', async () => {
-    await everyStep(async (step) => {
-      const memory = createMemoryAdapter({ [PREFS_FILE]: serializePrefs(old) });
-      const cut = await searchAndCut(memory, 'harput', step);
-      expect([old, first], `adım ${step}`).toContainEqual(await reopen(memory));
-      return cut;
-    });
+  it('iki başarılı yazmadan sonra asıl dosya sonuncuyu, önceki kopya bir öncekini tutar', async () => {
+    const memory = createMemoryAdapter();
+    const prefs = createPrefsController(memory);
+    await prefs.load();
+    await prefs.addRecentSearch('harput');
+    const one = prefs.getState() as Prefs;
+    expect(filesOf(memory)).toStrictEqual(disk(one));
+    await prefs.addRecentSearch('elazig');
+    expect(filesOf(memory)).toStrictEqual(disk(prefs.getState() as Prefs, undefined, one));
+  });
+
+  it('güç kesintisi asıl dosyayı boş ya da yarım bırakırsa önceki kopya okunur ve sonraki yazmada korunur', async () => {
+    for (const torn of ['', serializePrefs(first).slice(0, 20)]) {
+      const memory = createMemoryAdapter(disk(old));
+      const prefs = createPrefsController(memory);
+      await prefs.load();
+      await prefs.addRecentSearch('harput');
+      memory.files.set(PREFS_FILE, torn);
+      const reopened = createPrefsController(memory);
+      await reopened.load();
+      expect(reopened.getState()).toStrictEqual(old);
+      await reopened.addRecentSearch('elazig');
+      expect(filesOf(memory)).toStrictEqual(disk(reopened.getState() as Prefs, undefined, old));
+    }
+  });
+
+  // Kesinti denemelerinin başlangıç diskleri; hepsinde okunan ayar `old`.
+  const starts: [string, Record<string, string>][] = [
+    ['yalnız asıl', disk(old)],
+    ['asıl ve önceki', disk(old, undefined, older)],
+    ['bozuk asıl ve önceki', disk('bozuk', undefined, old)],
+    ['yarım kalan taşıma', disk(undefined, old, older)],
+    ['bozuk asıl ve yarım kalan taşıma', disk('bozuk', old, older)],
+    ['yalnız önceki', disk(undefined, undefined, old)],
+  ];
+  // Kesinti ya da hatadan sonra: eski ya da yeni ayar tam okunur, sonraki yazma kurtarır.
+  const expectRecovery = async (memory: ReturnType<typeof createMemoryAdapter>, label: string) => {
+    const between = await reopen(memory);
+    expect([old, first], label).toContainEqual(between);
+    const prefs = createPrefsController(memory);
+    await prefs.load();
+    await prefs.addRecentSearch('elazig');
+    expect(filesOf(memory), label).toStrictEqual(disk(prefs.getState() as Prefs, undefined, between as Prefs));
+  };
+
+  it('her adımda tek kesinti: sonraki açılış ya eski ya yeni ayarı tam okur, sonraki yazma kurtarır', async () => {
+    for (const [start, files] of starts) {
+      await everyStep(async (step) => {
+        const memory = createMemoryAdapter(files);
+        const cut = await searchAndCut(memory, 'harput', step);
+        await expectRecovery(memory, `${start}, adım ${step}`);
+        return cut;
+      });
+    }
+  });
+
+  it('her değiştiren işlem yapıldığı hâlde hata bildirebilir: eski ya da yeni ayar okunur, sonraki yazma kurtarır', async () => {
+    for (const [start, files] of starts) {
+      let step = 0;
+      let lied = true;
+      while (lied) {
+        for (const sameSession of [false, true]) {
+          const memory = createMemoryAdapter(files);
+          const { adapter, state } = lieAt(memory, step);
+          const prefs = createPrefsController(adapter);
+          await prefs.load();
+          await prefs.addRecentSearch('harput');
+          lied = state.lied;
+          if (sameSession) {
+            // Hata ilk yazmadaysa aynı oturumdaki sonraki yazma her şeyi diske indirir.
+            if (lied) {
+              await prefs.addRecentSearch('elazig');
+              expect(await reopen(memory), `${start}, adım ${step}`).toStrictEqual(prefs.getState());
+            }
+          } else {
+            await expectRecovery(memory, `${start}, adım ${step}`);
+          }
+        }
+        step += 1;
+      }
+      expect(step).toBeGreaterThan(2);
+    }
   });
 
   it('art arda iki kesinti: kesinti, açılış, yeni yazmada ikinci kesinti; yine geçerli bir ayar okunur', async () => {
-    for (const initial of [old, null]) {
+    for (const initial of [disk(old), disk(old, undefined, older), disk('bozuk', undefined, old), null]) {
       await everyStep(async (one) => {
         let cutFirst = false;
         await everyStep(async (two) => {
-          const memory = createMemoryAdapter(initial ? { [PREFS_FILE]: serializePrefs(initial) } : {});
+          const memory = createMemoryAdapter(initial ?? {});
           cutFirst = await searchAndCut(memory, 'harput', one);
           const between = await reopen(memory);
           const cut = await searchAndCut(memory, 'elazig', two);
@@ -308,48 +417,40 @@ describe('ayar dosyası kesilmeye dayanıklı yazılır', () => {
   });
 
   it('taşıma aynı oturumda hata verirse sonraki yazma sağlam kopyanın üzerine yazmaz', async () => {
-    const memory = createMemoryAdapter({ [PREFS_FILE]: serializePrefs(old) });
-    const disk = { stuck: true };
+    const memory = createMemoryAdapter(disk(old));
+    const file = { stuck: true };
     const writeText = vi.fn(memory.writeText);
     const prefs = createPrefsController({
       ...memory,
       writeText,
-      rename: (from, to) => (disk.stuck ? failing() : memory.rename(from, to)),
+      rename: (from, to) => (file.stuck && from === NEW_PREFS_FILE ? failing() : memory.rename(from, to)),
     });
     await prefs.load();
     await prefs.addRecentSearch('harput');
     await prefs.addRecentSearch('elazig');
     expect(writeText).toHaveBeenCalledTimes(1);
-    expect([...memory.files]).toStrictEqual([[NEW_PREFS_FILE, serializePrefs(first)]]);
+    expect(filesOf(memory)).toStrictEqual(disk(undefined, first, old));
     expect(prefs.getState()).toStrictEqual(second);
-    disk.stuck = false;
+    file.stuck = false;
     await prefs.markIntroSeen();
-    expect([...memory.files]).toStrictEqual([[PREFS_FILE, serializePrefs({ ...second, introSeen: true })]]);
+    expect(filesOf(memory)).toStrictEqual(disk({ ...second, introSeen: true }, undefined, first));
   });
 
-  it('kaldırma ya da taşıma yapıldığı hâlde hata bildirirse sonraki yazma sürer', async () => {
-    for (const method of ['remove', 'rename'] as const) {
-      const memory = createMemoryAdapter({ [PREFS_FILE]: serializePrefs(old) });
-      const disk = { lying: true };
-      const report = async (work: Promise<void>) => {
-        await work;
-        if (disk.lying) {
-          await failing();
-        }
-      };
-      const prefs = createPrefsController({
-        ...memory,
-        ...(method === 'remove'
-          ? { remove: (name: string) => report(memory.remove(name)) }
-          : { rename: (from: string, to: string) => report(memory.rename(from, to)) }),
-      });
-      await prefs.load();
-      await prefs.addRecentSearch('harput');
-      expect(await reopen(memory), method).toStrictEqual(first);
-      disk.lying = false;
-      await prefs.addRecentSearch('elazig');
-      expect([...memory.files], method).toStrictEqual([[PREFS_FILE, serializePrefs(second)]]);
-    }
+  it('önceki kopya silinemiyorsa asıl dosya eski hâliyle kalır; sonraki değişiklik yeniden dener', async () => {
+    const memory = createMemoryAdapter(disk(old, undefined, older));
+    const file = { stuck: true };
+    const prefs = createPrefsController({
+      ...memory,
+      // Okunamayan önceki kopya da yazmayı durdurmaz: asıl dosya sağlamken hiç okunmaz.
+      readText: (name) => (name === PREVIOUS_PREFS_FILE ? failing() : memory.readText(name)),
+      remove: (name) => (file.stuck ? failing() : memory.remove(name)),
+    });
+    await prefs.load();
+    await prefs.addRecentSearch('harput');
+    expect(filesOf(memory)).toStrictEqual(disk(old, first, older));
+    file.stuck = false;
+    await prefs.addRecentSearch('elazig');
+    expect(filesOf(memory)).toStrictEqual(disk(second, undefined, old));
   });
 
   it('geri okunan metin farklıysa asıl dosyaya dokunulmaz ve yedek kaydı duruma yansımaz', async () => {
@@ -386,9 +487,46 @@ describe('ayar dosyası kesilmeye dayanıklı yazılır', () => {
     }
   });
 
-  it('iki dosya da geçerliyse asıl dosya kazanır', async () => {
-    const memory = createMemoryAdapter({ [PREFS_FILE]: serializePrefs(old), [NEW_PREFS_FILE]: serializePrefs(first) });
-    expect(await reopen(memory)).toStrictEqual(old);
+  it('okuma önceliği: asıl, yoksa ya da bozuksa yeni, o da yoksa ya da bozuksa önceki; okuma dosyaları değiştirmez', async () => {
+    const cases: [Record<string, string>, Prefs][] = [
+      [disk(old, first, older), old],
+      [disk(undefined, first, older), first],
+      [disk('bozuk', first, older), first],
+      [disk(undefined, undefined, older), older],
+      [disk('bozuk', 'bozuk', older), older],
+      [disk('bozuk', 'bozuk', 'bozuk'), EMPTY_PREFS],
+    ];
+    for (const [files, expected] of cases) {
+      const memory = createMemoryAdapter(files);
+      expect(await reopen(memory)).toStrictEqual(expected);
+      expect(filesOf(memory)).toStrictEqual(files);
+    }
+  });
+
+  it('asıl dosya sağlamken yeni ve önceki dosya okunmaz', async () => {
+    const memory = createMemoryAdapter(disk(old, first, older));
+    const readText = vi.fn(memory.readText);
+    await reopen({ ...memory, readText });
+    expect(readText.mock.calls).toStrictEqual([[PREFS_FILE]]);
+  });
+
+  it('asıl ve yeni dosya yok ya da bozukken önceki kopya okunamıyorsa boş ayar sayılmaz ve hiçbir şey yazılmaz', async () => {
+    const broken: ((memory: FileAdapter) => Partial<FileAdapter>)[] = [
+      (memory) => ({ readText: (name) => (name === PREVIOUS_PREFS_FILE ? failing() : memory.readText(name)) }),
+      (memory) => ({ exists: (name) => (name === PREVIOUS_PREFS_FILE ? failing() : memory.exists(name)) }),
+    ];
+    for (const override of broken) {
+      for (const files of [disk(undefined, undefined, old), disk('bozuk', 'bozuk', old)]) {
+        const memory = createMemoryAdapter(files);
+        const writeText = vi.fn(memory.writeText);
+        const prefs = createPrefsController({ ...memory, writeText, ...override(memory) });
+        await prefs.load();
+        await prefs.markIntroSeen();
+        await prefs.recordBackup(journal, TODAY);
+        expect(writeText).not.toHaveBeenCalled();
+        expect(filesOf(memory)).toStrictEqual(files);
+      }
+    }
   });
 
   it('geçersiz yeni dosya yok sayılır ve sonraki başarılı yazmada kalmaz', async () => {
@@ -424,19 +562,19 @@ describe('ayar dosyası kesilmeye dayanıklı yazılır', () => {
 
   it('asıl dosya sağlamken okunamayan yeni dosya yazmayı durdurmaz', async () => {
     const memory = createMemoryAdapter({ [PREFS_FILE]: serializePrefs(old), [NEW_PREFS_FILE]: 'okunamayan' });
-    const disk = { unreadable: true };
+    const file = { unreadable: true };
     const prefs = createPrefsController({
       ...memory,
-      readText: (name) => (disk.unreadable && name === NEW_PREFS_FILE ? failing() : memory.readText(name)),
+      readText: (name) => (file.unreadable && name === NEW_PREFS_FILE ? failing() : memory.readText(name)),
       writeText: async (name, text) => {
         await memory.writeText(name, text);
-        disk.unreadable &&= name !== NEW_PREFS_FILE;
+        file.unreadable &&= name !== NEW_PREFS_FILE;
       },
     });
     await prefs.load();
     expect(prefs.getState()).toStrictEqual(old);
     await prefs.addRecentSearch('harput');
-    expect([...memory.files]).toStrictEqual([[PREFS_FILE, serializePrefs(first)]]);
+    expect(filesOf(memory)).toStrictEqual(disk(first, undefined, old));
   });
 
   it('geçerlilik denetimi yalnızca sürümü 1 olan JSON nesnesini kabul eder', () => {

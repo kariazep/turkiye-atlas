@@ -14,7 +14,7 @@ vi.mock('@capacitor/filesystem', async (importOriginal) => {
 
 const DATA = '/data/user/0/app/files';
 const MAP = 'harita-acik-0a1b2c3d.png';
-const JOURNAL_FILES = [CURRENT_FILE, NEW_FILE, PREVIOUS_FILE, 'ayarlar.json', 'ayarlar.yeni.json'];
+const JOURNAL_FILES = [CURRENT_FILE, NEW_FILE, PREVIOUS_FILE, 'ayarlar.json', 'ayarlar.yeni.json', 'ayarlar.onceki.json'];
 
 let fake: FakeFilesystem;
 
