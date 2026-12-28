@@ -1,6 +1,10 @@
 # Türkiye Atlası: bir ya da birden çok ilin adlı ilgi noktalarını OpenStreetMap'ten (Overpass API) ve
 # koordinatlı öğelerini Wikidata'dan (SPARQL) çeker; ham başvuru verisi olarak her il için ayrı
-# data-raw/osm/<plaka>.json ve data-raw/wikidata/<plaka>.json dosyalarına yazıp aynı dala tek kayıtla gönderir.
+# data-raw/osm/<plaka>.json ve data-raw/wikidata/<plaka>.json dosyalarına yazar. Dosyalar tek kayıtla ayrı bir veri dalına
+# (veri/<kip>-<çalışma kimliği>-<deneme no>) gönderilir ve başlatıldığı dala pull request açılır; başlatıldığı dala
+# doğrudan yazılmaz. O pull request'teki denetimler onay bekler ("Approve workflows to run" düğmesiyle başlatılır).
+# Pull request açılabilmesi için depo ayarı gerekir: Settings → Actions → General → "Allow GitHub Actions to create
+# and approve pull requests".
 # Çok il için "plates" girdisine virgülle ayrılmış plakalar yazılır (ör. 44,62,12); ISO kodu plakadan
 # türetilir (TR- ve iki haneli plaka). "plates" boşsa eski tek il girdileri (plate, iso) kullanılır.
 # Varsa data-raw/osm/<plaka>-aranan.txt listesi OSM'de ada göre aramaya eklenir; yoksa hata değildir.
@@ -12,7 +16,8 @@
 # "mode" girdisi "ilce" ise ilgi noktası ve Wikidata çekilmez; her ilin ilçe sınırları çekilir, aynı işte sadeleştirilir ve
 # src/data/districts/<plaka>.json (uygulamadaki çizim) ile data-raw/ilce/<plaka>.json (köken kaydı) kaydedilir; ham
 # geometri kaydedilmez. Bir ilin sınırı bozuksa o il yazılmaz, ötekiler sürer; eksik iller iş sonunda listelenir ve
-# yalnızca onlar "plates" ile yeniden çalıştırılır. Aynı dalda bu iş akışının iki çalışması birlikte yürümez, sıraya girer.
+# yalnızca onlar "plates" ile yeniden çalıştırılır. Aynı daldan başlatılan iki çalışma birlikte yürümez, sıraya girer
+# (veri sunucuları aynı anda iki kez yorulmasın); her çalışma kendi veri dalını ve pull request'ini açar.
 name: Harita verisi çek
 
 on:
@@ -42,8 +47,8 @@ on:
         default: TR-23
         type: string
 
-permissions:
-  contents: write
+# İzinler yalnızca işin kendisinde, gereken kadar verilir.
+permissions: {}
 
 concurrency:
   group: osm-veri-${{ github.ref }}
@@ -53,6 +58,9 @@ jobs:
   osm:
     name: Harita verisini çek ve kaydet
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # veri dalını göndermek
+      pull-requests: write # pull request açmak
     # 13 il ve Overpass yeniden denemeleri için geniş süre. Çekim adımının kendi sınırı daha kısadır;
     # böylece o sınır dolsa da o ana dek çekilen iller kaydedilir.
     timeout-minutes: 180
@@ -70,8 +78,10 @@ jobs:
       - name: Kodu al
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Gönderimden önce dalın son hâlinin üstüne alabilmek için tam geçmiş.
-          fetch-depth: 0
+          # Belirteç git ayarlarında kalmaz. Depo betiklerini çalıştıran adımların ortamına belirteç verilmez;
+          # ortam değişkeni olarak yalnızca gönderim adımı alır. (Bu adım ve Node.js kurulumu, hazır adımlar
+          # olarak varsayılan belirteci kendi girdileriyle alır.)
+          persist-credentials: false
 
       - name: Node.js 24 kur
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -80,6 +90,11 @@ jobs:
 
       - name: Girdileri denetle
         run: |
+          # Pull request'in tabanı bir dal olmalı; uzun çekimden önce, en başta denetlenir.
+          if [[ "$GITHUB_REF_TYPE" != "branch" ]]; then
+            echo "::error title=Daldan başlatılmadı::Pull request'in tabanı bir dal olmalı; iş akışını bir daldan başlat (seçilen: ${GITHUB_REF_TYPE} ${GITHUB_REF_NAME})."
+            exit 1
+          fi
           # Kipe göre çekim ve sonuç betikleri; ikisi de aynı girdileri alır, sonraki adımlar ortaktır.
           case "${MODE_INPUT:-poi}" in
             poi)
@@ -156,12 +171,21 @@ jobs:
       - name: Özet yaz
         run: node "$OUTCOME_SCRIPT" summary --plates "$PLATES" --results "$RESULTS" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Değiştiyse kaydet ve gönder
+      - name: Kaydedilecekleri belirle
+        # Depo betikleri belirteç almayan bu adımda çalışır. Betik hata verirse adım kırmızı olur, gönderim yapılmaz.
+        run: |
+          mkdir -p out/harita
+          node "$OUTCOME_SCRIPT" paths --plates "$PLATES" --results "$RESULTS" > out/harita/kaydedilecek.txt
+          node "$OUTCOME_SCRIPT" commit-message --plates "$PLATES" --results "$RESULTS" > out/harita/kayit-iletisi.txt
+
+      - name: Değiştiyse kaydet, veri dalına gönder ve PR aç
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # Yalnızca bu çalıştırmada başarıyla çekilen dosyalar kaydedilir; bütün iller tek kayıtta.
-          mapfile -t FILES < <(node "$OUTCOME_SCRIPT" paths --plates "$PLATES" --results "$RESULTS")
+          mapfile -t FILES < out/harita/kaydedilecek.txt
           if (( ${#FILES[@]} > 0 )); then
             git add -- "${FILES[@]}"
           fi
@@ -171,13 +195,61 @@ jobs:
             echo "Dosya değişmedi; kayıt yapılmadı." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          MESSAGE=$(node "$OUTCOME_SCRIPT" commit-message --plates "$PLATES" --results "$RESULTS")
+          MESSAGE=$(< out/harita/kayit-iletisi.txt)
+          # Çalışma kimliği ve deneme numarası: yeniden çalıştırmada dal adı çakışmaz.
+          NAME="${MODE_INPUT:-poi}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          DATA_BRANCH="veri/${NAME}"
+          git switch -c "$DATA_BRANCH"
           git commit -m "$MESSAGE"
-          # Bu arada dala yeni kayıt geldiyse üstüne al.
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF}"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "Dosyalar tek kayıtla ${GITHUB_REF_NAME} dalına gönderildi." >> "$GITHUB_STEP_SUMMARY"
+          # Git, belirteci GH_TOKEN'dan gh aracılığıyla okur; komut satırına ve adrese yazılmaz.
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/veri/${NAME}"
+          {
+            echo ""
+            echo "Veri dalı: \`${DATA_BRANCH}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          RUN_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          # Pull request gövdesindeki kipe göre yönerge (docs/GELISTIRME.md, "Veri iş akışı" ile aynı bilgi).
+          if [[ "${MODE_INPUT:-poi}" == "ilce" ]]; then
+            GUIDE=$(printf '%s\n' \
+              "Sınır değişmediyse \"Denetim\" geçer. Komşu illerin ortak sınırı değiştiyse kırmızı çıkar: bu ili ve ortak sınırı değişen komşularını tek çalışmada \`plates\` ile birlikte çek ve bu pull request'i kapat." \
+              "" \
+              "Ayrıntı: data-raw/README.md, \"İlçe sınırları\".")
+          else
+            GUIDE=$(printf '%s\n' \
+              "OpenStreetMap dosyası değiştiyse \"Denetim\" bu hâliyle kırmızı çıkar (yalnız Wikidata dosyası değiştiyse geçer). Veri dalını al ve sırayla çalıştır:" \
+              "" \
+              "1. \`npm run match:osm\`" \
+              "2. \`npm run apply:lists\`" \
+              "3. \`npm run coverage\`" \
+              "4. \`npm test\`" \
+              "" \
+              "Değişiklikleri kaydedip veri dalına gönder; kendi gönderimin denetimleri düğmesiz başlatır. Atlasta kimliği yazılı bir öğe OpenStreetMap'ten silinmişse komutlar yetmez: kaydın \`ids.osm\` alanını elle düzelt, sonra komutları yeniden çalıştır." \
+              "" \
+              "Ayrıntı: data-raw/README.md, \"Kimlik adayları\".")
+          fi
+          BODY=$(printf '%s\n' \
+            "Bu veri \"Harita verisi çek\" iş akışının şu çalışmasından geldi: ${RUN_URL}" \
+            "" \
+            "Denetimler onay bekler: bu sayfadaki \"Approve workflows to run\" düğmesiyle başlatılır." \
+            "" \
+            "$GUIDE")
+          if ! PR_URL=$(gh pr create --base "$GITHUB_REF_NAME" --head "$DATA_BRANCH" --title "$MESSAGE" --body "$BODY"); then
+            COMPARE_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/${GITHUB_REF_NAME}...${DATA_BRANCH}?expand=1"
+            HELP="Veri ${DATA_BRANCH} dalına gönderildi ama pull request açılamadı. Depo ayarı kapalıysa aç: Settings → Actions → General → \"Allow GitHub Actions to create and approve pull requests\". Pull request'i elle açmak için: ${COMPARE_URL}"
+            echo "::error title=Pull request açılamadı::${HELP}"
+            {
+              echo ""
+              echo "$HELP"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          {
+            echo ""
+            echo "Pull request: ${PR_URL}"
+            echo ""
+            echo "Denetimler onay bekler: pull request sayfasındaki \"Approve workflows to run\" düğmesiyle başlatılır."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: İlçe raporu
         # Kaydedilen çizimlerin sayıları: ilçe sayısı, boyut, atlasla eşleşmeyen adlar, ilçesinin dışında kalan kayıtlar.

@@ -79,7 +79,7 @@ describe('map-report.mjs', () => {
       'tsconfig.json',
     ]);
     expect(run('scripts/map-report.mjs', ['commit-message', '--plates', '44,62', '--results', file]).stdout.trim()).toBe(
-      'Harita verisi: TR-44, TR-62 [skip ci]',
+      'Harita verisi: TR-44, TR-62',
     );
   });
 

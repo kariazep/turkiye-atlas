@@ -185,7 +185,7 @@ export function successfulPaths(results, fileExists) {
  */
 export function commitMessage(results) {
   const isos = results.filter((result) => result.osm?.ok || result.wikidata?.ok).map((result) => result.iso);
-  return `Harita verisi: ${isos.join(', ')} [skip ci]`;
+  return `Harita verisi: ${isos.join(', ')}`;
 }
 
 /**
