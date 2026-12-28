@@ -147,7 +147,6 @@ describe('kart ile ekranlar aynı sayıları yazar', () => {
   });
 
   // 200 defter, tek testin süresi uzamasın diye dörde bölünür.
-  // Çizim işlemciye bağlı; makine yüklüyken varsayılan 5 saniyenin aşıldığı ölçüldü, sınır bu yüzden verilir.
   it.each([1, 2, 3, 4])('rastgele 200 defterde, %i. elli', (seed) => {
     const random = randomOf(seed);
     const seen = { map: 0, stamps: 0, years: 0, trips: 0, tripStamps: 0, own: 0 };
@@ -173,5 +172,5 @@ describe('kart ile ekranlar aynı sayıları yazar', () => {
     // Defterler her hâli gerçekten üretiyor.
     expect(Math.min(...Object.values(seen)), JSON.stringify(seen)).toBeGreaterThan(0);
     expect(Math.min(seen.map, seen.stamps, seen.years, seen.trips, seen.own), JSON.stringify(seen)).toBeGreaterThan(10);
-  }, 30_000);
+  });
 });

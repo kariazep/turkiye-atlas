@@ -18,5 +18,9 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'scripts/**/*.test.mjs'],
+    // Testlerin çoğu işlemciye ya da diske bağlı: makine yüklüyken Vitest'in varsayılan 5 saniyelik sınırının
+    // aşıldığı ölçüldü. Bu yüzden genel sınır 30 saniye; bedeli, yanıtı hiç gelmeyen bir testin 5 değil 30 saniyede
+    // kırılması.
+    testTimeout: 30_000,
   },
 });
