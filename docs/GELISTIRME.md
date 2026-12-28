@@ -121,6 +121,7 @@ APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). İ
 - `main` dalına gönderim yalnızca derler ve denetler; **sürüm yayımlamaz**. Sürüm adı `deneme-<çalışma no>` olur; yayımlanan bir sürümle karışmasın diye `X.Y.Z` biçiminde değildir. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
 - Çevrimdışı ya da izin denetimi ihlal bulursa `derle` durur; imzalama başlamaz, sürüm yayımlanmaz.
 - `package.json` sürümü `0.0.0` olarak durur: paket yayımlanmaz (`private`), dosya bir sürüm iddia etmez. Yayımlanan sürümün adı yalnızca “APK derle” başlatılırken girilen `version_name`'den gelir; yerel derlemede uygulama ve APK “yerel” adını taşır.
+- Derleme tarihi (`VITE_APP_BUILD_DATE`, `YYYY-AA-GG`) derlenen commit'in committer tarihidir (UTC); çalışma saati değildir, böylece yeniden çalıştırılan iş aynı tarihi verir. Ayarlar bu tarihi yazar; 90. günden başlayarak onun yerine sürümün yaşını yazar. Yerel derlemede ve “Denetim”de verilmez, satır görünmez.
 
 ### Sürüm yayımlama
 Yayın elle başlatılır: Actions → “APK derle” → Run workflow. Çalışmanın hangi daldan başlayacağı Run workflow penceresinde seçilir; `yayin` ortamında dal kısıtı varsa `main` seçilmelidir ([kurulum](#bir-kerelik-kurulum-depo-sahibi)). `derle` bitince çalışma onay bekler; onaycı çalışma sayfasında **Review deployments** ile `yayin` ortamını onaylar.

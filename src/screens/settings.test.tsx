@@ -164,6 +164,63 @@ describe('Ayarlar ekranı', () => {
     expect(main).not.toContain(esc(strings.settings.confirmTitle));
   });
 
+  describe('derleme tarihi satırı', () => {
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    // Bugün: 22.12.2026 (yukarıdaki sahte saat).
+    function renderBuiltOn(date: string): string {
+      vi.stubEnv('VITE_APP_BUILD_DATE', date);
+      return mainRegion(render(<SettingsScreen />));
+    }
+
+    it('derleme tarihi yokken satır çizilmez', () => {
+      const main = renderBuiltOn('');
+      expect(main).not.toContain('Derleme tarihi');
+      expect(main).not.toContain('günlük. Yenisi');
+    });
+
+    it('eşiğin altında tarih, eşikte yaş; ikisi de sürüm adı ile "Yeni sürüme bak" arasında', () => {
+      for (const [built, line] of [
+        ['2026-12-01', 'Derleme tarihi 01.12.2026'],
+        ['2026-09-23', 'Bu sürüm 90 günlük. Yenisi çıkmış olabilir.'],
+      ] as const) {
+        const main = renderBuiltOn(built);
+        const at = main.indexOf(`>${line}</p>`);
+        expect(at, line).toBeGreaterThan(main.indexOf(esc(strings.app.versionLabel(appVersion))));
+        expect(at, line).toBeLessThan(main.indexOf(`>${strings.settings.newVersion.link}</a>`));
+        expect(main.split(`>${strings.settings.newVersion.link}</a>`), line).toHaveLength(2);
+      }
+      expect(renderBuiltOn('2026-09-23')).not.toContain('Derleme tarihi');
+    });
+
+    it('yaş bugüne göre hesaplanır: aynı derleme önce tarih, 90. gününde "eski" satırıdır', () => {
+      const dated = 'Derleme tarihi 01.12.2026';
+      const stale = 'Bu sürüm 90 günlük. Yenisi çıkmış olabilir.';
+      const early = renderBuiltOn('2026-12-01');
+      expect(early).toContain(`>${dated}</p>`);
+      expect(early).not.toContain(stale);
+      vi.setSystemTime(new Date(2027, 2, 1, 12));
+      const late = renderBuiltOn('2026-12-01');
+      expect(late).toContain(`>${stale}</p>`);
+      expect(late).not.toContain(dated);
+    });
+
+    it('"eski" satırı kalın ve koyu, tarih satırı soluktur; ikisi de vurgu rengi kullanmaz', () => {
+      const classesOf = (built: string, start: string) =>
+        new RegExp(`<p class="([^"]*)">${start}`).exec(renderBuiltOn(built))?.[1]?.split(' ');
+      const stale = classesOf('2026-09-23', 'Bu sürüm');
+      expect(stale).toEqual(expect.arrayContaining(['font-semibold', 'text-ink']));
+      expect(stale).not.toContain('text-ink-muted');
+      expect(stale).not.toContain('text-accent');
+      const dated = classesOf('2026-12-01', 'Derleme tarihi');
+      expect(dated).toContain('text-ink-muted');
+      expect(dated).not.toContain('font-semibold');
+      expect(dated).not.toContain('text-accent');
+    });
+  });
+
   it('şifresiz uyarısı tanıtımın altında ayrı paragraf, "Yedek al" düğmesinin üstünde', () => {
     const main = mainRegion(render(<SettingsScreen />));
     const intro = main.indexOf(`>${esc(strings.settings.backupIntro)}</p>`);

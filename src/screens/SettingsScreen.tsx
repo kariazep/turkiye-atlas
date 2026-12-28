@@ -22,7 +22,9 @@ import { CONTRASTS, MOTIONS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/pre
 import { usePrefs } from '../lib/prefs/react';
 import { LATEST_RELEASE_URL } from '../lib/release';
 import { COPIES_ROUTE, EXPORT_ROUTE, FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
-import { appVersion } from '../lib/version';
+import { formatDateTr } from '../lib/turkish';
+import { useToday } from '../lib/useToday';
+import { appVersion, buildAge } from '../lib/version';
 import { strings } from '../strings';
 import { useLoaded } from './copies/useLoaded';
 import { HomeScreenSection } from './settings/HomeScreenSection';
@@ -218,6 +220,7 @@ export function SettingsScreen() {
         </Link>
         <LabelLine>{strings.settings.versionLabel}</LabelLine>
         <p className="font-sans text-meta text-ink-muted">{strings.app.versionLabel(appVersion)}</p>
+        <BuildAgeLine />
         <NewVersionLink />
       </section>
     </Screen>
@@ -286,6 +289,20 @@ function HelpSection() {
         {text.introButton}
       </button>
     </section>
+  );
+}
+
+// Sürümün yaşı; uygulama ağa çıkmadığı için yeni sürümü değil yalnızca bunu bilir. Eskiyen satır koyu ve kalındır:
+// vurgu rengi hata ve bağlantı rengidir.
+function BuildAgeLine() {
+  const age = buildAge(import.meta.env.VITE_APP_BUILD_DATE, useToday());
+  if (age.kind === 'hidden') {
+    return null;
+  }
+  return age.kind === 'stale' ? (
+    <p className="font-sans text-meta font-semibold text-ink">{strings.settings.staleBuild(age.days)}</p>
+  ) : (
+    <p className="font-sans text-meta text-ink-muted">{strings.settings.buildDate(formatDateTr(age.date))}</p>
   );
 }
 
