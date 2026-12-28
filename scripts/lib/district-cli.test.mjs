@@ -63,7 +63,7 @@ describe('district-outcome.mjs ve district-report.mjs', () => {
     expect(fetched.stdout).toContain('Eksik iller (yalnızca bunları yeniden çalıştır): `34`');
     expect(readdirSync(join(dir, 'src/data/districts'))).toEqual(['79.json']);
     expect(outcome('paths', '79,34').stdout.trim().split('\n')).toEqual(['src/data/districts/79.json', 'data-raw/ilce/79.json']);
-    expect(outcome('commit-message', '79,34').stdout.trim()).toBe('İlçe sınırları: TR-79 [skip ci]');
+    expect(outcome('commit-message', '79,34').stdout.trim()).toBe('İlçe sınırları: TR-79');
     expect(outcome('summary', '79,34').stdout).toContain('| 79 Kilis | 4 |');
     const check = outcome('check', '79,34');
     expect(check.status).toBe(1);
@@ -98,7 +98,7 @@ describe('iş akışının girdi denetimi', () => {
     writeFileSync(envFile, '');
     const result = spawnSync('bash', ['-eo', 'pipefail', '-c', script], {
       encoding: 'utf8',
-      env: { PATH: process.env.PATH, GITHUB_ENV: envFile, MODE_INPUT: '', PLATES_INPUT: '', PLATE_INPUT: '23', ISO_INPUT: 'TR-23', ...env },
+      env: { PATH: process.env.PATH, GITHUB_ENV: envFile, GITHUB_REF_TYPE: 'branch', GITHUB_REF_NAME: 'is-dali', MODE_INPUT: '', PLATES_INPUT: '', PLATE_INPUT: '23', ISO_INPUT: 'TR-23', ...env },
     });
     return { status: result.status, stdout: result.stdout, env: readFileSync(envFile, 'utf8').trim().split('\n') };
   }
@@ -119,6 +119,12 @@ describe('iş akışının girdi denetimi', () => {
       'FETCH_SCRIPT=scripts/fetch-districts.mjs',
       'OUTCOME_SCRIPT=scripts/district-outcome.mjs',
     ]);
+  });
+
+  it('daldan başlatılmadıysa çekimden önce durur', () => {
+    const result = validate({ GITHUB_REF_TYPE: 'tag', GITHUB_REF_NAME: 'v1.0.0' });
+    expect(result).toMatchObject({ status: 1, env: [''] });
+    expect(result.stdout).toContain('::error title=Daldan başlatılmadı::');
   });
 
   it('bilinmeyen kip ve geçersiz plaka işi durdurur', () => {

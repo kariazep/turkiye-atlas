@@ -214,7 +214,7 @@ describe('successfulPaths ve commitMessage', () => {
   });
 
   it('tek ilde ileti bugünküyle aynıdır', () => {
-    expect(commitMessage([ok(23)])).toBe('Harita verisi: TR-23 [skip ci]');
+    expect(commitMessage([ok(23)])).toBe('Harita verisi: TR-23');
   });
 
   it('çok ilde en az bir dosyası çekilen illeri sayar', () => {
@@ -223,7 +223,7 @@ describe('successfulPaths ve commitMessage', () => {
       osm: { ok: false, path: '', error: 'x' },
       wikidata: { ok: false, path: '', error: 'y' },
     };
-    expect(commitMessage([ok(44), failedBoth, ok(4)])).toBe('Harita verisi: TR-44, TR-04 [skip ci]');
+    expect(commitMessage([ok(44), failedBoth, ok(4)])).toBe('Harita verisi: TR-44, TR-04');
   });
 });
 

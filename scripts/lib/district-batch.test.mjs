@@ -81,7 +81,7 @@ describe('çok illi ilçe çekimi', () => {
     expect(summary).toMatch(/\| 79 Kilis \| 4 \| \d+,\d KB \| – \|/);
     expect(summary).toContain('Eksik iller (yalnızca bunları yeniden çalıştır): `74,76,6`');
     expect(summary).toMatch(/0\.25 birimde .* 0\.3 birimde/);
-    expect(districtCommitMessage(results)).toBe('İlçe sınırları: TR-79 [skip ci]');
+    expect(districtCommitMessage(results)).toBe('İlçe sınırları: TR-79');
     expect(districtOutputPaths(results, (path) => path.startsWith('src/'))).toEqual(['src/data/districts/79.json']);
   });
 

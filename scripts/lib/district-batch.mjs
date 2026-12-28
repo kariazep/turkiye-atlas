@@ -145,5 +145,5 @@ export function districtOutputPaths(results, fileExists) {
 }
 
 export function districtCommitMessage(results) {
-  return `İlçe sınırları: ${results.filter((result) => result.ok).map((result) => result.iso).join(', ')} [skip ci]`;
+  return `İlçe sınırları: ${results.filter((result) => result.ok).map((result) => result.iso).join(', ')}`;
 }
