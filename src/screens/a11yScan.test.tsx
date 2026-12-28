@@ -26,10 +26,10 @@ import type { ImportPoint } from '../lib/import/points';
 import { defaultSelection } from '../lib/import/selection';
 import { ImportProvider, createImportStore, type ImportState } from '../lib/importState';
 import { LOADING_STATE, createJournalController, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, type Journal, type Visit } from '../lib/journal/model';
+import { EMPTY_JOURNAL, serializeJournal, type Journal, type Visit } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { SAMPLE_JOURNAL, SAMPLE_TRIP_IDS, SAMPLE_TRIP_JOURNAL, journalWith, visitsOf } from '../lib/journal/sampleJournal.testHelper';
-import { createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
+import { createJournalStorage, createMemoryAdapter, type JournalStorage } from '../lib/journal/storage';
 import type { MonthId } from '../lib/journal/tripCalendar';
 import { JournalViewProvider, createJournalViewStore } from '../lib/journalViewState';
 import { IDLE_STATE, createLocationController, type LocationState } from '../lib/location/controller';
@@ -87,6 +87,7 @@ import { BookScreen } from './BookScreen';
 import { CardTitle } from './card/CardTitle';
 import type { DrawCard } from './card/useCardImage';
 import { CardScreen } from './CardScreen';
+import { CopiesScreen } from './CopiesScreen';
 import { CorridorScreen, EmptyCorridor } from './CorridorScreen';
 import { ExportTitle } from './export/ExportTitle';
 import { ExportScreen } from './ExportScreen';
@@ -110,7 +111,8 @@ import { ListRankingScreen, RankingScreen } from './RankingScreen';
 import { QuizScreen } from './QuizScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
-import { RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
+import { SettingsScreen } from './SettingsScreen';
+import { RestoreConfirmPanel } from './settings/RestoreConfirmPanel';
 import { SourcesScreen } from './SourcesScreen';
 import { StatsScreen } from './StatsScreen';
 import { TripRouteScreen } from './TripRouteScreen';
@@ -1034,6 +1036,59 @@ const HOME_SCREENS: Case[] = [
   ['telefonda, defter yükleniyor', await phoneSettings({ journal: LOADING_STATE })],
 ];
 
+// Eski kopyalar: dolu (okunan ve okunamayan satır), boş, yükleniyor, liste okunamadı, onaylar ve durum satırlı hâller.
+async function copiesScreen(
+  files: Record<string, string>,
+  { override = {}, taps = [], prefs = EMPTY_PREFS }: { override?: Partial<JournalStorage>; taps?: readonly string[]; prefs?: Prefs } = {},
+): Promise<Element> {
+  const storage = createJournalStorage(createMemoryAdapter(files));
+  const controller = createJournalController({ storage: { ...storage, ...override }, initialState: withJournal });
+  const unmount = mount(
+    <JournalProvider controller={controller}>
+      <PrefsProvider initialPrefs={prefs}>
+        <CopiesScreen />
+      </PrefsProvider>
+    </JournalProvider>,
+  );
+  // Satırlar sırayla okunur.
+  const settle = () => act(async () => void (await new Promise((resolve) => setTimeout(resolve, 0))));
+  await settle();
+  // Silme onayı, çift dokunuş koruması geçince dokunulur.
+  const clock = vi.spyOn(Date, 'now');
+  let now = 0;
+  for (const name of taps) {
+    clock.mockReturnValue((now += 1000));
+    const button = page.descendants().find((item) => item.nodeName === 'BUTTON' && item.textContent === name && !item.attributes.has('disabled'));
+    await act(async () => void button?.dispatch('click'));
+    await settle();
+  }
+  clock.mockRestore();
+  const root = fromFake(page.body);
+  unmount();
+  controller.dispose();
+  return root;
+}
+const COPY_FILES = {
+  'onceki-kayit-1797240000000.json': serializeJournal(full),
+  'defter.bozuk-1797230000000.json': serializeJournal(full),
+  'defter.s3-1797220000000.json': '{yarım',
+};
+const failed = () => Promise.reject(new Error('olmadı'));
+const COPY_SCREENS: Case[] = [
+  ['dolu', await copiesScreen(COPY_FILES)],
+  ['dolu, en büyük yazı', await copiesScreen(COPY_FILES, { prefs: LARGEST })],
+  ['boş', await copiesScreen({})],
+  ['yükleniyor', await copiesScreen({}, { override: { listCopies: never } })],
+  ['liste okunamadı', await copiesScreen({}, { override: { listCopies: failed } })],
+  ['satırlar okunuyor', await copiesScreen(COPY_FILES, { override: { readCopy: never } })],
+  ['satır okunamadı', await copiesScreen(COPY_FILES, { override: { readCopy: failed } })],
+  ['geri yükleme onayı', await copiesScreen(COPY_FILES, { taps: [strings.settings.restore] })],
+  ['geri yüklendi', await copiesScreen(COPY_FILES, { taps: [strings.settings.restore, strings.copies.panel.confirm] })],
+  ['silme onayı', await copiesScreen(COPY_FILES, { taps: [strings.copies.delete] })],
+  ['silindi', await copiesScreen(COPY_FILES, { taps: [strings.copies.delete, strings.copies.delete] })],
+  ['silinemedi', await copiesScreen(COPY_FILES, { override: { removeCopy: failed }, taps: [strings.copies.delete, strings.copies.delete] })],
+];
+
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
   nearby: [
@@ -1400,6 +1455,7 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ...EXPORT_AFTER_IMPORT,
   ],
   import: IMPORTS,
+  copies: COPY_SCREENS,
   sources: [['liste', draw(<SourcesScreen />)]],
   whatsnew: [['liste', draw(<WhatsNewScreen />)]],
   help: [['kılavuz', draw(<HelpScreen />)]],
@@ -2150,8 +2206,19 @@ describe('taranan ekranlar', () => {
     expect(texts('liste sayfaları: seçim sayfası, dolu liste ve sınır', 'p')).toEqual(expect.arrayContaining([text.full(500), text.limit(50)]));
   });
 
+  it('eski kopyalar: dolu liste ve iki onay taramadadır', () => {
+    expect(texts('copies: dolu', 'h2')).toHaveLength(3);
+    expect(texts('copies: geri yükleme onayı', 'h3')).toEqual([strings.copies.panel.confirmTitle]);
+    expect(texts('copies: silme onayı', 'p')).toContain(strings.copies.deleteWarning);
+    expect(texts('copies: satırlar okunuyor', 'p')).toContain(strings.copies.reading);
+    expect(texts('copies: satır okunamadı', 'p')).toContain(strings.copies.unreadable);
+    expect(texts('copies: geri yüklendi', 'p').some((line) => line.startsWith('Kopyadaki '))).toBe(true);
+    expect(texts('copies: silindi', 'p')).toContain(strings.copies.deleted);
+    expect(texts('copies: silinemedi', 'p')).toContain(strings.copies.deleteFailed);
+  });
+
   it('defteri okuyan bütün ekranlar dört defterle de taranır; dolu defterlerde içerikleri gelir', () => {
-    const fixed: Route['name'][] = ['settings', 'sources', 'whatsnew', 'help', 'faq'];
+    const fixed: Route['name'][] = ['settings', 'copies', 'sources', 'whatsnew', 'help', 'faq'];
     const wanted = Object.keys(SCREENS).filter((name) => !(fixed as string[]).includes(name));
     for (const [name] of FOUR_JOURNALS) {
       const drawn = WITH_FOUR.filter(([, state]) => state.startsWith(`${name}, `));

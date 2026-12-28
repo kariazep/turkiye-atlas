@@ -10,11 +10,10 @@ import {
   restorePanelInputs,
   summarizeJournal,
   type ParsedBackup,
-  type RestorePanelInputs,
 } from '../lib/backup/backup';
 import { platformExporterDeps } from '../lib/backup/exporter';
 import { useImport } from '../lib/importState';
-import { JOURNAL_SCHEMA_VERSION, isEmptyJournal, todayIso } from '../lib/journal/model';
+import { isEmptyJournal, todayIso } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { Link } from '../lib/navigation';
 import { useOwnDrafts } from '../lib/ownDrafts';
@@ -22,12 +21,13 @@ import { restoreAndRecord, takeBackup } from '../lib/prefs/backupActions';
 import { CONTRASTS, MOTIONS, TEXT_SIZES, THEMES, appearanceOf } from '../lib/prefs/prefs';
 import { usePrefs } from '../lib/prefs/react';
 import { LATEST_RELEASE_URL } from '../lib/release';
-import { EXPORT_ROUTE, FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
-import { formatDateTr } from '../lib/turkish';
+import { COPIES_ROUTE, EXPORT_ROUTE, FAQ_ROUTE, HELP_ROUTE, SOURCES_ROUTE, WHATS_NEW_ROUTE } from '../lib/route';
 import { appVersion } from '../lib/version';
 import { strings } from '../strings';
+import { useLoaded } from './copies/useLoaded';
 import { HomeScreenSection } from './settings/HomeScreenSection';
-import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './settings/buttonClasses';
+import { RestoreConfirmPanel } from './settings/RestoreConfirmPanel';
+import { PRIMARY_BUTTON, SECONDARY_BUTTON, TEXT_BUTTON } from './settings/buttonClasses';
 import { Status, type StatusLine } from './settings/Status';
 import {
   backupOutcomeMessage,
@@ -36,7 +36,6 @@ import {
   restoreOutcomeMessage,
 } from './settingsText';
 
-const TEXT_BUTTON = 'min-h-touch min-w-touch-min font-sans text-body font-medium text-ink-muted';
 const BODY = 'font-sans text-body text-ink';
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 
@@ -58,6 +57,9 @@ export function SettingsScreen() {
   const [restore, setRestore] = useState<RestoreState>({ kind: 'idle' });
   const [restoreStatus, setRestoreStatus] = useState<StatusLine>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // Eski kopyaların sayısı; liste okunamazsa bağlantı gizli kalır (ekran yalnızca bağlantıdan açılır).
+  const [copies, reloadCopies] = useLoaded(journal.listCopies, ready);
+  const copyCount = copies.status === 'ready' ? copies.value.length : 0;
   const busy = backupWorking || restore.kind === 'reading' || restore.kind === 'working';
 
   async function handleBackup() {
@@ -128,6 +130,8 @@ export function SettingsScreen() {
       setRestoreStatus({ text: restoreFailureMessage(error), tone: 'error' });
     } finally {
       setRestore({ kind: 'idle' });
+      // Geri yükleme yeni bir kopya bırakır (başarısız olanı da yarım kopya bırakabilir).
+      reloadCopies();
     }
   }
 
@@ -187,6 +191,11 @@ export function SettingsScreen() {
           />
         ) : null}
         <Status line={restoreStatus} />
+        {copyCount > 0 ? (
+          <Link to={COPIES_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
+            {strings.copies.link(copyCount)}
+          </Link>
+        ) : null}
       </section>
       <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
         <LabelLine>{strings.settings.exportLabel}</LabelLine>
@@ -364,52 +373,5 @@ export function BackupButton({
       </button>
       {empty && !loading ? <p className={BODY_MUTED}>{strings.settings.backupEmpty}</p> : null}
     </>
-  );
-}
-
-// Onay paneli: yedekte ne var, ne değişecek; eski biçimli yedekte çevrileceği, ileri tarihli kayıt varsa uyarısı da
-// yazar. Onaylanmadan hiçbir şey değişmez.
-export function RestoreConfirmPanel({
-  backup,
-  sourceVersion,
-  currentCount,
-  replacesGoals,
-  replacesSections,
-  replacesOwn,
-  future,
-  working,
-  onConfirm,
-  onCancel,
-}: RestorePanelInputs & {
-  working: boolean;
-  onConfirm: () => void;
-  onCancel: () => void;
-}) {
-  return (
-    <section aria-label={strings.settings.confirmTitle} className="mt-2 flex flex-col gap-3 border border-divider p-4">
-      <h2 className="font-serif text-item font-semibold text-ink">{strings.settings.confirmTitle}</h2>
-      <p className={BODY}>
-        {strings.settings.confirmSummary(
-          backup.records,
-          backup.visits,
-          backup.wishes,
-          backup.latestDate === null ? null : formatDateTr(backup.latestDate),
-        )}
-      </p>
-      <p className={BODY}>{strings.settings.confirmBody(currentCount, backup.records)}</p>
-      {replacesGoals ? <p className={BODY}>{strings.settings.confirmGoals}</p> : null}
-      {replacesSections ? <p className={BODY}>{strings.settings.confirmSections(replacesOwn)}</p> : null}
-      {sourceVersion < JOURNAL_SCHEMA_VERSION ? <p className={BODY}>{strings.settings.confirmOldFormat}</p> : null}
-      {future && future.records > 0 ? <p className={BODY}>{strings.settings.confirmFutureDates(future.records, formatDateTr(future.latestDate))}</p> : null}
-      <p className={BODY_MUTED}>{strings.settings.confirmSafety}</p>
-      <div className="flex items-center gap-6">
-        <button type="button" disabled={working} onClick={onConfirm} className={`flex-1 ${PRIMARY_BUTTON}`}>
-          {working ? strings.settings.restoreWorking : strings.settings.confirm}
-        </button>
-        <button type="button" disabled={working} onClick={onCancel} className={TEXT_BUTTON}>
-          {strings.settings.cancel}
-        </button>
-      </div>
-    </section>
   );
 }

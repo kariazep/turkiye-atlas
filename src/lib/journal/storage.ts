@@ -17,8 +17,8 @@
 //
 // Eski biçimli (sürüm 1 – 3) dosya: üç dosya da bütün sürümlerde okunur. Eski biçimli dosya yüklenirse, başka
 // hiçbir dosya yazılmadan ya da taşınmadan önce metni olduğu gibi, dosyanın sürümünü taşıyan adla (defter.s1-<zaman>.json,
-// defter.s3-<zaman>.json) yazılır ve geri okunup karşılaştırılır; bu kopya hiçbir zaman silinmez ya da üzerine
-// yazılmaz. Kopya doğrulanamazsa var olan dosyalara dokunulmaz; çağıran kaydetmeyi kapatır (migration: 'copy-failed').
+// defter.s3-<zaman>.json) yazılır ve geri okunup karşılaştırılır; bu kopyanın üzerine hiçbir zaman yazılmaz ve
+// uygulama onu kendiliğinden silmez. Kopya doğrulanamazsa var olan dosyalara dokunulmaz; çağıran kaydetmeyi kapatır (migration: 'copy-failed').
 // Yüklenen eski dosya defter.json ise yarım kalmış bir kayıttan duran defter.yeni.json da okunur: geçerliyse ve içeriği
 // farklıysa onun da birebir kopyası kalır (ilk kayıt üstüne yazacaktır). Okunamazsa hiçbir dosya yazılmaz, sonuç yine
 // 'copy-failed'dır; defter.json'un kayıtları görünür.
@@ -26,7 +26,11 @@
 // defter.bozuk-<zaman>.json adıyla kenara alınabilir; içeriği silinmez, yalnızca adı değişir.
 //
 // Yedekten geri yüklemeden önce (keepCopy) o anki defter aynı klasöre onceki-kayit-<zaman>.json adıyla ayrıca
-// yazılır ve geri okunup doğrulanır; bu kopya hiçbir zaman silinmez ya da üzerine yazılmaz.
+// yazılır ve geri okunup doğrulanır; bu kopyanın üzerine hiçbir zaman yazılmaz ve uygulama onu kendiliğinden silmez.
+//
+// Silme: uygulama hiçbir kopyayı (eski biçim, geri yükleme öncesi, bozuk) kendiliğinden silmez; bir kopya yalnızca
+// kullanıcının “Eski kopyalar” ekranındaki açık eylemiyle (removeCopy) silinir.
+import { corruptFileName, keptCopyFileName, olderCopyFileName, parseCopyName, type CopyName } from './copies';
 import {
   EMPTY_JOURNAL,
   JOURNAL_SCHEMA_VERSION,
@@ -34,15 +38,26 @@ import {
   parseJournalFile,
   serializeJournal,
   type Journal,
-  type JournalSourceVersion,
   type ParsedJournalFile,
 } from './model';
+
+export { corruptFileName, keptCopyFileName, olderCopyFileName };
 
 export const CURRENT_FILE = 'defter.json';
 export const NEW_FILE = 'defter.yeni.json';
 export const PREVIOUS_FILE = 'defter.onceki.json';
 
+// Klasördeki bir dosya; size bayttır.
+export interface FileInfo {
+  name: string;
+  size: number;
+}
+
+export type CopyEntry = CopyName & FileInfo;
+
 export interface FileAdapter {
+  // Defter klasöründeki dosyalar; alt klasörler ve içleri girmez.
+  listFiles(): Promise<FileInfo[]>;
   // Dosya yoksa hata fırlatır.
   readText(name: string): Promise<string>;
   // Dosyayı baştan yazar (varsa üzerine).
@@ -77,7 +92,20 @@ export interface JournalStorage {
   save(journal: Journal): Promise<void>;
   // Defterin ayrı, tarihli bir kopyasını yazar ve adını döndürür; yazılamaz ya da doğrulanamazsa hata fırlatır.
   keepCopy(journal: Journal): Promise<string>;
+  // Ayrı saklanan kopyalar, yeniden eskiye. Hiçbir dosyayı değiştirmez.
+  listCopies(): Promise<CopyEntry[]>;
+  // Kopya adı olmayan ad ikisinde de reddedilir: defter ve ayar dosyaları bu yoldan okunamaz ve silinemez.
+  readCopy(name: string): Promise<string>;
+  removeCopy(name: string): Promise<void>;
 }
+
+function assertCopyName(name: string): void {
+  if (parseCopyName(name) === null) {
+    throw new Error(`Kopya adı değil: ${name}`);
+  }
+}
+
+export const byteLength = (text: string): number => new TextEncoder().encode(text).length;
 
 // invalid: içerik okundu, biçimi geçersiz. Okuma hatası bir sonuç değildir, yukarı fırlatılır.
 // text: dosyanın diskten okunan metni (eski biçimin kopyası bununla yazılır, yeniden serileştirilerek değil).
@@ -94,19 +122,6 @@ async function tryRead(adapter: FileAdapter, name: string): Promise<ReadOutcome>
   } catch {
     return { state: 'invalid' };
   }
-}
-
-export function corruptFileName(time: number, attempt: number): string {
-  return attempt === 0 ? `defter.bozuk-${time}.json` : `defter.bozuk-${time}-${attempt + 1}.json`;
-}
-
-export function keptCopyFileName(time: number, attempt: number): string {
-  return attempt === 0 ? `onceki-kayit-${time}.json` : `onceki-kayit-${time}-${attempt + 1}.json`;
-}
-
-// Geçişte alınan kopya; version: dosyanın yazıldığı sürüm.
-export function olderCopyFileName(version: JournalSourceVersion, time: number, attempt: number): string {
-  return attempt === 0 ? `defter.s${version}-${time}.json` : `defter.s${version}-${time}-${attempt + 1}.json`;
 }
 
 export function createJournalStorage(adapter: FileAdapter, now: () => Date = () => new Date()): JournalStorage {
@@ -250,6 +265,26 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
       }
       throw new Error('Önceki kayıt kopyası için boş ad bulunamadı');
     },
+
+    async listCopies() {
+      const files = await adapter.listFiles();
+      return files
+        .flatMap(({ name, size }): CopyEntry[] => {
+          const parsed = parseCopyName(name);
+          return parsed ? [{ ...parsed, name, size }] : [];
+        })
+        .sort((a, b) => b.time - a.time || (a.name < b.name ? -1 : 1));
+    },
+
+    async readCopy(name) {
+      assertCopyName(name);
+      return adapter.readText(name);
+    },
+
+    async removeCopy(name) {
+      assertCopyName(name);
+      await adapter.remove(name);
+    },
   };
 }
 
@@ -262,6 +297,12 @@ export function createMemoryAdapter(initial: Readonly<Record<string, string>> = 
   const missing = (name: string) => new Error(`Dosya yok: ${name}`);
   return {
     files,
+    // Adında "/" olan, alt klasördeki dosyadır.
+    async listFiles() {
+      return [...files]
+        .filter(([name]) => !name.includes('/'))
+        .map(([name, text]) => ({ name, size: byteLength(text) }));
+    },
     async readText(name) {
       const text = files.get(name);
       if (text === undefined) {

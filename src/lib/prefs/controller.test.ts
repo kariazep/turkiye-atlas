@@ -204,6 +204,7 @@ function cutAt(memory: ReturnType<typeof createMemoryAdapter>, step: number) {
     return work();
   };
   const adapter: FileAdapter = {
+    listFiles: () => memory.listFiles(),
     readText: (name) => run(() => memory.readText(name)),
     writeText: (name, text) =>
       run(

@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { BELOW_STATUS_BAR } from '../../components/scrollClasses';
 import { Picker } from '../../components/Picker';
 import { Switch } from '../../components/Switch';
 import { gpxText } from '../../lib/export/gpx';
@@ -12,8 +13,6 @@ import { strings } from '../../strings';
 import { ShareButton } from './ShareButton';
 
 const { pointsSection: text } = strings.exports;
-// Üste kaydırılan başlık durum çubuğunun altında, bölümün kendi üst boşluğuyla durur.
-const BELOW_STATUS_BAR = 'scroll-mt-[calc(var(--spacing-margin)+env(safe-area-inset-top))]';
 
 interface PointsSectionProps {
   journal: Journal;

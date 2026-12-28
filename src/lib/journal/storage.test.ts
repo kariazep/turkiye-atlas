@@ -28,6 +28,7 @@ function instrumented(inner: FileAdapter, failAt = -1, partialWrite = false) {
     return index === failAt;
   };
   const adapter: FileAdapter = {
+    listFiles: () => inner.listFiles(),
     async readText(name) {
       if (step('readText', name)) throw new Error('okuma hatası');
       return inner.readText(name);

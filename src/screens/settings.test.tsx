@@ -24,7 +24,8 @@ import { ProvinceScreen } from './ProvinceScreen';
 import { ProvincesScreen } from './ProvincesScreen';
 import { RecordScreen } from './RecordScreen';
 import { SearchScreen } from './SearchScreen';
-import { BackupButton, RestoreConfirmPanel, SettingsScreen } from './SettingsScreen';
+import { BackupButton, SettingsScreen } from './SettingsScreen';
+import { RestoreConfirmPanel } from './settings/RestoreConfirmPanel';
 import { SourcesScreen } from './SourcesScreen';
 import { WhatsNewScreen } from './WhatsNewScreen';
 import {
@@ -401,7 +402,7 @@ describe('durum metinleri', () => {
   });
 
   it('geri yükleme sonucu ve başarısızlığı', () => {
-    expect(restoreOutcomeMessage('saved', 12)).toBe('Yedekten 12 kayıt geri yüklendi.');
+    expect(restoreOutcomeMessage('saved', 12)).toBe('Yedekten 12 kayıt geri yüklendi. Önceki kaydın “Eski kopyalar” ekranında.');
     expect(restoreOutcomeMessage('unsaved', 12)).toBe(
       'Yedekteki 12 kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.',
     );

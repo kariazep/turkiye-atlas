@@ -21,6 +21,7 @@ import type { NearbyFilters } from './data/atlas/nearby';
 import { MAX_BACKUP_BYTES, type BackupError } from './lib/backup/backup';
 import type { TableColumn } from './lib/export/table';
 import type { JournalNotice, UndoLabel } from './lib/journal/controller';
+import type { CopyKind } from './lib/journal/copies';
 import type { GoalKind, JournalKeyType, ListColor } from './lib/journal/model';
 import type { TripDatesProblem } from './lib/journal/tripForm';
 import type { JournalList } from './lib/journalViewState';
@@ -727,7 +728,7 @@ export const strings = {
       'from-new': 'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
       'from-previous': 'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
       'corrupt-set-aside':
-        'Kayıt dosyası okunamadı. Eski dosya silinmedi, ayrı bir adla saklandı; defter boş başlatıldı.',
+        'Kayıt dosyası okunamadı. Eski dosya silinmedi; Ayarlar’daki “Eski kopyalar” ekranında duruyor. Defter boş başlatıldı.',
       'load-failed': 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor.',
       'migration-blocked':
         'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',
@@ -1354,6 +1355,59 @@ export const strings = {
     downloaded: 'Dosya indirildi.',
     failed: 'Dosya hazırlanamadı. Yeniden dene.',
   },
+  // Eski kopyalar: uygulamanın ayrı adla sakladığı defter dosyaları (Ayarlar'dan açılır).
+  copies: {
+    title: 'Eski kopyalar',
+    // Ayarlar'daki bağlantı; yalnızca kopya varken görünür.
+    link: (count: number) => `Eski kopyalar (${count})`,
+    intro:
+      'Geri yüklemeden önceki kayıtların, okunamadığı için ayrılan dosyalar ve eski biçimin kopyaları burada durur. Uygulama bunları kendiliğinden silmez. Yedek yerine geçmezler: uygulama kaldırılınca onlar da silinir.',
+    kinds: {
+      kept: 'Geri yüklemeden önceki kayıt',
+      corrupt: 'Okunamadığı için ayrılan dosya',
+      older: 'Eski biçim kopyası',
+    } satisfies Record<CopyKind, string>,
+    // Yalnızca okunamadığı için ayrılan dosyanın içeriği bugün okunuyorsa.
+    readableNow: 'Uygulamanın bu sürümü bu dosyayı okuyabiliyor.',
+    records: (count: number) => `${count} kayıt`,
+    loading: 'Kopyalar okunuyor…',
+    // Satırın içeriği henüz okunurken.
+    reading: 'Okunuyor…',
+    // Geri yüklenemeyen kopyanın nedeni.
+    unreadable: 'Bu kopya şu an okunamadı. Sorun geçici olabilir.',
+    tooLarge: `Bu kopya ${MAX_BACKUP_BYTES / 1024 / 1024} MB sınırından büyük; uygulamadan geri yüklenemez. Paylaşıp saklayabilirsin.`,
+    invalid: 'Bu kopyanın içeriğini uygulamanın bu sürümü okuyamıyor; geri yüklenemez.',
+    // Onay panelinin kopyaya özel metinleri (Ayarlar'dakiler yedek dosyası içindir).
+    panel: {
+      confirmTitle: 'Kopyayı geri yükle',
+      confirmSummary: (records: number, visits: number, wishes: number, latestDate: string | null) =>
+        `Kopyada: ${records} kayıt, ${visits} ziyaret, ${wishes} istek${latestDate === null ? '' : `; en son ${latestDate}`}`,
+      confirmBody: (current: number, copy: number) => `Defterindeki ${current} kaydın yerine kopyadaki ${copy} kayıt gelir.`,
+      confirmGoals: 'Hedeflerin ve damga eşiğin de kopyadakiyle değişir.',
+      confirmSections: (withOwn: boolean) =>
+        withOwn
+          ? 'Gezilerin, listelerin ve kendi yerlerin de kopyadakiyle değişir.'
+          : 'Gezilerin ve listelerin de kopyadakiyle değişir.',
+      confirmOldFormat: 'Bu kopya eski biçimde; yeni biçime çevrilerek yüklenir.',
+      confirmFutureDates: (records: number, latestDate: string) =>
+        `Kopyadaki ${records} kayıtta bugünden sonraki bir tarih var; en ileri tarih ${latestDate}. Bu, geri yüklemeyi engellemez. Yükledikten sonra ziyaretin tarihini kaydı açıp düzeltebilirsin; isteği kaldırıp yeniden eklersen bugünün tarihini alır.`,
+      confirmSafety: 'Şimdiki defterin yeni bir kopya olarak bu listeye eklenir.',
+      confirm: 'Geri yükle',
+      cancel: CANCEL,
+      restoreWorking: 'Geri yükleniyor…',
+    },
+    restored: (count: number) => `Kopyadaki ${count} kayıt geri yüklendi. Önceki kaydın listenin başına eklendi.`,
+    restoredUnsaved: (count: number) =>
+      `Kopyadaki ${count} kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
+    empty: 'Saklanan eski kopya yok.',
+    loadFailed: 'Kopyalar listelenemedi.',
+    retry: 'Yeniden dene',
+    share: 'Paylaş',
+    delete: 'Sil',
+    deleteWarning: 'Bu kopya silinir ve geri getirilemez. Defterin değişmez.',
+    deleted: 'Kopya silindi.',
+    deleteFailed: 'Kopya silinemedi. Yeniden dene.',
+  },
   // Ayarlar (F1-08): yedek, geri yükleme, kaynaklar, sürüm.
   settings: {
     title: 'Ayarlar',
@@ -1425,7 +1479,7 @@ export const strings = {
     confirmSafety: 'Şimdiki defterin ayrı bir kopya olarak uygulamada saklanır.',
     confirm: 'Geri yükle',
     cancel: CANCEL,
-    restored: (count: number) => `Yedekten ${count} kayıt geri yüklendi.`,
+    restored: (count: number) => `Yedekten ${count} kayıt geri yüklendi. Önceki kaydın “Eski kopyalar” ekranında.`,
     restoredUnsaved: (count: number) =>
       `Yedekteki ${count} kayıt yüklendi ama dosyaya kaydedilemedi; alttaki Yeniden dene düğmesine bas.`,
     copyFailed: 'Şimdiki defterin kopyası yazılamadı; geri yükleme yapılmadı.',

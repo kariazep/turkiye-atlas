@@ -129,5 +129,8 @@ export function useJournal(): JournalApi {
     flush: controller.flush,
     retrySave: controller.retrySave,
     replaceJournal: controller.replaceJournal,
+    listCopies: controller.listCopies,
+    readCopy: controller.readCopy,
+    removeCopy: controller.removeCopy,
   };
 }
