@@ -7,9 +7,11 @@
 //
 // Yazma sırası:
 //   1. Yeni içerik ayarlar.yeni.json'a yazılır ve geri okunup yazılan metinle karşılaştırılır.
-//   2. ayarlar.json geçerliyse ayarlar.onceki.json silinir, ayarlar.json → ayarlar.onceki.json. Geçersizse silinir ve
-//      önceki kopyaya dokunulmaz.
-//   3. ayarlar.yeni.json → ayarlar.json.
+//   2. ayarlar.json geçerliyse önceki kopya elden geldiğince yenilenir: ayarlar.onceki.json silinir, ayarlar.json →
+//      ayarlar.onceki.json. Yenilenemezse yazma sürer; önceki kopya daha eski kalabilir ya da olmayabilir. Geçersiz
+//      ayarlar.json önceki kopyanın yerine geçmez.
+//   3. ayarlar.json duruyorsa silinir, ayarlar.yeni.json → ayarlar.json.
+// Bir adım hata bildirse de sonraki açılışın okuyacağı içerik yazılan içerikse yazma başarılı sayılır.
 // Okuma sırası: geçerli ayarlar.json; yoksa ya da geçersizse geçerli ayarlar.yeni.json; sonra geçerli
 // ayarlar.onceki.json; hiçbiri yoksa boş ayar. Sırası gelen dosya okunamazsa sonuç "okunamadı"dır, boş ayar değil.
 // Yarım kalan taşıma: ayarlar.json yok ya da geçersiz, ayarlar.yeni.json geçerliyse sonraki yazma önce onu ayarlar.json
@@ -96,16 +98,22 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
     return isPrefsText(text) ? text : null;
   }
 
-  // Dosyalar okuma sırasıyla denenir; sırası gelen okunamazsa null.
+  // Okuma sırasındaki ilk geçerli dosyanın metni; hiçbiri yoksa null. Sırası gelen dosya okunamazsa hata fırlatır.
+  async function latestText(): Promise<string | null> {
+    for (const name of [PREFS_FILE, NEW_PREFS_FILE, PREVIOUS_PREFS_FILE]) {
+      const text = await validText(name);
+      if (text !== null) {
+        return text;
+      }
+    }
+    return null;
+  }
+
+  // Dosya okunamadıysa null.
   async function readFile(): Promise<Prefs | null> {
     try {
-      for (const name of [PREFS_FILE, NEW_PREFS_FILE, PREVIOUS_PREFS_FILE]) {
-        const text = await validText(name);
-        if (text !== null) {
-          return parsePrefs(text);
-        }
-      }
-      return EMPTY_PREFS;
+      const text = await latestText();
+      return text === null ? EMPTY_PREFS : parsePrefs(text);
     } catch {
       return null;
     }
@@ -149,27 +157,42 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
     return true;
   }
 
-  // Yazılabildiyse true.
-  async function write(next: Prefs): Promise<boolean> {
+  // Önceki kopyayı yenilemek yazmanın koşulu değildir: hata yazmayı durdurmaz.
+  async function renewPreviousCopy(): Promise<void> {
     try {
+      await removeIfPresent(PREVIOUS_PREFS_FILE);
+      await adapter.rename(PREFS_FILE, PREVIOUS_PREFS_FILE);
+    } catch {
+      // Önceki kopya daha eski kalır ya da olmaz.
+    }
+  }
+
+  // Yazılabildiyse, yani sonraki açılış bu içeriği okuyacaksa true.
+  async function write(next: Prefs): Promise<boolean> {
+    // Metne çevirme hata verirse text boş kalır ve son bakış false döner.
+    let text: string | undefined;
+    try {
+      text = serializePrefs(next);
       const hasCurrent = await finishInterruptedWrite();
-      const text = serializePrefs(next);
       await adapter.writeText(NEW_PREFS_FILE, text);
       // Geri okunup doğrulanmadan asıl dosyaya dokunulmaz.
       if ((await adapter.readText(NEW_PREFS_FILE)) !== text) {
         return false;
       }
-      // Hedefler taşımadan önce boşaltılır (rename sözleşmesi). Bozuk asıl dosya sağlam önceki kopyanın yerine geçmez.
+      // Bozuk asıl dosya sağlam önceki kopyanın yerine geçmez.
       if (hasCurrent) {
-        await removeIfPresent(PREVIOUS_PREFS_FILE);
-        await adapter.rename(PREFS_FILE, PREVIOUS_PREFS_FILE);
-      } else {
-        await removeIfPresent(PREFS_FILE);
+        await renewPreviousCopy();
       }
+      // Hedef taşımadan önce boşaltılır (rename sözleşmesi).
+      await removeIfPresent(PREFS_FILE);
       await adapter.rename(NEW_PREFS_FILE, PREFS_FILE);
       return true;
     } catch {
-      return false;
+      // Hata bildirilse de içerik diske inmiş olabilir: son bir kez okuma sırasına bakılır.
+      return latestText().then(
+        (saved) => saved === text,
+        () => false,
+      );
     }
   }
 

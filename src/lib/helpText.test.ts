@@ -167,6 +167,12 @@ describe('docs/KULLANIM.md', () => {
     expect(notKept).toContain(`“${strings.search.clearRecent}” ile silinir`);
   });
 
+  it('silinen aramaların ve rota duraklarının önceki kopyada bir süre kalabildiğini söyler', () => {
+    expect(section('Uygulamanın saklamadıkları')).toMatch(
+      /yedek dosyasına girmez\. Temizlediğin aramalar ve Rotam'dan çıkardığın duraklar[^.]*bir sonraki ayar, arama ya da rota değişikliğine kadar[^.]*önceki kopyada kalabilir; bu kopya telefondan çıkmaz, uygulamayı silince silinir\./,
+    );
+  });
+
   it('haritayı bugünkü hâliyle anlatır: yaklaşma, düğmelerin adları, saklanmayanlar', () => {
     expect(guide).not.toMatch(/Bir ile dokununca il sayfası açılır/i);
     const { zoomOut, wholeProvince, showAll, selectedLabel, hereLabel, countLabel, unlocated } = strings.mapView;

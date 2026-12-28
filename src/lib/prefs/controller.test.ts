@@ -436,21 +436,160 @@ describe('ayar dosyası kesilmeye dayanıklı yazılır', () => {
     expect(filesOf(memory)).toStrictEqual(disk({ ...second, introSeen: true }, undefined, first));
   });
 
-  it('önceki kopya silinemiyorsa asıl dosya eski hâliyle kalır; sonraki değişiklik yeniden dener', async () => {
-    const memory = createMemoryAdapter(disk(old, undefined, older));
+  // Bellek uyarlayıcısı dolu hedefin üzerine yazar; sözleşme bunu yasaklar. Dolu hedefe her taşıma burada birikir
+  // (denetleyici hataları yuttuğu için taşımanın içinde beklenmez).
+  const strictMemory = (files: Record<string, string>) => {
+    const memory = createMemoryAdapter(files);
+    const occupied: string[] = [];
+    const rename = memory.rename;
+    memory.rename = (from, to) => {
+      if (memory.files.has(to)) {
+        occupied.push(`${from} → ${to}`);
+      }
+      return rename(from, to);
+    };
+    return { memory, occupied };
+  };
+
+  // Önceki kopyayı yenilerken çıkabilecek hatalar; lies: işlem yapıldıktan sonra hata bildirilir.
+  const previousFailures: [string, (memory: ReturnType<typeof createMemoryAdapter>) => Partial<FileAdapter>][] = [
+    [
+      'silinemiyor',
+      (memory) => ({ remove: (name) => (name === PREVIOUS_PREFS_FILE ? failing() : memory.remove(name)) }),
+    ],
+    [
+      'silinir ama hata bildirir',
+      (memory) => ({
+        remove: async (name) => {
+          await memory.remove(name);
+          if (name === PREVIOUS_PREFS_FILE) {
+            await failing();
+          }
+        },
+      }),
+    ],
+    [
+      'yoklanamıyor',
+      (memory) => ({ exists: (name) => (name === PREVIOUS_PREFS_FILE ? failing() : memory.exists(name)) }),
+    ],
+    [
+      'taşınamıyor',
+      (memory) => ({ rename: (from, to) => (to === PREVIOUS_PREFS_FILE ? failing() : memory.rename(from, to)) }),
+    ],
+    [
+      'taşınır ama hata bildirir',
+      (memory) => ({
+        rename: async (from, to) => {
+          await memory.rename(from, to);
+          if (to === PREVIOUS_PREFS_FILE) {
+            await failing();
+          }
+        },
+      }),
+    ],
+  ];
+
+  it('önceki kopya yenilenemese de her değişiklik asıl dosyaya yazılır', async () => {
+    for (const [label, override] of previousFailures) {
+      const { memory, occupied } = strictMemory(disk(old, undefined, older));
+      const prefs = createPrefsController({ ...memory, ...override(memory) });
+      await prefs.load();
+      for (const query of ['harput', 'elazig', 'palu kalesi']) {
+        await prefs.addRecentSearch(query);
+        expect(memory.files.get(PREFS_FILE), `${label}: ${query}`).toBe(serializePrefs(prefs.getState() as Prefs));
+        expect(memory.files.has(NEW_PREFS_FILE), `${label}: ${query}`).toBe(false);
+        expect(await reopen(memory), `${label}: ${query}`).toStrictEqual(prefs.getState());
+        expect(occupied, `${label}: ${query}`).toStrictEqual([]);
+      }
+    }
+  });
+
+  it('asıl dosya kaldırılamıyorsa yazma başarısızdır; yeni dosya durur ve sonraki yazma kurtarır', async () => {
+    const { memory, occupied } = strictMemory(disk(old, undefined, older));
     const file = { stuck: true };
     const prefs = createPrefsController({
       ...memory,
-      // Okunamayan önceki kopya da yazmayı durdurmaz: asıl dosya sağlamken hiç okunmaz.
-      readText: (name) => (name === PREVIOUS_PREFS_FILE ? failing() : memory.readText(name)),
       remove: (name) => (file.stuck ? failing() : memory.remove(name)),
+      rename: (from, to) => (file.stuck ? failing() : memory.rename(from, to)),
     });
     await prefs.load();
-    await prefs.addRecentSearch('harput');
-    expect(filesOf(memory)).toStrictEqual(disk(old, first, older));
+    await prefs.recordBackup(EMPTY_JOURNAL, TODAY);
+    expect(prefs.getState()).toStrictEqual(old);
+    expect(memory.files.get(PREFS_FILE)).toBe(serializePrefs(old));
+    expect(memory.files.has(NEW_PREFS_FILE)).toBe(true);
     file.stuck = false;
-    await prefs.addRecentSearch('elazig');
-    expect(filesOf(memory)).toStrictEqual(disk(second, undefined, old));
+    await prefs.addRecentSearch('harput');
+    expect(filesOf(memory)).toStrictEqual(disk(first, undefined, old));
+    expect(occupied).toStrictEqual([]);
+  });
+
+  const backedUp: Prefs = { ...old, backup: { on: '2026-12-23', fingerprint: fingerprint(EMPTY_JOURNAL) } };
+
+  it('asıl dosya yapma hata verse de yeni dosyadaki yedek kaydı duruma yansır ve sonraki yazmada ezilmez', async () => {
+    for (const performed of [false, true]) {
+      const { memory, occupied } = strictMemory(disk(old));
+      const file = { stuck: true };
+      const prefs = createPrefsController({
+        ...memory,
+        rename: async (from, to) => {
+          if (file.stuck && from === NEW_PREFS_FILE) {
+            if (performed) {
+              await memory.rename(from, to);
+            }
+            await failing();
+          }
+          await memory.rename(from, to);
+        },
+      });
+      await prefs.load();
+      await prefs.recordBackup(EMPTY_JOURNAL, '2026-12-23');
+      expect(prefs.getState(), `${performed}`).toStrictEqual(backedUp);
+      expect(await reopen(memory), `${performed}`).toStrictEqual(backedUp);
+      file.stuck = false;
+      await prefs.markIntroSeen();
+      expect(await reopen(memory), `${performed}`).toStrictEqual({ ...backedUp, introSeen: true });
+      expect(occupied, `${performed}`).toStrictEqual([]);
+    }
+  });
+
+  it('yazma, geri okuma ya da son bakış başarısızsa yedek kaydı duruma yansımaz', async () => {
+    const broken: [string, (memory: ReturnType<typeof createMemoryAdapter>) => Partial<FileAdapter>][] = [
+      ['yazma', () => ({ writeText: failing })],
+      ['geri okuma', (memory) => ({ writeText: (name, text) => memory.writeText(name, text.slice(1)) })],
+      [
+        'son bakış',
+        (memory) => {
+          let down = false;
+          return {
+            rename: (from, to) => (from === NEW_PREFS_FILE ? ((down = true), failing()) : memory.rename(from, to)),
+            exists: (name) => (down ? failing() : memory.exists(name)),
+          };
+        },
+      ],
+    ];
+    for (const [label, override] of broken) {
+      const memory = createMemoryAdapter(disk(old));
+      const prefs = createPrefsController({ ...memory, ...override(memory) });
+      await prefs.load();
+      await prefs.recordBackup(EMPTY_JOURNAL, '2026-12-23');
+      expect(prefs.getState(), label).toStrictEqual(old);
+    }
+  });
+
+  it('ayar metne çevrilemese de hata yukarı çıkmaz ve sonraki yazmalar sürer', async () => {
+    const memory = createMemoryAdapter(disk(old));
+    const prefs = createPrefsController(memory);
+    await prefs.load();
+    const unserializable = () => ({
+      stops: ['yer:a'],
+      toJSON: () => {
+        throw new Error('çevrilemiyor');
+      },
+    });
+    await expect(prefs.editRoute(unserializable)).resolves.toBeUndefined();
+    expect(filesOf(memory)).toStrictEqual(disk(old));
+    await prefs.editRoute(() => ({ stops: ['yer:b'] }));
+    expect(parsePrefs(memory.files.get(PREFS_FILE) ?? '').route).toStrictEqual({ stops: ['yer:b'] });
   });
 
   it('geri okunan metin farklıysa asıl dosyaya dokunulmaz ve yedek kaydı duruma yansımaz', async () => {
