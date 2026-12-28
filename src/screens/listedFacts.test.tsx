@@ -40,6 +40,7 @@ describe('geçici kapalı yer', () => {
 });
 
 describe('ücret ve Müzekart', () => {
+  // Çizim işlemciye bağlı; makine yüklüyken varsayılan 5 saniyenin aşıldığı ölçüldü, sınır bu yüzden verilir.
   it('yazılı her yerin künye şeridinde görünür', () => {
     const listed = placesWith(({ fee, museumCard }) => fee !== undefined || museumCard !== undefined);
     // İçeriği tamamlanan ille sınırlı değildir.
@@ -52,5 +53,5 @@ describe('ücret ve Müzekart', () => {
       ];
       expect(factsOf(pageOf(province, place)), place.id).toEqual(expect.arrayContaining(expected));
     }
-  });
+  }, 30_000);
 });

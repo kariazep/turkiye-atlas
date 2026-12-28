@@ -49,11 +49,12 @@ describe('data-raw/liste', () => {
     expect(code).toBe(0);
   });
 
+  // src/ altındaki bütün dosyalar okunur; makine yüklüyken okumanın varsayılan 5 saniyeyi aşabildiği görüldü, sınır bu yüzden verilir.
   it('pakete girmez: src/ içinden adı geçmez', () => {
     const files = readdirSync('src', { recursive: true }).filter((name) => /\.(tsx?|css)$/.test(name));
     expect(files.length).toBeGreaterThan(0);
     expect(files.filter((name) => readFileSync(join('src', name), 'utf8').includes('data-raw'))).toEqual([]);
-  });
+  }, 30_000);
 });
 
 describe('data-raw/kimlik/osm-adaylari.json', () => {
