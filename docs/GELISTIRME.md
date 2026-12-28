@@ -70,8 +70,9 @@ APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). İ
 
 `imzala-yayimla` depo kodunu indirmez ve çalıştırmaz, paket kurmaz; böylece bir npm paketi ya da depodaki bir betik anahtarı okuyamaz. APK'nın içeriğini yine `derle` işi üretir: bu ayrım anahtarı korur, derlemenin kendisini denetlemez. İmzalanan dosyanın `derle` işinin ürettiği dosya olduğu SHA-256 özetiyle denetlenir.
 
-- `main` dalına gönderim yalnızca derler ve denetler; **sürüm yayımlamaz**. Sürüm adı `0.1.<çalışma no>` olur. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
+- `main` dalına gönderim yalnızca derler ve denetler; **sürüm yayımlamaz**. Sürüm adı `deneme-<çalışma no>` olur; yayımlanan bir sürümle karışmasın diye `X.Y.Z` biçiminde değildir. Yalnızca `docs/` ya da `.md` dosyaları değiştiyse ya da gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa başlamaz.
 - Çevrimdışı ya da izin denetimi ihlal bulursa `derle` durur; imzalama başlamaz, sürüm yayımlanmaz.
+- `package.json` sürümü `0.0.0` olarak durur: paket yayımlanmaz (`private`), dosya bir sürüm iddia etmez. Yayımlanan sürümün adı yalnızca “APK derle” başlatılırken girilen `version_name`'den gelir; yerel derlemede uygulama ve APK “yerel” adını taşır.
 
 ### Sürüm yayımlama
 Yayın elle başlatılır: Actions → “APK derle” → Run workflow. Çalışmanın hangi daldan başlayacağı Run workflow penceresinde seçilir; `yayin` ortamında dal kısıtı varsa `main` seçilmelidir ([kurulum](#bir-kerelik-kurulum-depo-sahibi)). `derle` bitince çalışma onay bekler; onaycı çalışma sayfasında **Review deployments** ile `yayin` ortamını onaylar.
