@@ -1520,6 +1520,9 @@ export const strings = {
     // SÜRÜM satırının üstündeki bağlantı.
     whatsNewLink: 'Yenilikler',
     versionLabel: 'SÜRÜM',
+    // Sürüm adının altındaki satır: derleme tarihi, sürüm eskidiyse yaşı.
+    buildDate: (date: string) => `Derleme tarihi ${date}`,
+    staleBuild: (days: number) => `Bu sürüm ${days} günlük. Yenisi çıkmış olabilir.`,
     // Sürüm satırının altındaki dış bağlantı ve açıklaması.
     newVersion: {
       link: 'Yeni sürüme bak',

@@ -47,6 +47,44 @@ describe('sürüm numarasının kaynağı', () => {
     expect(linesWith(build, /-PatlasVersionName\b/)).toEqual(['-PatlasVersionName="${ATLAS_VERSION}"']);
   });
 
+  it('derleme tarihi derle işinde tek yerde commit\'ten üretilir ve web derlemesine verilir', () => {
+    const build = jobOf('derle');
+    expect(linesWith(build, /\bATLAS_BUILD_DATE(:|=)/)).toEqual([
+      'ATLAS_BUILD_DATE=$(TZ=UTC0 git log -1 --format=%cd --date=format-local:%Y-%m-%d)',
+      'echo "ATLAS_BUILD_DATE=${ATLAS_BUILD_DATE}" >> "$GITHUB_ENV"',
+    ]);
+    expect(linesWith(workflow, /VITE_APP_BUILD_DATE/)).toEqual(['VITE_APP_BUILD_DATE: ${{ env.ATLAS_BUILD_DATE }}']);
+    // Commit depo alındıktan sonra okunur; değer web derlemesinin adımındadır.
+    const at = (text) => build.indexOf(text);
+    expect(at('uses: actions/checkout@')).toBeGreaterThan(-1);
+    expect(at('ATLAS_BUILD_DATE=$(')).toBeGreaterThan(at('uses: actions/checkout@'));
+    expect(at('- name: Web derlemesi')).toBeGreaterThan(at('ATLAS_BUILD_DATE=$('));
+  });
+
+  // Adım bütünüyle sabittir: komuta ya da ortama eklenen her değer (ör. çalışma anının damgası) burada görünür.
+  it('web derlemesi adımı yalnızca sürüm adını ve derleme tarihini verip "npm run build" çalıştırır', () => {
+    const build = jobOf('derle');
+    const webBuild = build.slice(build.indexOf('- name: Web derlemesi')).split('\n      - ')[0];
+    expect(webBuild.split('\n').map((line) => line.trim()).filter((line) => line !== '')).toEqual([
+      '- name: Web derlemesi',
+      'env:',
+      'VITE_APP_VERSION: ${{ env.ATLAS_VERSION }}',
+      'VITE_APP_BUILD_DATE: ${{ env.ATLAS_BUILD_DATE }}',
+      'run: npm run build',
+    ]);
+    // İşin başka yerinde de Vite değişkeni yoktur.
+    expect(build.match(/\bVITE_\w*/g)).toEqual(['VITE_APP_VERSION', 'VITE_APP_BUILD_DATE']);
+  });
+
+  it('derle işine çalışma saatine bağlı bir değer girmez; yayın işinde derleme tarihi yoktur', () => {
+    const build = jobOf('derle');
+    // "date" komutu, saat değişkenleri ve olay zaman damgaları.
+    expect(linesWith(build, /(^|[\s;&|(`])date(\s|\)|`|$)/)).toEqual([]);
+    expect(linesWith(build, /EPOCH(SECONDS|REALTIME)|%\([^)]*\)T|github\.event\.[\w.]*(timestamp|_at)\b/)).toEqual([]);
+    expect(jobOf('imzala-yayimla')).not.toBe('');
+    expect(jobOf('imzala-yayimla')).not.toMatch(/BUILD_DATE/);
+  });
+
   it('yayın adı yalnızca version_name girdisinden gelir', () => {
     const publish = jobOf('imzala-yayimla');
     expect(jobEnv(publish, 'ATLAS_VERSION')).toBe('${{ inputs.version_name }}');

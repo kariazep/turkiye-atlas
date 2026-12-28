@@ -87,6 +87,13 @@ jobs:
         with:
           persist-credentials: false
 
+      # Derleme tarihi çalışma saatinden değil, derlenen commit'in committer tarihinden (UTC) gelir: aynı commit başka
+      # gün yeniden derlenince aynı tarihi taşır.
+      - name: Derleme tarihini belirle
+        run: |
+          ATLAS_BUILD_DATE=$(TZ=UTC0 git log -1 --format=%cd --date=format-local:%Y-%m-%d)
+          echo "ATLAS_BUILD_DATE=${ATLAS_BUILD_DATE}" >> "$GITHUB_ENV"
+
       - name: Node.js 24 kur
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -105,6 +112,7 @@ jobs:
       - name: Web derlemesi
         env:
           VITE_APP_VERSION: ${{ env.ATLAS_VERSION }}
+          VITE_APP_BUILD_DATE: ${{ env.ATLAS_BUILD_DATE }}
         run: npm run build
 
       # Derleme çıktısını ("dist/") okur; bu yüzden derlemeden sonra gelir. İhlal varsa APK derlenmez, sürüm yayımlanmaz.
