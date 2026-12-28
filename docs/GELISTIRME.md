@@ -47,6 +47,15 @@ APK izin denetimi, derlenen APK'nın kullandığı her iznin `android/izin-liste
 
 İş akışlarındaki eylemler etiketle değil tam commit SHA'sıyla sabitlidir ve yanındaki yorum sürümü gösterir; sürüm yükseltirken SHA (`gh api repos/actions/<eylem>/git/ref/tags/<sürüm>` ile bulunur) ve yorum birlikte değiştirilir.
 
+Yükseltme önerileri Dependabot'tan gelir (`.github/dependabot.yml`); yukarıdaki elle yükseltme yolu yedek olarak durur. Dependabot her ayın ilk günü, ayrıca yapılandırma dosyası ilk eklendiğinde ve her değiştiğinde bakar; yükseltilecek eylemleri tek pull request'te toplar, SHA'yı ve aynı satırdaki sürüm yorumunu birlikte değiştirir. Yeni çıkan bir sürümü yayımlanmasının üzerinden 7 gün geçmeden önermez. Yalnızca eylemleri izler; npm ve Gradle sürümleri bu yolla değişmez. Buna gerek vardır, çünkü GitHub SHA ile sabitlenmiş eylemler için güvenlik uyarısı üretmez; bu depoda yeni sürümü haber veren tek otomatik düzenek budur. Dependabot'un tetiklediği çalışmalar salt okunur belirteç alır ve Actions gizli değişkenlerini göremez; “Denetim” iş akışı zaten gizli değişken kullanmadığı için olduğu gibi çalışır.
+
+Dependabot pull request'i şöyle incelenir:
+- Pull request kendiliğinden birleştirilmez; otomatik birleştirme açılmaz.
+- Her eylemin sürüm notu okunur; ana sürüm değişiyorsa girdi adlarının değişip değişmediğine bakılır. Bir commit'in etiketi yoksa Dependabot en son commit'i önerebilir; bu en son sürümle aynı olmayabilir, sürüm notu adımı bunu yakalar.
+- `actions/download-artifact` imza anahtarının bulunduğu işte (`imzala-yayimla`) çalışır: bu eylemin yükseltmesi, eski ve yeni SHA arasındaki fark GitHub'da gözden geçirilmeden birleştirilmez. İmzalanacak dosyayı taşıdığı için `actions/upload-artifact` için de aynı özen gösterilir.
+- “Denetim” iş akışının iki işi de yeşil olmalıdır. “Denetim” `upload-artifact` ve `download-artifact` eylemlerini çalıştırmaz; biri yükseldiyse birleştirmeden sonraki ilk yayın `taslak` ile denenir.
+- Dependabot dalından “APK derle” elle başlatılmaz: o çalışmayı başlatan kişi sayılır ve `yayin` onayı verilirse henüz birleştirilmemiş eylem imza anahtarının bulunduğu işte çalışır.
+
 ## APK nasıl derlenir
 APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). İş akışında iki iş vardır; imza anahtarı yalnızca ikincisinde açılır:
 
