@@ -188,3 +188,24 @@ describe('matchOsm: elle yazılan satırlar', () => {
     expect(match(records, [gone, ...candidates]).candidates).toEqual(candidates);
   });
 });
+
+describe('matchOsm: Wikidata etiketi', () => {
+  it.each(['Q1;Q2', 'Q0', 'q5', 'Q5 ', 'Harput Kalesi', ''])('biçimi bozuk "%s" adaya alınmaz, bildirilir', (value) => {
+    const { candidates, invalidWikidata } = match({
+      places: [place('23-a', 'Ulu Cami')],
+      elements: [element('way/1', 'Ulu Cami', { tags: { wikidata: value } })],
+    });
+    expect(candidates.map((row) => row.osm)).toEqual(['way/1']);
+    expect(candidates[0]).not.toHaveProperty('wikidata');
+    expect(invalidWikidata).toEqual([{ key: 'yer:23-a', osm: 'way/1', value }]);
+  });
+
+  it('biçimi doğru etiket adaya girer, bildirilmez', () => {
+    const { candidates, invalidWikidata } = match({
+      places: [place('23-a', 'Ulu Cami')],
+      elements: [element('way/1', 'Ulu Cami', { tags: { wikidata: 'Q924948' } })],
+    });
+    expect(candidates[0].wikidata).toBe('Q924948');
+    expect(invalidWikidata).toEqual([]);
+  });
+});

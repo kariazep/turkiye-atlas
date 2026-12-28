@@ -12,7 +12,12 @@
 # dosyalar kaydedilir. Bir ilin bile OSM adımı başarısızsa iş en sonda kırmızıya döner; yalnız Wikidata
 # başarısızsa uyarı verilir. İller arasında Overpass sunucusunu yormamak için 30 sn beklenir.
 # Yalnızca elle başlatılır (workflow_dispatch); dal gönderiminde çalışmaz (K-025).
-# Bu veri uygulamaya paketlenmez.
+# Bu ham veri uygulamaya paketlenmez.
+# "poi" kipinde ham veriden türetilen dosyalar da (data-raw/kimlik/osm-adaylari.json, src/data/atlas il dosyaları,
+# docs/KAPSAM.md) aynı işte üretilip aynı kayda girer; src/data/atlas uygulama verisidir, pull request'te ona da bakılır.
+# Çekim tamamlanmadıysa türetme atlanır. Türetme betiklerinden biri hata verirse türetilen hiçbir dosya kaydedilmez.
+# İki durumda da biten çekimlerin ham verisi yine gönderilir, adım uyarıyla geçer ve pull request elle yapılacakları yazar.
+# Betikler npm paketi istemez ("npm ci" yoktur).
 # "mode" girdisi "ilce" ise ilgi noktası ve Wikidata çekilmez; her ilin ilçe sınırları çekilir, aynı işte sadeleştirilir ve
 # src/data/districts/<plaka>.json (uygulamadaki çizim) ile data-raw/ilce/<plaka>.json (köken kaydı) kaydedilir; ham
 # geometri kaydedilmez. Bir ilin sınırı bozuksa o il yazılmaz, ötekiler sürer; eksik iller iş sonunda listelenir ve
@@ -163,7 +168,8 @@ jobs:
       - name: Harita verisini il il çek
         id: fetch
         # Bir ilin hatası öteki illeri durdurmaz; kırmızı/sarı kararı "Sonucu denetle" adımındadır.
-        # Sonuç dosyası her ilden sonra yazılır; süre dolsa da o ana dek çekilen iller kaydedilir.
+        # Sonuç dosyası çekim sürerken yazılır (poi kipinde her adımdan, ilce kipinde her ilden sonra); süre dolsa da
+        # o ana dek biten çekimler kaydedilir.
         continue-on-error: true
         timeout-minutes: 160
         run: node "$FETCH_SCRIPT" --plates "$PLATES" --results "$RESULTS"
@@ -178,6 +184,38 @@ jobs:
           node "$OUTCOME_SCRIPT" paths --plates "$PLATES" --results "$RESULTS" > out/harita/kaydedilecek.txt
           node "$OUTCOME_SCRIPT" commit-message --plates "$PLATES" --results "$RESULTS" > out/harita/kayit-iletisi.txt
 
+      - name: Türetilen dosyaları üret
+        # Depo betikleri belirteç almayan bu adımda çalışır. Betik hatası adımı düşürmez: çekilen ham veri kaydedilmeli.
+        # Yarım türetme kaydedilmez; yollar yalnız üçü de başarılıysa listeye eklenir.
+        run: |
+          # İlçe kipinde ya da hiçbir dosya çekilemediyse türetilecek bir şey yoktur.
+          if [[ "${MODE_INPUT:-poi}" != "poi" || ! -s out/harita/kaydedilecek.txt ]]; then
+            exit 0
+          fi
+          # Çekim kesildiyse diskte kayda girmeyecek ham dosya kalmış olabilir; ondan türetilen dosya dayanaksız olurdu.
+          if ! node scripts/map-report.mjs complete --plates "$PLATES" --results "$RESULTS"; then
+            echo yarim > out/harita/turetme.txt
+            echo "::warning title=Türetme atlandı::Çekim tamamlanmadı; türetme atlandı. Biten çekimler yine kaydedilir; pull request elle adım ister."
+            exit 0
+          fi
+          FAILED=""
+          if ! node scripts/match-osm.ts; then
+            FAILED="match:osm"
+          elif ! node scripts/apply-lists.ts; then
+            FAILED="apply:lists"
+          elif ! node scripts/coverage.ts; then
+            FAILED="coverage"
+          fi
+          if [[ -n "$FAILED" ]]; then
+            echo "$FAILED" > out/harita/turetme.txt
+            echo "::warning title=Türetilen dosyalar üretilemedi::${FAILED} hata verdi. Ham veri yine kaydedilir; pull request elle adım ister."
+            exit 0
+          fi
+          # Atlas için desen verilir ve gönderim adımında git açar: klasördeki değişen ve izlenmeyen .json dosyalarını
+          # eşler, alt klasörlerdekiler de dahil (bugün alt klasör yok, betikler yeni dosya oluşturmaz).
+          printf '%s\n' data-raw/kimlik/osm-adaylari.json 'src/data/atlas/*.json' docs/KAPSAM.md >> out/harita/kaydedilecek.txt
+          echo tamam > out/harita/turetme.txt
+
       - name: Değiştiyse kaydet, veri dalına gönder ve PR aç
         env:
           GH_TOKEN: ${{ github.token }}
@@ -188,6 +226,24 @@ jobs:
           mapfile -t FILES < out/harita/kaydedilecek.txt
           if (( ${#FILES[@]} > 0 )); then
             git add -- "${FILES[@]}"
+          fi
+          # Türetme sonucu. Dosyanın içeriği metne basılmaz: yalnız bilinen sözcükler tanınır.
+          DERIVED=""
+          if [[ -f out/harita/turetme.txt ]]; then
+            case "$(< out/harita/turetme.txt)" in
+              tamam) DERIVED=tamam ;;
+              match:osm) DERIVED=match:osm ;;
+              apply:lists) DERIVED=apply:lists ;;
+              coverage) DERIVED=coverage ;;
+              yarim) DERIVED=yarim ;;
+            esac
+          fi
+          if [[ "$DERIVED" == "tamam" ]]; then
+            printf '\n%s\n' "Türetilen dosyalar üretildi." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ "$DERIVED" == "yarim" ]]; then
+            printf '\n%s\n' "Çekim tamamlanmadı; türetme atlandı." >> "$GITHUB_STEP_SUMMARY"
+          elif [[ -n "$DERIVED" ]]; then
+            printf '\n%s\n' "Türetilen dosyalar üretilemedi: \`npm run ${DERIVED}\` hata verdi; ayrıntı \"Türetilen dosyaları üret\" adımının günlüğünde." >> "$GITHUB_STEP_SUMMARY"
           fi
           if git diff --cached --quiet; then
             echo "Dosya değişmedi; kayıt yapılmadı."
@@ -215,9 +271,24 @@ jobs:
               "Sınır değişmediyse \"Denetim\" geçer. Komşu illerin ortak sınırı değiştiyse kırmızı çıkar: bu ili ve ortak sınırı değişen komşularını tek çalışmada \`plates\` ile birlikte çek ve bu pull request'i kapat." \
               "" \
               "Ayrıntı: data-raw/README.md, \"İlçe sınırları\".")
-          else
+          elif [[ "$DERIVED" == "tamam" ]]; then
             GUIDE=$(printf '%s\n' \
-              "OpenStreetMap dosyası değiştiyse \"Denetim\" bu hâliyle kırmızı çıkar (yalnız Wikidata dosyası değiştiyse geçer). Veri dalını al ve sırayla çalıştır:" \
+              "Türetilen dosyalar bu çalışmada üretildi: \`npm run match:osm\`, \`npm run apply:lists\`, \`npm run coverage\`. Bunlardan değişenler (\`data-raw/kimlik/osm-adaylari.json\`, \`src/data/atlas\`, \`docs/KAPSAM.md\`) bu pull request'tedir. \`src/data/atlas\` uygulama verisidir: farkına da bak." \
+              "" \
+              "\"Denetim\" yine de kırmızı çıkarsa veri dalını al ve nedenine \`npm test\` ile bak. Atlasta kimliği yazılı bir öğe OpenStreetMap'ten silinmişse kaydın \`ids.osm\` alanını elle düzelt, sonra yukarıdaki komutları ve \`npm test\` komutunu yeniden çalıştır; değişiklikleri kaydedip veri dalına gönder (kendi gönderimin denetimleri düğmesiz başlatır)." \
+              "" \
+              "Ayrıntı: data-raw/README.md, \"Kimlik adayları\".")
+          else
+            REASON="Türetilen dosyalar bu kayıtta yok."
+            if [[ "$DERIVED" == "yarim" ]]; then
+              REASON="Çekim tamamlanmadı; türetme atlandı. Bu kayıtta yalnız biten çekimlerin ham verisi var; çekilemeyen iller çalışma özetindedir."
+            elif [[ -n "$DERIVED" ]]; then
+              REASON="Türetilen dosyalar üretilemedi: \`npm run ${DERIVED}\` hata verdi; ayrıntı yukarıdaki çalışmanın \"Türetilen dosyaları üret\" adımının günlüğünde. Önce nedeni gider; yoksa aşağıdaki komutlar da aynı hatayı verir."
+            fi
+            GUIDE=$(printf '%s\n' \
+              "$REASON" \
+              "" \
+              "OpenStreetMap dosyası değiştiyse \"Denetim\" bu hâliyle kırmızı çıkar (yalnız Wikidata dosyası değiştiyse bu yüzden kırmızı çıkmaz). Veri dalını al ve sırayla çalıştır:" \
               "" \
               "1. \`npm run match:osm\`" \
               "2. \`npm run apply:lists\`" \

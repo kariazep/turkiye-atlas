@@ -9,6 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { groupThousands } from '../src/lib/distance.ts';
 import { readAtlasDir } from './lib/atlas-dir.ts';
+import { logText } from './lib/log-text.ts';
 import { matchOsm, type OsmCandidate, type OsmExtract, type OsmMatchReport, type ProvincePair } from './lib/osm-match.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -30,7 +31,8 @@ export function readPairs(): ProvincePair[] {
   }));
 }
 
-function summary({ candidates, located, near, nearNamed, nearMultiple, skipped }: OsmMatchReport): string {
+function summary(report: OsmMatchReport): string {
+  const { candidates, located, near, nearNamed, nearMultiple, skipped, invalidWikidata } = report;
   const n = groupThousands;
   const named = candidates.filter((row) => row.nameMatches).length;
   const kept = candidates.filter((row) => row.kapali === true || row.elle === true).length;
@@ -43,8 +45,10 @@ function summary({ candidates, located, near, nearNamed, nearMultiple, skipped }
     `Seçilemeyen: ${n(skipped.length)}`,
     ...skipped.map(({ key, name, options }) => {
       const list = options.map((option) => `${option.name} (${option.osm})`).join(', ');
-      return `  ${key} — ${name}: ${list === '' ? 'kaydın kimliği çekimde yok' : list}`;
+      return logText(`  ${key} — ${name}: ${list === '' ? 'kaydın kimliği çekimde yok' : list}`);
     }),
+    ...(invalidWikidata.length === 0 ? [] : [`Biçimi bozuk Wikidata etiketi: ${n(invalidWikidata.length)}`]),
+    ...invalidWikidata.map(({ key, osm, value }) => logText(`  ${key} (${osm}): ${value}`)),
   ].join('\n');
 }
 

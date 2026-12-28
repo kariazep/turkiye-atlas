@@ -29,8 +29,9 @@ export function errorReason(stderr, code) {
 
 /**
  * İlleri sırayla işler. Her il için önce OSM, sonra Wikidata adımı çalışır; bir adımın başarısızlığı
- * ne öteki adımı ne de sonraki illeri durdurur. Her ilden sonra onResult çağrılır (sonuç dosyası
- * adım adım yazılabilsin; iş yarıda kesilse de işlenen iller kaybolmasın).
+ * ne öteki adımı ne de sonraki illeri durdurur. onResult her ilde iki kez çağrılır: OSM adımı bitince
+ * (wikidata: null, henüz çalışmadı) ve Wikidata adımı bitince. Sonuç dosyası böylece adım adım yazılır;
+ * iş yarıda kesilse de biten adımların dosyası kaybolmaz.
  * @param {{
  *   plates: number[],
  *   runStep: (step: { kind: 'osm' | 'wikidata', script: string, args: string[] }) => Promise<{ code: number | null, stderr?: string }>,
@@ -81,7 +82,11 @@ export async function runMapBatch({
       fileExists,
     });
 
-    const wikidata = await runCountedStep({
+    const result = { plate, iso, osm, wikidata: null };
+    results.push(result);
+    onResult(results);
+
+    result.wikidata = await runCountedStep({
       kind: 'wikidata',
       script: 'scripts/fetch-wikidata.mjs',
       args: ['--iso', iso, '--out', paths.wikidataOut],
@@ -91,7 +96,6 @@ export async function runMapBatch({
       fileExists,
     });
 
-    results.push({ plate, iso, osm, wikidata });
     onResult(results);
   }
   return results;
@@ -146,7 +150,9 @@ export function buildMapSummary(plates, results, provinces = []) {
       osmCell = result.osm.ok
         ? `${result.osm.count ?? '?'} (ada göre arama: ${result.osm.nameQuery ?? 'bilinmiyor'})`
         : `hata: ${result.osm.error}`;
-      wdCell = result.wikidata.ok ? `${result.wikidata.count ?? '?'}` : `hata: ${result.wikidata.error}`;
+      if (result.wikidata) {
+        wdCell = result.wikidata.ok ? `${result.wikidata.count ?? '?'}` : `hata: ${result.wikidata.error}`;
+      }
     }
     lines.push(`| ${cell(provinceLabel(plate, provinces))} | ${cell(osmCell)} | ${cell(wdCell)} |`);
   }
@@ -210,7 +216,9 @@ export function checkMapOutcome(plates, results) {
     }
     if (result.osm.ok) osmOk += 1;
     else errors.push(`${iso}: OSM verisi çekilemedi (${result.osm.error})`);
-    if (result.wikidata.ok) wikidataOk += 1;
+    // null: OSM adımı bitti, Wikidata sırasında kesildi; kırmızı kararı çekim adımının sonucundan gelir.
+    if (!result.wikidata) warnings.push(`${iso}: Wikidata çekimi çalışmadı (iş yarıda kesilmiş olabilir)`);
+    else if (result.wikidata.ok) wikidataOk += 1;
     else warnings.push(`${iso}: Wikidata verisi çekilemedi (${result.wikidata.error})`);
   }
   return { errors, warnings, osmOk, wikidataOk };
