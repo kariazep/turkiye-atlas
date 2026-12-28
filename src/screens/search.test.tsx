@@ -14,7 +14,7 @@ import { EMPTY_JOURNAL, addVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { createMemoryAdapter } from '../lib/journal/storage';
 import { NavigationProvider } from '../lib/navigation';
-import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
+import { NEW_PREFS_FILE, PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
 import { PrefsProvider } from '../lib/prefs/react';
 import type { SearchSort } from '../lib/searchCore';
 import { formatRoute, SEARCH_ROUTE, type RecordType } from '../lib/route';
@@ -488,7 +488,7 @@ describe('arama durumu bellekte korunur', () => {
     const link = page.descendants().find((node) => node.attributes.get('href') === recordHref('yer', KALE)) as FakeNode;
     await act(async () => void link.dispatch('click'));
     expect(writeText).toHaveBeenCalledTimes(2);
-    expect(new Set(writeText.mock.calls.map(([name]) => name))).toEqual(new Set([PREFS_FILE]));
+    expect(new Set(writeText.mock.calls.map(([name]) => name))).toEqual(new Set([NEW_PREFS_FILE]));
     // Yalnızca sorgular: süzgeç ve sıralama yazılmaz.
     expect(JSON.parse(memory.files.get(PREFS_FILE) ?? '')).toStrictEqual({
       schemaVersion: 1,

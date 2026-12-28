@@ -4,6 +4,17 @@
 // Okunamayan dosyaya hiçbir şey yazılmaz, yoksa içindeki ayarlar silinirdi: ekranlar boş ayarla sürer, değişiklikler
 // bellekte bekler. Her değişiklik ve her load() yeniden okumayı dener; okununca bekleyenler dosyadaki ayarın üstüne
 // uygulanıp yazılır. Hiç olmayan dosya okunmuş sayılır.
+//
+// Yazma sırası (uygulama kapanır ya da öldürülür, bir dosya işlemi hata verirse sonraki açılış eski ya da yeni ayarı
+// okur). Ani güç kesintisi bu güvencenin dışındadır: yazılan içerik diske zorlanmaz (fsync) ve ayar dosyasının önceki
+// kopyası tutulmaz; iki kopyanın birden kaybı dışlanmış değildir.
+//   1. Yeni içerik ayarlar.yeni.json'a yazılır ve geri okunup yazılan metinle karşılaştırılır.
+//   2. ayarlar.json varsa silinir.
+//   3. ayarlar.yeni.json → ayarlar.json.
+// Okuma sırası: geçerli ayarlar.json; yoksa ya da geçersizse geçerli ayarlar.yeni.json; o da yoksa boş ayar. Sırası
+// gelen dosya okunamazsa sonuç "okunamadı"dır, boş ayar değil.
+// Yarım kalan taşıma: tek geçerli kopya ayarlar.yeni.json ise sonraki yazma önce onu ayarlar.json yapar; yapamazsa
+// hiçbir şey yazmaz.
 import type { Journal } from '../journal/model';
 import type { FileAdapter } from '../journal/storage';
 import {
@@ -12,6 +23,7 @@ import {
   appearanceOf,
   clearRecentSearches,
   fingerprint,
+  isPrefsText,
   parsePrefs,
   recentSearchText,
   routeOf,
@@ -25,6 +37,7 @@ import {
 import type { SavedRoute } from './savedRoute';
 
 export const PREFS_FILE = 'ayarlar.json';
+export const NEW_PREFS_FILE = 'ayarlar.yeni.json';
 
 export interface PrefsController {
   // Dosya okunana (ya da ilk seçim yapılana) kadar null.
@@ -68,10 +81,20 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
     }
   }
 
+  // Dosya yoksa null; var olan dosya okunamazsa hata fırlatır.
+  async function textOf(name: string): Promise<string | null> {
+    return (await adapter.exists(name)) ? adapter.readText(name) : null;
+  }
+
   // Dosya okunamadıysa null.
   async function readFile(): Promise<Prefs | null> {
     try {
-      return (await adapter.exists(PREFS_FILE)) ? parsePrefs(await adapter.readText(PREFS_FILE)) : EMPTY_PREFS;
+      const current = await textOf(PREFS_FILE);
+      if (current !== null && isPrefsText(current)) {
+        return parsePrefs(current);
+      }
+      const unfinished = await textOf(NEW_PREFS_FILE);
+      return unfinished !== null && isPrefsText(unfinished) ? parsePrefs(unfinished) : EMPTY_PREFS;
     } catch {
       return null;
     }
@@ -94,10 +117,39 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
     return loadPromise;
   }
 
+  // Doğrulanmış yeni dosyayı asıl dosya yapar. Hedef önce boşaltılır (rename sözleşmesi).
+  async function promoteNewFile(): Promise<void> {
+    if (await adapter.exists(PREFS_FILE)) {
+      await adapter.remove(PREFS_FILE);
+    }
+    await adapter.rename(NEW_PREFS_FILE, PREFS_FILE);
+  }
+
+  // Tek geçerli kopya ayarlar.yeni.json ise (yarım kalan taşıma) üzerine yazılmadan önce asıl dosya yapılır. Bu,
+  // oturumda tutulan bir işarete değil diske bakılarak anlaşılır.
+  // Sıra readFile ile aynıdır: asıl dosya geçerliyse yeni dosya okunmaz; okunamaması yazmayı durdurmaz.
+  async function finishInterruptedWrite(): Promise<void> {
+    const current = await textOf(PREFS_FILE);
+    if (current !== null && isPrefsText(current)) {
+      return;
+    }
+    const unfinished = await textOf(NEW_PREFS_FILE);
+    if (unfinished !== null && isPrefsText(unfinished)) {
+      await promoteNewFile();
+    }
+  }
+
   // Yazılabildiyse true.
   async function write(next: Prefs): Promise<boolean> {
     try {
-      await adapter.writeText(PREFS_FILE, serializePrefs(next));
+      await finishInterruptedWrite();
+      const text = serializePrefs(next);
+      await adapter.writeText(NEW_PREFS_FILE, text);
+      // Geri okunup doğrulanmadan asıl dosyaya dokunulmaz.
+      if ((await adapter.readText(NEW_PREFS_FILE)) !== text) {
+        return false;
+      }
+      await promoteNewFile();
       return true;
     } catch {
       return false;
