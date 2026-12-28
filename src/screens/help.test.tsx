@@ -95,7 +95,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Telefonum güncellemeyi engellerse ne yapayım?',
-    "Uygulamayı silme, kayıtların da silinir. Önce Ayarlar'dan yedek al, sonra çıkan uyarıyı ekran görüntüsüyle bildir. Nedeni Android'in 2027'de başlayan kurulum kuralı olabilir; Türkiye için gün açıklanmadı. Ayrıntısı kılavuzun “Kurma ve güncelleme” bölümünde.",
+    "Uygulamayı silme, kayıtların da silinir. Önce Ayarlar'dan yedek al, sonra çıkan uyarıyı ekran görüntüsüyle bildir. Nedeni Android'in yeni kurulum kuralı olabilir; Türkiye için gün açıklanmadı. Ayrıntısı kılavuzun “Kurma ve güncelleme” bölümünde.",
   ],
 ];
 
