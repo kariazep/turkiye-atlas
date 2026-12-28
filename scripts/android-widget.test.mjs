@@ -36,7 +36,7 @@ describe('bildirim', () => {
     expect(before).toBe('bb6fa9ff0c24587284f66e6ff68325dccc88fd0253bc82d9dd3b373f17d07cb4');
   });
 
-  it('izin listesi değişmedi: İnternet izni yok, yalnızca iki konum izni var', () => {
+  it('kaynak manifestin izinleri değişmedi: İnternet izni yok, yalnızca iki konum izni var', () => {
     expect(names(manifest, /<uses-permission[^>]*android:name="([^"]+)"(?![^>]*tools:node="remove")/g)).toEqual([
       'android.permission.ACCESS_COARSE_LOCATION',
       'android.permission.ACCESS_FINE_LOCATION',

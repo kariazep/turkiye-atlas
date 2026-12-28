@@ -428,8 +428,11 @@ describe('docs/KULLANIM.md', () => {
     expect(install).toMatch(new RegExp(`“${strings.settings.newVersion.link}” [^.]*tarayıcıda açar\\. Sayfadaki numara [^.]*büyükse`));
     expect(install).toMatch(/yeni sürüm çıktığını bilmez, haber vermez/);
     expect(install).toMatch(/engellerse\*\* uygulamayı silme, kayıtların da silinir\. İlk iş yedek al;/);
-    expect(install).toMatch(/Ocak 2027'de yedi mağazayla[^.]*Mart 2027'ye kadar[^.]*bütün kurulum kaynaklarına[^.]*\. Türkiye için gün açıklanmadı\./);
-    expect(install).toContain('24.12.2026');
+    expect(install).toMatch(/30 Eylül 2026'da Brezilya, Endonezya, Singapur ve Tayland'da, kurala katılan uygulama mağazalarından[^.]*elle indirip kurmak o aşamada kapsam dışı\./);
+    expect(install).toMatch(/2027'de bütün dünyaya[^.]*ayını söylemiyor\. Türkiye için gün açıklanmadı\./);
+    expect(install).toMatch(/kayıtsız uygulama yalnızca [^.]*“gelişmiş akış” açıkken ya da bilgisayardan geliştirici aracıyla \(ADB\) kurulup güncellenebilir\. Bu yollar denenmedi, adımları burada yazmıyor\./);
+    expect(install).not.toMatch(/Ocak 2027|Mart 2027|yedi mağaza/);
+    expect(install).toContain('28.12.2026');
     const answer = strings.faq.items.find(({ question }) => question === 'Telefonum güncellemeyi engellerse ne yapayım?')?.answer;
     expect(answer).toMatch(/^Uygulamayı silme, .*Önce Ayarlar'dan yedek al.*Türkiye için gün açıklanmadı\. .*“Kurma ve güncelleme”/);
     // Telefon ayarı ya da Google hesabı için yönlendirme yoktur.

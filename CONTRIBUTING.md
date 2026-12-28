@@ -55,3 +55,5 @@ Katkı göndererek, katkının bu deponun lisanslarıyla yayımlanmasını kabul
 
 ## Güvenlik
 Gizli değer, anahtar ya da kişisel veri içeren hiçbir şey gönderme. Buna ekran görüntüleri, yedek dosyaları ve günlükler de dahildir.
+
+Güvenlik açığı bulduysan herkese açık issue ya da pull request açma; [güvenlik politikasındaki](SECURITY.md) özel yoldan bildir.
