@@ -47,6 +47,7 @@ npm run check:offline
 
 ## Süreç
 - Değişiklik kendi dalında hazırlanır ve pull request ile gelir. Bir pull request tek konu taşısın.
+- `main` dalı korumalıdır: pull request'ten geçmemiş kayıt gönderilemez ve “Denetim” iş akışının iki işi de yeşil olmadan pull request birleştirilemez ([ayrıntı](docs/GELISTIRME.md#ana-dal-koruması)).
 - Her öneriyi birleştirmeden önce depo sahibi inceler.
 - Dışarıdan gelen öneriler imza anahtarına erişemez ve APK yayımlamaz. Pull request'te “Denetim” iş akışı yukarıdaki komutları kendiliğinden çalıştırır, ayrıca APK'yı imzasız derleyip izinlerini denetler; ilk kez katkı veriyorsan çalışma depo sahibinin onayını bekleyebilir. Yine de göndermeden önce komutları kendi bilgisayarında çalıştırman önerilir.
 
