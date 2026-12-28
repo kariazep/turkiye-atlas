@@ -91,17 +91,39 @@ jobs:
       - name: Android projesini eşitle
         run: npx cap sync android
 
-      # Gradle önbelleği bilerek yoktur: pull request'te yazılan önbellek riskine karşı her derleme temiz başlar.
+      # Gradle önbelleği yalnızca okunur; bu iş Gradle önbelleği yazmaz ("cache-read-only: true"). Yazsaydı, aynı daldan
+      # başlatılan yayın derlemesi ("apk.yml" içindeki "derle") onu geri yükleyebilirdi. npm önbelleğini "setup-node" yazar;
+      # "npm ci" paketleri kilit dosyasındaki özetle denetler. Diğer dalların ve pull request'lerin okuyabildiği Gradle
+      # önbelleğini ana daldaki "derle" işi yazar; önbellek yoksa iş soğuk derler, bu hata değildir. "cache-read-only" satırı
+      # silinmemeli; "scripts/kontrol/denetim-workflow.test.mjs" bunu sınar.
       - name: Java 21 kur
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: 21
+          cache: gradle
+          cache-read-only: true
 
       # İmza değişkenleri tanımlı olmadığı için release imzasız derlenir (android/app/build.gradle).
+      # Maven Central'ın sahibi Sonatype, 429 sınırını ortak çıkış adresinin toplam trafiğine uygular.
+      # Asıl önlem yukarıdaki önbellektir; bu tek yeniden deneme yalnızca yedektir.
       - name: İmzasız release derlemesi
         working-directory: android
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          set -o pipefail
+          RETRY_WAIT_SECONDS=90
+          RATE_LIMIT_LINE='Received status code 429'
+          LOG="${RUNNER_TEMP}/gradle-release.log"
+          build() { ./gradlew assembleRelease --no-daemon 2>&1 | tee "$LOG"; }
+          status=0
+          build || status=$?
+          if [ "$status" -ne 0 ] && grep -qF "$RATE_LIMIT_LINE" "$LOG"; then
+            echo "::warning title=Maven Central 429::Çok fazla istek yanıtı alındı; ${RETRY_WAIT_SECONDS} saniye sonra bir kez daha denenecek."
+            sleep "$RETRY_WAIT_SECONDS"
+            status=0
+            build || status=$?
+          fi
+          exit "$status"
 
       - name: APK izin denetimi
         run: |
