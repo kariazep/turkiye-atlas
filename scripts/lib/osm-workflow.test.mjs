@@ -1,9 +1,9 @@
 // "Harita verisi çek" iş akışının güvenlik koşulları: başlatıldığı dala yazmaz, izinler en az gerekenle sınırlıdır.
 // Gönderim adımı ayrıca sahte git, gh ve node komutlarıyla bash'te çalıştırılır; ağa çıkmaz, depoya dokunmaz.
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join, normalize } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { districtCommitMessage } from './district-batch.mjs';
 import { commitMessage } from './map-batch.mjs';
@@ -13,6 +13,37 @@ vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
 
 const SAVE_STEP = '- name: Değiştiyse kaydet, veri dalına gönder ve PR aç';
 const PREPARE_STEP = '- name: Kaydedilecekleri belirle';
+const DERIVE_STEP = '- name: Türetilen dosyaları üret';
+const DERIVE_SCRIPTS = ['scripts/match-osm.ts', 'scripts/apply-lists.ts', 'scripts/coverage.ts'];
+const REPORT_SCRIPT = 'scripts/map-report.mjs';
+// Türetme adımının komut satırlarının tamamı: listede olmayan ya da değişen her satır kırmızıdır.
+const DERIVE_LINES = [
+  'if [[ "${MODE_INPUT:-poi}" != "poi" || ! -s out/harita/kaydedilecek.txt ]]; then',
+  'exit 0',
+  'fi',
+  'if ! node scripts/map-report.mjs complete --plates "$PLATES" --results "$RESULTS"; then',
+  'echo yarim > out/harita/turetme.txt',
+  'echo "::warning title=Türetme atlandı::Çekim tamamlanmadı; türetme atlandı. Biten çekimler yine kaydedilir; pull request elle adım ister."',
+  'exit 0',
+  'fi',
+  'FAILED=""',
+  'if ! node scripts/match-osm.ts; then',
+  'FAILED="match:osm"',
+  'elif ! node scripts/apply-lists.ts; then',
+  'FAILED="apply:lists"',
+  'elif ! node scripts/coverage.ts; then',
+  'FAILED="coverage"',
+  'fi',
+  'if [[ -n "$FAILED" ]]; then',
+  'echo "$FAILED" > out/harita/turetme.txt',
+  'echo "::warning title=Türetilen dosyalar üretilemedi::${FAILED} hata verdi. Ham veri yine kaydedilir; pull request elle adım ister."',
+  'exit 0',
+  'fi',
+  `printf '%s\\n' data-raw/kimlik/osm-adaylari.json 'src/data/atlas/*.json' docs/KAPSAM.md >> out/harita/kaydedilecek.txt`,
+  'echo tamam > out/harita/turetme.txt',
+];
+// Atlas için dizin değil dosya deseni verilir: deseni git açar, o klasördeki .ts dosyaları eklenmez.
+const DERIVED_PATHS = ['data-raw/kimlik/osm-adaylari.json', 'src/data/atlas/*.json', 'docs/KAPSAM.md'];
 const SETTING = 'Allow GitHub Actions to create and approve pull requests';
 const GIT_COMMANDS = ['config', 'add', 'diff', 'switch', 'commit', 'push'];
 const text = readFileSync('.github/workflows/osm-veri.yml', 'utf8').replace(/\r\n/g, '\n');
@@ -24,6 +55,8 @@ const runScript = (step) => (step.split('run: |\n')[1] ?? '').replace(/^ {10}/gm
 const saveStep = stepText(SAVE_STEP);
 const prepareStep = stepText(PREPARE_STEP);
 const script = runScript(saveStep);
+const deriveStep = stepText(DERIVE_STEP);
+const deriveScript = runScript(deriveStep);
 
 describe('osm-veri.yml izinleri ve gönderimi', () => {
   // YAML ayrıştırıcı doğrudan bağımlılık değildir; yapı metinden, girintiye göre okunur.
@@ -93,6 +126,42 @@ describe('osm-veri.yml izinleri ve gönderimi', () => {
     expect(stepText('- name: Sonucu denetle')).toMatch(/^ {8}if: always\(\)$/m);
   });
 
+  it('türetme adımı listeden sonra, gönderimden önce, belirteçsiz çalışır; git ve gh içermez', () => {
+    expect(text.indexOf(DERIVE_STEP)).toBeGreaterThan(text.indexOf(PREPARE_STEP));
+    expect(text.indexOf(DERIVE_STEP)).toBeLessThan(text.indexOf(SAVE_STEP));
+    expect(deriveStep).not.toMatch(/TOKEN|github\.token|\$\{\{/);
+    expect(deriveStep).not.toMatch(/^\s+(if|continue-on-error|env):/m);
+    const commands = withoutComments(deriveScript).join('\n');
+    expect(commands).not.toMatch(/(?<![-\w.])(git|gh)(?![-\w.])/);
+    expect(commands.match(/\bnode [^\s;]+/g)).toEqual([REPORT_SCRIPT, ...DERIVE_SCRIPTS].map((name) => `node ${name}`));
+  });
+
+  it('türetme adımı yalnızca izinli satırları çalıştırır; iş akışı dosyalarına yazmaz, paket ya da indirme aracı çağırmaz', () => {
+    const lines = withoutComments(deriveScript).map((line) => line.trim()).filter(Boolean);
+    expect(lines).toEqual(DERIVE_LINES);
+    expect(lines.join('\n')).not.toMatch(/GITHUB_(ENV|OUTPUT|PATH|STEP_SUMMARY)|\b(npm|npx|python3?|curl|wget)\b/);
+  });
+
+  // İş akışı "npm ci" çalıştırmaz: türetme betiklerinin import zinciri yalnızca Node'un ve deponun dosyaları olmalı.
+  it('türetme betikleri npm paketi istemez', () => {
+    const seen = new Set();
+    const external = [];
+    const visit = (file) => {
+      if (seen.has(file) || file.endsWith('.json')) return;
+      seen.add(file);
+      const source = readFileSync(file, 'utf8');
+      const imports = /^\s*(?:import|export)\s+(?!type\b)(?:[^;'"]*?\sfrom\s+)?['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]/gm;
+      for (const [, fixed, dynamic] of source.matchAll(imports)) {
+        const target = fixed ?? dynamic;
+        if (target.startsWith('.')) visit(normalize(join(dirname(file), target)));
+        else if (!target.startsWith('node:')) external.push(`${file}: ${target}`);
+      }
+    };
+    [REPORT_SCRIPT, ...DERIVE_SCRIPTS].forEach(visit);
+    expect(seen.size).toBeGreaterThan(DERIVE_SCRIPTS.length);
+    expect(external).toEqual([]);
+  });
+
   // Davranışını district-cli.test.mjs sınar; burada uzun çekimden önceki adımda durduğu korunur.
   it('daldan başlatılmadıysa girdi denetimi adımında, çekimden önce durur', () => {
     expect(stepText('- name: Girdileri denetle')).toMatch(/if \[\[ "\$GITHUB_REF_TYPE" != "branch" \]\]; then\n.*\n\s+exit 1\n/);
@@ -119,7 +188,7 @@ describe('osm-veri.yml gönderim adımı (sahte git, gh ve node ile)', () => {
   const fakes = {
     git: `${record('git')}if [ "$1" = diff ]; then exit "$FAKE_CHANGED"; fi\n`,
     gh: `${record('gh')}if [ "$1 $2" = "pr create" ]; then echo https://example.invalid/pull/7; exit "$FAKE_PR_STATUS"; fi\n`,
-    node: `${record('node')}case "$2" in\n  paths) echo data-raw/osm/23.json ;;\n  commit-message) echo "Harita verisi: TR-23" ;;\nesac\nexit "$FAKE_NODE_STATUS"\n`,
+    node: `${record('node')}case "$2" in\n  paths) echo data-raw/osm/23.json ;;\n  commit-message) echo "Harita verisi: TR-23" ;;\nesac\nif [ "$2" = complete ]; then exit "$FAKE_INCOMPLETE"; fi\nif [ "$1" = "$FAKE_FAIL" ]; then exit 1; fi\nexit "$FAKE_NODE_STATUS"\n`,
     // Ağa çıkacak bir komut eklenirse gerçeği çalışmaz, çağrı günlükte görünür.
     curl: record('curl'),
     wget: record('wget'),
@@ -160,6 +229,8 @@ describe('osm-veri.yml gönderim adımı (sahte git, gh ve node ile)', () => {
         FAKE_CHANGED: '1',
         FAKE_PR_STATUS: '0',
         FAKE_NODE_STATUS: '0',
+        FAKE_FAIL: '',
+        FAKE_INCOMPLETE: '0',
         GITHUB_STEP_SUMMARY: summary,
         GITHUB_REF_NAME: 'is-dali',
         GITHUB_RUN_ID: '555',
@@ -180,11 +251,12 @@ describe('osm-veri.yml gönderim adımı (sahte git, gh ve node ile)', () => {
     return { status: result.status, stdout: result.stdout, summary: readFileSync(summary, 'utf8'), calls };
   }
 
-  // Önceki adımın yazdığı iki dosyayla gönderim adımı.
-  function save(env) {
+  // Önceki adımların yazdığı dosyalarla gönderim adımı; derived: türetme adımının sonuç dosyası (null: yazılmadı).
+  function save(env, derived = null) {
     mkdirSync(join(dir, 'out/harita'), { recursive: true });
     writeFileSync(join(dir, 'out/harita/kaydedilecek.txt'), 'data-raw/osm/23.json\n');
     writeFileSync(join(dir, 'out/harita/kayit-iletisi.txt'), 'Harita verisi: TR-23\n');
+    if (derived !== null) writeFileSync(join(dir, 'out/harita/turetme.txt'), `${derived}\n`);
     return run(script, env);
   }
 
@@ -212,7 +284,7 @@ describe('osm-veri.yml gönderim adımı (sahte git, gh ve node ile)', () => {
     ['', 'main', 'veri/poi-555-2'],
     ['ilce', 'is-dali', 'veri/ilce-555-2'],
   ])('kip "%s": veri dalına gönderir, %s tabanlı pull request açar', (MODE_INPUT, base, branch) => {
-    const result = save({ MODE_INPUT, GITHUB_REF_NAME: base });
+    const result = save({ MODE_INPUT, GITHUB_REF_NAME: base }, MODE_INPUT === 'ilce' ? null : 'tamam');
     expect(result.status).toBe(0);
     // Çağrıların tamamı: listede olmayan bir git ya da gh komutu kırmızıdır.
     expect(subcommands(result.calls)).toEqual(['config', 'config', 'add', 'diff', 'switch', 'commit', 'push']);
@@ -231,15 +303,109 @@ describe('osm-veri.yml gönderim adımı (sahte git, gh ve node ile)', () => {
     if (MODE_INPUT === 'ilce') {
       expect(body).toContain('ortak sınırı değişen komşularını');
       expect(body).not.toContain('match:osm');
+      expect(body).not.toContain('üret');
+      expect(result.summary).not.toContain('Türetilen');
     } else {
-      for (const part of ['kırmızı', '`npm run match:osm`', '`npm run apply:lists`', '`npm run coverage`', '`npm test`', 'düğmesiz', '`ids.osm`', 'yeniden çalıştır']) {
+      for (const part of ['bu çalışmada üretildi', '`npm run match:osm`', '`npm run apply:lists`', '`npm run coverage`', '`npm test`', 'src/data/atlas', 'kırmızı', 'düğmesiz', '`ids.osm`', 'yeniden çalıştır']) {
         expect(body).toContain(part);
       }
+      expect(body).not.toContain('üretilemedi');
       expect(body).not.toContain('ortak sınır');
+      expect(result.summary).toContain('Türetilen dosyalar üretildi');
     }
     expect(result.summary).toContain(branch);
     expect(result.summary).toContain('https://example.invalid/pull/7');
     expect(result.summary).toContain('onay bekler');
+  });
+
+  // Listeyi yazan adım, türetme ve gönderim; gerçek iş akışındaki sırayla, aynı klasörde.
+  const chain = (env) => {
+    expect(run(runScript(prepareStep), env).status).toBe(0);
+    const derive = run(deriveScript, env);
+    const list = readFileSync(join(dir, 'out/harita/kaydedilecek.txt'), 'utf8').split('\n').filter(Boolean);
+    const resultFile = join(dir, 'out/harita/turetme.txt');
+    const derived = existsSync(resultFile) ? readFileSync(resultFile, 'utf8') : null;
+    return { derive, list, derived };
+  };
+  const scripts = (result) => result.calls.map((call) => call.slice(0, 2).join(' '));
+  const completeCall = ['node', REPORT_SCRIPT, 'complete', '--plates', '23', '--results', 'out/sonuc.json'];
+
+  it.each(['', 'poi'])('kip "%s": üç komut sırayla çalışır, türetilen yollar listeye ve "git add"e birebir girer', (MODE_INPUT) => {
+    const { derive, list, derived } = chain({ MODE_INPUT });
+    expect(derive.status).toBe(0);
+    expect(derive.calls).toEqual([completeCall, ...DERIVE_SCRIPTS.map((name) => ['node', name])]);
+    expect(derive.stdout).not.toContain('::warning');
+    expect(derived).toBe('tamam\n');
+    expect(list).toEqual(['data-raw/osm/23.json', ...DERIVED_PATHS]);
+    const result = run(script, { MODE_INPUT });
+    expect(result.status).toBe(0);
+    expect(result.calls.filter((call) => call[1] === 'add')).toEqual([['git', 'add', '--', 'data-raw/osm/23.json', ...DERIVED_PATHS]]);
+  });
+
+  it.each([
+    ['match:osm', 0],
+    ['apply:lists', 1],
+    ['coverage', 2],
+  ])('%s hata verirse sonrakiler çalışmaz, ham veri yine kaydedilir ve pull request elle adımı söyler', (command, index) => {
+    const { derive, list, derived } = chain({ FAKE_FAIL: DERIVE_SCRIPTS[index] });
+    expect(derive.status).toBe(0);
+    expect(scripts(derive)).toEqual([REPORT_SCRIPT, ...DERIVE_SCRIPTS.slice(0, index + 1)].map((name) => `node ${name}`));
+    expect(derive.stdout).toContain('::warning title=Türetilen dosyalar üretilemedi::');
+    expect(derive.stdout).toContain(command);
+    expect(derived).toBe(`${command}\n`);
+    expect(list).toEqual(['data-raw/osm/23.json']);
+
+    const result = run(script, {});
+    expect(result.status).toBe(0);
+    expect(result.calls.filter((call) => call[1] === 'add')).toEqual([['git', 'add', '--', 'data-raw/osm/23.json']]);
+    const body = option(others(result.calls)[1], '--body');
+    for (const part of [`üretilemedi: \`npm run ${command}\` hata verdi`, 'günlüğü', 'Önce nedeni gider', '`npm run match:osm`', '`npm run apply:lists`', '`npm run coverage`', '`npm test`', '`ids.osm`', 'Wikidata']) {
+      expect(body).toContain(part);
+    }
+    expect(body).not.toContain('bu çalışmada üretildi');
+    expect(result.summary).toContain(`Türetilen dosyalar üretilemedi: \`npm run ${command}\``);
+  });
+
+  it('çekim tamamlanmadıysa türetme atlanır; biten çekimler kaydedilir ve pull request bunu söyler', () => {
+    const { derive, list, derived } = chain({ FAKE_INCOMPLETE: '1' });
+    expect(derive.status).toBe(0);
+    expect(derive.calls).toEqual([completeCall]);
+    expect(derive.stdout).toContain('::warning title=Türetme atlandı::');
+    expect(derived).toBe('yarim\n');
+    expect(list).toEqual(['data-raw/osm/23.json']);
+
+    const result = run(script, {});
+    expect(result.status).toBe(0);
+    expect(result.calls.filter((call) => call[1] === 'add')).toEqual([['git', 'add', '--', 'data-raw/osm/23.json']]);
+    const body = option(others(result.calls)[1], '--body');
+    for (const part of ['Çekim tamamlanmadı; türetme atlandı', '`npm run match:osm`', '`npm run apply:lists`', '`npm run coverage`', '`npm test`']) {
+      expect(body).toContain(part);
+    }
+    expect(body).not.toContain('bu çalışmada üretildi');
+    expect(body).not.toContain('nedeni gider');
+    expect(result.summary).toContain('Çekim tamamlanmadı; türetme atlandı');
+  });
+
+  it('türetme sonucu dosyasının içeriği gövdeye ve özete geçmez', () => {
+    const result = save({}, 'beklenmeyen $(curl example.invalid) metin');
+    expect(result.status).toBe(0);
+    const body = option(others(result.calls)[1], '--body');
+    for (const output of [body, result.summary]) expect(output).not.toContain('beklenmeyen');
+    expect(body).not.toContain('bu çalışmada üretildi');
+    expect(body).toContain('`npm run match:osm`');
+  });
+
+  it.each([
+    ['ilce kipinde', { MODE_INPUT: 'ilce' }, 'data-raw/ilce/23.json\n'],
+    ['kaydedilecek dosya yokken', {}, ''],
+  ])('%s türetme çalışmaz, liste değişmez', (_, env, list) => {
+    mkdirSync(join(dir, 'out/harita'), { recursive: true });
+    writeFileSync(join(dir, 'out/harita/kaydedilecek.txt'), list);
+    const result = run(deriveScript, env);
+    expect(result.status).toBe(0);
+    expect(result.calls).toEqual([]);
+    expect(readFileSync(join(dir, 'out/harita/kaydedilecek.txt'), 'utf8')).toBe(list);
+    expect(existsSync(join(dir, 'out/harita/turetme.txt'))).toBe(false);
   });
 
   it('pull request açılamazsa veri dalı kalır, adım hata verir ve ayarı söyler', () => {

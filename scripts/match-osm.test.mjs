@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { entryKey } from '../src/lib/journal/keys.ts';
+import { logText } from './lib/log-text.ts';
 import { CANDIDATES_PATH, readPairs, run } from './match-osm.ts';
 
 const pairs = readPairs();
@@ -94,5 +95,38 @@ describe('npm run match:osm', () => {
     writeFileSync(path, '{ "records": [');
     expect(() => run([], path, pairs)).toThrow();
     expect(read()).toBe('{ "records": [');
+  });
+});
+
+describe('günlük çıktısındaki dış metin', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'osm-gunluk-'));
+  afterAll(() => rmSync(dir, { recursive: true }));
+
+  it('denetim karakterleri ve satır sonları boşluk olur, öteki metin değişmez', () => {
+    expect(logText('Gürkent Otel\n\n::error::x\r\ty\u2028z\u0085')).toBe('Gürkent Otel ::error::x y z ');
+    expect(logText('Kız Kulesi — İmera')).toBe('Kız Kulesi — İmera');
+  });
+
+  it.each([
+    ['a ##[error]x', 'a ## [error]x'],
+    ['##[add-mask]x', '## [add-mask]x'],
+    ['###[group] ##[##[', '### [group] ## [## ['],
+  ])('eski "##[komut]" biçimi satırın her yerinde bölünür: %s', (value, expected) => {
+    expect(logText(value)).toBe(expected);
+  });
+
+  it('adlar ve etiketler günlükte yeni satır açmaz; dosyaya olduğu gibi yazılır', () => {
+    const name = 'Kale\n::error::sahte';
+    const element = (osm, patch = {}) => ({ osm, name, lat: 38, lon: 39, tags: {}, ...patch });
+    const record = (id, lat) => ({ id, name: 'Kale', lat, lon: 39 });
+    const atlas = { province: 23, places: [record('23-a', 38), record('23-b', 37)], foods: [], venues: [] };
+    const elements = [element('node/1'), element('node/2'), element('node/3', { lat: 37, tags: { wikidata: 'x\n::error::y' } })];
+    const path = join(dir, 'aday.json');
+    expect(run([], path, [{ atlas, extract: { fetchedOn: '2026-12-12', elements } }])).toBe(0);
+    const lines = console.log.mock.calls.flatMap(([text]) => text.split(/[\r\n]/));
+    expect(lines.join('|')).toContain('sahte');
+    expect(lines.join('|')).toContain('Biçimi bozuk Wikidata etiketi: 1');
+    expect(lines.filter((line) => line.trim().startsWith('::'))).toEqual([]);
+    expect(JSON.parse(readFileSync(path, 'utf8')).records[0].name).toBe(name);
   });
 });

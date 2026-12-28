@@ -39,7 +39,8 @@ function fakeEnv({ fail = [], names = [], throwOn = [] } = {}) {
       fileExists: (path) => files.has(path),
       sleep: async (ms) => void waits.push(ms),
       log: (line) => logs.push(line),
-      onResult: (results) => snapshots.push(results.map((result) => result.plate)),
+      onResult: (results) =>
+        snapshots.push(results.map((result) => `${result.plate}:${result.wikidata === null ? 'osm' : 'tam'}`)),
     },
   };
 }
@@ -135,10 +136,10 @@ describe('runMapBatch', () => {
     expect(results[0].osm.error).toMatch(/çıktı dosyası yok/);
   });
 
-  it('her ilden sonra sonuçları bildirir (iş yarıda kesilse de işlenen iller kalır)', async () => {
+  it('OSM adımından ve Wikidata adımından sonra sonuçları bildirir (iş yarıda kesilse de biten adımlar kalır)', async () => {
     const env = fakeEnv();
-    await runMapBatch({ plates: [44, 62, 12], ...env.options });
-    expect(env.snapshots).toEqual([[44], [44, 62], [44, 62, 12]]);
+    await runMapBatch({ plates: [44, 62], ...env.options });
+    expect(env.snapshots).toEqual([['44:osm'], ['44:tam'], ['44:tam', '62:osm'], ['44:tam', '62:tam']]);
   });
 });
 
@@ -252,5 +253,30 @@ describe('checkMapOutcome', () => {
   it('işlenmeyen il kırmızıdır', () => {
     const outcome = checkMapOutcome([44, 62], [ok(44)]);
     expect(outcome.errors).toEqual(['TR-62: il işlenmedi (iş yarıda kesilmiş olabilir)']);
+  });
+});
+
+describe('yarıda kalan il (OSM bitti, Wikidata çalışmadı)', () => {
+  const half = { ...ok(62, 90), wikidata: null };
+
+  it('OSM dosyası kaydedilir, il kayıt iletisine girer', () => {
+    expect(successfulPaths([half], () => true)).toEqual(['data-raw/osm/62.json']);
+    expect(commitMessage([half])).toBe('Harita verisi: TR-62');
+    expect(commitMessage([{ ...half, osm: { ok: false, path: '', error: 'x' } }])).toBe('Harita verisi: ');
+  });
+
+  it('özette Wikidata "çalışmadı" yazar', () => {
+    const summary = buildMapSummary([62], [half]);
+    expect(summary).toContain('| 62 (TR-62) | 90 (ada göre arama: skipped) | çalışmadı |');
+    expect(summary).toContain('OSM: 1/1 il başarılı. Wikidata: 0/1 il başarılı.');
+  });
+
+  it('OSM sayılır, Wikidata için "çalışmadı" uyarısı verir, "başarısız" demez', () => {
+    expect(checkMapOutcome([62], [half])).toEqual({
+      errors: [],
+      warnings: ['TR-62: Wikidata çekimi çalışmadı (iş yarıda kesilmiş olabilir)'],
+      osmOk: 1,
+      wikidataOk: 0,
+    });
   });
 });

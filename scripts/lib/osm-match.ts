@@ -1,5 +1,6 @@
 // Atlas kaydını OpenStreetMap çekimindeki öğeyle eşleyen saf işlevler (ağ ve dosya yok).
 import type { AtlasFile, AtlasPlace, AtlasVenue } from '../../src/data/atlas/types.ts';
+import { WIKIDATA_PATTERN } from '../../src/data/atlas/validate.ts';
 import { distanceKm } from '../../src/lib/distance.ts';
 import { entryKey } from '../../src/lib/journal/keys.ts';
 import { foldTr } from '../../src/lib/turkish.ts';
@@ -73,6 +74,8 @@ export interface OsmMatchReport {
   nearMultiple: number;
   // Öğesi olduğu hâlde biri seçilemeyen kayıtlar; options aynı noktadaki öğelerdir.
   skipped: { key: string; name: string; options: OsmElement[] }[];
+  // Seçilen öğenin biçimi bozuk "wikidata" etiketi; aday bu kimlik olmadan yazılır.
+  invalidWikidata: { key: string; osm: string; value: string }[];
 }
 
 // Atlasa kendiliğinden yazılabilir mi (npm run apply:lists): adı uyan, öğesi yalnızca onun olan ve elle kapatılmamış aday.
@@ -91,6 +94,7 @@ export function matchOsm(pairs: readonly ProvincePair[], previous: readonly OsmC
     nearNamed: 0,
     nearMultiple: 0,
     skipped: [],
+    invalidWikidata: [],
   };
 
   const addRecord = (type: RecordType, record: AtlasPlace | AtlasVenue, { fetchedOn, elements }: OsmExtract): void => {
@@ -116,7 +120,12 @@ export function matchOsm(pairs: readonly ProvincePair[], previous: readonly OsmC
       if (near.length > 0 || known !== undefined) report.skipped.push({ key, name: record.name, options: near });
       return;
     }
-    const { wikidata } = chosen.tags;
+    let { wikidata } = chosen.tags;
+    // Bozuk etiket ("Q1;Q2", serbest metin) atlasa uygulanamaz; adaya alınırsa "apply:lists" hata verir.
+    if (wikidata !== undefined && !WIKIDATA_PATTERN.test(wikidata)) {
+      report.invalidWikidata.push({ key, osm: chosen.osm, value: wikidata });
+      wikidata = undefined;
+    }
     report.candidates.push({
       key,
       osm: chosen.osm,

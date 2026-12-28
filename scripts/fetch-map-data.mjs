@@ -1,12 +1,13 @@
 // Birden çok ilin harita verisini sırayla çeker: her il için scripts/fetch-osm.mjs ve scripts/fetch-wikidata.mjs
 // ayrı alt süreç olarak çalışır; çıktılar data-raw/osm/<plaka>.json ve data-raw/wikidata/<plaka>.json olur.
 // Bir ilin bir adımı başarısız olsa da öteki adım ve sonraki iller sürer; iller arasında Overpass sunucusunu
-// yormamak için beklenir. Sonuçlar her ilden sonra --results dosyasına yazılır (iş yarıda kesilse de kalır).
+// yormamak için beklenir. Sonuçlar her adımdan sonra --results dosyasına yazılır (iş yarıda kesilse de kalır).
+// Bütün iller işlenince dosyaya "complete": true yazılır (il hatası olsa da); işaret yoksa çekim kesilmiştir.
 // Bu betik adım başarısızlığında hata kodu döndürmez; kırmızı/sarı kararını scripts/map-report.mjs check verir.
 // Uygulamaya paketlenmez. GitHub Actions'taki "Harita verisi çek" iş akışında çalışır.
 // Kullanım: node scripts/fetch-map-data.mjs --plates 44,62,12 --results out/harita/sonuc.json [--between-ms 30000]
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { parseArgs } from 'node:util';
 import { BETWEEN_PROVINCES_MS, runMapBatch } from './lib/map-batch.mjs';
@@ -55,9 +56,12 @@ function runStep({ script, args }) {
   });
 }
 
-function writeResults(results) {
+function writeResults(results, complete = false) {
   mkdirSync(dirname(resultsFile), { recursive: true });
-  writeFileSync(resultsFile, `${JSON.stringify({ plates, results }, null, 2)}\n`, 'utf8');
+  // Geçici adla yazılıp adı değişir: yazım sırasında kesilirse önceki sonuç dosyası sağlam kalır.
+  const temporary = `${resultsFile}.tmp`;
+  writeFileSync(temporary, `${JSON.stringify({ plates, results, complete }, null, 2)}\n`, 'utf8');
+  renameSync(temporary, resultsFile);
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -71,8 +75,10 @@ const results = await runMapBatch({
   fileExists: existsSync,
   sleep,
   betweenMs,
-  onResult: writeResults,
+  // onResult'a ikinci bir argüman geçse de bitiş işareti erken yazılmasın.
+  onResult: (partial) => writeResults(partial),
 });
+writeResults(results, true);
 
 const osmFailed = results.filter((result) => !result.osm.ok).length;
 const wdFailed = results.filter((result) => !result.wikidata.ok).length;

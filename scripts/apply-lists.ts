@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { todayIso } from '../src/lib/journal/dates.ts';
 import { readAtlasTexts, readJsonTexts, type TextFile } from './lib/atlas-dir.ts';
 import { applyLists, type Difference } from './lib/lists.ts';
+import { logText } from './lib/log-text.ts';
 import { CANDIDATES_PATH, type CandidatesFile } from './match-osm.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -58,11 +59,11 @@ export function run(
     candidatesPath === undefined ? [] : (JSON.parse(readFileSync(candidatesPath, 'utf8')) as CandidatesFile).records;
   const { errors, differences, warnings, files } = applyLists(readAtlasTexts(atlasDir), lists, candidates, today);
   const check = args.includes('--check');
-  for (const warning of warnings) console.log(warningLine(warning));
+  for (const warning of warnings) console.log(logText(warningLine(warning)));
   if (check) {
-    for (const difference of differences) console.error(differenceLine(difference));
+    for (const difference of differences) console.error(logText(differenceLine(difference)));
   }
-  for (const message of errors) console.error(`HATA  ${message}`);
+  for (const message of errors) console.error(logText(`HATA  ${message}`));
   if (errors.length > 0) {
     console.error(`${errors.length} hata; hiçbir il dosyası yazılmadı.`);
     return 1;

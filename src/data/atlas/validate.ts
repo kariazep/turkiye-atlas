@@ -82,7 +82,7 @@ const MAX_MUST_RATIO = 1 / 4;
 
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
-const WIKIDATA_PATTERN = /^Q[1-9]\d*$/;
+export const WIKIDATA_PATTERN = /^Q[1-9]\d*$/;
 const OSM_PATTERN = /^(node|way|relation)\/\d+$/;
 const HTTPS_PATTERN = /^https:\/\/[^\s/]\S*$/;
 

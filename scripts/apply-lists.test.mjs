@@ -178,6 +178,16 @@ describe('npm run apply:lists', () => {
     expect(JSON.parse(readAtlasTexts(atlas)[0].text).updatedOn).toBe(TODAY);
   });
 
+  it('hata satırındaki dış metin yeni satır açmaz', () => {
+    writeAtlas(sampleAtlas());
+    writeList('kinds.json', list([{ id: '38-ornek-kale', set: { kind: 'kule' } }]));
+    const path = join(dir, 'osm-adaylari.json');
+    writeFileSync(path, JSON.stringify({ records: [candidate('yer:38-yok\n::error::sahte')] }));
+    expect(run([], lists, atlas, TODAY, path)).toBe(1);
+    expect(errorLines[0]).toContain('yer:38-yok ::error::sahte');
+    expect(errorLines.filter((line) => /[\r\n]/.test(line))).toEqual([]);
+  });
+
   it('yazım yarıda kesilirse bütün il dosyaları eski hâliyle durur; geçici dosya kalmaz', () => {
     writeAtlas(sampleAtlas());
     const names = sampleAtlas().map(({ name }) => name);
