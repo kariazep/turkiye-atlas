@@ -2,8 +2,26 @@
 // Rotam'ı ve yarışmanın en iyi sonucunu yazar. Defterden bağımsızdır; buradaki hiçbir dosya hatası yukarı çıkmaz. Yazılamayan yedek kaydı duruma da
 // yansımaz; yazılamayan öteki seçimler o oturumda geçerli kalır.
 // Okunamayan dosyaya hiçbir şey yazılmaz, yoksa içindeki ayarlar silinirdi: ekranlar boş ayarla sürer, değişiklikler
-// bellekte bekler. Her değişiklik ve her load() yeniden okumayı dener; okununca bekleyenler dosyadaki ayarın üstüne
-// uygulanıp yazılır. Hiç olmayan dosya okunmuş sayılır.
+// bellekte bekler. İlk başarılı okumaya kadar her değişiklik ve her load() yeniden okumayı dener; okununca bekleyenler
+// dosyadaki ayarın üstüne uygulanıp yazılır. Hiç olmayan dosya okunmuş sayılır.
+//
+// Yazma sırası:
+//   1. Yeni içerik ayarlar.yeni.json'a yazılır ve geri okunup yazılan metinle karşılaştırılır.
+//   2. ayarlar.json geçerliyse önceki kopya elden geldiğince yenilenir: ayarlar.onceki.json silinir, ayarlar.json →
+//      ayarlar.onceki.json. Yenilenemezse yazma sürer; önceki kopya daha eski kalabilir ya da olmayabilir. Geçersiz
+//      ayarlar.json önceki kopyanın yerine geçmez.
+//   3. ayarlar.json duruyorsa silinir, ayarlar.yeni.json → ayarlar.json.
+// Bir adım hata bildirse de sonraki açılışın okuyacağı içerik yazılan içerikse yazma başarılı sayılır.
+// Okuma sırası: geçerli ayarlar.json; yoksa ya da geçersizse geçerli ayarlar.yeni.json; sonra geçerli
+// ayarlar.onceki.json; hiçbiri yoksa boş ayar. Sırası gelen dosya okunamazsa sonuç "okunamadı"dır, boş ayar değil.
+// Yarım kalan taşıma: ayarlar.json yok ya da geçersiz, ayarlar.yeni.json geçerliyse sonraki yazma önce onu ayarlar.json
+// yapar; yapamazsa hiçbir şey yazmaz.
+// Güvence, uygulamanın kapanması ya da öldürülmesi ve dosya işleminin hata vermesi içindir. Yazılan içerik diske
+// zorlanmaz (fsync): ani güç kesintisinde önceki kopya kaybı azaltır, ortadan kaldırmaz; ilk yazmanın içeriği diske
+// inmeden gelen ikinci yazmadan sonra güç kesilirse iki dosya da eksik kalabilir.
+// Önceki kopya, bir sonraki başarılı yazmaya kadar bir önceki ayarı (silinmiş son aramalar ve Rotam durakları dahil)
+// taşır.
+// Açılıştan sonra ayarlar.json okunamazsa o yazma atlanır; sonraki değişiklik yeniden dener.
 import type { Journal } from '../journal/model';
 import type { FileAdapter } from '../journal/storage';
 import {
@@ -12,6 +30,7 @@ import {
   appearanceOf,
   clearRecentSearches,
   fingerprint,
+  isPrefsText,
   parsePrefs,
   recentSearchText,
   routeOf,
@@ -25,6 +44,8 @@ import {
 import type { SavedRoute } from './savedRoute';
 
 export const PREFS_FILE = 'ayarlar.json';
+export const NEW_PREFS_FILE = 'ayarlar.yeni.json';
+export const PREVIOUS_PREFS_FILE = 'ayarlar.onceki.json';
 
 export interface PrefsController {
   // Dosya okunana (ya da ilk seçim yapılana) kadar null.
@@ -68,10 +89,31 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
     }
   }
 
+  // Dosya geçerli bir ayar dosyasıysa metni; yoksa ya da geçersizse null. Var olan dosya okunamazsa hata fırlatır.
+  async function validText(name: string): Promise<string | null> {
+    if (!(await adapter.exists(name))) {
+      return null;
+    }
+    const text = await adapter.readText(name);
+    return isPrefsText(text) ? text : null;
+  }
+
+  // Okuma sırasındaki ilk geçerli dosyanın metni; hiçbiri yoksa null. Sırası gelen dosya okunamazsa hata fırlatır.
+  async function latestText(): Promise<string | null> {
+    for (const name of [PREFS_FILE, NEW_PREFS_FILE, PREVIOUS_PREFS_FILE]) {
+      const text = await validText(name);
+      if (text !== null) {
+        return text;
+      }
+    }
+    return null;
+  }
+
   // Dosya okunamadıysa null.
   async function readFile(): Promise<Prefs | null> {
     try {
-      return (await adapter.exists(PREFS_FILE)) ? parsePrefs(await adapter.readText(PREFS_FILE)) : EMPTY_PREFS;
+      const text = await latestText();
+      return text === null ? EMPTY_PREFS : parsePrefs(text);
     } catch {
       return null;
     }
@@ -94,13 +136,63 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
     return loadPromise;
   }
 
-  // Yazılabildiyse true.
-  async function write(next: Prefs): Promise<boolean> {
+  async function removeIfPresent(name: string): Promise<void> {
+    if (await adapter.exists(name)) {
+      await adapter.remove(name);
+    }
+  }
+
+  // Yarım kalan taşıma (ayarlar.yeni.json'un üzerine yazılmadan önce) tamamlanır. Bu, oturumda tutulan bir işarete değil
+  // diske bakılarak anlaşılır. Asıl dosya geçerliyse ötekiler okunmaz; okunamamaları yazmayı durdurmaz.
+  // Döndürdüğü: artık geçerli bir asıl dosya var mı.
+  async function finishInterruptedWrite(): Promise<boolean> {
+    if ((await validText(PREFS_FILE)) !== null) {
+      return true;
+    }
+    if ((await validText(NEW_PREFS_FILE)) === null) {
+      return false;
+    }
+    await removeIfPresent(PREFS_FILE);
+    await adapter.rename(NEW_PREFS_FILE, PREFS_FILE);
+    return true;
+  }
+
+  // Önceki kopyayı yenilemek yazmanın koşulu değildir: hata yazmayı durdurmaz.
+  async function renewPreviousCopy(): Promise<void> {
     try {
-      await adapter.writeText(PREFS_FILE, serializePrefs(next));
+      await removeIfPresent(PREVIOUS_PREFS_FILE);
+      await adapter.rename(PREFS_FILE, PREVIOUS_PREFS_FILE);
+    } catch {
+      // Önceki kopya daha eski kalır ya da olmaz.
+    }
+  }
+
+  // Yazılabildiyse, yani sonraki açılış bu içeriği okuyacaksa true.
+  async function write(next: Prefs): Promise<boolean> {
+    // Metne çevirme hata verirse text boş kalır ve son bakış false döner.
+    let text: string | undefined;
+    try {
+      text = serializePrefs(next);
+      const hasCurrent = await finishInterruptedWrite();
+      await adapter.writeText(NEW_PREFS_FILE, text);
+      // Geri okunup doğrulanmadan asıl dosyaya dokunulmaz.
+      if ((await adapter.readText(NEW_PREFS_FILE)) !== text) {
+        return false;
+      }
+      // Bozuk asıl dosya sağlam önceki kopyanın yerine geçmez.
+      if (hasCurrent) {
+        await renewPreviousCopy();
+      }
+      // Hedef taşımadan önce boşaltılır (rename sözleşmesi).
+      await removeIfPresent(PREFS_FILE);
+      await adapter.rename(NEW_PREFS_FILE, PREFS_FILE);
       return true;
     } catch {
-      return false;
+      // Hata bildirilse de içerik diske inmiş olabilir: son bir kez okuma sırasına bakılır.
+      return latestText().then(
+        (saved) => saved === text,
+        () => false,
+      );
     }
   }
 

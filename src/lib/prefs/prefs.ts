@@ -218,6 +218,17 @@ export function parsePrefs(text: string): Prefs {
   return withRoute(chosen, parseSavedRoute(value.route));
 }
 
+// Metin bir ayar dosyası mı: JSON, nesne ve schemaVersion 1. parsePrefs bozuk metni boş ayar saydığı için yarım yazılmış
+// dosyayı ayırmak buna kalır; alanlara bakılmaz.
+export function isPrefsText(text: string): boolean {
+  try {
+    const value: unknown = JSON.parse(text);
+    return isObject(value) && value.schemaVersion === 1;
+  } catch {
+    return false;
+  }
+}
+
 // Varsayılan görünüm değerleri, boş arama listesi ve boş rota yazılmaz (JSON.stringify undefined alanı atlar).
 export function serializePrefs(prefs: Prefs): string {
   const chosen = Object.entries(appearanceOf(prefs)).filter(

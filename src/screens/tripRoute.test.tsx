@@ -18,7 +18,7 @@ import { LocationProvider } from '../lib/location/react';
 import { MapViewProvider } from '../lib/mapViewState';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { closeOpenOverlay } from '../lib/overlay';
-import { PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
+import { NEW_PREFS_FILE, PREFS_FILE, createPrefsController } from '../lib/prefs/controller';
 import { PrefsProvider } from '../lib/prefs/react';
 import type { SavedRoute } from '../lib/prefs/savedRoute';
 import { strings } from '../strings';
@@ -73,12 +73,12 @@ async function start(hash: string, { rotam, trips = {}, entries = {}, notice, st
   const adapter: FileAdapter = {
     ...memory,
     writeText: async (name, content) => {
-      if (disk.full && name !== PREFS_FILE) {
+      if (disk.full && name !== NEW_PREFS_FILE) {
         throw new Error('disk dolu');
       }
-      await (name === PREFS_FILE ? undefined : disk.busy);
+      await (name === NEW_PREFS_FILE ? undefined : disk.busy);
       await memory.writeText(name, content);
-      writes.push(name === PREFS_FILE ? 'ayarlar' : 'defter');
+      writes.push(name === NEW_PREFS_FILE ? 'ayarlar' : 'defter');
     },
   };
   const prefs = createPrefsController(adapter);
