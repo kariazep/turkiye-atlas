@@ -56,6 +56,8 @@ Dependabot pull request'i şöyle incelenir:
 - “Denetim” iş akışının iki işi de yeşil olmalıdır. “Denetim” `upload-artifact` ve `download-artifact` eylemlerini çalıştırmaz; biri yükseldiyse birleştirmeden sonraki ilk yayın `taslak` ile denenir.
 - Dependabot dalından “APK derle” elle başlatılmaz: o çalışmayı başlatan kişi sayılır ve `yayin` onayı verilirse henüz birleştirilmemiş eylem imza anahtarının bulunduğu işte çalışır.
 
+Gradle sürümü yükseltilirken `android/gradle/wrapper/gradle-wrapper.properties` dosyasında `distributionUrl` ile birlikte `distributionSha256Sum` da değiştirilir; yeni değer, Gradle'ın resmî sayfasından (`https://gradle.org/release-checksums/`) okunan `-all` dağıtımının özetidir. Sarmalayıcı özeti yalnızca dağıtımı ilk indirirken denetler; o sırada tutmazsa dağıtımı kullanmaz ve derleme başlamaz.
+
 ## APK nasıl derlenir
 APK'yı GitHub Actions derler (`.github/workflows/apk.yml`, “APK derle”). İş akışında iki iş vardır; imza anahtarı yalnızca ikincisinde açılır:
 
