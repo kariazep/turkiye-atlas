@@ -41,11 +41,11 @@ jobs:
     outputs:
       sha256: ${{ steps.apk.outputs.sha256 }}
     # Sürüm adı tek yerde tanımlanır; web derlemesi ve APK bunu kullanır. Elle başlatmada version_name (ilk adımda
-    # biçimi denetlenir), main'e gönderimde 0.1.<çalışma no> (yalnızca derleme; yayımlanmaz).
+    # biçimi denetlenir), main'e gönderimde deneme-<çalışma no> (yalnızca derleme; yayımlanmaz).
     # Sürüm kodu (versionCode) her durumda çalışma numarası + 1000'dir; ilk adımda bir kez hesaplanır
     # (ATLAS_VERSION_CODE) ve her derleme bir öncekinden büyük kalır.
     env:
-      ATLAS_VERSION: ${{ inputs.version_name && inputs.version_name || format('0.1.{0}', github.run_number) }}
+      ATLAS_VERSION: ${{ inputs.version_name && inputs.version_name || format('deneme-{0}', github.run_number) }}
     defaults:
       run:
         shell: bash

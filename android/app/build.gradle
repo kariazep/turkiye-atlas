@@ -7,10 +7,10 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
-// Türkiye Atlası: sürüm numarası derleme sayısından gelir (-PatlasVersionCode, -PatlasVersionName).
-// Verilmezse yerel derleme için varsayılanlar kullanılır.
+// Türkiye Atlası: sürüm kodu çalışma numarasından, sürüm adı iş akışından gelir (-PatlasVersionCode, -PatlasVersionName).
+// Verilmezse yerel derleme varsayılanları kullanılır; varsayılan ad sürüme benzemez, yayımlanmış sürümle karışmaz.
 def atlasVersionCode = Integer.parseInt((project.findProperty('atlasVersionCode') ?: '1').toString())
-def atlasVersionName = (project.findProperty('atlasVersionName') ?: '0.1.0').toString()
+def atlasVersionName = (project.findProperty('atlasVersionName') ?: 'yerel').toString()
 
 // Türkiye Atlası: imza bilgisi yalnızca ortam değişkenlerinden okunur; dosyada parola yoktur.
 // İkisi de tanımlıysa release imzalanır, değilse release imzasız kalır.
