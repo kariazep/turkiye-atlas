@@ -39,7 +39,7 @@ Node.js 24 ya da üstü gerekir.
 Gözle bakmak için föy üreten betikler `out/` klasörüne ya da ekrana yazar, depoya bir şey eklemez: `node scripts/map-sheet.ts <plaka>` (il haritası), `node scripts/stamp-sheet.ts` (81 damga), `node scripts/icon-sheet.ts` (tür simgeleri). `node scripts/release-stats.ts <eski klasör> <yeni klasör>` bir sürümün yeni ve güncellenen kayıt sayısını verir.
 
 ## Denetim iş akışı
-Pull request açıldığında ya da güncellendiğinde ve `main` dışındaki bir dala gönderimde “Denetim” iş akışı çalışır (`.github/workflows/denetim.yml`). Bağımlılıkları `npm ci` ile kurar, sonra sırayla `npm run lint`, `npm test`, `npm run validate:atlas`, `npm run coverage -- --check`, `npm run build` ve `npm run check:offline` komutlarını çalıştırır. Aynı iş akışındaki ikinci iş (`android`) web derlemesini Android projesine aktarır, APK'yı imzasız derler ve izinlerini denetler (`npm run check:apk`). İki iş de gizli değişken kullanmaz ve hiçbir şey yayımlamaz. Gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa bu iş akışı da başlamaz; bu yüzden ibareyi ne dal kayıtlarında ne de `main` dalına birleştirme kaydında kullan. İbare hiçbir kayıt iletisinde kullanılmaz; “Harita verisi çek” iş akışı da veri kayıtlarına eklemez. Birleştirme çakışması olan pull request'te `pull_request` çalışması başlamaz; dala gönderim çalışması yine başlar. İlk işin denetimini elde yapmak için o komutları depo klasöründe aynı sırayla çalıştır; APK izin denetimi ayrıca Android SDK ister.
+Pull request açıldığında ya da güncellendiğinde ve `main` dışındaki bir dala gönderimde “Denetim” iş akışı çalışır (`.github/workflows/denetim.yml`). Bağımlılıkları `npm ci` ile kurar, sonra sırayla `npm run lint`, `npm test`, `npm run validate:atlas`, `npm run coverage -- --check`, `npm run build` ve `npm run check:offline` komutlarını çalıştırır. Aynı iş akışındaki ikinci iş (`android`) web derlemesini Android projesine aktarır, APK'yı imzasız derler ve izinlerini denetler (`npm run check:apk`). İki iş de gizli değişken kullanmaz ve hiçbir şey yayımlamaz. Gönderimin son kaydının iletisinde `[skip ci]` yazıyorsa bu iş akışı da başlamaz; bu yüzden ibareyi ne dal kayıtlarında ne de `main` dalına birleştirme kaydında kullan. `main` dalına açılan pull request'te bu ibare zorunlu denetimleri beklemede bırakır ve pull request birleşemez; ibaresiz yeni bir kayıt göndermek engeli kaldırır ([Ana dal koruması](#ana-dal-koruması)). İbare hiçbir kayıt iletisinde kullanılmaz; “Harita verisi çek” iş akışı da veri kayıtlarına eklemez. Birleştirme çakışması olan pull request'te `pull_request` çalışması başlamaz; dala gönderim çalışması yine başlar. İlk işin denetimini elde yapmak için o komutları depo klasöründe aynı sırayla çalıştır; APK izin denetimi ayrıca Android SDK ister.
 
 `android` işi Gradle önbelleğini okur ama yazmaz: yazsaydı, aynı daldan başlatılan yayın derlemesi o önbelleği geri yükleyebilirdi. Diğer dalların ve pull request'lerin okuyabildiği önbelleği `main` dalındaki `derle` işi (`apk.yml`) yazar; bunun için `main` dalına birleştirme iletisinde `[skip ci]` kullanılmaz (kullanılırsa `derle` çalışmaz, önbellek oluşmaz). Yalnızca `docs/` ya da `.md` dosyası değiştiren gönderimler `derle` işini zaten başlatmaz. Önbellek yoksa `android` işi soğuk derler; bu hata değildir. Derleme sırasında Maven Central `429 Too Many Requests` dönerse adım 90 saniye bekleyip bir kez yeniden dener; yine kırmızı biterse yalnızca başarısız iş yeniden çalıştırılır.
 
@@ -58,10 +58,38 @@ Dependabot pull request'i şöyle incelenir:
 
 Gradle sürümü yükseltilirken `android/gradle/wrapper/gradle-wrapper.properties` dosyasında `distributionUrl` ile birlikte `distributionSha256Sum` da değiştirilir; yeni değer, Gradle'ın resmî sayfasından (`https://gradle.org/release-checksums/`) okunan `-all` dağıtımının özetidir. Sarmalayıcı özeti yalnızca dağıtımı ilk indirirken denetler; o sırada tutmazsa dağıtımı kullanmaz ve derleme başlamaz.
 
+## Ana dal koruması
+`main` dalı korumalıdır. Kurallar:
+
+- Değişiklik yalnızca pull request ile girer; pull request'ten geçmemiş kayıt `main`'e gönderilemez.
+- “Denetim” iş akışının iki işi yeşil bitmeden birleştirme yapılamaz: “Kodu ve atlası denetle” ve “Android derlemesi ve APK izin denetimi”.
+- Zorunlu onay sayısı 0'dır, çünkü depo tek kişiliktir. Depo sahibi birleştirmeden önce yine inceler.
+- Kurallar depo sahibini de bağlar.
+- Zorla gönderim ve dalı silme kapalıdır.
+- Pull request'in `main` ile güncel olması aranmaz.
+- Dependabot pull request'leri de aynı kurallara tabidir.
+- Yayın (`imzala-yayimla`) ve “Aylık kontrol” `main` dalına yazmaz; korumadan etkilenmez.
+
+**Birleştirme:** yerelde değil, pull request üzerinden yapılır: sayfada **Create a merge commit** seçilir ya da `gh pr merge <no> --merge` çalıştırılır. Birleştirme kaydı (merge commit) kullanmak bir alışkanlıktır; depo ayarı squash ve rebase'e de izin verir.
+
+**Acil durum:** pull request beklenemiyorsa Settings → Branches altında `main` kuralını düzenle, “Do not allow bypassing the above settings” kutusunu kaldır ve **Save changes** ile kaydet. Bu, korumayı kapatmaz; yalnızca yönetici yetkisi olan kişiyi kurallardan muaf tutar, çünkü GitHub'da kurallar varsayılan olarak yöneticilere uygulanmaz. Zorla gönderim ve dal silme için aynı sonucu varsayma. Bu yol GitHub belgesine dayanır, bu depoda denenmedi. İş bitince kutuyu yeniden işaretle.
+
+**Kuralları okuma:** `gh api repos/kariazep/turkiye-atlas/branches/main/protection`
+
+**Yeniden kurma:** Settings → Branches → **Add classic branch protection rule**, “Branch name pattern” alanına `main` yaz. Sonra:
+
+- **Require a pull request before merging** açık, altındaki **Require approvals** kapalı.
+- **Require status checks to pass before merging** açık; yukarıdaki iki denetimi adıyla ekle, kaynak GitHub Actions olsun. **Require branches to be up to date before merging** kapalı.
+- **Do not allow bypassing the above settings** açık.
+- **Allow force pushes** ve **Allow deletions** kapalı.
+- En sonda **Create** düğmesiyle kaydet.
+
+İş akışındaki bir işin adı değişirse zorunlu denetim listesi de güncellenir; yoksa eski adlı denetim beklemede kalır ve hiçbir pull request birleşemez.
+
 ## Veri iş akışı
 “Harita verisi çek” (`.github/workflows/osm-veri.yml`) yalnızca elle başlatılır ve bir daldan başlatılmalıdır. Çektiği dosyaları o dala yazmaz: tek kayıtla `veri/<kip>-<çalışma kimliği>-<deneme no>` dalına gönderir ve başlatıldığı dala pull request açar. Dosya değişmediyse dal da pull request de oluşmaz. Veri dalının adı ve pull request adresi çalışma özetinde yazar.
 
-Pull request'i iş akışının kendi belirteci açtığı için “Denetim” kendiliğinden başlamaz, onay bekler: yazma yetkisi olan kişi pull request sayfasındaki **Approve workflows to run** düğmesiyle başlatır. Veri dalına kendi gönderimin ise denetimi düğmesiz başlatır.
+Pull request'i iş akışının kendi belirteci açtığı için “Denetim” kendiliğinden başlamaz, onay bekler: yazma yetkisi olan kişi pull request sayfasındaki **Approve workflows to run** düğmesiyle başlatır. Veri dalına kendi gönderimin ise denetimi düğmesiz başlatır. `main` dalına açılan veri pull request'i de [ana dal korumasına](#ana-dal-koruması) tabidir; düğmeyle başlatılan çalışma zorunlu denetimi karşılar.
 
 Veri pull request'i, üzerinde elle işlem yapılmadan yeşil çıkmayabilir; iş akışı aşağıdaki komutları kendisi çalıştırmaz:
 
@@ -133,7 +161,7 @@ Sıra önemlidir. İş akışı olmayan bir ortama başvurursa GitHub o ortamı 
 3. **Denetle, sonra pull request'i birleştir.** `gh api repos/kariazep/turkiye-atlas/environments/yayin --jq '.protection_rules'` çıktısında `required_reviewers` görünmeli; görünmüyorsa birleştirme.
 4. İlk yayını `taslak` işaretli başlat ve telefonda dene.
 
-**Geri alma:** iş akışı dosyasını önceki hâline döndür (değişikliği getiren kaydı `git revert` ile geri al) ve iki gizli değişkeni depo düzeyine (Settings → Secrets and variables → Actions) yeniden yaz.
+**Geri alma:** iş akışı dosyasını önceki hâline döndür (değişikliği getiren kaydı kendi dalında `git revert` ile geri al; o da `main`'e pull request ile girer) ve iki gizli değişkeni depo düzeyine (Settings → Secrets and variables → Actions) yeniden yaz.
 
 ## Aylık kontrol
 Atlasın hangi kayıtlarına yeniden bakmak gerektiğini “Aylık kontrol” iş akışı söyler (`.github/workflows/aylik-kontrol.yml`). Üç şeyi denetler:
