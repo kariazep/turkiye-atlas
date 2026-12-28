@@ -11,7 +11,7 @@ Türkiye Atlası 81 ilin gezilecek yerlerini, lezzetlerini ve mekânlarını tel
 - İstersen (zorunlu değil) indirdiğin dosyanın SHA-256 özetini sürüm sayfasındaki özetle karşılaştırabilirsin. Özet, dosyanın parmak izidir; aynıysa elindeki, deponun yayımladığı dosyanın aynısıdır. Nasıl hesaplandığı README dosyasında yazar.
 - **Telefonun kurulumu ya da güncellemeyi engellerse** uygulamayı silme, kayıtların da silinir. İlk iş yedek al; sonra uyarının ekran görüntüsünü alıp durumu bildir.
   - Nedeni Android'in yeni kuralı olabilir: Google, kendisine kayıtlı olmayan uygulamaların kurulmasını ve güncellenmesini kısıtlıyor. Kural 30 Eylül 2026'da Brezilya, Endonezya, Singapur ve Tayland'da, kurala katılan uygulama mağazalarından yapılan kurulumlarla başladı; dosyayı elle indirip kurmak o aşamada kapsam dışı. Google kuralı 2027'de bütün dünyaya yaymayı planlıyor, ayını söylemiyor. Türkiye için gün açıklanmadı.
-  - Türkiye Atlası Google'a kayıtlı değil. Google'ın açıklamasına göre kuralın ulaştığı yerde kayıtsız uygulama yalnızca telefondaki “gelişmiş akış” açıkken ya da bilgisayardan geliştirici aracıyla (ADB) kurulup güncellenebilir. Bu yollar denenmedi, adımları burada yazmıyor.
+  - Google'ın açıklamasına göre kuralın ulaştığı yerde kayıtsız uygulama yalnızca telefondaki “gelişmiş akış” açıkken ya da bilgisayardan geliştirici aracıyla (ADB) kurulup güncellenebilir. Bu yollar denenmedi, adımları burada yazmıyor.
   - Google'ın açıklamasında telefonda kurulu uygulamanın duracağı yazmıyor. Bu bilgi 28.12.2026 tarihlidir, kural değişebilir.
 
 ## Ekranlar

@@ -430,7 +430,6 @@ describe('docs/KULLANIM.md', () => {
     expect(install).toMatch(/engellerse\*\* uygulamayı silme, kayıtların da silinir\. İlk iş yedek al;/);
     expect(install).toMatch(/30 Eylül 2026'da Brezilya, Endonezya, Singapur ve Tayland'da, kurala katılan uygulama mağazalarından[^.]*elle indirip kurmak o aşamada kapsam dışı\./);
     expect(install).toMatch(/2027'de bütün dünyaya[^.]*ayını söylemiyor\. Türkiye için gün açıklanmadı\./);
-    expect(install).toMatch(/Türkiye Atlası Google'a kayıtlı değil\./);
     expect(install).toMatch(/kayıtsız uygulama yalnızca [^.]*“gelişmiş akış” açıkken ya da bilgisayardan geliştirici aracıyla \(ADB\) kurulup güncellenebilir\. Bu yollar denenmedi, adımları burada yazmıyor\./);
     expect(install).not.toMatch(/Ocak 2027|Mart 2027|yedi mağaza/);
     expect(install).toContain('28.12.2026');
