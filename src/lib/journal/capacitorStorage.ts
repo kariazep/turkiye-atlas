@@ -27,6 +27,11 @@ export const isMissing = (error: unknown): boolean => errorCode(error) === DOES_
 
 export function createCapacitorAdapter(): FileAdapter {
   return {
+    async listFiles() {
+      const { Filesystem, Directory } = await loadFilesystem();
+      const { files } = await Filesystem.readdir({ path: '', directory: Directory.Data });
+      return files.filter((file) => file.type === 'file').map(({ name, size }) => ({ name, size }));
+    },
     async readText(name) {
       const { Filesystem, Directory, Encoding } = await loadFilesystem();
       const result = await Filesystem.readFile({ path: name, directory: Directory.Data, encoding: Encoding.UTF8 });

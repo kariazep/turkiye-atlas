@@ -3,7 +3,7 @@
 import { Capacitor } from '@capacitor/core';
 import { createCapacitorAdapter } from '../journal/capacitorStorage';
 import { isEmptyJournal } from '../journal/model';
-import { createJournalStorage, createMemoryAdapter, type FileAdapter, type LoadResult } from '../journal/storage';
+import { byteLength, createJournalStorage, createMemoryAdapter, type FileAdapter, type LoadResult } from '../journal/storage';
 import { takeBackup } from '../prefs/backupActions';
 import type { PrefsController } from '../prefs/controller';
 import type { BackupExporterDeps, ExportOutcome, ShareTexts } from './exporter';
@@ -26,7 +26,7 @@ export function rescueAdapter(): FileAdapter {
 // Açılış okuması bozuk dosyayı kenara alır, yarım kaydı tamamlar ve eski biçimin kopyasını yazar. Burada o yazmalar
 // yalnızca bellekteki gölgede olur: okuma normal açılıştaki yolu izler, diskteki dosyalar değişmez. Gerçek
 // bağdaştırıcının yalnızca okuyan yöntemleri çağrılır.
-function shadowAdapter(real: FileAdapter): FileAdapter {
+export function shadowAdapter(real: FileAdapter): FileAdapter {
   // Ad → gölgedeki metin; null: gölgede silinmiş ya da taşınmış.
   const shadow = new Map<string, string | null>();
   const readText = async (name: string) => {
@@ -37,6 +37,17 @@ function shadowAdapter(real: FileAdapter): FileAdapter {
     return text ?? real.readText(name);
   };
   return {
+    listFiles: async () => {
+      const sizes = new Map((await real.listFiles()).map(({ name, size }) => [name, size]));
+      for (const [name, text] of shadow) {
+        if (text === null) {
+          sizes.delete(name);
+        } else {
+          sizes.set(name, byteLength(text));
+        }
+      }
+      return [...sizes].map(([name, size]) => ({ name, size }));
+    },
     readText,
     exists: async (name) => (shadow.has(name) ? shadow.get(name) !== null : real.exists(name)),
     writeText: async (name, text) => {

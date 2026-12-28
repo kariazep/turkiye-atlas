@@ -51,7 +51,7 @@ import {
   type TripRoute,
   type VisitPatch,
 } from './model';
-import type { JournalStorage, Recovery } from './storage';
+import type { CopyEntry, JournalStorage, Recovery } from './storage';
 
 // load-failed: dosya okunamadı ya da bozuktu ve kenara alınamadı; üzerine yazmamak için kaydetme kapalı.
 // migration-blocked: eski biçimli dosyanın geçiş kopyaları tamamlanamadı; defter görünür ama kaydetme kapalı. Kaydetmenin
@@ -151,6 +151,10 @@ export interface JournalController {
   retrySave(): void;
   // Defteri bütünüyle değiştirir (yedekten geri yükleme). Başarısızlıkta JournalReplaceError fırlatır.
   replaceJournal(next: Journal): Promise<ReplaceOutcome>;
+  // Ayrı saklanan kopyalar (JournalStorage). Defteri değiştirmez.
+  listCopies(): Promise<CopyEntry[]>;
+  readCopy(name: string): Promise<string>;
+  removeCopy(name: string): Promise<void>;
   // Bekleyen zamanlayıcıyı temizler (testler).
   dispose(): void;
 }
@@ -546,6 +550,10 @@ export function createJournalController({
       }
       return state.saveState === 'error' ? 'unsaved' : 'saved';
     },
+
+    listCopies: () => storage.listCopies(),
+    readCopy: (name) => storage.readCopy(name),
+    removeCopy: (name) => storage.removeCopy(name),
 
     dispose() {
       clearDebounce();

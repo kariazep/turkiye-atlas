@@ -216,7 +216,7 @@ describe('Defterim ekranı', () => {
       'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
     );
     expect(strings.journal.notices['corrupt-set-aside']).toBe(
-      'Kayıt dosyası okunamadı. Eski dosya silinmedi, ayrı bir adla saklandı; defter boş başlatıldı.',
+      'Kayıt dosyası okunamadı. Eski dosya silinmedi; Ayarlar’daki “Eski kopyalar” ekranında duruyor. Defter boş başlatıldı.',
     );
     expect(strings.journal.notices['migration-blocked']).toBe(
       'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',

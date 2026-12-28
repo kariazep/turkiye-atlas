@@ -21,6 +21,7 @@ import { formatRoute } from './lib/route';
 import { SearchProvider } from './lib/searchState';
 import { BookHeading } from './screens/book/BookHeading';
 import { CardTitle } from './screens/card/CardTitle';
+import { CopiesScreen } from './screens/CopiesScreen';
 import { CorridorScreen } from './screens/CorridorScreen';
 import { ExportTitle } from './screens/export/ExportTitle';
 import { FaqScreen } from './screens/FaqScreen';
@@ -186,6 +187,9 @@ function CurrentScreen() {
   }
   if (route.name === 'settings') {
     return <SettingsScreen />;
+  }
+  if (route.name === 'copies') {
+    return <CopiesScreen />;
   }
   if (route.name === 'export') {
     // Anahtarsız: küme değişince ekran yeniden kurulmaz.

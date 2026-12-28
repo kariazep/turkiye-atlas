@@ -273,7 +273,7 @@ describe('kökteki alanların korunması', () => {
       setClosed: (c) => c.setClosed('yer:a', true),
     };
     const own = ['setGoal', 'setStampThreshold', 'replaceJournal'];
-    const passive = ['getState', 'subscribe', 'load', 'dismissUndo', 'flush', 'retrySave', 'dispose'];
+    const passive = ['getState', 'subscribe', 'load', 'dismissUndo', 'flush', 'retrySave', 'dispose', 'listCopies', 'readCopy', 'removeCopy'];
     expect(Object.keys(open().controller).sort()).toEqual([...Object.keys(actions), ...own, ...passive].sort());
     for (const [name, action] of Object.entries(actions)) {
       const { controller, onDisk } = open();

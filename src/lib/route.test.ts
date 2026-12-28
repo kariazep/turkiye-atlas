@@ -309,6 +309,15 @@ describe('Ayarlar, Kaynaklar ve Yenilikler rotaları', () => {
   });
 });
 
+describe('Eski kopyalar rotası', () => {
+  it("#/eski-kopyalar ayrıştırılır ve yazılır; Ayarlar'a döner; bozuk adres ana ekrana düşer", () => {
+    expect(parseRoute('#/eski-kopyalar')).toEqual({ name: 'copies' });
+    expect(formatRoute({ name: 'copies' })).toBe('#/eski-kopyalar');
+    expect(parentRoute({ name: 'copies' })).toEqual({ name: 'settings' });
+    expect(parseRoute('#/eski-kopyalar/x')).toEqual(NEARBY);
+  });
+});
+
 describe('Yardım ve Sık sorulanlar rotaları', () => {
   it('#/yardim ve #/sss ayrıştırılır ve yazılır; gidiş-dönüş güvenlidir', () => {
     for (const [hash, route] of [

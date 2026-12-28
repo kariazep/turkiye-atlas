@@ -28,6 +28,7 @@
 // #/yarisma                  → Yarışma (atlasın kayıtlarından 10 soru)
 // #/ara                      → Arama
 // #/ayarlar                  → Ayarlar (yedek, geri yükleme, sürüm)
+// #/eski-kopyalar            → Eski kopyalar (ayrı saklanan defter dosyaları)
 // #/aktar                    → Dışa ve içe aktarma (tablo, harita noktaları, dosya seçme)
 // #/aktar/<küme>             → Dışa aktarma, harita noktalarının o kümesiyle (kümeler: export/setIds.ts)
 // #/ice-al                   → İçe alma (seçilen dosyadaki noktalar; dosya bellektedir, adreste yazmaz)
@@ -84,6 +85,7 @@ export type Route =
   | { name: 'quiz' }
   | { name: 'search' }
   | { name: 'settings' }
+  | { name: 'copies' }
   | { name: 'export'; set?: string }
   | { name: 'import' }
   | { name: 'sources' }
@@ -113,6 +115,7 @@ export const OWN_NEW_ROUTE: Route = Object.freeze({ name: 'ownNew' });
 export const QUIZ_ROUTE: Route = Object.freeze({ name: 'quiz' });
 export const SEARCH_ROUTE: Route = Object.freeze({ name: 'search' });
 export const SETTINGS_ROUTE: Route = Object.freeze({ name: 'settings' });
+export const COPIES_ROUTE: Route = Object.freeze({ name: 'copies' });
 export const EXPORT_ROUTE: Route = Object.freeze({ name: 'export' });
 export const IMPORT_ROUTE: Route = Object.freeze({ name: 'import' });
 export const SOURCES_ROUTE: Route = Object.freeze({ name: 'sources' });
@@ -232,6 +235,9 @@ export function parseRoute(hash: string): Route {
   }
   if (raw === '/ayarlar') {
     return SETTINGS_ROUTE;
+  }
+  if (raw === '/eski-kopyalar') {
+    return COPIES_ROUTE;
   }
   if (raw === '/aktar') {
     return EXPORT_ROUTE;
@@ -382,6 +388,8 @@ export function formatRoute(route: Route): string {
       return '#/ara';
     case 'settings':
       return '#/ayarlar';
+    case 'copies':
+      return '#/eski-kopyalar';
     case 'export':
       return route.set === undefined ? '#/aktar' : `#/aktar/${encodeURIComponent(route.set)}`;
     case 'import':
@@ -421,6 +429,7 @@ export function parentRoute(route: Route): Route {
     case 'whatsnew':
     case 'help':
     case 'faq':
+    case 'copies':
       return SETTINGS_ROUTE;
     case 'import':
       return EXPORT_ROUTE;

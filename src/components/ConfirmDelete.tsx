@@ -16,12 +16,16 @@ interface ConfirmDeleteProps {
   // Neyin silindiği, neyin durduğu.
   warning: string;
   onDelete: () => void;
+  // Başka bir iş sürerken iki adımın da silme düğmesi pasif.
+  disabled?: boolean;
+  // Aynı adlı silme düğmelerini ayırt eden öğelerin kimlikleri.
+  describedBy?: string;
   ref?: Ref<ConfirmDeleteHandle>;
 }
 
 // İki adımlı silme: düğmeye dokununca yerine açıklama, onay ve "Vazgeç" gelir. Onay ilk düğmenin yerine düşebilir;
 // çift dokunuş onu atlamasın diye düğmeler kısa süre bekler.
-export function ConfirmDelete({ label, warning, onDelete, ref }: ConfirmDeleteProps) {
+export function ConfirmDelete({ label, warning, onDelete, disabled = false, describedBy, ref }: ConfirmDeleteProps) {
   const [step, setStep] = useState<'idle' | 'confirming' | 'cancelled'>('idle');
   const isArmed = useTapGuard(step, now, false);
   const warningId = useId();
@@ -42,6 +46,8 @@ export function ConfirmDelete({ label, warning, onDelete, ref }: ConfirmDeletePr
     return (
       <button
         type="button"
+        disabled={disabled}
+        aria-describedby={describedBy}
         // Vazgeçilince dokunulan düğme kaybolur; odak buraya döner.
         autoFocus={step === 'cancelled'}
         onClick={() => {
@@ -49,7 +55,7 @@ export function ConfirmDelete({ label, warning, onDelete, ref }: ConfirmDeletePr
             setStep('confirming');
           }
         }}
-        className={`${TEXT_BUTTON} self-start text-left font-semibold text-ink-muted`}
+        className={`${TEXT_BUTTON} self-start text-left font-semibold text-ink-muted disabled:opacity-50`}
       >
         {label}
       </button>
@@ -63,12 +69,14 @@ export function ConfirmDelete({ label, warning, onDelete, ref }: ConfirmDeletePr
       <div className="flex flex-wrap gap-6">
         <button
           type="button"
+          disabled={disabled}
+          aria-describedby={describedBy}
           onClick={() => {
             if (isArmed()) {
               onDelete();
             }
           }}
-          className={`${TEXT_BUTTON} text-left font-semibold text-accent`}
+          className={`${TEXT_BUTTON} text-left font-semibold text-accent disabled:opacity-50`}
         >
           {label}
         </button>
@@ -76,7 +84,7 @@ export function ConfirmDelete({ label, warning, onDelete, ref }: ConfirmDeletePr
         <button
           type="button"
           autoFocus
-          aria-describedby={warningId}
+          aria-describedby={describedBy ? `${warningId} ${describedBy}` : warningId}
           onClick={() => {
             if (isArmed()) {
               setStep('cancelled');

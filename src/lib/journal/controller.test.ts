@@ -326,6 +326,9 @@ describe('kaydetme düzeni', () => {
       },
       save: (journal: Journal) => inner.save(journal),
       keepCopy: (journal: Journal) => inner.keepCopy(journal),
+      listCopies: () => inner.listCopies(),
+      readCopy: (name) => inner.readCopy(name),
+      removeCopy: (name) => inner.removeCopy(name),
     };
     const controller = track(createJournalController({ storage, now: NOW }));
     await Promise.all([controller.load(), controller.load()]);
