@@ -174,13 +174,13 @@ describe('ekran', () => {
 
   it('defter ya da ayarlar okunurken yalnızca başlık vardır; dosyası okunamayan defterde nedeni de yazar', () => {
     const unread = parseMarkup(renderToStaticMarkup(<JournalProvider initialState={readyState(journal)}><ExportScreen /></JournalProvider>));
-    for (const [root, paragraphs] of [
-      [draw(LOADING_STATE), ['AYARLAR']],
-      [unread, ['AYARLAR']],
-      [draw(readyState(EMPTY_JOURNAL, 'load-failed')), ['AYARLAR', journalText.notices['load-failed']]],
+    for (const [root, paragraphs, offered] of [
+      [draw(LOADING_STATE), ['AYARLAR'], []],
+      [unread, ['AYARLAR'], []],
+      [draw(readyState(EMPTY_JOURNAL, 'load-failed')), ['AYARLAR', journalText.notices['load-failed'], ''], [journalText.retryLoad]],
     ] as const) {
       expect([texts(root, 'h1'), texts(root, 'h2'), texts(root, 'p')]).toEqual([['Dışa ve içe aktar'], [], paragraphs]);
-      expect(texts(root, 'button').filter(Boolean)).toEqual([]);
+      expect(texts(root, 'button').filter(Boolean)).toEqual(offered);
     }
   });
 

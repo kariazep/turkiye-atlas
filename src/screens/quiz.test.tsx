@@ -187,13 +187,13 @@ describe('giriş', () => {
   });
 
   it.each([
-    ['yükleniyor', LOADING_STATE, []],
-    ['okunamayan defter', readyState(EMPTY_JOURNAL, 'load-failed'), [strings.journal.notices['load-failed']]],
-  ] as const)('defter %s: yalnızca başlık (ve bildirim) çizilir', async (_state, journal, paragraphs) => {
+    ['yükleniyor', LOADING_STATE, [], []],
+    ['okunamayan defter', readyState(EMPTY_JOURNAL, 'load-failed'), [strings.journal.notices['load-failed'], ''], [strings.journal.retryLoad]],
+  ] as const)('defter %s: yalnızca başlık (ve bildirim) çizilir', async (_state, journal, paragraphs, offered) => {
     await start({ journal });
     expect(texts('H1')).toEqual(['Yarışma']);
     expect(texts('P')).toEqual(paragraphs);
-    expect(all('BUTTON').filter((node) => node.textContent !== '')).toEqual([]);
+    expect(all('BUTTON').map((node) => node.textContent).filter(Boolean)).toEqual(offered);
   });
 });
 

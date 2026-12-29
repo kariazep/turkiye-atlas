@@ -746,6 +746,9 @@ export const strings = {
       'migration-blocked':
         'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',
     } satisfies Record<JournalNotice, string>,
+    // 'load-failed' uyarısındaki düğme ve sonuçsuz kalan denemenin durum satırı.
+    retryLoad: 'Yeniden dene',
+    retryLoadFailed: 'Dosya yine okunamadı.',
     saveFailed: 'Kaydedilemedi.',
     retrySave: 'Yeniden dene',
     // Defterim'in altında Ayarlar'a giden küçük bağlantı.

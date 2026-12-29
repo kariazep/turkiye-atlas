@@ -163,7 +163,7 @@ describe('kaydı az ya da okunamayan defter', () => {
 
   it.each([
     ['yüklenirken yalnızca başlık', LOADING_STATE, []],
-    ['dosya okunamadıysa başlık ve bildirim', readyState(EMPTY_JOURNAL, 'load-failed'), [strings.journal.notices['load-failed']]],
+    ['dosya okunamadıysa başlık ve bildirim', readyState(EMPTY_JOURNAL, 'load-failed'), [strings.journal.notices['load-failed'], '']],
   ])('%s', (_name, state, paragraphs) => {
     const root = draw(state);
     expect(texts(root, 'h1')).toEqual(['İstatistik']);

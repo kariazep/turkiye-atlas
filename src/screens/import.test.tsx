@@ -233,7 +233,7 @@ describe('dosya seçme', () => {
     expect(blocked.headings.at(-1)).toBe('İÇE AL');
     expect(blocked.paragraphs.at(-1)).toBe('Değişiklikler şu an kaydedilemediği için yer eklenemiyor. Uygulamayı kapatıp yeniden aç.');
     expect(draw(readyState(EMPTY_JOURNAL, 'load-failed'))).toEqual({
-      headings: [], paragraphs: ['AYARLAR', strings.journal.notices['load-failed']], hasButton: false, hasInput: false,
+      headings: [], paragraphs: ['AYARLAR', strings.journal.notices['load-failed'], ''], hasButton: false, hasInput: false,
     });
     expect(draw(LOADING_STATE)).toEqual({ headings: [], paragraphs: ['AYARLAR'], hasButton: false, hasInput: false });
     // Önceki kopyadan açılan defterde kaydetme açıktır.
@@ -252,7 +252,7 @@ describe('dosyasız ekran', () => {
   it('kaydetme kapalıyken ve okunamayan defterde yalnızca nedeni yazar', async () => {
     for (const notice of ['migration-blocked', 'load-failed'] as const) {
       const { close } = await open({ notice }, '#/ice-al');
-      expect(lines(), notice).toEqual([strings.journal.notices[notice]]);
+      expect(lines(), notice).toEqual(notice === 'load-failed' ? [strings.journal.notices[notice], ''] : [strings.journal.notices[notice]]);
       close();
     }
     const loading = parseMarkup(renderToStaticMarkup(<JournalProvider initialState={LOADING_STATE}><ImportScreen /></JournalProvider>));

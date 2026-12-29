@@ -127,6 +127,7 @@ export function useJournal(): JournalApi {
     undo: controller.undo,
     dismissUndo: controller.dismissUndo,
     flush: controller.flush,
+    retryLoad: controller.retryLoad,
     retrySave: controller.retrySave,
     replaceJournal: controller.replaceJournal,
     listCopies: controller.listCopies,

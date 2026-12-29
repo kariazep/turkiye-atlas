@@ -113,9 +113,7 @@ function HomeScreen({ api, loadWriter }: { api: WidgetApi; loadWriter: () => Pro
         {ready !== null && ready.count > 0 ? <p className="font-sans text-body text-ink">{text.added}</p> : null}
       </div>
       {ready !== null && journal === null ? (
-        <div id={reasonId}>
-          <JournalNotice />
-        </div>
+        <JournalNotice textId={reasonId} />
       ) : null}
       <div className="flex flex-col gap-3 px-margin">
         {ready === null ? null : ready.canPin ? (

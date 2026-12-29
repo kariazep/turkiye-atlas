@@ -169,7 +169,7 @@ describe('adresin hâlleri', () => {
       const loading = drawCard(route, LOADING_STATE);
       const failed = drawCard(route, readyState(EMPTY_JOURNAL, 'load-failed'));
       expect(texts(loading, 'p')).toEqual([]);
-      expect(texts(failed, 'p')).toEqual([strings.journal.notices['load-failed']]);
+      expect(texts(failed, 'p')).toEqual([strings.journal.notices['load-failed'], '']);
       for (const root of [loading, failed]) {
         expect([texts(root, 'h1'), chips(root), buttonNamed(root, 'Paylaş')]).toEqual([['PAYLAŞIM KARTI'], [], undefined]);
       }

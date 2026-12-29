@@ -321,9 +321,9 @@ describe('defter okunamıyorken', () => {
   it.each(SCREENS)('%s dosya okunamadıysa başlığı ve bildirimi çizer', (_name, screen, title, label) => {
     const root = main(screen(LOAD_FAILED));
     expect(texts(root, 'h1')).toEqual([title]);
-    expect(texts(root, 'p')).toEqual([...label, FAILED_TEXT]);
+    expect(texts(root, 'p')).toEqual([...label, FAILED_TEXT, '']);
     expect([...byTag(root, 'h2'), ...byTag(root, 'li')]).toEqual([]);
-    expect(texts(root, 'button').filter(Boolean)).toEqual([]);
+    expect(texts(root, 'button').filter(Boolean)).toEqual([strings.journal.retryLoad]);
   });
 
   it('öteki bildirimlerde defter okunmuştur; sayfalar olağan çizilir', () => {

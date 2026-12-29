@@ -2124,7 +2124,7 @@ describe('taranan ekranlar', () => {
     expect(texts('search: kendi yerin sonuçta', 'a')).toContain(ownText.addFromSearch);
     expect(texts('list: boş Kendi yerlerin', 'p')).toContain(strings.lists.ownPlacesEmpty);
     expect(texts('list: Kendi yerlerin, kaydetme kapalı', 'a')).not.toContain(ownText.add);
-    expect(texts('itinerary: okunamayan defter', 'button').filter((name) => !['', strings.viewToggle.list, strings.viewToggle.map].includes(name))).toEqual([]);
+    expect(texts('itinerary: okunamayan defter', 'button').filter((name) => !['', strings.viewToggle.list, strings.viewToggle.map].includes(name))).toEqual([strings.journal.retryLoad]);
     expect(texts('record: kendi yerin, yükleniyor', 'h1')).toEqual([ownText.unnamed]);
   });
 
@@ -2276,12 +2276,12 @@ describe('taranan ekranlar', () => {
     expect(texts('bookTrip: uzun adlı, tarihsiz, en büyük yazı', 'h2')).toEqual([trips.unknownDayLabel]);
     expect(texts('bookTrip: kayıtsız', 'p')).toContain(trips.noVisits);
     expect(texts('bookTrip: bulunamadı', 'p')).toContain(trips.notFound);
-    expect(texts('bookTrip: okunamayan defter', 'p')).toEqual([text.label, journal.notices['load-failed']]);
+    expect(texts('bookTrip: okunamayan defter', 'p')).toEqual([text.label, journal.notices['load-failed'], '']);
     expect(texts('bookTrip: ekranın kodu yükleniyor', 'h1')).toEqual(['Karadeniz 2026']);
     expect(shown('bu yıl, boş')).toContain(yearSummary.emptyThisYear);
     expect(shown('geçmiş yıl, boş')).toContain(yearSummary.emptyPastYear);
     expect(shown('önceki kopyadan açılan defter')).toContain(journal.notices['from-previous']);
-    expect(shown('okunamayan defter')).toEqual([text.label, journal.notices['load-failed']]);
+    expect(shown('okunamayan defter')).toEqual([text.label, journal.notices['load-failed'], '']);
     expect(shown('yazdırma ekranı açıldı')).toContain(text.opened);
     expect(shown('yazdırma ekranı açılamadı')).toContain(text.failed);
     expect(descendants(rootOf('bookYear: yazdırma ekranı açılıyor')).filter(({ attrs }) => attrs['aria-disabled'] === 'true')).toHaveLength(1);
@@ -2310,7 +2310,7 @@ describe('taranan ekranlar', () => {
     expect(texts('cardTrip: dolu', 'label')).toEqual([text.tripLabel]);
     expect(shown('cardMap: hazırlanıyor')).toContain(text.drawing);
     expect(shown('cardMap: boş')).toEqual([strings.share.empty]);
-    expect(shown('cardMap: okunamayan defter')).toEqual([journal.notices['load-failed']]);
+    expect(shown('cardMap: okunamayan defter')).toEqual([journal.notices['load-failed'], '']);
     expect(shown('cardMap: ekranın kodu yükleniyor')).toEqual([]);
     expect(shown('cardMap: ekranın kodu yüklenemedi')).toEqual([text.failed]);
     expect(shown('cardYear: bu yıl, boş')).toEqual([yearSummary.emptyThisYear]);
@@ -2354,7 +2354,7 @@ describe('taranan ekranlar', () => {
     expect(texts(at('boş'), 'p').filter((line) => line === shareText.empty)).toHaveLength(2);
     expect(texts(at('önceki kopyadan açılan defter'), 'p')).toContain(journal.notices['from-previous']);
     const title = settings.title.toUpperCase();
-    expect(texts(at('okunamayan defter'), 'p')).toEqual([title, journal.notices['load-failed']]);
+    expect(texts(at('okunamayan defter'), 'p')).toEqual([title, journal.notices['load-failed'], '']);
     expect([texts(at('yükleniyor'), 'p'), texts(at('ekranın kodu yükleniyor'), 'p')]).toEqual([[title], [title]]);
     expect(texts(at('ekranın kodu yüklenemedi'), 'p')).toEqual([title, shareText.failed]);
     expect(texts(at('tablo verildi'), 'p')).toContain(shareText.shared);
@@ -2404,7 +2404,7 @@ describe('taranan ekranlar', () => {
     expect(shown('geri alındı, kalanlarla')).toContain(text.undone(7, 2));
     expect([shown('dosyasız'), texts(at('dosyasız'), 'a').includes(exported.title)]).toEqual([[text.noFile], true]);
     expect(shown('kaydetme kapalı')).toEqual([journal.notices['migration-blocked']]);
-    expect([shown('okunamayan defter'), shown('yükleniyor'), shown('ekranın kodu yükleniyor')]).toEqual([[journal.notices['load-failed']], [], []]);
+    expect([shown('okunamayan defter'), shown('yükleniyor'), shown('ekranın kodu yükleniyor')]).toEqual([[journal.notices['load-failed'], ''], [], []]);
     expect(shown('ekranın kodu yüklenemedi')).toEqual([shareText.failed]);
   });
 
@@ -2471,7 +2471,7 @@ describe('taranan ekranlar', () => {
     }
     expect(texts('quiz: bitiş', 'h1')).toEqual(['7/10']);
     expect(texts('quiz: bitiş', 'li')).toHaveLength(10);
-    expect(texts('quiz: okunamayan defter', 'p')).toEqual([strings.journal.notices['load-failed']]);
+    expect(texts('quiz: okunamayan defter', 'p')).toEqual([strings.journal.notices['load-failed'], '']);
     const chosen = descendants(rootOf('quiz: giriş, Gittiğim iller seçili')).filter(({ attrs }) => attrs['aria-pressed'] === 'true');
     expect(chosen.map(textOf)).toEqual([quiz.scopes.visited]);
     expect(texts('quiz: giriş, en büyük yazı', 'p')).toEqual(expect.arrayContaining([quiz.visitedLocked, quiz.best(10)]));

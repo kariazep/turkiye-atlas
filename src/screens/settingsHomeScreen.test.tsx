@@ -196,7 +196,7 @@ describe('bölümün hâlleri', () => {
 
   it('defter okunamadıysa düğme kapalıdır; nedeni defter bildiriminin sözüdür ve düğmenin açıklamasıdır', async () => {
     const { loadWriter, pin } = await start({ state: readyState(EMPTY_JOURNAL, 'load-failed') });
-    expect(lines()).toEqual([LABEL, INTRO, UNREADABLE, ADD]);
+    expect(lines()).toEqual([LABEL, INTRO, UNREADABLE, 'Yeniden dene', ADD]);
     expect(button()?.attributes.has('disabled')).toBe(true);
     const reason = page.descendants().find((node) => node.attributes.get('id') === button()?.attributes.get('aria-describedby'));
     expect(reason?.textContent).toBe(UNREADABLE);

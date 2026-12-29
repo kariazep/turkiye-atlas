@@ -317,7 +317,7 @@ describe('gezinin rotası', () => {
     expect(shown()).toBe('Gezi');
     stop();
     await start(TRIP_ROUTE, { notice: 'load-failed' });
-    expect(shown()).toBe(`Gezi${strings.journal.notices['load-failed']}`);
+    expect(shown()).toBe(`Gezi${strings.journal.notices['load-failed']}${strings.journal.retryLoad}`);
   });
 
   it('kaydetme kapalıyken rota okunur ve haritada açılır, değiştiren düğme yoktur', async () => {

@@ -250,7 +250,7 @@ describe('kaydı olmayan yıl ve okunamayan defter', () => {
   it('dosya okunamadıysa yalnızca başlık ve bildirim; yüklenirken yalnızca başlık vardır', () => {
     const failed = draw(2026, LOAD_FAILED);
     expect(texts(failed, 'h1')).toEqual(['2026']);
-    expect(texts(main(failed), 'p')).toEqual(['1 OCAK – 23 ARALIK', strings.journal.notices['load-failed']]);
+    expect(texts(main(failed), 'p')).toEqual(['1 OCAK – 23 ARALIK', strings.journal.notices['load-failed'], '']);
     const loading = draw(2026, LOADING_STATE);
     expect(texts(main(loading), 'p')).toEqual(['1 OCAK – 23 ARALIK']);
     for (const root of [failed, loading]) {

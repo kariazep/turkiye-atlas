@@ -6,6 +6,7 @@
 // - Kaydetme başarısız olursa bellekteki defter korunur, saveState 'error' olur; retrySave() yeniden dener.
 // - Eski biçimli dosya yüklendiyse defter hemen yeni biçimde kaydedilir; dosyanın kopyası alınamadıysa kaydetme
 //   kapanır ve diskteki dosya olduğu gibi kalır.
+// - Dosya okunamadıysa retryLoad() aynı okumayı yineler; başarırsa defter gelir ve kaydetme açılır.
 // - replaceJournal (yedekten geri yükleme): önce o anki defterin ayrı bir kopyası yazılır; kopya yazılamazsa
 //   defter değişmez. Sonra defter değiştirilir ve olağan kaydetme yoluyla yazılır.
 // - Geri al tek adımdır ve yalnızca bellektedir: geri alınabilir işlem önceki defteri undoable'da saklar, başka her
@@ -98,6 +99,8 @@ export interface JournalController {
   getState(): JournalState;
   subscribe(listener: () => void): () => void;
   load(): Promise<void>;
+  // Okunamayan dosyayı ('load-failed') yeniden okur; defter okunduysa true. Süren okuma varken ikincisi başlamaz.
+  retryLoad(): Promise<boolean>;
   setWish(type: RecordType, id: string, on: boolean): void;
   // Bugünün tarihiyle ziyaret ekler; yeni ziyaretin dizideki sırasını döndürür (eklenmediyse undefined).
   addVisit(type: RecordType, id: string): number | undefined;
@@ -203,6 +206,7 @@ export function createJournalController({
   // Dosyadaki defter; bilinmiyorsa null.
   let written: Journal | null = state.status === 'ready' ? state.journal : null;
   let writeLoop: Promise<void> | undefined;
+  let retryPromise: Promise<boolean> | undefined;
   let debounceTimer: ReturnType<typeof setTimeout> | undefined;
   // Bu açılışta verilen son kimliklerin anı.
   const lastIds: { g?: number; l?: number; k?: number } = {};
@@ -318,6 +322,33 @@ export function createJournalController({
     }
   }
 
+  // Açılıştaki okuma; "Yeniden dene" de bunu çağırır. Okunamayan dosyada hiçbir şey yazılmaz (storage.ts).
+  function read(): Promise<void> {
+    return storage.load().then(
+      (result) => {
+        // Okunamayan defterin yerine konan boş defterde kalan hiçbir şey yazılmasın.
+        clearDebounce();
+        dirty = false;
+        saveBlocked = result.migration === 'copy-failed';
+        written = result.journal;
+        setState({
+          status: 'ready',
+          journal: result.journal,
+          saveState: 'idle',
+          notice: saveBlocked ? 'migration-blocked' : (result.recovered ?? null),
+          undoable: null,
+        });
+        if (result.migration === 'done') {
+          requestSave();
+        }
+      },
+      () => {
+        saveBlocked = true;
+        setState({ status: 'ready', journal: EMPTY_JOURNAL, notice: 'load-failed' });
+      },
+    );
+  }
+
   async function flush(): Promise<Journal | null> {
     if (debounceTimer !== undefined) {
       clearDebounce();
@@ -341,25 +372,19 @@ export function createJournalController({
 
     load() {
       // Bir kez yüklenir (StrictMode'un çift etkisi ikinci yüklemeyi başlatmaz).
-      loadPromise ??= storage.load().then(
-        (result) => {
-          saveBlocked = result.migration === 'copy-failed';
-          written = result.journal;
-          setState({
-            status: 'ready',
-            journal: result.journal,
-            notice: saveBlocked ? 'migration-blocked' : (result.recovered ?? null),
-          });
-          if (result.migration === 'done') {
-            requestSave();
-          }
-        },
-        () => {
-          saveBlocked = true;
-          setState({ status: 'ready', journal: EMPTY_JOURNAL, notice: 'load-failed' });
-        },
-      );
+      loadPromise ??= read();
       return loadPromise;
+    },
+
+    retryLoad() {
+      if (retryPromise === undefined && state.notice !== 'load-failed') {
+        return Promise.resolve(true);
+      }
+      retryPromise ??= read().then(() => {
+        retryPromise = undefined;
+        return state.notice !== 'load-failed';
+      });
+      return retryPromise;
     },
 
     setWish(type, id, on) {
