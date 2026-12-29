@@ -18,6 +18,7 @@ import { QUIZ_LENGTH, QUIZ_MIN_PROVINCES } from './quiz';
 import { MIN_TEXT_WORD_LENGTH } from './searchCore';
 import { ROW_STEP } from './searchState';
 import { toUpperTr } from './turkish';
+import { STALE_AFTER_DAYS } from './version';
 
 const plain = (text: string): HelpSpan => ({ text, strong: false });
 const strong = (text: string): HelpSpan => ({ text, strong: true });
@@ -177,7 +178,7 @@ describe('docs/KULLANIM.md', () => {
     expect(guide).not.toMatch(/Bir ile dokununca il sayfası açılır/i);
     const { zoomOut, wholeProvince, showAll, selectedLabel, hereLabel, countLabel, unlocated } = strings.mapView;
     const missing = (title: string, names: string[]) => names.filter((name) => !section(title).includes(name));
-    expect(missing('Harita görünümü', [zoomOut, wholeProvince, showAll, selectedLabel, hereLabel(3), countLabel(27, 6), unlocated(2)])).toEqual([]);
+    expect(missing('Harita görünümü', [zoomOut, wholeProvince, showAll, selectedLabel, hereLabel(3), countLabel(27, 5), unlocated(2)])).toEqual([]);
     expect(section('Harita görünümü')).toContain(`${LIST_SPREAD_KM * 1000} metre`);
     const { openProvinceMap, backToTurkey, neighbors } = strings.map;
     const { list, map } = strings.viewToggle;
@@ -372,7 +373,7 @@ describe('docs/KULLANIM.md', () => {
     expect(names.filter((name) => !rules.includes(`“${name}”`))).toEqual([]);
     expect(rules).toMatch(/\*\*Bu dosyalar yedek değildir\*\*: dışa aktardığın dosya geri yüklenmez, defterini geri getirmez\. Uygulama tabloyu, PDF'i ve kartı geri okumaz\./);
     // Harita noktaları içe alınabilir, defter onunla geri gelmez; iki bölüm birbirini adıyla anar.
-    expect(rules).toMatch(/dosyasından yalnızca noktalar alınabilir[^.]*kendi yerin olarak eklenir; ziyaret, puan ve not gelmez\. Defterini geri getiren tek dosya yedektir/);
+    expect(rules).toMatch(/dosyasından yalnızca noktalar alınabilir[^.]*kendi yerin olarak eklenir; ziyaret, puan ve not gelmez\. Defterini geri getirebilen, yedek ile uygulamanın telefonda tuttuğu eski kopyalardır/);
     expect(rules).toContain('“Başka uygulamadan yer alma” bölümü');
     expect(section('Başka uygulamadan yer alma')).toMatch(
       new RegExp(`“${pointsSection.share}” ile verdiği dosya da alınır, ama yedeğin yerini tutmaz; ayrıntısı “Paylaşma ve dışa aktarma” bölümünde`),
@@ -456,14 +457,44 @@ describe('docs/KULLANIM.md', () => {
 
   it('yedek bölümü hangi sürümün hangi yedeği açtığını, yedeğe girenleri anlatır; eski biçim cümlesi kalmaz', () => {
     const backup = section('Yedek alma alışkanlığı');
-    expect(backup).toMatch(/1\.15\.0, 1\.16\.0, 1\.16\.1, 1\.17\.0 ve 1\.18\.0 defterin biçimini değiştirmedi; beşi birbirinin yedeğini açar/);
-    expect(backup).toMatch(/1\.18\.0'da, 1\.17\.0'da, 1\.16\.1'de, 1\.16\.0'da ya da 1\.15\.0'da aldığın yedeği 1\.14\.0 açar[^.]*göstermez ama silmez/);
+    expect(backup).toMatch(/1\.15\.0'dan bu yana defterin biçimi değişmedi; o sürümden beri aldığın yedekleri bugünkü sürüm açar\./);
+    expect(backup).toMatch(/1\.15\.0'da ve sonrasında aldığın yedeği 1\.14\.0 de açar[^.]*göstermez ama silmez/);
     expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
     expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);
     expect(backup).toMatch(/Gezilerin ve listelerin yedeğe girer\*\*, geri yükleme onları da değiştirir/);
     expect(backup).toMatch(/Hedeflerin ve damga eşiğin yedeğe girer/);
     expect(backup).toMatch(/geri yükleme onları da değiştirir/);
     expect(backup).not.toMatch(/1\.14\.0 ile defterin biçimi|1\.13\.0'da aldığın yedeği/);
+  });
+
+  it('“Eski kopyalar” maddesi: üç tür, bağlantının ve düğmelerin adları, silinmediği ve yedeğin yerini tutmadığı', () => {
+    const { copies, settings } = strings;
+    const item = section('Yedek alma alışkanlığı').split('\n').find((line) => line.startsWith('- **Eski kopyalar**')) ?? '';
+    const names = [...Object.values(copies.kinds), copies.link(2), copies.share, copies.delete, settings.restore];
+    expect(names.filter((name) => !item.includes(`“${name}”`))).toEqual([]);
+    expect(item).toMatch(/kendi silmez, ama uygulamayı kaldırırsan giderler; yedeğin yerini tutmazlar/);
+    expect(item).toMatch(/kopya yazılamazsa geri yükleme yapılmaz/);
+  });
+
+  it('kapalı izin ve kapalı konum için ayar düğmeleri ekrandaki adlarla yazar', () => {
+    const { openAppSettings, openLocationSettings } = strings.nearby;
+    for (const title of ['Yakınımda ve konum izni', 'Kendi yerin', 'Sorun olursa']) {
+      expect([openAppSettings, openLocationSettings].filter((name) => !section(title).includes(`“${name}”`)), title).toEqual([]);
+    }
+  });
+
+  it('sürümün derleme tarihi ve yaş satırı anlatılır', () => {
+    expect(section('Kurma ve güncelleme')).toContain(`derleme tarihi yazar; sürüm ${STALE_AFTER_DAYS} günü doldurunca`);
+  });
+
+  it('“GÜNÜN KAYDI” konum yokken üstte, konum gelince sonuçların altındadır', () => {
+    expect(section('Ekranlar')).toContain(`“${strings.discover.dailyLabel}” 81 ilden`);
+    expect(section('Ekranlar')).toMatch(/konum yokken ekranın başında, konum gelince sonuçların altında durur/);
+  });
+
+  it('bütün illerde içerik olduğu için “içeriği tamamlanan iller” sınırı kılavuzda kalmaz', () => {
+    expect(Object.values(atlasByPlate)).toHaveLength(81);
+    expect(guide).not.toMatch(/içeriği (?:tamamlanan|hazır|olmayan)|tamamlandıkça|şimdilik/i);
   });
 
   it('Arama bölümü sonuç gruplarını, sıralamaları ve sayıları ekrandaki adlarıyla yazar', () => {
