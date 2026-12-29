@@ -4,6 +4,8 @@ import { strings } from '../../strings';
 
 const EXTERNAL_BUTTON_CLASS =
   'flex min-h-touch w-full items-center justify-center rounded-full px-margin font-sans text-body font-semibold';
+// Harita düğmeleri dolu değildir: kayıt sayfasındaki tek ana eylem defterin "Gittim" düğmesidir.
+const OUTLINE_BUTTON_CLASS = `${EXTERNAL_BUTTON_CLASS} border border-accent bg-transparent text-accent active:bg-paper-alt`;
 
 interface MapsButtonsProps {
   name: string;
@@ -25,7 +27,7 @@ function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={strings.record.openInMapsLabel(name)}
-        className={`${EXTERNAL_BUTTON_CLASS} bg-accent text-on-accent`}
+        className={OUTLINE_BUTTON_CLASS}
       >
         {strings.record.openInMaps}
       </a>
@@ -34,7 +36,7 @@ function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={strings.record.directionsLabel(name)}
-        className={`${EXTERNAL_BUTTON_CLASS} border border-accent bg-transparent text-accent active:bg-paper-alt`}
+        className={OUTLINE_BUTTON_CLASS}
       >
         {strings.record.directions}
       </a>

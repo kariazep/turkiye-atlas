@@ -600,6 +600,17 @@ describe('kayıt sayfasının sırası: defter harita düğmelerinden önce', ()
     expect(rest.filter((heading) => !heading.startsWith('h2 '))).toEqual([]);
   });
 
+  it.each(PAGES)('$name: ziyaretsiz sayfada tek dolu düğme "Gittim"dir, harita düğmeleri çerçevelidir', ({ type, id, journal }) => {
+    const markup = renderWith(type, id, journal, true);
+    const filled = [...markup.matchAll(/<(a|button) [^>]*>([^<]*)<\/\1>/g)]
+      .filter(([tag]) => classesOf(tag).includes('w-full') && classesOf(tag).includes('bg-accent'))
+      .map(([, , name]) => name);
+    expect(filled).toEqual([strings.mark.word[type]]);
+    const outline = classesOf(anchor(markup, 'Yol tarifi') ?? '');
+    expect(outline).toEqual(expect.arrayContaining(['min-h-touch', 'border', 'border-accent', 'bg-transparent', 'text-accent']));
+    expect(classesOf(anchor(markup, 'Haritalar&#x27;da aç') ?? '')).toEqual(outline);
+  });
+
   it('koordinatsız kendi yerinde öbek de ayırıcısı da başlığı da çizilmez', () => {
     for (const located of [false, true]) {
       const markup = renderWith('yer', OWN_ID, ownJournal({}), located);
