@@ -48,7 +48,7 @@ Lezzetlerin 747'si Türk Patent'te tescilli. Her kaydın kaynakları ve son doğ
 
 ## Telefona kurulum
 
-Android 8.0 ya da üstü gerekir; dosya yaklaşık 5 MB. Uygulama Google Play'de değil, buradan indirilir.
+Android 8.0 ya da üstü ve sürümü 111 ya da üstü olan Android System WebView (Android 8 ve 9'da çoğu telefonda Google Chrome) gerekir; dosya yaklaşık 5 MB. Uygulama Google Play'de değil, buradan indirilir.
 
 1. Telefonda [en yeni sürümü](https://github.com/kariazep/turkiye-atlas/releases/latest) aç ve `turkiye-atlasi-….apk` dosyasını indir.
 2. Android sorarsa, dosyayı açtığın uygulamaya “bilinmeyen uygulamaları yükle” iznini ver.

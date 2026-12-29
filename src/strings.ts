@@ -2002,6 +2002,18 @@ export const strings = {
       background: 'Son arka plan hatası',
     },
   },
+  // Telefonun WebView'i uygulama için eskiyse açılan sayfa (src/lib/updatePage.ts). Uygulama o anda çalışmaz.
+  webViewUpdate: {
+    title: 'Telefonunun sayfa göstericisi eski',
+    reason:
+      'Türkiye Atlası ekranlarını telefonundaki sayfa göstericisiyle (WebView) çizer. Bu telefondaki sürüm eski olduğu için uygulama açılamıyor.',
+    which: 'Telefonunda şunu güncelle:',
+    newerAndroid: 'Android 10 ve üstünde: “Android System WebView”',
+    olderAndroid: 'Android 8 ve 9’da: çoğu telefonda “Google Chrome”',
+    how: 'Play Store’da uygulamanın adını arayıp “Güncelle”ye dokun. Sonra Türkiye Atlası’nı kapatıp yeniden aç.',
+    records: 'Kayıtların silinmedi, telefonunda duruyor. Güncellemeden sonra uygulama eskisi gibi açılır.',
+    help: 'Güncelleme çıkmıyorsa ya da güncellediğin hâlde bu yazı yine açılıyorsa uygulamayı silme, kayıtların da silinir; uygulamayı indirdiğin sayfadan durumu bildir.',
+  },
   app: {
     // Sürüm bilgisi verilmeden yapılan yerel derlemelerde görünen sürüm adı.
     localVersion: 'yerel',
