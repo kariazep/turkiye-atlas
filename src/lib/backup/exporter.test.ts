@@ -66,16 +66,19 @@ describe('telefonda', () => {
   });
 
   it('paylaşım iptal edilirse sessiz: hata yok, sonuç cancelled', async () => {
-    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }, 'canceled']) {
+    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }, '  share canceled']) {
       const { deps } = fakeDeps({ shareError: error });
       expect(await exportBackup(journal, TODAY, TEXTS, deps)).toBe('cancelled');
     }
   });
 
-  it('ayırt edilemeyen paylaşım reddi iptal sayılır (sessiz)', async () => {
-    for (const error of [new Error(''), new Error('bilinmeyen'), undefined, null, 42]) {
-      const { deps } = fakeDeps({ shareError: error ?? new Error() });
-      expect(await exportBackup(journal, TODAY, TEXTS, deps)).toBe('cancelled');
+  it('tanınmayan paylaşım reddi iptal değildir: menü aşamasında BackupExportError olur', async () => {
+    const provider = new Error('Failed to find configured root that contains /data/data/app/cache/yedek.json');
+    for (const error of [provider, new Error(''), new Error('bilinmeyen'), { code: 'X' }, 'düz dize', 42, null]) {
+      const { deps } = fakeDeps({ shareError: error });
+      const result = exportBackup(journal, TODAY, TEXTS, deps);
+      await expect(result, String(error)).rejects.toBeInstanceOf(BackupExportError);
+      await expect(result, String(error)).rejects.toMatchObject({ stage: 'menu', cause: error });
     }
   });
 
@@ -86,7 +89,9 @@ describe('telefonda', () => {
 
   it('dosya yazılamazsa paylaşım açılmaz ve hata fırlar', async () => {
     const { deps, seen } = fakeDeps({ writeError: new Error('disk dolu') });
-    await expect(exportBackup(journal, TODAY, TEXTS, deps)).rejects.toBeInstanceOf(BackupExportError);
+    const result = exportBackup(journal, TODAY, TEXTS, deps);
+    await expect(result).rejects.toBeInstanceOf(BackupExportError);
+    await expect(result).rejects.toMatchObject({ stage: 'file' });
     expect(seen.shared).toEqual([]);
   });
 
@@ -117,14 +122,34 @@ describe('tarayıcıda (geliştirme)', () => {
 });
 
 describe('classifyShareError', () => {
-  it('iptal, tanınan hata ve ayırt edilemeyen', () => {
-    expect(classifyShareError(new Error('Share canceled'))).toBe('cancelled');
-    expect(classifyShareError(new Error('Must provide a URL or Message or files'))).toBe('failed');
-    expect(classifyShareError(new Error('only file urls are supported'))).toBe('failed');
-    expect(classifyShareError(new Error('Share API not available in this browser'))).toBe('failed');
-    expect(classifyShareError(new Error('"Share" plugin is not implemented on android'))).toBe('failed');
-    expect(classifyShareError(new Error('başka bir şey'))).toBe('cancelled');
-    expect(classifyShareError(undefined)).toBe('cancelled');
+  it('yalnızca iptal iletisi iptaldir', () => {
+    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }, '  share canceled']) {
+      expect(classifyShareError(error)).toBe('cancelled');
+    }
+  });
+
+  it('tanınan, tanınmayan ve boş iletili her ret hatadır', () => {
+    for (const error of [
+      new Error('Must provide a URL or Message or files'),
+      new Error('only file urls are supported'),
+      new Error('Share API not available in this browser'),
+      new Error('"Share" plugin is not implemented on android'),
+      new Error('Failed to find configured root that contains /data/data/app/cache/a.json'),
+      new Error('Failed to find configured root that contains /data/user/0/app/cache/paylas/1/cancel-listesi.gpx'),
+      'canceled',
+      new Error('Abort due to cancellation of share.'),
+      new Error(''),
+      new Error('başka bir şey'),
+      { message: null },
+      {},
+      'düz dize',
+      '',
+      undefined,
+      null,
+      42,
+    ]) {
+      expect(classifyShareError(error), String(error)).toBe('failed');
+    }
   });
 });
 

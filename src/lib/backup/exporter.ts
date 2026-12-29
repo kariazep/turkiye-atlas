@@ -29,7 +29,7 @@ export interface ShareTexts {
   dialogTitle: string;
 }
 
-// Yedeği hazırlar ve verir. Hata (dosya yazılamadı, paylaşım açılamadı) BackupExportError olarak fırlar.
+// Yedeği hazırlar ve verir. Hata (dosya yazılamadı, menüye verilemedi) BackupExportError olarak fırlar.
 export async function exportBackup(
   journal: Journal,
   today: string,
@@ -47,7 +47,7 @@ export async function exportBackup(
     const files = await deps.loadCacheFiles();
     uri = await files.writeText(name, text);
   } catch (error) {
-    throw new ExportError('Yedek dosyası yazılamadı', { cause: error });
+    throw new ExportError('Yedek dosyası yazılamadı', 'file', { cause: error });
   }
   return openShareMenu({ title: texts.title, files: [uri], dialogTitle: texts.dialogTitle }, deps.loadShare);
 }

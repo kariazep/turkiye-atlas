@@ -75,6 +75,25 @@ describe('rescueBackup', () => {
     expect(deps.download).not.toHaveBeenCalled();
   });
 
+  it('telefonda menü reddi ile dosyanın yazılamaması ayrı sonuçtur; vazgeçme iptaldir; yalnızca teslimde kayıt yazılır', async () => {
+    const reject = (error: Error) => async () => {
+      throw error;
+    };
+    for (const [outcome, override] of [
+      ['menu-failed', { loadShare: async () => ({ share: reject(new Error('Failed to find configured root')) }) }],
+      ['menu-failed', { loadShare: async () => ({ share: reject(new Error('')) }) }],
+      ['cancelled', { loadShare: async () => ({ share: reject(new Error('Share canceled')) }) }],
+      ['export-failed', { loadCacheFiles: async () => ({ writeText: reject(new Error('disk dolu')) }) }],
+    ] as [string, Partial<BackupExporterDeps>][]) {
+      const { deps, record, untouched } = setup({ [CURRENT_FILE]: TEXT });
+      const adapter = createMemoryAdapter({ [CURRENT_FILE]: TEXT });
+      const result = await rescueBackup(adapter, TODAY, TEXTS, { ...deps, native: true, ...override }, record);
+      expect(result, outcome).toEqual({ outcome, fromCopy: false });
+      expect(record).not.toHaveBeenCalled();
+      untouched();
+    }
+  });
+
   it('dosya verilemezse hata sonucu döner, son yedek kaydedilmez', async () => {
     const { record, run, untouched } = setup({ [CURRENT_FILE]: TEXT }, () => {
       throw new Error('indirilemedi');

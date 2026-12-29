@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore } from 'react';
 import { strings } from '../../strings';
 import { platformShareDeps, shareFile, type ExportOutcome, type ShareFile } from './shareFile';
+import { ExportError } from './shareMenu';
 
 export interface ShareStatus {
   text: string;
@@ -16,6 +17,7 @@ const STATUS: Record<ExportOutcome, ShareStatus | null> = {
   cancelled: null,
 };
 const FAILED: ShareStatus = { text: strings.share.failed, tone: 'error' };
+const MENU_FAILED: ShareStatus = { text: strings.share.menuFailed, tone: 'error' };
 
 // Ekran iş sürerken kapanabilir; kilit bu yüzden ekranda değil buradadır.
 let busy = false;
@@ -39,7 +41,8 @@ export function useShare() {
   const working = useSyncExternalStore(subscribe, isBusy, isBusy);
   const [status, setStatus] = useState<ShareStatus | null>(null);
 
-  // prepare dosyayı düğmeye basılınca üretir; hatası da kullanıcıya "hazırlanamadı" olarak görünür.
+  // prepare dosyayı düğmeye basılınca üretir; hatası da kullanıcıya "hazırlanamadı" olarak görünür. Hazır dosyanın
+  // menüye verilememesi ayrı cümledir.
   async function share(prepare: () => ShareFile | Promise<ShareFile>): Promise<void> {
     if (busy) {
       return;
@@ -49,8 +52,8 @@ export function useShare() {
     try {
       const file = await prepare();
       setStatus(STATUS[await shareFile(file, platformShareDeps())]);
-    } catch {
-      setStatus(FAILED);
+    } catch (error) {
+      setStatus(error instanceof ExportError && error.stage === 'menu' ? MENU_FAILED : FAILED);
     } finally {
       setBusy(false);
     }

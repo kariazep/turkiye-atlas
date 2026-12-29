@@ -2,10 +2,41 @@
 import { act, useEffect, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { mount, page } from '../screens/dom.testHelper';
+import { EMPTY_JOURNAL, addVisit, serializeJournal } from '../lib/journal/model';
+import { CURRENT_FILE, createMemoryAdapter } from '../lib/journal/storage';
 import { NavigationProvider, useNavigation } from '../lib/navigation';
 import { PROVINCES_ROUTE, formatRoute } from '../lib/route';
 import { strings } from '../strings';
 import { ErrorBoundary, RootErrorBoundary, ScreenErrorBoundary } from './ErrorBoundary';
+
+// Kurtarma yedeği: defter ve telefonun paylaşma yüzü sahte; files boşsa ve share yoksa test ortamının kendisi.
+const phone = vi.hoisted(() => ({
+  files: {} as Record<string, string>,
+  share: null as null | (() => Promise<unknown>),
+}));
+
+vi.mock('../lib/backup/rescue', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../lib/backup/rescue')>()),
+  rescueAdapter: () => createMemoryAdapter(phone.files),
+}));
+vi.mock('../lib/backup/exporter', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../lib/backup/exporter')>();
+  return {
+    ...actual,
+    platformExporterDeps: () => {
+      const { share } = phone;
+      if (share === null) {
+        return actual.platformExporterDeps();
+      }
+      return {
+        native: true,
+        loadShare: async () => ({ share }),
+        loadCacheFiles: async () => ({ writeText: async (name: string) => `file:///cache/${name}` }),
+        download: () => {},
+      };
+    },
+  };
+});
 
 const texts = strings.errorScreen;
 let broken = true;
@@ -37,6 +68,8 @@ let consoleError: MockInstance;
 beforeEach(() => {
   broken = true;
   mounts = 0;
+  phone.files = {};
+  phone.share = null;
   consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 });
 afterEach(() => {
@@ -156,6 +189,23 @@ describe('ScreenErrorBoundary', () => {
 });
 
 describe('RootErrorBoundary', () => {
+  it.each([
+    ['tanınmayan paylaşım reddi menüye verilemediğini yazar', 'Failed to find configured root', strings.share.menuFailed],
+    ['menü kapatılınca yedeğin paylaşılmadığını yazar', 'Share canceled', texts.backupCancelled],
+  ])('telefonda %s', async (_name, message, line) => {
+    phone.files = { [CURRENT_FILE]: serializeJournal(addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01')) };
+    phone.share = () => Promise.reject(new Error(message));
+    unmount = mount(
+      <RootErrorBoundary>
+        <Child />
+      </RootErrorBoundary>,
+    );
+    await tap(strings.settings.backup);
+    await act(async () => {});
+    expect(text()).toContain(line);
+    expect(text()).not.toContain(strings.settings.backupFailed);
+  });
+
   it('bağlam olmadan kurtarma ekranını çizer; yeniden başlatır ve yedek sonucunu bildirir', async () => {
     const reload = vi.fn();
     Object.assign(window.location, { reload });

@@ -1087,6 +1087,20 @@ describe('yedek alınca', () => {
     expect(files.has(PREFS_FILE)).toBe(false);
   });
 
+  it('tanınmayan paylaşım reddi iptal sayılmaz: hata çağırana gider, tarih yazılmaz', async () => {
+    const { files, record, settle } = recorder();
+    const { deps } = exporterDeps({
+      loadShare: async () => ({
+        share: async () => {
+          throw new Error('');
+        },
+      }),
+    });
+    await expect(takeBackup(journal, TODAY, TEXTS, deps, record)).rejects.toMatchObject({ stage: 'menu' });
+    await settle();
+    expect(files.has(PREFS_FILE)).toBe(false);
+  });
+
   it('yedek hazırlanamayınca hata çağırana gider, tarih yazılmaz', async () => {
     for (const broken of [{ loadCacheFiles: failing }, { loadShare: failing }]) {
       const { files, record, settle } = recorder();

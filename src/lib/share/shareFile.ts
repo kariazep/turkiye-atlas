@@ -28,10 +28,10 @@ export interface ShareDeps {
   download: (name: string, content: FileContent) => void;
 }
 
-// Dosyayı verir. Hata (ad geçersiz, dosya yazılamadı, menü açılamadı) ExportError olarak fırlar.
+// Dosyayı verir. Hata (ad geçersiz, dosya yazılamadı, menüye verilemedi) ExportError olarak fırlar.
 export async function shareFile(file: ShareFile, deps: ShareDeps): Promise<ExportOutcome> {
   if (!isShareFileName(file.name)) {
-    throw new ExportError('Dosya adı geçersiz');
+    throw new ExportError('Dosya adı geçersiz', 'file');
   }
   if (!deps.native) {
     deps.download(file.name, file.content);
@@ -44,7 +44,7 @@ export async function shareFile(file: ShareFile, deps: ShareDeps): Promise<Expor
     await cleanUpCopies(files, now);
     uri = await files.write(`${SHARE_FOLDER}/${now}/${file.name}`, file.content);
   } catch (error) {
-    throw new ExportError('Dosya yazılamadı', { cause: error });
+    throw new ExportError('Dosya yazılamadı', 'file', { cause: error });
   }
   return openShareMenu({ title: file.title, files: [uri], dialogTitle: file.dialogTitle }, deps.loadShare);
 }

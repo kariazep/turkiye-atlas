@@ -1369,6 +1369,8 @@ export const strings = {
     // Yalnızca geliştirmede, tarayıcıda.
     downloaded: 'Dosya indirildi.',
     failed: 'Dosya hazırlanamadı. Yeniden dene.',
+    // Dosya hazır ama paylaşma menüsü onu alamadı (menü dosyasız açılmış olabilir). Yedek alma da bunu yazar.
+    menuFailed: 'Dosya paylaşma menüsüne verilemedi. Yeniden dene.',
   },
   // Eski kopyalar: uygulamanın ayrı adla sakladığı defter dosyaları (Ayarlar'dan açılır).
   copies: {

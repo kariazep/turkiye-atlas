@@ -502,9 +502,9 @@ describe('paylaşılan dosya', () => {
     expect(lines(TABLE).at(-1)).toBe('');
     phone.menu = () => Promise.reject(new Error('Unsupported url'));
     await tap('Tabloyu paylaş');
-    expect(lines(TABLE).at(-1)).toBe('Dosya hazırlanamadı. Yeniden dene.');
+    expect(lines(TABLE).at(-1)).toBe('Dosya paylaşma menüsüne verilemedi. Yeniden dene.');
     const live = section(TABLE).descendants().filter(({ attributes }) => attributes.get('role') === 'status' && attributes.get('aria-live') === 'polite');
-    expect(live.map((node) => node.textContent)).toEqual([shareText.failed]);
+    expect(live.map((node) => node.textContent)).toEqual([shareText.menuFailed]);
   });
 
   it('küme değişince önceki dosyanın sonucu kalmaz', async () => {

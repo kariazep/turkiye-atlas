@@ -146,6 +146,8 @@ function backupLine(outcome: RescueOutcome): StatusLine {
       return { text: strings.errorScreen.backupReadFailed, tone: 'error' };
     case 'export-failed':
       return { text: strings.settings.backupFailed, tone: 'error' };
+    case 'menu-failed':
+      return { text: strings.share.menuFailed, tone: 'error' };
   }
 }
 

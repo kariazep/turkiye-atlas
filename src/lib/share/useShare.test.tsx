@@ -33,6 +33,7 @@ const FILE: ShareFile = {
 };
 const DONE = { text: 'Dosya, seçtiğin uygulamaya verildi.', tone: 'info' };
 const FAILED = { text: 'Dosya hazırlanamadı. Yeniden dene.', tone: 'error' };
+const MENU_FAILED = { text: 'Dosya paylaşma menüsüne verilemedi. Yeniden dene.', tone: 'error' };
 
 type Share = ReturnType<typeof useShare>;
 const seen: Record<string, Share> = {};
@@ -74,10 +75,18 @@ describe('useShare', () => {
   it('menü açılamazsa hatayı yazar; yeniden denenebilir', async () => {
     platform.share = () => Promise.reject(new Error('Unsupported url'));
     await run('a');
-    expect(seen.a).toMatchObject({ working: false, status: FAILED });
+    expect(seen.a).toMatchObject({ working: false, status: MENU_FAILED });
     platform.share = async () => ({});
     await run('a');
     expect(seen.a.status).toEqual(DONE);
+  });
+
+  it('tanınmayan menü reddi sessiz kalmaz: menüye verilemediğini yazar', async () => {
+    for (const message of ['Failed to find configured root that contains /data/cache/a.png', '']) {
+      platform.share = () => Promise.reject(new Error(message));
+      await run('a');
+      expect(seen.a, message).toMatchObject({ working: false, status: MENU_FAILED });
+    }
   });
 
   it('dosyanın hazırlanması hata verirse aynı hata metni yazılır, menü açılmaz', async () => {
