@@ -1,4 +1,4 @@
-import { useRef, type RefObject } from 'react';
+import { useRef, useState, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { EmptyArt } from '../components/EmptyArt';
 import { EmptyFiltered, KindStatusChips } from '../components/KindStatusChips';
@@ -89,11 +89,17 @@ export function NearbyScreen() {
           <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
         </div>
       </ScreenHeader>
-      <DailyRecord />
+      {/* Konum varken sonuçlar öne gelir, günün kaydı onların altındadır; yokken üstte durur. */}
       {position ? (
-        <NearbyList location={location} position={position} items={items} onResetFilters={resetFilters} />
+        <>
+          <NearbyList location={location} position={position} items={items} onResetFilters={resetFilters} />
+          <DailyRecord />
+        </>
       ) : (
-        <NoPosition location={location} />
+        <>
+          <DailyRecord />
+          <NoPosition location={location} />
+        </>
       )}
     </Screen>
   );
@@ -135,6 +141,15 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
   const { nearbyView, setNearbyView } = useMapView();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const showsMap = nearbyView === 'map' && items.length > 0;
+  // Son sonuçlanan yenileme başarısızsa liste eski konuma göredir: konum satırı, alttaki yerine ek olarak sonuçların
+  // üstünde de durur. Yeni deneme sürerken de kalır; olağan yenilemede çıkmaz, liste yerinden oynamaz.
+  const refreshing = location.status === 'locating';
+  const failed = !refreshing && location.status !== 'ready';
+  const [lastFailed, setLastFailed] = useState(failed);
+  if (!refreshing && failed !== lastFailed) {
+    setLastFailed(failed);
+  }
+  const stale = refreshing ? lastFailed : failed;
   // Harita çizilmezken de yarıçap ve çip değişimi yaklaşmayı boşaltır.
   useMapZoom(MAP_ID, mapContext(location.radiusKm, location.filters), items.map(itemKey));
   return (
@@ -146,11 +161,16 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
         statuses={NEARBY_STATUSES}
         onKind={location.setKind}
         onStatus={location.setStatus}
+        singleRow
       />
       <div className="px-margin pb-4">
         <ViewToggle value={nearbyView} onChange={setNearbyView} ref={toggleRef} />
       </div>
-      <PositionLine location={location} position={position} />
+      {stale ? (
+        <div className="px-margin pb-4">
+          <PositionLine location={location} position={position} announce />
+        </div>
+      ) : null}
       {items.length === 0 ? (
         // Süzgeç açıkken, yarıçapta kayıt olmasa da önce süzgeç sıfırlanır.
         isDefaultFilters(location.filters) ? (
@@ -169,7 +189,10 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
       )}
       {location.filters.kind === 'yer' ? null : <UnlocatedVenues position={position} />}
       <footer className="px-margin pt-4 pb-margin">
-        <p className="font-sans text-meta text-ink-muted">{strings.nearby.straightLine}</p>
+        {/* "Yenileniyor" iki yerde çizilirken yalnız üstteki duyurulur. */}
+        <PositionLine location={location} position={position} announce={!stale} />
+        {position.accuracy > COARSE_ACCURACY_M ? <p className={BODY_MUTED}>{strings.nearby.coarse}</p> : null}
+        <p className="font-sans text-meta text-ink-muted not-first:mt-2">{strings.nearby.straightLine}</p>
       </footer>
     </>
   );
@@ -261,40 +284,31 @@ function RadiusPicker({ location }: { location: LocationApi }) {
   );
 }
 
-// Konumun ne zaman alındığı, yenileme ve yaklaşık konum uyarısı.
-function PositionLine({ location, position }: { location: LocationApi; position: LocationPosition }) {
+interface PositionLineProps {
+  location: LocationApi;
+  position: LocationPosition;
+  // "Konum yenileniyor…" durum olarak duyurulsun mu.
+  announce: boolean;
+}
+
+// Konumun ne zaman alındığı ve yenileme.
+function PositionLine({ location, position, announce }: PositionLineProps) {
   const time = formatClockTr(position.at);
-  let line;
   if (location.status === 'locating') {
-    line = (
-      <p role="status" className={BODY_MUTED}>
+    return (
+      <p role={announce ? 'status' : undefined} className={BODY_MUTED}>
         {strings.nearby.refreshing}
       </p>
     );
-  } else if (location.status === 'ready') {
-    line = (
-      <p className={`flex flex-wrap items-center gap-x-inline ${BODY_MUTED}`}>
-        <span>{strings.nearby.lastFix(time)}</span>
-        <button type="button" onClick={location.refresh} className={TEXT_BUTTON}>
-          {strings.nearby.refresh}
-        </button>
-      </p>
-    );
-  } else {
-    line = (
-      <p className={`flex flex-wrap items-center gap-x-inline ${BODY_MUTED}`}>
-        <span>{strings.nearby.refreshFailed(time)}</span>
-        <button type="button" onClick={location.refresh} className={TEXT_BUTTON}>
-          {strings.nearby.retry}
-        </button>
-      </p>
-    );
   }
+  const ready = location.status === 'ready';
   return (
-    <div className="px-margin pb-4">
-      {line}
-      {position.accuracy > COARSE_ACCURACY_M ? <p className={BODY_MUTED}>{strings.nearby.coarse}</p> : null}
-    </div>
+    <p className={`flex flex-wrap items-center gap-x-inline ${BODY_MUTED}`}>
+      <span>{ready ? strings.nearby.lastFix(time) : strings.nearby.refreshFailed(time)}</span>
+      <button type="button" onClick={location.refresh} className={TEXT_BUTTON}>
+        {ready ? strings.nearby.refresh : strings.nearby.retry}
+      </button>
+    </p>
   );
 }
 

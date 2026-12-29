@@ -193,6 +193,19 @@ async function showAllRows(total: number) {
   }
 }
 
+describe('çip grupları', () => {
+  it('tür ve durum alt alta iki satırdadır: yana kaydırılan kap ve ayraç yoktur', () => {
+    start({ choices: EAST });
+    const [kind, status] = [search.kindLabel, search.statusLabel].map((label) =>
+      page.descendants().find((node) => node.attributes.get('aria-label') === label),
+    ) as FakeNode[];
+    const box = kind.parentNode as FakeNode;
+    expect(status.parentNode).toBe(box);
+    expect(box.attributes.get('class')).toBe('flex flex-col gap-3 px-margin pb-4');
+    expect(box.childNodes).toEqual([kind, status]);
+  });
+});
+
 describe('Nereden ve Nereye', () => {
   it('seçimsiz: 81 il ada göre, "İl seç" önce; kısa metin yazar, sonuç bölgesi boştur', () => {
     start();

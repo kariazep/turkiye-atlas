@@ -1,4 +1,5 @@
-// Yakınımda'nın başındaki "Günün kaydı": yeri, satırı, konumun her durumunda görünmesi, sayıya girmemesi.
+// Yakınımda'nın "Günün kaydı": yeri (konum yokken üstte, varken sonuçların altında), satırı, konumun her durumunda
+// görünmesi, sayıya girmemesi.
 import { act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -78,13 +79,12 @@ function expectRow(markup: string, { type, plate, record }: DiscoverRecord) {
 }
 
 describe('Yakınımda: günün kaydı', () => {
-  const states: [string, LocationState][] = [
+  const states = (['idle', 'prompt', 'locating', 'denied', 'off', 'error'] as const).map(
+    (status): [string, LocationState] => [status, { ...IDLE_STATE, status }],
+  );
+  const located: [string, LocationState][] = [
     ['hazır', LOCATED],
     ['yenileniyor', { ...LOCATED, status: 'locating' }],
-    ...(['idle', 'prompt', 'locating', 'denied', 'off', 'error'] as const).map((status): [string, LocationState] => [
-      status,
-      { ...IDLE_STATE, status },
-    ]),
   ];
 
   it.each(states)('konum %s: etiket ve tek satır başlığın hemen altındadır', (_name, location) => {
@@ -95,9 +95,25 @@ describe('Yakınımda: günün kaydı', () => {
     expect(at('</h1>')).toBeLessThan(at('GÜNÜN KAYDI'));
     expect(at('GÜNÜN KAYDI')).toBeLessThan(at('aria-label="Günün kaydı"'));
     const afterList = markup.slice(at('aria-label="Günün kaydı"'));
-    // Sonrakiler: konum varken yarıçap, yokken durumun başlığı ya da satırı.
+    // Sonrakiler: durumun başlığı ya da satırı.
     for (const next of ['role="group"', '<h2', 'role="status"']) {
       expect(markup.split(next).length).toBe(afterList.split(next).length);
+    }
+  });
+
+  it.each(located)('konum %s: etiket ve tek satır sonuçların ve mesafe notunun altındadır', (_name, location) => {
+    const markup = draw(location);
+    expect(markup.match(/>GÜNÜN KAYDI</g)).toHaveLength(1);
+    expectRow(markup, daily());
+    const at = (text: string) => markup.indexOf(text);
+    expect(at(`aria-label="${strings.nearby.listLabel}"`)).toBeGreaterThan(0);
+    expect(at(`aria-label="${strings.nearby.listLabel}"`)).toBeLessThan(at(strings.nearby.straightLine));
+    expect(at(strings.nearby.straightLine)).toBeLessThan(at('GÜNÜN KAYDI'));
+    expect(at('GÜNÜN KAYDI')).toBeLessThan(at('aria-label="Günün kaydı"'));
+    // Günün kaydından sonra ekranın başka bölümü yoktur.
+    const afterList = markup.slice(at('aria-label="Günün kaydı"'), at('</main>'));
+    for (const next of ['role="group"', '<h2', 'role="status"', '<footer']) {
+      expect(afterList, next).not.toContain(next);
     }
   });
 
