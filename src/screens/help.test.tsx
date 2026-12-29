@@ -23,11 +23,11 @@ const FAQ: [question: string, answer: string][] = [
   ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
   [
     'Tabloyu geri yükleyebilir miyim?',
-    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama tabloyu ve PDF'i geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir: kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
+    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama tabloyu ve PDF'i geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir: kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini, Ayarlar'daki “Yedek al” ile aldığın dosyadan ya da “Eski kopyalar” ekranındaki okunabilen bir kopyadan geri getirebilirsin. Eski kopyalar telefonda durur ve uygulamayı kaldırınca gider; yedeğin yerini tutmaz.",
   ],
   [
     'Paylaştığım kartta ne görünüyor?',
-    'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
+    'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin adı da yazar. Gezide en çok altı il varsa haritada sığan il adları da görünür. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
   ],
   [
     'Gezi kitabına ne giriyor?',
@@ -69,7 +69,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Ziyaretim neden yanlış gezide?',
-    'Ziyaret, tarihi hangi gezinin günlerine düşüyorsa o geziye girer; iki gezi çakışıyorsa geç başlayana. Kayıt sayfasında ziyarete dokunup “GEZİ” alanından başka bir gezi ya da “Hiçbiri”ni seçebilirsin.',
+    'Ziyaret, tarihi hangi gezinin günlerine düşüyorsa o geziye girer; iki gezi çakışıyorsa geç başlayana. Kayıt sayfasında ziyarete dokunup “GEZİ” alanından başka bir gezi seçebilirsin. Ziyaretin tarihi bir geziye düşüyorsa “Hiçbiri” onu geziden çıkarır. Elle bağladığın ziyaretin tarihi hiçbir geziye düşmüyorsa “Geziye bağlı değil (tarihe göre)” seçeneğiyle ayırırsın.',
   ],
   [
     'Geziyi silersem kayıtlarım gider mi?',

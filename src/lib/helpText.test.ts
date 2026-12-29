@@ -496,6 +496,19 @@ describe('docs/KULLANIM.md', () => {
     expect(section('Uygulamanın saklamadıkları')).toMatch(/Paylaştığın dosyanın bir kopyası[^.]*geçici klasöründe kalır; bir günden eski kopyalar sonraki paylaşmada ya da yedek almada silinir/);
   });
 
+  it('sık sorulanlar koşulları yazar: eski kopyadan geri getirme, karttaki il adları, ziyareti geziden ayırma', () => {
+    const { faq, copies, mark, settings } = strings;
+    const answer = (asked: string) => faq.items.find(({ question }) => question === asked)?.answer ?? '';
+    const restore = answer('Tabloyu geri yükleyebilir miyim?');
+    expect(restore).toContain(`“${settings.backup}” ile aldığın dosyadan ya da “${copies.title}” ekranındaki okunabilen bir kopyadan`);
+    expect(restore).toMatch(/uygulamayı kaldırınca gider; yedeğin yerini tutmaz\./);
+    expect(answer('Paylaştığım kartta ne görünüyor?')).toMatch(/gezi kartında gezinin adı da yazar\. Gezide en çok altı il varsa haritada sığan il adları/);
+    const trip = answer('Ziyaretim neden yanlış gezide?');
+    expect(trip).toContain(`“${mark.tripLabel}” alanından`);
+    expect(trip).toContain(`tarihi bir geziye düşüyorsa “${mark.noTrip}” onu geziden çıkarır`);
+    expect(trip).toContain(`tarihi hiçbir geziye düşmüyorsa “${mark.tripByDate(undefined)}” seçeneğiyle`);
+  });
+
   it('Ayarlar’ın bölümleri ekrandaki sırayla yazar', () => {
     const { settings } = strings;
     const labels = [settings.backupLabel, settings.exportLabel, settings.appearance.label, settings.homeScreen.label, settings.help.label, settings.sourcesLabel, settings.whatsNewLink, settings.versionLabel];
