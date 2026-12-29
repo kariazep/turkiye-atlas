@@ -30,8 +30,14 @@ vi.mock('../lib/backup/exporter', async (importOriginal) => {
       }
       return {
         native: true,
+        now: () => 1,
         loadShare: async () => ({ share }),
-        loadCacheFiles: async () => ({ writeText: async (name: string) => `file:///cache/${name}` }),
+        loadCacheFiles: async () => ({
+          list: async () => [],
+          write: async (path: string) => `file:///cache/${path}`,
+          removeFolder: async () => {},
+          removeFile: async () => {},
+        }),
         download: () => {},
       };
     },

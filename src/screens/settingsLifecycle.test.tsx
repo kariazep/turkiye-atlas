@@ -22,14 +22,18 @@ vi.mock('../lib/backup/exporter', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/backup/exporter')>()),
   platformExporterDeps: () => ({
     native: true,
+    now: () => 1,
     loadShare: async () => ({ share }),
     loadCacheFiles: async () => ({
-      writeText: async (name: string) => {
+      list: async () => [],
+      write: async (path: string) => {
         if (disk.full) {
           throw new Error('disk dolu');
         }
-        return `file:///cache/${name}`;
+        return `file:///cache/${path}`;
       },
+      removeFolder: async () => {},
+      removeFile: async () => {},
     }),
     download: () => {},
   }),

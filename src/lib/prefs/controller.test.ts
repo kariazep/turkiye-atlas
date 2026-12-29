@@ -1044,11 +1044,15 @@ function exporterDeps(overrides: Partial<BackupExporterDeps> = {}) {
   const written: string[] = [];
   const deps: BackupExporterDeps = {
     native: true,
+    now: () => 1,
     loadCacheFiles: async () => ({
-      async writeText(name, text) {
-        written.push(text);
-        return `file:///cache/${name}`;
+      list: async () => [],
+      write: async (path, content) => {
+        written.push(content.kind === 'text' ? content.text : '');
+        return `file:///cache/${path}`;
       },
+      removeFolder: async () => {},
+      removeFile: async () => {},
     }),
     loadShare: async () => ({ share: async () => ({}) }),
     download: (_name, text) => {

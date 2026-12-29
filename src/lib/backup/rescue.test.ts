@@ -15,8 +15,14 @@ function setup(files: Record<string, string>, download: BackupExporterDeps['down
   const writes = [vi.spyOn(adapter, 'writeText'), vi.spyOn(adapter, 'rename'), vi.spyOn(adapter, 'remove')];
   const deps: BackupExporterDeps = {
     native: false,
+    now: () => 1,
     loadShare: async () => ({ share: async () => ({}) }),
-    loadCacheFiles: async () => ({ writeText: async (name) => `file:///cache/${name}` }),
+    loadCacheFiles: async () => ({
+      list: async () => [],
+      write: async (path) => `file:///cache/${path}`,
+      removeFolder: async () => {},
+      removeFile: async () => {},
+    }),
     download: vi.fn(download),
   };
   const record = vi.fn(async () => {});
@@ -83,7 +89,7 @@ describe('rescueBackup', () => {
       ['menu-failed', { loadShare: async () => ({ share: reject(new Error('Failed to find configured root')) }) }],
       ['menu-failed', { loadShare: async () => ({ share: reject(new Error('')) }) }],
       ['cancelled', { loadShare: async () => ({ share: reject(new Error('Share canceled')) }) }],
-      ['export-failed', { loadCacheFiles: async () => ({ writeText: reject(new Error('disk dolu')) }) }],
+      ['export-failed', { loadCacheFiles: reject(new Error('disk dolu')) }],
     ] as [string, Partial<BackupExporterDeps>][]) {
       const { deps, record, untouched } = setup({ [CURRENT_FILE]: TEXT });
       const adapter = createMemoryAdapter({ [CURRENT_FILE]: TEXT });

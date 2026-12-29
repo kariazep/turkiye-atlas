@@ -1,6 +1,8 @@
-// Kartın, tablonun ve harita dosyasının telefondan çıktığı tek yol: dosya önbellekte paylas/<an>/<ad> yoluna yazılır
+// Kartın, tablonun ve harita dosyasının telefondan çıktığı yol: dosya önbellekte paylas/<an>/<ad> yoluna yazılır
 // ve Android'in paylaşma menüsü açılır; nereye gideceğini kullanıcı seçer. Her paylaşmanın klasörü ayrıdır: önceki
-// dosyayı geç okuyan uygulama, aynı adlı yeni dosyanın içeriğini alamaz. Defteri okumaz ve değiştirmez.
+// dosyayı geç okuyan uygulama, aynı adlı yeni dosyanın içeriğini alamaz. Yedek alma (../backup/exporter.ts) da aynı
+// yere writeShareCopy ile yazar: dosya sağlayıcısı (file_paths.xml) yalnız paylas/ altını verebilir. Defteri okumaz
+// ve değiştirmez.
 import { loadCacheFiles, type CacheFiles, type FileContent } from './cacheFiles';
 import { SHARE_FOLDER, cleanUpCopies } from './cleanup';
 import { isShareFileName } from './fileName';
@@ -28,6 +30,13 @@ export interface ShareDeps {
   download: (name: string, content: FileContent) => void;
 }
 
+// Menüye verilecek dosyayı yazan tek yer: önce eski kopyalar temizlenir (temizlik hata fırlatmaz), sonra dosya anın
+// klasörüne yazılır ve adresi döner. name önceden denetlenmiş ya da uygulamanın kurduğu bir ad olmalıdır.
+export async function writeShareCopy(files: CacheFiles, now: number, name: string, content: FileContent): Promise<string> {
+  await cleanUpCopies(files, now);
+  return files.write(`${SHARE_FOLDER}/${now}/${name}`, content);
+}
+
 // Dosyayı verir. Hata (ad geçersiz, dosya yazılamadı, menüye verilemedi) ExportError olarak fırlar.
 export async function shareFile(file: ShareFile, deps: ShareDeps): Promise<ExportOutcome> {
   if (!isShareFileName(file.name)) {
@@ -40,9 +49,7 @@ export async function shareFile(file: ShareFile, deps: ShareDeps): Promise<Expor
   let uri: string;
   try {
     const files = await deps.loadCacheFiles();
-    const now = deps.now();
-    await cleanUpCopies(files, now);
-    uri = await files.write(`${SHARE_FOLDER}/${now}/${file.name}`, file.content);
+    uri = await writeShareCopy(files, deps.now(), file.name, file.content);
   } catch (error) {
     throw new ExportError('Dosya yazılamadı', 'file', { cause: error });
   }

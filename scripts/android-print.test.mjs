@@ -58,9 +58,11 @@ describe('ana etkinlik', () => {
 
 describe('uygulamanın bildirimi', () => {
   // Bilerek yapılan bir değişiklikte özet de burada yenilenir: izinler ve paylaşılan klasörler fark edilmeden değişmesin.
-  // Son değişiklik ana ekran widget'ının alıcısıdır; tek fark olduğunu android-widget.test.mjs denetler.
+  // Bildirimin son değişikliği ana ekran widget'ının alıcısıdır; tek fark olduğunu android-widget.test.mjs denetler.
+  // Paylaşılan klasörlerin son değişikliği kökün önbellekteki paylas/ klasörüne daraltılmasıdır; içeriği
+  // android-share.test.mjs denetler.
   it('bildirim ve paylaşılan klasörler fark edilmeden değişmedi', () => {
     expect(digest('AndroidManifest.xml')).toBe('bd4ce9ff3a7ef87175eba2b5728cf3c1e07a84aaf306d36cbb221513b05d506c');
-    expect(digest('res/xml/file_paths.xml')).toBe('a46ed43ef65c90cb6778f4581decf3556e3f0055aad8f36d69dae16f9a0e99aa');
+    expect(digest('res/xml/file_paths.xml')).toBe('aacce307875fa17a4ee21bc95a9d77703ef8549a13cf2d3459e17a91c84a8adb');
   });
 });
