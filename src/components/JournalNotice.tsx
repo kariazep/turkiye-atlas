@@ -46,7 +46,7 @@ function LoadFailed({ textId }: { textId?: string }) {
   }
 
   return (
-    <div className={`${BOX} flex flex-col gap-inline`}>
+    <div className={`${BOX} flex flex-col`}>
       <p id={textId} className={TEXT}>
         {strings.journal.notices['load-failed']}
       </p>
@@ -56,11 +56,15 @@ function LoadFailed({ textId }: { textId?: string }) {
         type="button"
         aria-disabled={working || undefined}
         onClick={() => void retry()}
-        className={`${SECONDARY_BUTTON} ${working ? 'opacity-50' : ''}`.trim()}
+        className={`${SECONDARY_BUTTON} mt-inline ${working ? 'opacity-50' : ''}`.trim()}
       >
         {strings.journal.retryLoad}
       </button>
-      <Status line={status} />
+      {/* Aralık kutunun gap'iyle verilmez: boş satır da aralık alır, düğmenin altında fazladan boşluk kalırdı. Canlı
+          bölge boşken de durur. */}
+      <div className={status ? 'mt-inline' : undefined}>
+        <Status line={status} />
+      </div>
     </div>
   );
 }

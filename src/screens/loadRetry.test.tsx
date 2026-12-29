@@ -50,6 +50,18 @@ async function open() {
 const find = (test: (node: FakeNode) => boolean) => page.descendants().find(test);
 const button = () => find((node) => node.nodeName === 'BUTTON') as FakeNode;
 const statusLine = () => find((node) => node.attributes.get('role') === 'status') as FakeNode;
+// Kutu, düğme ve durum satırını saran öğenin sınıfları: aralığı gap değil bunlar verir.
+const spacing = () => {
+  const holder = (child: FakeNode) => find((node) => node.childNodes.includes(child)) as FakeNode;
+  const wrapper = holder(statusLine());
+  const classes = (node: FakeNode) => (node.attributes.get('class') ?? '').split(' ');
+  return {
+    boxGap: classes(holder(wrapper)).some((name) => name.startsWith('gap-')),
+    button: classes(button()).includes('mt-inline'),
+    status: classes(wrapper).includes('mt-inline'),
+    hidden: [wrapper, statusLine()].some((node) => node.attributes.has('hidden') || classes(node).includes('hidden')),
+  };
+};
 const tap = () =>
   act(async () => {
     button().focus();
@@ -63,6 +75,8 @@ describe('okunamayan defter: “Yeniden dene”', () => {
     expect(button().textContent).toBe(text.retryLoad);
     expect(button().attributes.get('class')).toContain('min-h-touch');
     expect(statusLine().textContent).toBe('');
+    // Boş durum satırı yer açmaz: düğmenin altında yalnız kutunun iç boşluğu kalır.
+    expect(spacing()).toEqual({ boxGap: false, button: true, status: false, hidden: false });
   });
 
   it('okuma düzelince uyarı kalkar, odak ana bölgeye geçer ve sonraki değişiklik diske yazılır', async () => {
@@ -95,6 +109,7 @@ describe('okunamayan defter: “Yeniden dene”', () => {
     expect(page.textContent).toContain(text.notices['load-failed']);
     expect(statusLine().textContent).toBe(text.retryLoadFailed);
     expect(statusLine().attributes.get('aria-live')).toBe('polite');
+    expect(spacing()).toEqual({ boxGap: false, button: true, status: true, hidden: false });
     expect(button().attributes.has('aria-disabled')).toBe(false);
     await act(async () => {
       app.controller.setWish('yer', '23-buzluk-magarasi', true);
