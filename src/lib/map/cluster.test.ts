@@ -47,7 +47,7 @@ function slowClusters(points: readonly Point[]): string[] {
       for (let j = i + 1; j < groups.length; j += 1) {
         const [a, b] = [groups[i], groups[j]];
         const distance = (a.sx / a.keys.length - b.sx / b.keys.length) ** 2 + (a.sy / a.keys.length - b.sy / b.keys.length) ** 2;
-        if (distance < 44 * 44 && (best === null || distance < best[0])) best = [distance, i, j];
+        if (distance < 48 * 48 && (best === null || distance < best[0])) best = [distance, i, j];
       }
     }
     if (best === null) return groups.map(({ keys }) => [...keys].sort().join(' ')).sort();
@@ -68,9 +68,9 @@ function expectApart(marks: readonly { x: number; y: number }[], label = ''): vo
 }
 
 describe('kümeleme', () => {
-  it('44 pikselden yakın iki nokta birleşir, tam 44 piksel uzaktakiler ayrı kalır', () => {
-    expect(clusterPoints([point('a', 0, 0), point('b', 43.9, 0)])).toHaveLength(1);
-    expect(clusterPoints([point('a', 0, 0), point('b', 44, 0)])).toHaveLength(2);
+  it('48 pikselden yakın iki nokta birleşir, tam 48 piksel uzaktakiler ayrı kalır', () => {
+    expect(clusterPoints([point('a', 0, 0), point('b', 47.9, 0)])).toHaveLength(1);
+    expect(clusterPoints([point('a', 0, 0), point('b', 48, 0)])).toHaveLength(2);
     expect(clusterPoints([])).toEqual([]);
   });
 
@@ -82,8 +82,8 @@ describe('kümeleme', () => {
   });
 
   it('önce en yakın çift birleşir, eşitlikte kimlik sırası geçer', () => {
-    // b ile c daha yakın; ortaları (45) a'dan 45 piksel uzak kalır.
-    expect(memberKeys(clusterPoints([point('a', 0, 0), point('b', 40, 0), point('c', 50, 0)]))).toEqual(['a', 'b c']);
+    // b ile c daha yakın; ortaları (49) a'dan 49 piksel uzak kalır.
+    expect(memberKeys(clusterPoints([point('a', 0, 0), point('b', 44, 0), point('c', 54, 0)]))).toEqual(['a', 'b c']);
     // Eşit aralıkta önce a ile b; ortaları (20) c'den 60 piksel uzaktır.
     expect(memberKeys(clusterPoints([point('c', 80, 0), point('b', 40, 0), point('a', 0, 0)]))).toEqual(['a b', 'c']);
   });
@@ -122,7 +122,7 @@ describe('kümeleme', () => {
 
 // Elazığ'ın atlas kayıtlarına bağlı beklentiler; ilin kayıtları değişince burası ve test adlarındaki sayılar güncellenir.
 const REAL = {
-  elazig: { all: [24, 6, 3, 2, 1, 1], places: [14, 6, 3, 2, 1, 1], venues: [10], height: 250 },
+  elazig: { all: [26, 6, 3, 1, 1], places: [16, 6, 3, 1, 1], venues: [10], height: 250 },
 };
 
 // Çok kaydı birbirine yakın olan il: beklentisi atlastan hesaplanır.
@@ -158,7 +158,7 @@ describe('gerçek kayıtlar il görünümünde', () => {
   };
   const total = (counts: readonly number[]) => counts.reduce((sum, size) => sum + size, 0);
 
-  it('Elazığ: 37 kayıt 6 işaret; Gezilecek 6 işaret; Mekânlar tek küme', () => {
+  it('Elazığ: 37 kayıt 5 işaret; Gezilecek 5 işaret; Mekânlar tek küme', () => {
     expect(sizes(23, 'all')).toEqual(REAL.elazig.all);
     expect(sizes(23, 'places')).toEqual(REAL.elazig.places);
     expect(sizes(23, 'venues')).toEqual(REAL.elazig.venues);

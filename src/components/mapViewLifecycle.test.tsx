@@ -27,12 +27,15 @@ vi.mock('../data/districts', () => ({
 }));
 
 // Atlas kayıtlarına bağlı beklentiler (Elazığ, Gezilecek); içerik değişince yalnızca burası güncellenir.
-const BASE = '27 KAYIT · 6 İŞARET';
-const FIRST = '14 KAYIT · 5 İŞARET';
-const SECOND = '10 KAYIT · 6 İŞARET';
-const CENTER = '14 kayıt, yaklaş';
-const INNER = '10 kayıt, yaklaş';
-const HERE = '3 kayıt, listele';
+const BASE = '27 KAYIT · 5 İŞARET';
+const FIRST = '16 KAYIT · 3 İŞARET';
+const SECOND = '14 KAYIT · 4 İŞARET';
+const CENTER = '16 kayıt, yaklaş';
+const INNER = '14 kayıt, yaklaş';
+// Listelenen küme dördüncü düzeydedir: INNER'dan sonra bu iki kümeye de yaklaşılır (ikinci düzeydekiler listelenmez).
+const DEEPEST = ['11 kayıt, yaklaş', '8 kayıt, yaklaş'];
+const LISTED = '8 KAYIT · 6 İŞARET';
+const HERE = '2 kayıt, listele';
 const PIN = 'Golan Kaplıcaları, Kaplıca, gitmedim';
 const PIN_NAME = 'Golan Kaplıcaları';
 const PIN_ID = '23-golan-kaplicalari';
@@ -222,13 +225,16 @@ describe('seçim', () => {
     start();
     await tap(CENTER);
     await tap(INNER);
+    for (const name of DEEPEST) {
+      await tap(name);
+    }
     await tap(HERE);
-    expect(text()).toContain(SECOND);
-    expect(text()).toContain(hereLabel(3));
+    expect(text()).toContain(LISTED);
+    expect(text()).toContain(hereLabel(2));
     expect(button(HERE).attributes.get('aria-expanded')).toBe('true');
     expect(focused()).toBe(HERE);
     const listed = rows().map((row) => row.querySelector('a')?.textContent ?? '');
-    expect(listed).toHaveLength(3);
+    expect(listed).toHaveLength(2);
     expect(listed).toEqual([...listed].sort((a, b) => a.localeCompare(b, 'tr')));
 
     await tap(HERE);
@@ -240,7 +246,7 @@ describe('seçim', () => {
     const pin = names().find((name) => name.endsWith('gitmedim')) as string;
     await tap(pin);
     expect(text()).toContain(selectedLabel);
-    expect(text()).not.toContain(hereLabel(3));
+    expect(text()).not.toContain(hereLabel(2));
     await tap(HERE);
     await tap(zoomOut);
     expect(rows()).toEqual([]);
@@ -263,7 +269,7 @@ describe('seçim', () => {
     await act(async () => controller.addVisit('yer', id));
     expect(rows()).toEqual([]);
     expect(names()).toContain(zoomOut);
-    expect(text()).toMatch(/13 KAYIT · \d İŞARET/);
+    expect(text()).toMatch(/15 KAYIT · \d İŞARET/);
     await act(async () => {
       closeOpenOverlay();
       vi.advanceTimersByTime(1000);

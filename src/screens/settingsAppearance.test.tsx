@@ -90,7 +90,7 @@ describe('GÖRÜNÜM bölümü', () => {
     ]);
   });
 
-  it('çipler ortak çiptir (en az 44, sabit genişlik yok); sığmayan alta geçer', () => {
+  it('çipler ortak çiptir (en az 48, sabit genişlik yok); sığmayan alta geçer', () => {
     const markup = render(EMPTY_PREFS);
     for (const [name] of GROUPS) {
       expect(groupMarkup(markup, name)).toMatch(/^<div [^>]*class="[^"]*\bflex-wrap\b/);

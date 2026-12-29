@@ -12,7 +12,7 @@ import { pathBox, toPixel, type Box, type XY } from './view';
 // Harita verisine bağlı beklentiler; veri değişince yalnızca burası güncellenir.
 const ELAZIG = 23;
 const ELAZIG_NEIGHBORS = [12, 21, 24, 44, 62];
-const SMALL_WHEN_SELECTED = ['Kırıkkale', 'Yalova'];
+const SMALL_WHEN_SELECTED = ['Kırıkkale', 'Siirt', 'Trabzon', 'Yalova', 'Şırnak'];
 // Normal yazıda kendi ilinde ya da illerin dışında yer bulamayan adlar: "seçili il: ad".
 const UNNAMED = ['Erzincan: Bayburt', 'Gaziantep: Osmaniye', 'Kahramanmaraş: Osmaniye'];
 
@@ -102,7 +102,7 @@ describe('il ve komşuları', () => {
     expect(missing).toEqual(UNNAMED);
   });
 
-  it('seçili ilin kısa kenarı 81 ilin 79’unda 44 pikselden büyüktür', () => {
+  it('seçili ilin kısa kenarı 81 ilin 76’sında 48 pikselden büyüktür', () => {
     const small = provinces.filter(({ plate }) => shortSide(boxOf(plate), neighborhoodOf(plate, 1).view.scale) <= MIN_MARK_DISTANCE);
     expect(small.map(({ name }) => name).sort()).toEqual(SMALL_WHEN_SELECTED);
   });

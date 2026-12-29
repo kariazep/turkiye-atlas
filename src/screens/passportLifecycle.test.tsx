@@ -128,7 +128,7 @@ describe('damga eşiği sayfası', () => {
     expect(links('#/pasaport/27')[0].textContent).toBe('Gaziantep14.11.2026');
   });
 
-  it('seçim çipleri en az 44 piksel geniştir ve adlı iki gruptadır', async () => {
+  it('seçim çipleri en az 48 piksel geniştir ve adlı iki gruptadır', async () => {
     start(SAMPLE_JOURNAL, '#/pasaport');
     await tap(OPEN);
     const groups = page.querySelector('dialog')?.descendants().filter((node) => node.attributes.get('role') === 'group') ?? [];

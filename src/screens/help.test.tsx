@@ -249,7 +249,7 @@ describe('gezinme ve Ayarlar', () => {
     expect(title()).toBe('Ayarlar');
   });
 
-  it("Ayarlar'daki iki bağlantı doğru ekrana gider; bağlantılar en az 48, düğme en az 44 hedeflidir", async () => {
+  it("Ayarlar'daki iki bağlantı doğru ekrana gider; bağlantılar en az 48, düğme de en az 48 hedeflidir", async () => {
     await open('#/ayarlar');
     for (const [text, hash] of [['Nasıl kullanılır', '#/yardim'], ['Sık sorulanlar', '#/sss']]) {
       const link = byText('A', text);

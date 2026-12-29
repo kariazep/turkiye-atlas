@@ -194,7 +194,7 @@ describe('durum dairesi', () => {
     }
   });
 
-  it('her durumda sayfayı açar, 44 pikseldir ve kendisi bir şey kaydetmez', () => {
+  it('her durumda sayfayı açar, 48 pikseldir ve kendisi bir şey kaydetmez', () => {
     const cases: Record<string, JournalRecord>[] = [
       {},
       { [`yer:${PLACE}`]: { wish: '2026-12-01' } },
@@ -440,7 +440,7 @@ describe('ziyaret formu', () => {
     expect(entries()[placeKey]).toEqual(visitsOf('2026-08-10'));
   });
 
-  it('“Tarihini hatırlamıyorum” yeni ve eski ziyarette tarih alanının altındadır; seçili olduğu okunur, 44 pikseldir', () => {
+  it('“Tarihini hatırlamıyorum” yeni ve eski ziyarette tarih alanının altındadır; seçili olduğu okunur, 48 pikseldir', () => {
     for (const isNew of [true, false]) {
       for (const [date, pressed] of [[TODAY, 'false'], ['2020-08-14', 'false'], [undefined, 'true']] as const) {
         const { controller } = open({ [placeKey]: { visits: [date === undefined ? {} : { date }] } });

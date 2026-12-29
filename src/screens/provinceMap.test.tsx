@@ -46,9 +46,9 @@ const MARDIN_VENUES = venueCount(47);
 const LOCATED_PLATE = provinces.map(({ plate }) => plate).find((plate) => venueCount(plate).located > 0 && venueCount(plate).unlocated === 0) as number;
 // Elazığ, Mardin ve örnek illerin kayıtlarına bağlı beklentiler; mekân sayıları atlastan sayılır.
 const DATA = {
-  elazig: '27 KAYIT · 6 İŞARET',
-  elazigZoomed: '14 KAYIT · 5 İŞARET',
-  cluster: '14 kayıt, yaklaş',
+  elazig: '27 KAYIT · 5 İŞARET',
+  elazigZoomed: '16 KAYIT · 3 İŞARET',
+  cluster: '16 kayıt, yaklaş',
   pin: { id: '23-golan-kaplicalari', name: 'Golan Kaplıcaları', label: 'Golan Kaplıcaları, Kaplıca, gitmedim', row: 'Kaplıca · Karakoçan' },
   palu: /^3 KAYIT · \d İŞARET$/,
   paluOption: 'Palu (3)',

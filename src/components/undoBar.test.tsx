@@ -83,7 +83,7 @@ describe('çubuk', () => {
       </JournalProvider>,
     );
 
-  it('durum bölgesinde metin ve en az 44 yüksek “Geri al”', () => {
+  it('durum bölgesinde metin ve en az 48 yüksek “Geri al”', () => {
     const markup = render(wish);
     const bar = /<div role="status">([\s\S]*?)<\/button>/.exec(markup)?.[1] ?? '';
     expect(bar).toContain('bg-ink');

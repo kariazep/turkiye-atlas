@@ -260,3 +260,11 @@ describe('baskı', () => {
     ]);
   });
 });
+
+describe('dokunma hedefi', () => {
+  it('iki adın değeri de 48 pikseldir (Android önerisi 48 dp)', () => {
+    const theme = ruleOf('@theme');
+    expect(theme['--spacing-touch-min']).toBe('48px');
+    expect(theme['--spacing-touch']).toBe('48px');
+  });
+});

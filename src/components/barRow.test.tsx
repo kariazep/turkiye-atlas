@@ -29,7 +29,7 @@ describe('çubuk satırı', () => {
     expect(draw(0.001)).toMatch(/class="[^"]*\bmin-w-0\.5\b[^"]*" style="width:0\.1%"/);
   });
 
-  it('adres verilirse satır en az 44 yüksekliğinde bir bağlantıdır', () => {
+  it('adres verilirse satır en az 48 yüksekliğinde bir bağlantıdır', () => {
     const markup = renderToStaticMarkup(<BarRow name="Elazığ" value="21 kayıt" ratio={1} to={{ name: 'passportProvince', plate: 23 }} />);
     expect(markup).toMatch(/^<a href="#\/pasaport\/23" class="[^"]*\bmin-h-touch-min\b/);
     expect(draw(1)).not.toContain('<a ');

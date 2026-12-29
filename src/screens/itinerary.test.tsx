@@ -578,7 +578,7 @@ describe('harita görünümü', () => {
   const ground = () => nodes('SVG').find((node) => node.attributes.get('viewBox')?.startsWith('0 0 312') || node.attributes.get('viewbox')?.startsWith('0 0 312'));
   const dashed = () => page.descendants().filter((node) => node.nodeName === 'POLYLINE' || (node.attributes.get('class') ?? '').includes('stroke-dasharray'));
 
-  it('numaralı iğneler sırayladır; 44 pikselden yakın iki durak "1+" olur; çizgi ve notu altındadır', async () => {
+  it('numaralı iğneler sırayladır; 48 pikselden yakın iki durak "1+" olur; çizgi ve notu altındadır', async () => {
     await start({ route: { stops: FROM_FIRST } });
     await tap(MAP);
     expect(stopList()).toBeUndefined();

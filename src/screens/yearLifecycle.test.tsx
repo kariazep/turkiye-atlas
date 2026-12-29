@@ -215,7 +215,7 @@ describe('hedef sayfası', () => {
     expect(goal(2026)).toEqual({ provinces: 2 });
   });
 
-  it('düğmeler adlıdır, en az 44 pikseldir; yazı alanı yoktur', async () => {
+  it('düğmeler adlıdır, en az 48 pikseldir; yazı alanı yoktur', async () => {
     start(SAMPLE_JOURNAL, '#/ozet/2026');
     await openGoals();
     const buttons = sheet()?.descendants().filter(({ nodeName }) => nodeName === 'BUTTON') ?? [];

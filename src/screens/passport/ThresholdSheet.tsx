@@ -46,7 +46,7 @@ interface NumberChipsProps<T extends number> {
   onSelect: (option: T) => void;
 }
 
-// Tek seçimli sayı grubu. Tek haneli çip kendi başına 44 pikseli bulmaz; en az genişliği verilir.
+// Tek seçimli sayı grubu. Tek haneli çip kendi başına 48 pikseli bulmaz; en az genişliği verilir.
 function NumberChips<T extends number>({ label, options, value, onSelect }: NumberChipsProps<T>) {
   return (
     <div className="flex flex-col gap-2">

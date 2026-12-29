@@ -15,7 +15,7 @@ const ELAZIG_ONLY = { 23: atlasByPlate[23] };
 const ELAZIG: Coordinates = { lat: 38.6667, lon: 39.2167 };
 const EXPECTED = [
   { radiusKm: 5, records: 13, marks: [5, 3, 2, 2, 1], widthKm: 7 },
-  { radiusKm: 20, records: 24, marks: [13, 5, 2, 2, 1, 1], widthKm: 10 },
+  { radiusKm: 20, records: 24, marks: [13, 7, 2, 1, 1], widthKm: 10 },
   { radiusKm: 50, records: 28, marks: [24, 2, 1, 1], widthKm: 67 },
   { radiusKm: 100, records: 37, marks: [24, 4, 3, 2, 2, 1, 1], widthKm: 147 },
 ];

@@ -70,7 +70,7 @@
   /* Boşluklar: kenar boşluğu, satır içi boşluk, dokunma hedefi */
   --spacing-margin: 24px;
   --spacing-inline: 12px;
-  --spacing-touch-min: 44px;
+  --spacing-touch-min: 48px;
   --spacing-touch: 48px;
   /* Alt gezinme: öğe yüksekliği (örnek çizim) ve toplam yükseklik (güvenli alan hariç): 52 + 8 üst + 8 alt */
   --spacing-nav-item: 52px;
