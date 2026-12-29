@@ -1,6 +1,7 @@
 // Uygulama içi yardımın kaynağı docs/KULLANIM.md'dir. Bu saf ayrıştırıcı yalnızca o dosyanın kullandığı biçimleri tanır:
 // # başlık (atlanır; ekranın kendi başlığı var), ## bölüm, paragraf, "- " madde, iki boşluk girintili iç madde, **kalın** ve
-// ters tırnak (düz metin olur). Başka her biçim hatadır: kılavuza eklenirse ekranda bozuk görünmeden testte yakalanır.
+// ters tırnak (düz metin olur). Tek bağlantı biçimi belge içidir: maddenin tamamı "[bölüm adı](#çapa)" (içindekiler).
+// Başka her biçim hatadır: kılavuza eklenirse ekranda bozuk görünmeden testte yakalanır.
 
 export interface HelpSpan {
   text: string;
@@ -13,7 +14,16 @@ export interface HelpItem {
   children: HelpSpan[][];
 }
 
-export type HelpBlock = { kind: 'paragraph'; spans: HelpSpan[] } | { kind: 'list'; items: HelpItem[] };
+// İçindekiler girdisi: title bir "##" başlığının adıdır, anchor o başlığın GitHub çapasıdır.
+export interface HelpContentsEntry {
+  title: string;
+  anchor: string;
+}
+
+export type HelpBlock =
+  | { kind: 'paragraph'; spans: HelpSpan[] }
+  | { kind: 'list'; items: HelpItem[] }
+  | { kind: 'contents'; entries: HelpContentsEntry[] };
 
 export interface HelpSection {
   // İlk ##'den önceki giriş bölümünde null.
@@ -28,9 +38,20 @@ const BLOCK_MARKER = /^(\s|#|>|\||[-+*](\s|$)|\d+[.)](\s|$)|--|==|~~~|```)/;
 // kaçış, HTML, çıplak adres.
 const INLINE_MARKER = /[*`|\\[\]]|~~|__|(?<![\p{L}\p{N}])_\S|<[\p{L}/!?]|&#?\w+;|https?:/u;
 const CODE_OR_STRONG = /`([^`]+)`|\*\*(?!\s)((?:`[^`]+`|[^*`])+)(?<!\s)\*\*/g;
+// Maddenin tamamı belge içi bağlantı.
+const CONTENTS_ITEM = /^\[([^[\]]+)\]\(#([^()\s]+)\)$/;
 
-function unsupported(line: number, text: string): Error {
-  return new Error(`Kılavuz, satır ${line}: tanınmayan biçim: ${text}`);
+// GitHub'ın başlık çapası. toLowerCase bilerek yerelsizdir: "İ", "i" ve birleşen nokta (U+0307) olur, GitHub da çapayı
+// böyle üretir. toLocaleLowerCase('tr') ile "düzeltilirse" bağlantı GitHub'da kırılır.
+export function headingAnchor(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, '')
+    .replaceAll(' ', '-');
+}
+
+function unsupported(line: number, text: string, reason = 'tanınmayan biçim'): Error {
+  return new Error(`Kılavuz, satır ${line}: ${reason}: ${text}`);
 }
 
 function parseSpans(text: string, line: number): HelpSpan[] {
@@ -71,6 +92,8 @@ export function parseHelpText(source: string): HelpSection[] {
   const sections: HelpSection[] = [];
   // Alt alta satırlar tek paragraftır; paragraf boş satırda, maddede, başlıkta ya da dosya sonunda biter.
   let paragraph: { line: number; text: string } | null = null;
+  // Başlıklar içindekilerden sonra geldiği için bağlantıların adı dosya bitince denetlenir.
+  const links: { line: number; text: string; title: string; anchor: string; section: number }[] = [];
 
   const blocks = (): HelpBlock[] => {
     if (sections.length === 0) {
@@ -113,8 +136,31 @@ export function parseHelpText(source: string): HelpSection[] {
       endParagraph();
       const target = blocks();
       const last = target.at(-1);
+      const link = item[1] === undefined ? CONTENTS_ITEM.exec(item[2]) : null;
+      if (link !== null) {
+        const [, title, anchor] = link;
+        if (last?.kind === 'list') {
+          throw unsupported(line, text, 'bağlantı maddesi düz maddeyle karışmış');
+        }
+        if (anchor !== headingAnchor(title)) {
+          throw unsupported(line, text, `çapa "#${headingAnchor(title)}" olmalı`);
+        }
+        if (links.some((other) => other.title === title)) {
+          throw unsupported(line, text, 'aynı başlık iki kez');
+        }
+        links.push({ line, text, title, anchor, section: sections.length - 1 });
+        if (last?.kind === 'contents') {
+          last.entries.push({ title, anchor });
+        } else {
+          target.push({ kind: 'contents', entries: [{ title, anchor }] });
+        }
+        return;
+      }
       const spans = parseSpans(item[2], line);
       if (item[1] === undefined) {
+        if (last?.kind === 'contents') {
+          throw unsupported(line, text, 'bağlantı maddesi düz maddeyle karışmış');
+        }
         if (last?.kind === 'list') {
           last.items.push({ spans, children: [] });
         } else {
@@ -128,7 +174,8 @@ export function parseHelpText(source: string): HelpSection[] {
       return;
     }
     // Boş satır olmadan listenin altına yazılan metin, maddenin devamı sayılırdı.
-    if (BLOCK_MARKER.test(text) || (!afterBlank && paragraph === null && blocks().at(-1)?.kind === 'list')) {
+    const underList = () => ['list', 'contents'].includes(blocks().at(-1)?.kind ?? '');
+    if (BLOCK_MARKER.test(text) || (!afterBlank && paragraph === null && underList())) {
       throw unsupported(line, text);
     }
     if (paragraph === null) {
@@ -138,5 +185,26 @@ export function parseHelpText(source: string): HelpSection[] {
     }
   });
   endParagraph();
+  for (const { line, text, title, anchor, section } of links) {
+    const own = sections[section];
+    // Yardım ekranı bölümü başlığından açıp kapatır: içindekiler başlıklı bir bölümde tek başına durur.
+    if (own.title === null) {
+      throw unsupported(line, text, 'içindekiler başlıksız giriş bölümünde');
+    }
+    if (own.blocks.length > 1) {
+      throw unsupported(line, text, 'içindekiler bölümünün tek bloğu değil');
+    }
+    if (own.title === title) {
+      throw unsupported(line, text, 'bağlantı kendi bölümünü gösteriyor');
+    }
+    const count = sections.filter((other) => other.title === title).length;
+    if (count !== 1) {
+      throw unsupported(line, text, count === 0 ? 'bu adda ## başlığı yok' : 'bu adda birden çok ## başlığı var');
+    }
+    // GitHub aynı çapayı üreten ikinci başlığa "-1" ekler; bağlantı yanlış bölüme gidebilir.
+    if (sections.filter((other) => other.title !== null && headingAnchor(other.title) === anchor).length > 1) {
+      throw unsupported(line, text, 'başka bir ## başlığı da aynı çapayı üretiyor');
+    }
+  }
   return sections;
 }

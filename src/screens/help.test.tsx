@@ -2,7 +2,7 @@
 import { act } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mount, page, type FakeNode } from './dom.testHelper';
+import { FakeNode, mount, page } from './dom.testHelper';
 import guide from '../../docs/KULLANIM.md?raw';
 import { App } from '../App';
 import { parseCoordinates } from '../lib/coordinates';
@@ -23,11 +23,11 @@ const FAQ: [question: string, answer: string][] = [
   ['Telefon değiştirirsem ne olur?', "Önce Ayarlar'dan yedek al ve dosyayı Drive'a ya da Dosyalar'a kaydet; yeni telefonda “Geri yükle” ile aç."],
   [
     'Tabloyu geri yükleyebilir miyim?',
-    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama tabloyu ve PDF'i geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir: kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini geri getirmek için Ayarlar'daki “Yedek al” ile aldığın dosya gerekir.",
+    "Hayır. Tablo, harita noktaları ve PDF yedek değildir; uygulama tabloyu ve PDF'i geri okumaz. Harita noktaları dosyasından yalnızca noktalar alınabilir: kendi yerin olarak eklenir; ziyaret, puan ve not gelmez. Defterini, Ayarlar'daki “Yedek al” ile aldığın dosyadan ya da “Eski kopyalar” ekranındaki okunabilen bir kopyadan geri getirebilirsin. Eski kopyalar telefonda durur ve uygulamayı kaldırınca gider; yedeğin yerini tutmaz.",
   ],
   [
     'Paylaştığım kartta ne görünüyor?',
-    'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin ve illerinin adı da yazar. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
+    'Gittiğin illerin haritası, sayıların ve damgaların. Yıl kartında yıl, gezi kartında gezinin adı da yazar. Gezide en çok altı il varsa haritada sığan il adları da görünür. Yer adı, not, puan ve konum yoktur; önizlemede ne görüyorsan o gider.',
   ],
   [
     'Gezi kitabına ne giriyor?',
@@ -69,7 +69,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Ziyaretim neden yanlış gezide?',
-    'Ziyaret, tarihi hangi gezinin günlerine düşüyorsa o geziye girer; iki gezi çakışıyorsa geç başlayana. Kayıt sayfasında ziyarete dokunup “GEZİ” alanından başka bir gezi ya da “Hiçbiri”ni seçebilirsin.',
+    'Ziyaret, tarihi hangi gezinin günlerine düşüyorsa o geziye girer; iki gezi çakışıyorsa geç başlayana. Kayıt sayfasında ziyarete dokunup “GEZİ” alanından başka bir gezi seçebilirsin. Ziyaretin tarihi bir geziye düşüyorsa “Hiçbiri” onu geziden çıkarır. Elle bağladığın ziyaretin tarihi hiçbir geziye düşmüyorsa “Geziye bağlı değil (tarihe göre)” seçeneğiyle ayırırsın.',
   ],
   [
     'Geziyi silersem kayıtlarım gider mi?',
@@ -128,20 +128,108 @@ describe('“Nasıl kullanılır” ekranı', () => {
     expect(markup).not.toMatch(/<h[3-6]/);
   });
 
-  it('kılavuzun metninin tamamı, dosyadaki sırayla ekrandadır', () => {
-    const expected = guide
-      .split('\n')
-      .filter((line) => !line.startsWith('# '))
-      .map((line) => line.replace(/^(## | *- )/, '').replace(/\*\*|`/g, ''))
-      .join('\n');
-    expect(squeeze(textOf(body))).toBe(squeeze(expected));
-  });
-
-  it('gövdede bağlantı ve düğme yok; paragraf ve maddeler gövde yazısıdır', () => {
-    expect(body).not.toMatch(/<a |<button|<img|href=|https?:/);
+  it('gövdede bağlantı yok, tek düğme İçindekiler’indir; paragraf ve maddeler gövde yazısıdır', () => {
+    expect(body).not.toMatch(/<a |<img|href=|https?:/);
+    expect(tags(body, 'button').map(({ text }) => text)).toEqual(['İçindekiler']);
     for (const { attributes } of [...tags(body, 'p'), ...[...body.matchAll(/<li( [^>]*)>/g)].map((m) => ({ attributes: m[1] }))]) {
       expect(attributes).toContain('text-body');
     }
+  });
+});
+
+describe('İçindekiler', () => {
+  let unmount = () => {};
+  afterEach(() => {
+    unmount();
+    unmount = () => {};
+    vi.restoreAllMocks();
+  });
+  const titles = guide
+    .split('\n')
+    .filter((line) => line.startsWith('## ') && line !== '## İçindekiler')
+    .map((line) => line.slice(3));
+  const main = () => page.querySelector('main') as FakeNode;
+  const nodes = (name: string) => main().descendants().filter((node) => node.nodeName === name);
+  // Üst satırın geri ve arama düğmeleri sayılmaz.
+  const buttons = () => nodes('BUTTON').filter((node) => node.textContent !== '');
+  const toggle = () => buttons()[0];
+  const tap = (node: FakeNode) => act(async () => void node.dispatch('click'));
+  const show = () => {
+    unmount = mount(<HelpScreen />, '#/yardim');
+  };
+
+  it('kapalı başlar: bölüm adları düğme olarak görünmez', () => {
+    show();
+    expect(buttons().map((node) => node.textContent)).toEqual(['İçindekiler']);
+    expect(toggle().attributes.get('aria-expanded')).toBe('false');
+    expect(toggle().attributes.has('aria-controls')).toBe(false);
+    expect(nodes('H2')[0].childNodes).toEqual([toggle()]);
+  });
+
+  it('dokununca bölüm adları sırayla çıkar, en az 48 hedeflidir; yeniden dokununca kapanır', async () => {
+    show();
+    await tap(toggle());
+    expect(toggle().attributes.get('aria-expanded')).toBe('true');
+    const id = toggle().attributes.get('aria-controls');
+    expect(nodes('DIV').filter((node) => node.attributes.get('id') === id)).toHaveLength(1);
+    const entries = buttons().slice(1);
+    expect(entries.map((node) => node.textContent)).toEqual(titles);
+    for (const entry of entries) {
+      expect(entry.attributes.get('class')).toMatch(/\bmin-h-touch(?!-)/);
+    }
+    await tap(toggle());
+    expect(buttons().map((node) => node.textContent)).toEqual(['İçindekiler']);
+  });
+
+  it('bölüm adına dokununca o başlık odağı alır ve kaydırılır; adres değişmez, liste açık kalır', async () => {
+    show();
+    await tap(toggle());
+    const scrolled: unknown[] = [];
+    vi.spyOn(FakeNode.prototype, 'scrollIntoView').mockImplementation(function (this: FakeNode, ...options: unknown[]) {
+      scrolled.push([this, ...options]);
+    });
+    for (const title of titles) {
+      const heading = nodes('H2').find((node) => node.textContent === title) as FakeNode;
+      scrolled.length = 0;
+      await tap(buttons().find((node) => node.textContent === title) as FakeNode);
+      expect(page.activeElement === heading, title).toBe(true);
+      expect(scrolled).toEqual([[heading, { block: 'start' }]]);
+      expect(heading.attributes.get('class')).toMatch(/(^| )scroll-mt-\[calc\(.*env\(safe-area-inset-top\)\)\]( |$)/);
+    }
+    expect(window.location.hash).toBe('#/yardim');
+    expect(toggle().attributes.get('aria-expanded')).toBe('true');
+  });
+
+  it('geri dönüşte açık kurulur ve liste, kaydırma geri yüklenmeden çizilmiştir; yeni gidişte kapalıdır', async () => {
+    const prefs = createPrefsController(createMemoryAdapter({ [PREFS_FILE]: '{"schemaVersion":1,"introSeen":true}' }));
+    await prefs.load();
+    unmount = mount(<App prefsController={prefs} />, '#/yardim');
+    await act(async () => {});
+    const labelled = (label: string) => page.descendants().find((node) => node.attributes.get('aria-label') === label) as FakeNode;
+    const leave = () => tap(labelled(strings.search.title));
+    await tap(toggle());
+    await leave();
+    const atScroll: number[] = [];
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => void atScroll.push(buttons().length));
+    await tap(labelled('Geri'));
+    expect(toggle().attributes.get('aria-expanded')).toBe('true');
+    expect(atScroll).toEqual([titles.length + 1]);
+    unmount();
+    show();
+    expect(toggle().attributes.get('aria-expanded')).toBe('false');
+  });
+
+  it('açıkken kılavuzun metninin tamamı, dosyadaki sırayla ekrandadır', async () => {
+    show();
+    await tap(toggle());
+    const expected = guide
+      .split('\n')
+      .filter((line) => !line.startsWith('# '))
+      .map((line) => line.replace(/^- \[(.*)\]\(#.*\)$/, '$1').replace(/^(## | *- )/, '').replace(/\*\*|`/g, ''))
+      .join('\n');
+    // İlk çocuk üst bölümdür (başlık).
+    const body = main().childNodes.slice(1).map((node) => node.textContent).join('');
+    expect(squeeze(body)).toBe(squeeze(expected));
   });
 });
 
