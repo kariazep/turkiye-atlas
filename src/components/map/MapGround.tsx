@@ -10,7 +10,8 @@ interface MapGroundProps {
   circle: (XY & { rx: number; ry: number }) | null;
 }
 
-const SHAPE = 'stroke-divider stroke-1 fill-paper-alt';
+// İl ya da ilçe alanı; il haritasında gidilmiş dolgu yoktur.
+const SHAPE = 'stroke-map-border stroke-1 fill-paper-alt';
 const OUTLINE = 'fill-none stroke-ink stroke-[1.5px]';
 const DASHED = 'fill-none stroke-ink stroke-[1.5px] [stroke-dasharray:5_4]';
 

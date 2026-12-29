@@ -19,6 +19,9 @@
   --color-paper: #f3eddf; /* Zemin */
   --color-paper-alt: #ebe3d0; /* İkinci zemin (alt gezinme) */
   --color-divider: #d9cdb4; /* Ayırıcı çizgi */
+  /* Harita il sınırı: gidilmemiş il ink-muted, gidilmiş il paper değerindedir; her takımda */
+  --color-map-border: #5c5a4e;
+  --color-map-border-visited: #f3eddf;
   --color-track: #ddd2bc; /* İlerleme çubuğu zemini */
   --color-ink: #22302a; /* Mürekkep (ana yazı) */
   --color-ink-muted: #5c5a4e; /* İkincil yazı */
@@ -144,11 +147,13 @@
     --text-scale: 1.3;
   }
 
-  /* Ek renk takımları. Her blok on dört adın hepsini yazar (açık temayla aynı kalan dahil): takım tek yerde okunur. */
+  /* Ek renk takımları. Her blok on altı adın hepsini yazar (açık temayla aynı kalan dahil): takım tek yerde okunur. */
   :root[data-contrast='high'] {
     --color-paper: #f3eddf;
     --color-paper-alt: #ebe3d0;
     --color-divider: #8c8068;
+    --color-map-border: #3b3a31;
+    --color-map-border-visited: #f3eddf;
     --color-track: #c9bc9f;
     --color-ink: #141c18;
     --color-ink-muted: #3b3a31;
@@ -166,6 +171,8 @@
     --color-paper: #18201c;
     --color-paper-alt: #212a25;
     --color-divider: #38443d;
+    --color-map-border: #aaa695;
+    --color-map-border-visited: #18201c;
     --color-track: #2e3933;
     --color-ink: #ece5d5;
     --color-ink-muted: #aaa695;
@@ -182,6 +189,8 @@
     --color-paper: #0f1512;
     --color-paper-alt: #18201c;
     --color-divider: #7d8a81;
+    --color-map-border: #d3cebd;
+    --color-map-border-visited: #0f1512;
     --color-track: #46544c;
     --color-ink: #fbf6ea;
     --color-ink-muted: #d3cebd;
@@ -209,6 +218,8 @@
       --color-paper: #ffffff;
       --color-paper-alt: #ebe3d0;
       --color-divider: #d9cdb4;
+      --color-map-border: #5c5a4e;
+      --color-map-border-visited: #ffffff;
       --color-track: #ddd2bc;
       --color-ink: #22302a;
       --color-ink-muted: #5c5a4e;

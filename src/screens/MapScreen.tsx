@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
+import { provinceClass } from '../components/provinceClass';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas, sortByName } from '../data/atlas/lookup';
@@ -146,6 +147,7 @@ function TurkeyMap({ visited, onActivate }: MapProps) {
       {turkeyMap.provinces.map((shape) => (
         <ProvinceShape key={shape.plate} shape={shape} visited={visited} onActivate={onActivate} />
       ))}
+      <VisitedBorders shapes={turkeyMap.provinces.filter(({ plate }) => visited.has(plate))} />
     </svg>
   );
 }
@@ -165,6 +167,7 @@ function NeighborhoodMap({ plate, visited, onActivate }: MapProps & { plate: num
         {shapes.map((shape) => (
           <ProvinceShape key={shape.plate} shape={shape} visited={visited} current={shape.plate === plate} onActivate={onActivate} />
         ))}
+        <VisitedBorders shapes={shapes.filter((shape) => visited.has(shape.plate))} />
       </g>
       {/* Bağlantıların üstünde, dokunulmayan katman: komşunun çizgisi seçili ilinkini örtmesin; adlar bağlantılarda
           zaten okunur. Adın zemin renginde kenarı, ilinden taşan adı da okunur tutar. */}
@@ -192,6 +195,15 @@ interface ProvinceShapeProps extends MapProps {
   current?: boolean;
 }
 
+// İki komşu ilin ortak kenarını ikisi de çizer ve belgede sonra gelen üstte kalır. Gidilmiş illerin sınırı bütün illerin
+// üstüne bir kez daha çizilir: iki gidilmiş ilin arasındaki kenarı koyu çizgi örtmez. Bağlantıların belge sırası (klavye
+// ve ekran okuyucu sırası) değişmez. Dokunulmaz.
+function VisitedBorders({ shapes }: { shapes: readonly TurkeyMapProvince[] }) {
+  return shapes.map(({ plate, d }) => (
+    <path key={plate} d={d} vectorEffect="non-scaling-stroke" className="pointer-events-none fill-none stroke-map-border-visited stroke-1" />
+  ));
+}
+
 // Çizgi kalınlığı ekran ölçeğinden bağımsızdır.
 function ProvinceShape({ shape: { plate, d }, visited, current, onActivate }: ProvinceShapeProps) {
   const isVisited = visited.has(plate);
@@ -206,7 +218,7 @@ function ProvinceShape({ shape: { plate, d }, visited, current, onActivate }: Pr
         d={d}
         data-plate={plate}
         vectorEffect="non-scaling-stroke"
-        className={`${isVisited ? 'fill-accent' : 'fill-paper-alt'} stroke-divider stroke-1`}
+        className={provinceClass(isVisited)}
       />
     </Link>
   );

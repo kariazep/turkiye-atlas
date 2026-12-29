@@ -232,7 +232,7 @@ describe('iğne', () => {
 
 describe('renkler', () => {
   // Öğenin (ve içindekilerin) renk adları; kontrastları scripts/lib/contrast.test.mjs'te bu adlarla ölçülür.
-  const COLOR = /^(?:fill|stroke|border|bg|text)-(?:paper(?:-alt)?|divider|track|ink(?:-muted)?|accent|on-accent)$/;
+  const COLOR = /^(?:fill|stroke|border|bg|text)-(?:paper(?:-alt)?|divider|map-border(?:-visited)?|track|ink(?:-muted)?|accent|on-accent)$/;
   const colorsOf = (...items: Element[]) => [...new Set(items.flatMap((item) => (item.attrs.class ?? '').split(' ').filter((name) => COLOR.test(name))))].sort();
   const withAttr = (root: Element, name: string) => descendants(root).filter(({ attrs }) => attrs[name] !== undefined);
 
@@ -242,7 +242,7 @@ describe('renkler', () => {
     const root = draw(places, { line: [centerOf(23), centerOf(44)], circle: { center: centerOf(23), radiusKm: 20 }, position: at });
     const svg = ground(root);
     const [area, outline] = [all(svg, 'path')[0], all(svg, 'path').at(-1) as Element];
-    expect(colorsOf(area)).toEqual(['fill-paper-alt', 'stroke-divider']);
+    expect(colorsOf(area)).toEqual(['fill-paper-alt', 'stroke-map-border']);
     expect(colorsOf(outline, ...all(svg, 'polyline'), ...all(svg, 'ellipse'))).toEqual(['stroke-ink']);
     expect(colorsOf(...all(svg, 'rect'))).toEqual(['fill-ink']);
     expect(colorsOf(...all(svg, 'text'))).toEqual(['fill-ink-muted', 'stroke-paper-alt']);
