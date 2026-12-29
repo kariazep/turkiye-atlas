@@ -320,7 +320,7 @@ describe('İstediklerim', () => {
     ]);
     expect(visitedRows(markup)).toBeNull();
     openRecord.mockClear();
-    click((props) => props['aria-label'] === `${PLACE_2.name}: istek listende, seçenekleri aç`);
+    click((props) => props['aria-label'] === `${PLACE_2.name}: İstediklerinde, seçenekleri aç`);
     expect(openRecord.mock.calls).toEqual([['yer', PLACE_2.id]]);
   });
 
@@ -343,7 +343,7 @@ describe('İstediklerim', () => {
     for (const kind of ['all', 'yer'] as const) {
       view.setKind(kind);
       const markup = journalScreen(open(), view);
-      expect(markup).toContain('>İstek listen boş</h2>');
+      expect(markup).toContain('>İstediklerin boş</h2>');
       expect(markup).toContain('>Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.</p>');
       expect(markup).not.toContain('Bu türde kayıt yok');
       expect(markup).not.toContain('Defterin boş');
@@ -377,7 +377,7 @@ describe('tür çipleri', () => {
       const empty = journalScreen(controller, view);
       expect(empty).toContain('>Bu türde kayıt yok</p>');
       expect(visitedRows(empty) ?? wishedRows(empty)).toBeNull();
-      expect(empty).not.toContain('İstek listen boş');
+      expect(empty).not.toContain('İstediklerin boş');
       expect(empty).not.toContain('Defterin boş');
     }
   });

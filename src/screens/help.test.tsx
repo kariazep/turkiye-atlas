@@ -37,7 +37,7 @@ const FAQ: [question: string, answer: string][] = [
     "Google Haritalar'daki yerlerimi alabilir miyim?",
     "Hayır, topluca alınamaz. Uygulama yalnızca GPX dosyası açar; Google My Maps ise haritaları KML ve KMZ olarak verir, GPX vermez. Google'ın koordinatları topluca saklanmasın diye bu ikisi bilerek açılmaz. Yerlerini tek tek ekleyebilirsin: Google Haritalar'da yere uzun bas, çıkan koordinatı kopyala, “Kendi yerini ekle” formuna yapıştır. Bağlantı yapıştırırsan açılamaz.",
   ],
-  ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.'],
+  ['Yanlışlıkla işaretledim, nasıl geri alırım?', 'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstediklerine yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.'],
   [
     'Eski gezilerimi nasıl işaretlerim?',
     'Kaydın dairesine, sonra “Gittim”e dokun; açılan formda tarihi seç. Tarihi bilmiyorsan “Tarihini hatırlamıyorum”a dokun: ziyaret damgaya ve toplamlara sayılır, yıllara ve hedefe sayılmaz.',

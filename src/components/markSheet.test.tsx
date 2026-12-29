@@ -171,7 +171,7 @@ describe('durum dairesi', () => {
 
   it('işaretsiz: mürekkep kenar, boş', () => {
     const markup = circle({});
-    expect(markup).toContain('aria-label="Ad: işaretle ya da istek listene ekle"');
+    expect(markup).toContain('aria-label="Ad: işaretle ya da İstediklerine ekle"');
     expect(markup).toContain('border-ink');
     expect(markup).not.toContain('bg-accent');
     expect(markup).not.toContain('<svg');
@@ -179,7 +179,7 @@ describe('durum dairesi', () => {
 
   it('istekli: vurgu kenar, ortada 7 piksel nokta', () => {
     const markup = circle({ [`yer:${PLACE}`]: { wish: '2026-12-01' } });
-    expect(markup).toContain('aria-label="Ad: istek listende, seçenekleri aç"');
+    expect(markup).toContain('aria-label="Ad: İstediklerinde, seçenekleri aç"');
     expect(markup).toMatch(/<button [^>]*border-accent bg-transparent/);
     expect(markup).toMatch(/<span aria-hidden="true" class="size-\[7px\] rounded-full bg-accent"><\/span>/);
     expect(markup).not.toContain('<svg');
@@ -282,7 +282,7 @@ describe('kaydın durumuna göre sayfa', () => {
   it('istekli: tarih, “Gittim” ve “İstekten çıkar”; çıkarınca istek kalkar ve sayfa kapanır', () => {
     const { controller, entries } = open({ [`yer:${PLACE}`]: { wish: '2026-12-01' } });
     const { markup, onDone } = sheet(controller, { type: 'yer', id: PLACE });
-    expect(markup).toContain('>İstek listende · 01.12.2026</p>');
+    expect(markup).toContain('>İstediklerinde · 01.12.2026</p>');
     expect(buttonTexts(markup)).toEqual(['Gittim', 'İstekten çıkar']);
     click('İstekten çıkar');
     expect(entries()).toEqual({});

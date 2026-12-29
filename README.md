@@ -41,7 +41,7 @@ Lezzetlerin 747'si Türk Patent'te tescilli. Her kaydın kaynakları ve son doğ
 - **Ne yenir, nerede yenir, gör:** malzemesi, öyküsü, mevsimi ve bilinen adresleriyle.
 - **Gezi defteri tut:** tarih, puan, not ve kiminle gittiğin; gittiğin iller haritada boyanır.
 - **Pasaportunu doldur:** her ilin damgası, yıl özeti, hedefler ve 10 soruluk yarışma.
-- **Rotanı kur:** istek listenden durakları diz ya da iki il arasında yol üstünde ne var bak; yol tarifi Google Haritalar'da açılır.
+- **Rotanı kur:** İstediklerinden durakları diz ya da iki il arasında yol üstünde ne var bak; yol tarifi Google Haritalar'da açılır.
 - **Kendi yerlerini ekle:** elle ya da başka bir harita uygulamasından aldığın GPX dosyasıyla.
 - **Paylaş ve sakla:** harita kartı, PDF gezi kitabı, Excel tablosu, GPX noktaları ve yedek dosyası.
 - **Kendine göre ayarla:** koyu tema, büyük yazı, yüksek kontrast ve ana ekran widget'ı.

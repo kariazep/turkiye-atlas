@@ -433,8 +433,8 @@ export const strings = {
   mark: {
     word: MARK_WORDS,
     // Durum dairesinin erişilebilir adları: işaretsiz, istekli, gidilmiş.
-    markLabel: (name: string) => `${name}: işaretle ya da istek listene ekle`,
-    wishedLabel: (name: string) => `${name}: istek listende, seçenekleri aç`,
+    markLabel: (name: string) => `${name}: işaretle ya da İstediklerine ekle`,
+    wishedLabel: (name: string) => `${name}: İstediklerinde, seçenekleri aç`,
     markedLabel: (name: string, type: RecordType) => `${name}: ${MARK_VERBS[type]} olarak işaretli, seçenekleri aç`,
     dateLabel: 'TARİH',
     // Tarihi olmayan ziyarette tarihin yerine yazılır.
@@ -452,7 +452,7 @@ export const strings = {
       RecordType,
       string
     >,
-    wishedOn: (date: string) => `İstek listende${SEPARATOR}${date}`,
+    wishedOn: (date: string) => `İstediklerinde${SEPARATOR}${date}`,
     unwish: 'İstekten çıkar',
     // "Son: 14.08.2026 · 4/5 · 2 kez"; puan yoksa ve tek ziyarette o parçalar yazılmaz. Tarihi olmayan ziyarette
     // "Tarihi bilinmiyor · 4/5 · 2 kez".
@@ -512,7 +512,7 @@ export const strings = {
     visitFirst: (type: RecordType) => `${MARK_WORDS[type]} olarak işaretlendi`,
     labels: {
       'visit-added': 'Ziyaret eklendi',
-      'wish-added': 'İstek listene eklendi',
+      'wish-added': 'İstediklerine eklendi',
       'wish-removed': 'İstekten çıkarıldı',
       'visit-removed': 'Ziyaret silindi',
     } satisfies Record<Exclude<UndoLabel, 'visit-first'>, string>,
@@ -641,7 +641,7 @@ export const strings = {
     unlocated: 'Lezzetler ve haritada yeri olmayan mekânlar rotaya eklenemez.',
     full: (max: number) => `Rota en çok ${max} durak alır.`,
     noWishes:
-      "İstek listende haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
+      "İstediklerinde haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
   },
   // Gezinin rotası (ekranın geri kalanı Rotam'la ortaktır) ve Rotam'dan geziye taşıma.
   tripRoute: {
@@ -730,7 +730,7 @@ export const strings = {
     // "Elazığ · Gezilecek · eklendi 22.12.2026".
     wishMeta: (provinceName: string, sectionName: string, date: string) =>
       `${provinceName}${SEPARATOR}${sectionName}${SEPARATOR}eklendi ${date}`,
-    wishesEmptyTitle: 'İstek listen boş',
+    wishesEmptyTitle: 'İstediklerin boş',
     wishesEmptyBody: 'Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.',
     // Listede kayıt var ama seçili türde yok.
     emptyKind: 'Bu türde kayıt yok',
@@ -1698,7 +1698,7 @@ export const strings = {
       {
         question: 'Yanlışlıkla işaretledim, nasıl geri alırım?',
         answer:
-          'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstek listene yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.',
+          'Altta 6 saniye duran “Geri al”a dokun. Süre geçtiyse kayıt sayfasındaki DEFTER bölümünden ziyareti sil. İstediklerine yanlışlıkla eklediysen kaydın dairesine dokunup “İstekten çıkar”ı seç.',
       },
       {
         question: 'Eski gezilerimi nasıl işaretlerim?',

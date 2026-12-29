@@ -149,7 +149,7 @@ describe('ziyareti olmayan kayıt', () => {
   it('istekli: istek tarihi, “Gittim” ya da “Yedim” ve “İstekten çıkar”', () => {
     for (const [type, id, word] of [['yer', PLACE, 'Gittim'], ['lezzet', FOOD, 'Yedim']] as const) {
       const { markup } = section(open({ [`${type}:${id}`]: { wish: '2026-12-01' } }).controller, type, id);
-      expect(textOf(markup)).toBe(`DEFTER|İstek listende · 01.12.2026|${word}|İstekten çıkar`);
+      expect(textOf(markup)).toBe(`DEFTER|İstediklerinde · 01.12.2026|${word}|İstekten çıkar`);
     }
   });
 

@@ -114,7 +114,7 @@ describe('liste satırındaki işaret düğmesi', () => {
         const isMarked = marked.includes(item);
         const label = isMarked
           ? `${item.name}: ${verb} olarak işaretli, seçenekleri aç`
-          : `${item.name}: işaretle ya da istek listene ekle`;
+          : `${item.name}: işaretle ya da İstediklerine ekle`;
         expect(label).toBe(isMarked ? strings.mark.markedLabel(item.name, type) : strings.mark.markLabel(item.name));
         const tag = buttonWithLabel(markup, label);
         expect(tag, item.id).toBeDefined();
