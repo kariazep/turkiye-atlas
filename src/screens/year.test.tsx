@@ -251,6 +251,8 @@ describe('kaydı olmayan yıl ve okunamayan defter', () => {
     const failed = draw(2026, LOAD_FAILED);
     expect(texts(failed, 'h1')).toEqual(['2026']);
     expect(texts(main(failed), 'p')).toEqual(['1 OCAK – 23 ARALIK', strings.journal.notices['load-failed'], '']);
+    // Yalnız simgeli geri düğmesi adıyla sayılır; değiştiren düğme yoktur.
+    expect(byTag(main(failed), 'button').map((button) => textOf(button) || button.attrs['aria-label'])).toEqual([strings.nav.back, strings.journal.retryLoad]);
     const loading = draw(2026, LOADING_STATE);
     expect(texts(main(loading), 'p')).toEqual(['1 OCAK – 23 ARALIK']);
     for (const root of [failed, loading]) {

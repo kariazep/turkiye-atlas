@@ -343,6 +343,10 @@ export function createJournalController({
         }
       },
       () => {
+        // Yinelenen okuma da başarısızsa bellekteki defter, geri al ve kayıt durumu olduğu gibi kalır.
+        if (state.notice === 'load-failed') {
+          return;
+        }
         saveBlocked = true;
         setState({ status: 'ready', journal: EMPTY_JOURNAL, notice: 'load-failed' });
       },

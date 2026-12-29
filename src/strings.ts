@@ -742,7 +742,7 @@ export const strings = {
       'from-previous': 'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
       'corrupt-set-aside':
         'Kayıt dosyası okunamadı. Eski dosya silinmedi; Ayarlar’daki “Eski kopyalar” ekranında duruyor. Defter boş başlatıldı.',
-      'load-failed': 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor.',
+      'load-failed': 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor; bu sırada yaptığın işaretler kalmaz.',
       'migration-blocked':
         'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',
     } satisfies Record<JournalNotice, string>,

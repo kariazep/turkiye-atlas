@@ -30,7 +30,7 @@ const WORKING = 'Widget hazırlanıyor…';
 const ASKED = 'Eklemek için telefonunun sorusunu onayla.';
 const FAILED = 'Widget hazırlanamadı. Yeniden dene.';
 const MANUAL = "Ana ekranda boş bir yere basılı tut, widget listesinden Türkiye Atlası'nı seç.";
-const UNREADABLE = 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor.';
+const UNREADABLE = 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor; bu sırada yaptığın işaretler kalmaz.';
 
 const NOW = new Date(2026, 11, 24, 15, 30);
 const journal: Journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');

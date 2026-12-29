@@ -37,11 +37,13 @@ describe('“Denetim” iş akışı', () => {
 describe('bütün iş akışları', () => {
   const WORKFLOW_DIR = '.github/workflows';
   const files = readdirSync(WORKFLOW_DIR).filter((name) => /\.ya?ml$/.test(name));
-  // Yorum satırları dışındaki "uses:" satırları, dosya adıyla.
+  // "uses" anahtarlı satırlar (anahtar tırnaklı da olabilir), dosya adıyla. Yorumlar, satır sonundakiler de, atılır:
+  // yorumda duran SHA sabitleme sayılmaz.
   const uses = files.flatMap((file) =>
     readFileSync(`${WORKFLOW_DIR}/${file}`, 'utf8')
       .split(/\r?\n/)
-      .filter((line) => !/^\s*#/.test(line) && /\buses:/.test(line))
+      .map((line) => line.replace(/(^|\s)#.*$/, ''))
+      .filter((line) => /\buses["']?\s*:/.test(line))
       .map((line) => `${file}: ${line.trim()}`),
   );
 

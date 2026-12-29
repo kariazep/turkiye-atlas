@@ -29,6 +29,7 @@ async function open() {
     <JournalProvider controller={controller}>
       <main tabIndex={-1}>
         <JournalNotice />
+        <a href="#baska">başka denetim</a>
       </main>
     </JournalProvider>,
   );
@@ -66,10 +67,13 @@ describe('okunamayan defter: “Yeniden dene”', () => {
 
   it('okuma düzelince uyarı kalkar, odak ana bölgeye geçer ve sonraki değişiklik diske yazılır', async () => {
     const app = await open();
-    // Boş defterde kalan değişiklik, okunan defterin üzerine yazılmaz.
+    // Boş defterde kalan değişiklik (bekleyen not da), okunan defterin üzerine yazılmaz.
     act(() => app.controller.setWish('yer', '23-buzluk-magarasi', true));
+    act(() => void app.controller.addVisit('yer', '23-buzluk-magarasi'));
+    act(() => app.controller.updateVisit('yer', '23-buzluk-magarasi', 0, { note: 'bekleyen not' }));
     app.heals();
     await tap();
+    await act(async () => expect(await app.controller.flush()).toEqual(app.controller.getState().journal));
     expect(button()).toBeUndefined();
     expect(page.textContent).not.toContain(text.notices['load-failed']);
     expect(document.activeElement).toBe(find((node) => node.nodeName === 'MAIN'));
@@ -99,6 +103,51 @@ describe('okunamayan defter: “Yeniden dene”', () => {
     expect(app.controller.getState().notice).toBe('load-failed');
     expect(app.writeCount()).toBe(0);
     expect([...app.files.files]).toEqual([[CURRENT_FILE, SAVED]]);
+  });
+
+  it('yine okunamazsa okunamazken yapılan işaretler ve geri al olduğu gibi kalır', async () => {
+    const app = await open();
+    act(() => app.controller.setWish('yer', '23-buzluk-magarasi', true));
+    act(() => void app.controller.addVisit('yer', '23-harput-kalesi'));
+    const before = app.controller.getState();
+    expect(Object.keys(before.journal.entries)).toHaveLength(2);
+    expect(before.undoable).not.toBeNull();
+    await tap();
+    expect(app.controller.getState().journal).toBe(before.journal);
+    expect(app.controller.getState().undoable).toBe(before.undoable);
+    expect(app.controller.getState().saveState).toBe(before.saveState);
+    act(() => app.controller.undo());
+    expect(Object.keys(app.controller.getState().journal.entries)).toEqual(['yer:23-buzluk-magarasi']);
+    expect(app.writeCount()).toBe(0);
+  });
+
+  it.each([
+    ['gövdeye düşmüşse ana bölgeye geçer', 'BODY', 'MAIN'],
+    ['başka bir denetimdeyse orada kalır', 'A', 'A'],
+  ])('okuma sürerken odak %s', async (_name, moved, expected) => {
+    const app = await open();
+    let succeed = () => {};
+    app.heals();
+    const healed = app.reads.getMockImplementation() as (name: string) => Promise<string>;
+    app.reads.mockImplementation((name) => new Promise((resolve) => void (succeed = () => resolve(healed(name)))));
+    await tap();
+    act(() => (moved === 'BODY' ? page.body : (find((node) => node.nodeName === moved) as FakeNode)).focus());
+    await act(async () => succeed());
+    expect(button()).toBeUndefined();
+    expect(document.activeElement).toBe(find((node) => node.nodeName === expected));
+  });
+
+  it('okunan dosyanın kopyası alınamadıysa retryLoad true döner ve uyarı kaydetmenin kapalı olduğunu söyler', async () => {
+    const storage = createJournalStorage(createMemoryAdapter());
+    vi.spyOn(storage, 'load')
+      .mockRejectedValueOnce(new Error('okunamıyor'))
+      .mockResolvedValueOnce({ journal: parseJournalFile(SAVED).journal, migration: 'copy-failed' });
+    const controller = createJournalController({ storage });
+    await controller.load();
+    expect(controller.getState().notice).toBe('load-failed');
+    expect(await controller.retryLoad()).toBe(true);
+    expect(controller.getState().notice).toBe('migration-blocked');
+    controller.dispose();
   });
 
   it('okuma sürerken düğme edilgendir ve ikinci dokunuş ikinci okumayı başlatmaz; önceki sonuç silinir', async () => {
