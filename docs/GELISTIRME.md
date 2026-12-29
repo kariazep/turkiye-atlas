@@ -18,6 +18,10 @@ Node.js 24 ya da üstü gerekir.
 
 Uygulamanın açıldığı en eski WebView sürümü `capacitor.config.ts` dosyasındaki `MIN_WEBVIEW_VERSION` değeridir; derleme hedefi de ondan kurulur. Derlemede `index.html`'in başına küçük bir denetim betiği eklenir: tarayıcı kimliğindeki `Chrome/` sayısı bu değerden küçükse `dist/update-webview.html` sayfasına yönlendirir, sayıyı okuyamazsa uygulamayı açar. Betik ve sayfa `src/lib/updatePage.ts` dosyasından üretilir; sayfanın metni `src/strings.ts`, renkleri `src/theme.css`'tendir. `npm run dev` ikisini de eklemez. Capacitor'ın `server.errorPath` ayarı bilerek kullanılmaz: sürümü WebView paketinin adından okur, bazı telefonlarda bu ad Chromium sürümü değildir ([ionic-team/capacitor#8811](https://github.com/ionic-team/capacitor/issues/8811)).
 
+Derlenen iki sayfa (`index.html` ve `update-webview.html`) birer içerik güvenlik politikası (CSP) meta etiketi taşır; `npm run dev` taşımaz. Politika metinleri `src/lib/csp.ts`'tedir, `vite.config.ts` derlemede ekler; satır içi denetim betiğinin ve sayfanın stilinin `sha256` özetleri de derlemede hesaplanır, elle yazılmaz. Yeni bir kaynak türü gerekiyorsa yönergeyi `csp.ts`'te değiştirip `scripts/webview.test.mjs`'teki beklenen listeyi güncelle. `'unsafe-inline'` ve `'unsafe-eval'` eklenmez: engellenen şeyin ne olduğuna bakılır (tarayıcı konsolu, telefonda logcat).
+
+Bilinen ve beklenen tek ihlal: Android'de `@capacitor/geolocation` 9.0.0 (`dist/esm/location-button.js`) yüklenirken `<head>`'e `<style data-os-location-button>` eklemeye çalışır; `style-src 'self'` bunu bilerek engeller ve logcat'te her açılışta bir `style-src-elem` satırı görülür. Stil yalnız `os-location-button` öğesi içindir ve uygulama o öğeyi kullanmaz; konum bundan etkilenmez. Politikaya bu stilin özeti eklenmez. Eklenti güncellendiğinde yeniden bakılır.
+
 | Komut | Ne yapar |
 |---|---|
 | `npm install` | Bağımlılıkları kurar |

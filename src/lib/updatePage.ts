@@ -43,28 +43,13 @@ function escapeHtml(text: string): string {
   return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-export function buildUpdatePage(themeCss: string, texts: UpdatePageTexts = strings.webViewUpdate): string {
+// Sayfadaki <style> öğesinin içeriği; politikadaki özet bu metinden hesaplanır. Satır sonu LF'ye indirilir:
+// tarayıcı özeti böyle okuduğu metinden alır, theme.css ise CRLF ile gelmiş olabilir.
+export function buildUpdatePageStyle(themeCss: string): string {
   const light = block(themeCss, '@theme {', '@layer base');
   const dark = block(themeCss, ":root[data-theme='dark'] {", '}');
-  const t = {
-    title: escapeHtml(texts.title),
-    reason: escapeHtml(texts.reason),
-    which: escapeHtml(texts.which),
-    newerAndroid: escapeHtml(texts.newerAndroid),
-    olderAndroid: escapeHtml(texts.olderAndroid),
-    how: escapeHtml(texts.how),
-    records: escapeHtml(texts.records),
-    help: escapeHtml(texts.help),
-  };
-
   // prefers-color-scheme'i tanımayan WebView açık takımda kalır.
-  return `<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${t.title}</title>
-<style>
+  return `
 html { background-color: ${token(light, '--color-paper')}; color: ${token(light, '--color-ink')}; }
 body {
   margin: 0;
@@ -86,7 +71,31 @@ ul { padding-left: ${token(light, '--spacing-margin')}; }
 @media (prefers-color-scheme: dark) {
   html { background-color: ${token(dark, '--color-paper')}; color: ${token(dark, '--color-ink')}; }
 }
-</style>
+`.replace(/\r\n?/g, '\n');
+}
+
+// policy: meta etiketine yazılacak içerik güvenlik politikası (src/lib/csp.ts); stilden önce durmalı.
+export function buildUpdatePage(themeCss: string, policy: string, texts: UpdatePageTexts = strings.webViewUpdate): string {
+  const style = buildUpdatePageStyle(themeCss);
+  const t = {
+    title: escapeHtml(texts.title),
+    reason: escapeHtml(texts.reason),
+    which: escapeHtml(texts.which),
+    newerAndroid: escapeHtml(texts.newerAndroid),
+    olderAndroid: escapeHtml(texts.olderAndroid),
+    how: escapeHtml(texts.how),
+    records: escapeHtml(texts.records),
+    help: escapeHtml(texts.help),
+  };
+
+  return `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${policy}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t.title}</title>
+<style>${style}</style>
 </head>
 <body>
 <main>
