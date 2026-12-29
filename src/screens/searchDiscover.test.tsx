@@ -189,7 +189,8 @@ describe('Ara, yazmadan önce: “Bu ay”', () => {
     expect(heading()).toBe(hashOf(recordsOfMonth(JULY + 1, atlasByPlate)[0]));
     await browserBack(ARA);
     expect(names()).toEqual(REAL.july);
-    expect(page.activeElement).toBe(page.body);
+    // Odak kutuda değil, gidilen satırın bağlantısında.
+    expect(page.activeElement).toBe(rows()[0].querySelector('a'));
   });
 });
 
@@ -211,7 +212,7 @@ describe('işaret sayfasındaki “Kaydı aç”', () => {
     await openFromSheet('Bu ay');
     await browserBack(ARA);
     expect(names()).toEqual(REAL.july);
-    expect(page.activeElement).toBe(page.body);
+    expect(page.activeElement).toBe(rows()[0].querySelector('a'));
     await browserBack('#/harita');
     await enterAddress(ARA);
     expect(page.activeElement).toBe(input());
@@ -278,7 +279,8 @@ describe('Ara, yazmadan önce: “Şansıma”', () => {
     await browserBack(ARA);
     expect(heading()).toBe('Ara');
     expect(lucky()).toBeDefined();
-    expect(page.activeElement).toBe(page.body);
+    // Kayda bağlantıyla değil düğmeyle gidildi: dönüşte odak ana bölgede.
+    expect(page.activeElement).toBe(page.querySelector('main'));
   });
 });
 

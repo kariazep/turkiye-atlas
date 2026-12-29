@@ -695,7 +695,7 @@ describe('60’ar çizim', () => {
     expect(page.querySelector('h1')?.textContent).toBe('record');
     await browserBack(ARA);
     expect(recordRows()).toHaveLength(total);
-    expect(isFocused(page.body)).toBe(true);
+    expect(isFocused(all('li')[70].querySelector('a'))).toBe(true);
     act(() => store.setStatus('unmarked'));
     expect(recordRows()).toHaveLength(ROW_STEP);
   });

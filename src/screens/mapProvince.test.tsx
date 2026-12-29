@@ -240,7 +240,8 @@ describe('bellek', () => {
     page.activeElement = page.body;
     await browserBack('#/harita');
     expect(texts('h2')).toEqual(['Elazığ']);
-    expect(page.activeElement).toBe(page.body);
+    // Harita odağı kapmaz: dönüşte odak dokunulan bağlantıdadır, aynı adresli haritadaki ilde değil.
+    expect(page.activeElement).toBe(control('İl haritasını aç'));
     cleanup.splice(0).forEach((run) => run());
 
     start(store);

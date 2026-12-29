@@ -13,7 +13,8 @@ import { UndoBar } from './UndoBar';
 // Ekran gövdesi: kâğıt zemin, güvenli alan boşlukları (uygulama kenardan kenara çalışır), alt gezinme,
 // geri al ve kaydetme hatası çubukları. Alttaki boşluk, içeriğin alt gezinmenin arkasında kalmamasını sağlar.
 // nav null ise alt gezinmede hiçbir sekme etkin görünmez (ör. arama ekranı; arama bir sekme değildir).
-// tabIndex: işaret sayfası kapanınca açan öğe artık yoksa odak buraya verilir (overlay.ts, rescueFocus).
+// tabIndex: ekran değişince odak buraya verilir (navigation.tsx); işaret sayfası kapanınca açan öğe artık yoksa da
+// (overlay.ts, rescueFocus).
 // print: baskıda yükseklik ve boşluk kalmaz (boş ikinci sayfa doğururdu); çubuklar, üst satır ve gezinme basılmaz.
 // wrap-break-word: satıra sığmayan tek bir uzun kelime (ad, adres, not) ekranı yana taşırmaz, bölünür (F1-09).
 export function Screen({ children, nav = 'provinces' }: { children: ReactNode; nav?: NavItem | null }) {

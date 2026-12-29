@@ -3,7 +3,9 @@
 import { act, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mount, page } from '../screens/dom.testHelper';
+import { FakeNode, mount, page } from '../screens/dom.testHelper';
+import { Link, NavigationProvider, useNavigation } from '../lib/navigation';
+import { MAP_ROUTE } from '../lib/route';
 import { lazyScreen } from './lazyScreen';
 
 type Props = { year: number };
@@ -62,6 +64,90 @@ describe('lazyScreen', () => {
     mount(<Lazy year={2026} />)();
     await act(async () => finish(Content));
     expect(titles()).toEqual([]);
+  });
+
+  describe('odak', () => {
+    let finish: (value: ComponentType<Props>) => void = () => {};
+    let fail: (reason: Error) => void = () => {};
+    const main = () => page.querySelector('main') as FakeNode;
+    // Gerçek ekranlar gibi kendi ana bölgesi olan içerik.
+    const Full = ({ year }: Props) => (
+      <main tabIndex={-1}>
+        <Content year={year} />
+      </main>
+    );
+
+    // Bağlantıya dokunup geç yüklenen ekrana gidilir; parça henüz gelmemiştir.
+    async function openLazy() {
+      const Lazy = build(
+        () =>
+          new Promise((resolve, reject) => {
+            finish = resolve;
+            fail = reject;
+          }),
+      );
+      const Host = () =>
+        useNavigation().route.name === 'map' ? <Lazy year={2026} /> : <Link to={MAP_ROUTE}>aç</Link>;
+      unmount = mount(
+        <NavigationProvider>
+          <Host />
+        </NavigationProvider>,
+        '#/defterim',
+      );
+      const link = page.querySelector('a') as FakeNode;
+      await act(async () => {
+        link.focus();
+        link.dispatch('click');
+      });
+      expect(titles()).toEqual(['2026']);
+      expect(page.activeElement).toBe(main());
+    }
+
+    it('uygulama doğrudan bu ekranda açıldıysa parça gelince odağa dokunulmaz', async () => {
+      const Lazy = build(() => new Promise((resolve) => (finish = resolve)));
+      unmount = mount(<Lazy year={2026} />);
+      expect(page.activeElement).toBe(page.body);
+      await act(async () => finish(Full));
+      expect(titles()).toEqual(['İçerik 2026']);
+      expect(page.activeElement).toBe(page.body);
+    });
+
+    it('parça gelince odak yeni ana bölgededir', async () => {
+      await openLazy();
+      const placeholder = main();
+      await act(async () => finish(Full));
+      expect(main()).not.toBe(placeholder);
+      expect(page.activeElement).toBe(main());
+    });
+
+    it('parça gelmeden odak yedek ekranın geri düğmesine geçtiyse de yeni ana bölgeye taşınır', async () => {
+      await openLazy();
+      const back = main().querySelector('button') as FakeNode;
+      back.focus();
+      expect(page.activeElement).toBe(back);
+      await act(async () => finish(Full));
+      expect(back.isConnected).toBe(false);
+      expect(page.activeElement).toBe(main());
+    });
+
+    it('odak başka bir öğedeyse yerinde kalır', async () => {
+      await openLazy();
+      const other = page.body.appendChild(new FakeNode(1, 'button'));
+      other.focus();
+      await act(async () => finish(Full));
+      expect(titles()).toEqual(['İçerik 2026']);
+      expect(page.activeElement).toBe(other);
+      page.body.removeChild(other);
+    });
+
+    it('yüklenemezse odak aynı ana bölgede kalır', async () => {
+      await openLazy();
+      const placeholder = main();
+      await act(async () => fail(new Error('parça yok')));
+      expect(alerts()).toEqual([FAILED]);
+      expect(main()).toBe(placeholder);
+      expect(page.activeElement).toBe(placeholder);
+    });
   });
 
   it('ilk çizimde yükleme başlamaz', () => {

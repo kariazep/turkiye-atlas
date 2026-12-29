@@ -59,8 +59,13 @@ export class FakeNode {
   }
   descendants(): FakeNode[] { return this.childNodes.flatMap((node) => [node, ...node.descendants()]); }
   querySelector(tag: string) { return this.descendants().find((node) => node.nodeName === tag.toUpperCase()) ?? null; }
-  // react-dom'un tek sorgusu: bir radyo seçilince aynı addaki ötekileri bulur (input[name="…"][type="radio"]).
+  getAttribute(name: string) { return this.attributes.get(name.toLowerCase()) ?? null; }
+  // Etiket adı (gezinme bağlantıları) ya da react-dom'un tek sorgusu: bir radyo seçilince aynı addaki ötekileri bulur
+  // (input[name="…"][type="radio"]).
   querySelectorAll(selector: string) {
+    if (/^[a-z]+$/.test(selector)) {
+      return this.descendants().filter((node) => node.nodeName === selector.toUpperCase());
+    }
     const name = /^input\[name="(.*)"\]\[type="radio"\]$/.exec(selector)?.[1];
     return this.descendants().filter((node) => {
       const input = node as FakeNode & { type?: string; name?: string };

@@ -108,7 +108,8 @@ describe('kalan kayıtları göstermek', () => {
     await browserBack('#/defterim');
     expect(rowNames()).toEqual(NAMES.slice(0, 3));
     expect(targets(MORE)).toHaveLength(1);
-    expect(page.activeElement.nodeName).not.toBe('A');
+    // Dönüşte odak satırlarda değil, çıkılan bağlantıda.
+    expect(page.activeElement === targets('İstatistik, 1 yıl')[0]).toBe(true);
   });
 
   it('açıkken bir satır eksilince odak kapılmaz', async () => {
