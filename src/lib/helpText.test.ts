@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import guide from '../../docs/KULLANIM.md?raw';
 import { strings } from '../strings';
 import stringsSource from '../strings.ts?raw';
-import { parseHelpText, type HelpSpan } from './helpText';
+import { headingAnchor, parseHelpText, type HelpSpan } from './helpText';
 import { atlasByPlate } from '../data/atlas';
 import { parseCoordinates } from './coordinates';
 import { NEAR_OPTIONS } from './corridor';
@@ -83,6 +83,96 @@ describe('tanınan biçimler', () => {
   });
 });
 
+describe('içindekiler', () => {
+  const DOC = '## İçindekiler\n\n- [Bir](#bir)\n- [İki, üç](#i\u0307ki-üç)\n\n## Bir\nMetin.\n\n## İki, üç\nMetin.\n';
+
+  it('maddenin tamamı belge içi bağlantıysa blok içindekilerdir', () => {
+    expect(parseHelpText(DOC)[0]).toEqual({
+      title: 'İçindekiler',
+      blocks: [
+        {
+          kind: 'contents',
+          entries: [
+            { title: 'Bir', anchor: 'bir' },
+            { title: 'İki, üç', anchor: 'i\u0307ki-üç' },
+          ],
+        },
+      ],
+    });
+  });
+
+  it('çapa GitHub’ınkidir: yerelsiz küçük harf, noktalama atılır, boşluk tire olur', () => {
+    expect(headingAnchor('İşaretleme ve not')).toBe('i\u0307şaretleme-ve-not');
+    expect(headingAnchor("Ana ekran widget'ı")).toBe('ana-ekran-widgetı');
+    expect(headingAnchor('Damga, yıl ve hedef nasıl sayılır')).toBe('damga-yıl-ve-hedef-nasıl-sayılır');
+    expect(headingAnchor('a_b - c 2')).toBe('a_b---c-2');
+  });
+
+  const contents = (list: string, rest = '## Bir\nMetin.\n\n## İki\nMetin.') => `## İçindekiler\n\n${list}\n\n${rest}\n`;
+
+  it.each([
+    ['bağlantıdan sonra düz madde', contents('- [Bir](#bir)\n- İki'), 'satır 4: bağlantı maddesi düz maddeyle karışmış'],
+    ['düz maddeden sonra bağlantı', contents('- İki\n- [Bir](#bir)'), 'satır 4: bağlantı maddesi düz maddeyle karışmış'],
+    ['boş satırla ayrılmış düz madde', contents('- [Bir](#bir)\n\n- İki'), 'satır 5: bağlantı maddesi düz maddeyle karışmış'],
+    ['bağlantının alt maddesi', contents('- [Bir](#bir)\n  - alt'), 'satır 4'],
+    ['bağlantının altına taşan metin', contents('- [Bir](#bir)\ndevamı'), 'satır 4'],
+    ['olmayan başlık', contents('- [Üç](#üç)'), 'satır 3: bu adda ## başlığı yok'],
+    ['aynı başlık iki kez bağlanmış', contents('- [Bir](#bir)\n- [Bir](#bir)'), 'satır 4: aynı başlık iki kez'],
+    ['aynı adda iki bölüm', contents('- [Bir](#bir)', '## Bir\nMetin.\n\n## Bir\nMetin.'), 'satır 3: bu adda birden çok ## başlığı var'],
+    ['uymayan çapa', contents('- [Bir](#iki)'), 'satır 3: çapa "#bir" olmalı'],
+    ['yerele göre çevrilmiş çapa', contents('- [İki](#iki)'), 'satır 3: çapa "#i\u0307ki" olmalı'],
+    ['dış bağlantı', contents('- [Bir](https://example.org)'), 'satır 3: tanınmayan biçim'],
+    ['bağlantının yanında metin', contents('- [Bir](#bir) bölümü'), 'satır 3: tanınmayan biçim'],
+    ['satır içi köşeli ayraç', contents('- Bkz. [Bir]'), 'satır 3: tanınmayan biçim'],
+    ['paragrafta belge içi bağlantı', contents('[Bir](#bir)'), 'satır 3: tanınmayan biçim'],
+    ['kendi bölümüne bağlantı', contents('- [İçindekiler](#i\u0307çindekiler)'), 'satır 3: bağlantı kendi bölümünü gösteriyor'],
+    ['aynı çapayı üreten iki ad', contents('- [Bir](#bir)', '## Bir\nMetin.\n\n## Bir!\nMetin.'), 'satır 3: başka bir ## başlığı da aynı çapayı üretiyor'],
+    ['paragrafla aynı bölümde', contents('Giriş.\n\n- [Bir](#bir)'), 'satır 5: içindekiler bölümünün tek bloğu değil'],
+    ['düz listeyle aynı bölümde', contents('- [Bir](#bir)\n\nMetin.\n\n- düz'), 'satır 3: içindekiler bölümünün tek bloğu değil'],
+    ['başlıksız giriş bölümünde', '- [Bir](#bir)\n\n## Bir\nMetin.\n', 'satır 1: içindekiler başlıksız giriş bölümünde'],
+  ])('%s hata verir', (_name, text, message) => {
+    expect(() => parseHelpText(text)).toThrow(`Kılavuz, ${message}`);
+  });
+
+  it('kılavuzun içindekileri öteki bütün bölümlerdir, aynı sırayla; çapalar GitHub’ınkidir', () => {
+    const sections = parseHelpText(guide);
+    expect(sections[1].title).toBe('İçindekiler');
+    expect(sections[1].blocks).toHaveLength(1);
+    const [block] = sections[1].blocks;
+    const entries = block.kind === 'contents' ? block.entries : [];
+    const titles = guide
+      .split('\n')
+      .filter((line) => line.startsWith('## ') && line !== '## İçindekiler')
+      .map((line) => line.slice(3));
+    expect(entries).toEqual(titles.map((title) => ({ title, anchor: headingAnchor(title) })));
+    // GitHub'ın ürettiği çapalar, sabit: işlev değişirse kendi çıktısıyla karşılaştırma bunu yakalamazdı.
+    expect(entries.map(({ anchor }) => anchor)).toEqual([
+      'kurma-ve-güncelleme',
+      'ekranlar',
+      'harita-görünümü',
+      'kayıt-sayfasında-ne-var',
+      'i\u0307şaretleme-ve-not',
+      'geziler-ve-listeler',
+      'kendi-yerin',
+      'başka-uygulamadan-yer-alma',
+      'kapandı-notu',
+      'sıralama',
+      'yarışma',
+      'damga-yıl-ve-hedef-nasıl-sayılır',
+      'yakınımda-ve-konum-izni',
+      'haritalar-ve-yol-tarifi',
+      'arama',
+      'görünüm',
+      'ana-ekran-widgetı',
+      'yardım-ve-tanıtım',
+      'paylaşma-ve-dışa-aktarma',
+      'yedek-alma-alışkanlığı',
+      'uygulamanın-saklamadıkları',
+      'sorun-olursa',
+    ]);
+  });
+});
+
 describe('desteklenmeyen biçim', () => {
   it.each([
     ['tablo satırı', '| a | b |'],
@@ -151,10 +241,10 @@ describe('docs/KULLANIM.md', () => {
   });
 
   it('hiçbir madde kaybolmaz: madde ve iç madde sayısı dosyadakiyle aynıdır', () => {
-    const items = parseHelpText(guide)
-      .flatMap(({ blocks }) => blocks)
-      .flatMap((block) => (block.kind === 'list' ? block.items : []));
-    expect(items).toHaveLength(starting('- ').length);
+    const blocks = parseHelpText(guide).flatMap((part) => part.blocks);
+    const items = blocks.flatMap((block) => (block.kind === 'list' ? block.items : []));
+    const entries = blocks.flatMap((block) => (block.kind === 'contents' ? block.entries : []));
+    expect(items.length + entries.length).toBe(starting('- ').length);
     expect(items.flatMap(({ children }) => children)).toHaveLength(starting('  - ').length);
   });
 
@@ -459,6 +549,7 @@ describe('docs/KULLANIM.md', () => {
     const backup = section('Yedek alma alışkanlığı');
     expect(backup).toMatch(/1\.15\.0'dan bu yana defterin biçimi değişmedi; o sürümden beri aldığın yedekleri bugünkü sürüm açar\./);
     expect(backup).toMatch(/1\.15\.0'da ve sonrasında aldığın yedeği 1\.14\.0 de açar[^.]*göstermez ama silmez/);
+    expect(backup).toMatch(/1\.14\.0, 5 MB'tan büyük ya da ileri tarihli kayıt taşıyan bir yedeği kabul etmez\./);
     expect(backup).toContain("1.13.0 ve öncesi, 1.14.0'da ve sonrasında aldığın yedeği açamaz");
     expect(backup).toMatch(/Kendi yerlerin, sıralamaların ve kapandı notların da yedeğe girer\*\*[^.]*koordinatı da dosyadadır/);
     expect(backup).toMatch(/Gezilerin ve listelerin yedeğe girer\*\*, geri yükleme onları da değiştirir/);
@@ -472,8 +563,16 @@ describe('docs/KULLANIM.md', () => {
     const item = section('Yedek alma alışkanlığı').split('\n').find((line) => line.startsWith('- **Eski kopyalar**')) ?? '';
     const names = [...Object.values(copies.kinds), copies.link(2), copies.share, copies.delete, settings.restore];
     expect(names.filter((name) => !item.includes(`“${name}”`))).toEqual([]);
-    expect(item).toMatch(/kendi silmez, ama uygulamayı kaldırırsan giderler; yedeğin yerini tutmazlar/);
+    expect(item).toMatch(/kendiliğinden silmez, ama uygulamayı kaldırırsan giderler; yedeğin yerini tutmazlar/);
     expect(item).toMatch(/kopya yazılamazsa geri yükleme yapılmaz/);
+  });
+
+  it('düğmesi ya da bölümü koşula bağlı olanların koşulu yazar', () => {
+    expect(section('Kayıt sayfasında ne var')).toMatch(/“Başka harita uygulamasında aç” yalnızca kaydın haritada yeri biliniyorsa çıkar/);
+    expect(section('Kayıt sayfasında ne var')).toContain('“Nerede yenir” ve “Ne yenir” yalnızca atlasta birbirine bağlı lezzet ve mekân varsa görünür');
+    expect(section('Ekranlar')).toMatch(/Kaydı olan gezinin[^.]*noktalar için en az bir yer ya da mekân gerekir/);
+    expect(section('Yakınımda ve konum izni')).toMatch(/elde bir konum yokken[^.]*“Konum ayarlarını aç” çıkar/);
+    expect(section('Sorun olursa')).toMatch(/Yakınımda'da bu düğmeler yalnızca elde bir konum yokken görünür/);
   });
 
   it('kapalı izin ve kapalı konum için ayar düğmeleri ekrandaki adlarla yazar', () => {

@@ -307,6 +307,22 @@ function openProvinceMap(plate: number, section: Section, taps: readonly (string
   return root;
 }
 
+// Kılavuzun içindekileri: gerçek istemciyle, düğmesine dokunulmuş hâliyle.
+function openContents(): Element {
+  const unmount = mount(<HelpScreen />);
+  const toggle = page.descendants().find((node) => node.attributes.get('aria-expanded') === 'false');
+  if (!toggle) {
+    throw new Error('Kılavuzda içindekiler düğmesi yok');
+  }
+  act(() => void toggle.dispatch('click'));
+  if (toggle.attributes.get('aria-expanded') !== 'true') {
+    throw new Error('İçindekiler açılmadı');
+  }
+  const root = fromFake(page.body);
+  unmount();
+  return root;
+}
+
 // İl haritasının taranan durumları.
 const ZOOM_IN = /^16 kayıt, yaklaş$/;
 const PROVINCE_MAPS: Case[] = [
@@ -1458,7 +1474,10 @@ const SCREENS: Record<Route['name'], Case[]> = {
   copies: COPY_SCREENS,
   sources: [['liste', draw(<SourcesScreen />)]],
   whatsnew: [['liste', draw(<WhatsNewScreen />)]],
-  help: [['kılavuz', draw(<HelpScreen />)]],
+  help: [
+    ['kılavuz', draw(<HelpScreen />)],
+    ['içindekiler açık', openContents()],
+  ],
   faq: [['sorular', draw(<FaqScreen />)]],
   province: [
     ...SECTIONS.map((section): Case => [`Elazığ ${section}`, draw(<ProvinceScreen province={elazig} section={section} />)]),
