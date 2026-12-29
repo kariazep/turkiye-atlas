@@ -35,19 +35,23 @@ export function Screen({ children, nav = 'provinces' }: { children: ReactNode; n
 
 // Kaydetme başarısızsa alt gezinmenin hemen üstünde ince çubuk (yeri: theme.css, data-bottom-bars).
 function SaveErrorBanner() {
-  const { saveState, retrySave } = useJournal();
+  const { saveState, notice, retrySave } = useJournal();
   if (saveState !== 'error') {
     return null;
   }
+  // Kaydetme bir uyarı yüzünden kapalıyken yeniden denemek bir şey yazmaz: yalnız metin durur.
+  const isBlocked = notice === 'load-failed' || notice === 'migration-blocked';
   return (
     <div
       role="alert"
       className="flex items-center justify-between gap-inline bg-ink py-2 pr-[calc(var(--spacing-margin)+env(safe-area-inset-right))] pl-[calc(var(--spacing-margin)+env(safe-area-inset-left))] font-sans text-body text-paper"
     >
       <span>{strings.journal.saveFailed}</span>
-      <button type="button" onClick={retrySave} className="min-h-touch-min font-semibold underline">
-        {strings.journal.retrySave}
-      </button>
+      {isBlocked ? null : (
+        <button type="button" onClick={retrySave} className="min-h-touch-min font-semibold underline">
+          {strings.journal.retrySave}
+        </button>
+      )}
     </div>
   );
 }

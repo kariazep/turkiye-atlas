@@ -3,6 +3,7 @@ import { act } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, mount, page } from './dom.testHelper';
 import { JournalNotice } from '../components/JournalNotice';
+import { Screen } from '../components/Screen';
 import { createJournalController, type JournalController } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, addVisit, parseJournalFile, serializeJournal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
@@ -189,5 +190,69 @@ describe('okunamayan defter: “Yeniden dene”', () => {
     app.reads.mockClear();
     await act(async () => expect(await app.controller.retryLoad()).toBe(true));
     expect(app.reads).not.toHaveBeenCalled();
+  });
+});
+
+describe('“Kaydedilemedi.” çubuğu', () => {
+  // Uyarı ve çubuk birlikte: ekran gövdesi, gerçek denetleyici.
+  async function openScreen(storage: ReturnType<typeof createJournalStorage>) {
+    const controller = createJournalController({ storage });
+    const unmount = mount(
+      <JournalProvider controller={controller}>
+        <Screen>
+          <JournalNotice />
+        </Screen>
+      </JournalProvider>,
+    );
+    cleanup = () => {
+      unmount();
+      controller.dispose();
+    };
+    await act(async () => {});
+    await act(async () => void controller.addVisit('yer', '23-buzluk-magarasi'));
+    return controller;
+  }
+  const bar = () => find((node) => node.attributes.get('role') === 'alert') as FakeNode;
+  const retryButtons = () => page.descendants().filter((node) => node.nodeName === 'BUTTON' && node.textContent === text.retrySave);
+
+  it('dosya okunamadıysa düğmesizdir; “Yeniden dene” yalnız uyarıdadır', async () => {
+    const storage = createJournalStorage(createMemoryAdapter());
+    vi.spyOn(storage, 'load').mockRejectedValue(new Error('okunamıyor'));
+    await openScreen(storage);
+    expect(bar().textContent).toBe(text.saveFailed);
+    expect(retryButtons()).toHaveLength(1);
+    expect(bar().descendants()).not.toContain(retryButtons()[0]);
+  });
+
+  it('dosyanın kopyası alınamadıysa düğmesizdir ve ekranda “Yeniden dene” yoktur', async () => {
+    const storage = createJournalStorage(createMemoryAdapter());
+    vi.spyOn(storage, 'load').mockResolvedValue({ journal: EMPTY_JOURNAL, migration: 'copy-failed' });
+    await openScreen(storage);
+    expect(bar().textContent).toBe(text.saveFailed);
+    expect(retryButtons()).toEqual([]);
+  });
+
+  // Uyarı olsa da kaydetme açıksa düğme durur.
+  it.each([
+    ['uyarı yokken', undefined],
+    ['önceki kopyadan açılan defterde', 'from-previous'],
+    ['bozuk dosya kenara alınıp boş açılan defterde', 'corrupt-set-aside'],
+  ] as const)('olağan yazma hatasında (%s) düğmesi durur ve dokununca yazar', async (_name, recovered) => {
+    const files = createMemoryAdapter();
+    const write = vi.spyOn(files, 'writeText').mockRejectedValueOnce(new Error('yer yok'));
+    const storage = createJournalStorage(files);
+    if (recovered) {
+      vi.spyOn(storage, 'load').mockResolvedValue({ journal: EMPTY_JOURNAL, recovered });
+    }
+    const controller = await openScreen(storage);
+    expect(controller.getState().notice).toBe(recovered ?? null);
+    expect(bar().textContent).toBe(`${text.saveFailed}${text.retrySave}`);
+    await act(async () => {
+      retryButtons()[0].dispatch('click');
+      await controller.flush();
+    });
+    expect(write.mock.calls.length).toBeGreaterThan(1);
+    expect(bar()).toBeUndefined();
+    expect(Object.keys(parseJournalFile(files.files.get(CURRENT_FILE) as string).journal.entries)).toEqual(['yer:23-buzluk-magarasi']);
   });
 });
