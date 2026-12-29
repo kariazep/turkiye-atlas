@@ -241,7 +241,7 @@ export const strings = {
     goToProvinces: 'İllere git',
     prompt: {
       title: 'Yakındaki yerleri görmek için konumunu kullan',
-      body: `Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Hiçbir yere gönderilmez. ${LOCATION_EXCEPTION}`,
+      body: `Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Uygulama, konumunu hiçbir yere göndermez; konumu telefonun kendisi hesaplar, çoğunlukla Google Play hizmetleriyle. ${LOCATION_EXCEPTION}`,
       action: 'Konumu kullan',
     },
     denied: {
@@ -1823,7 +1823,7 @@ export const strings = {
     // "react · MIT".
     componentLine: (name: string, license: string) => `${name}${SEPARATOR}${license}`,
     playServices:
-      "Konumu, Android'de Google Play hizmetlerinin konum kitaplığı hesaplar. Uygulama konumu hiçbir sunucuya göndermez; Google Play hizmetleri ise telefonun konum ayarlarına göre Google ile veri alışverişi yapabilir.",
+      "Konumu, Android'de çoğunlukla Google Play hizmetlerinin konum kitaplığı hesaplar; o kullanılamadığında Android'in kendi konum servisi hesaplar. Uygulama konumu hiçbir sunucuya göndermez; Google Play hizmetleri ise telefonun konum ayarlarına göre Google ile veri alışverişi yapabilir.",
   },
   // Arama ve süzgeç (F1-07).
   search: {
