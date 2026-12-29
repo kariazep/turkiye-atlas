@@ -586,7 +586,8 @@ describe('defter hazır değilken', () => {
     start('#/listeler', {}, {}, 'load-failed');
     for (const [address, title] of [['#/listeler', 'Listelerim'], [`#/liste/${A}`, 'Liste'], ['#/liste/tekrar', 'Tekrar giderim']]) {
       await enterAddress(address);
-      expect([texts('h1'), texts('p'), all('li').length, drawn()], address).toEqual([[title], [strings.journal.notices['load-failed']], 0, []]);
+      expect([texts('h1'), texts('p'), all('li').length, drawn()], address).toEqual([[title], [strings.journal.notices['load-failed'], ''], 0, []]);
+      expect(all('button').map((node) => node.textContent || node.attributes.get('aria-label')), address).toEqual([strings.nav.back, strings.journal.retryLoad]);
     }
     await enterAddress(PLACE_HASH);
     expect(texts('h2')).not.toContain('LİSTELERİN');

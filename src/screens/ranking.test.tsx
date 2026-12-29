@@ -482,7 +482,7 @@ describe('defter hazır değilken', () => {
     start(HASH, {}, {}, 'load-failed');
     for (const [address, title] of [[HASH, 'Kaleler'], [LIST_HASH, 'Liste']]) {
       await enterAddress(address);
-      expect([texts('h1'), texts('p'), buttons()]).toEqual([[title], [strings.journal.notices['load-failed']], []]);
+      expect([texts('h1'), texts('p'), buttons()]).toEqual([[title], [strings.journal.notices['load-failed'], ''], [strings.journal.retryLoad]]);
     }
   });
 

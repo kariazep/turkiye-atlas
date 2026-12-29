@@ -143,8 +143,8 @@ describe('gezinin kitabı', () => {
   it('defter yüklenirken yalnızca başlık, okunamadıysa başlık ve bildirim vardır; önceki kopyadan açılanda kitap da vardır', () => {
     expect([texts(drawTrip(karadeniz, LOADING_STATE), 'h1'), texts(main(drawTrip(karadeniz, LOADING_STATE)), 'p')]).toEqual([[trips.unnamed], [book.label]]);
     const failed = drawTrip(karadeniz, readyState(SAMPLE_TRIP_JOURNAL, 'load-failed'));
-    expect(texts(main(failed), 'p')).toEqual([book.label, journalText.notices['load-failed']]);
-    expect([switches(failed), buttons(failed)]).toEqual([[], []]);
+    expect(texts(main(failed), 'p')).toEqual([book.label, journalText.notices['load-failed'], '']);
+    expect([switches(failed), buttons(failed)]).toEqual([[], [journalText.retryLoad]]);
     const older = drawTrip(karadeniz, readyState(SAMPLE_TRIP_JOURNAL, 'from-previous'));
     expect(texts(main(older), 'p')).toContain(journalText.notices['from-previous']);
     expect(buttons(older)).toEqual([book.print]);
@@ -154,12 +154,12 @@ describe('gezinin kitabı', () => {
 describe('anahtarlar', () => {
   const marked = [drawBook(2026, markedJournal()), drawTrip(MARKS.tripId, markedJournal())];
 
-  it('“Notlarım” ve “Kiminle” açık, “Atlasın anlatımı” kapalı gelir; sayılar kitaptakilerdir', () => {
+  it('“Notlarım” açık, “Kiminle” ve “Atlasın anlatımı” kapalı gelir; sayılar kitaptakilerdir', () => {
     for (const root of marked) {
       // İki ziyaretin notu, kendi yerinin ziyaret notu ve gezinin notu.
       expect(switches(root)).toEqual([
         ['Notlarım', '4 notun kitaba girer', 'true'],
-        ['Kiminle', '3 ziyarette yazılı', 'true'],
+        ['Kiminle', 'Kiminle bilgisi kitaba girmez', 'false'],
         ['Atlasın anlatımı', 'Yalnızca kendi yazdıkların basılır', 'false'],
       ]);
       const notes = byTag(main(root), 'p').map(textOf).filter((line) => /-NOT|GEZI-NOTU/.test(line));
@@ -181,7 +181,7 @@ describe('anahtarlar', () => {
     expect([names(drawBook(2026, elsewhere)), names(drawTrip('g1', elsewhere))]).toEqual([['Atlasın anlatımı'], ['Atlasın anlatımı']]);
     expect(switches(drawBook(2025, elsewhere)).slice(0, 2)).toEqual([
       ['Notlarım', '1 notun kitaba girer', 'true'],
-      ['Kiminle', '1 ziyarette yazılı', 'true'],
+      ['Kiminle', 'Kiminle bilgisi kitaba girmez', 'false'],
     ]);
   });
 
@@ -266,10 +266,10 @@ describe('adresin hâlleri', () => {
   it('defter yüklenirken yalnızca başlık, okunamadıysa başlık ve bildirim vardır', () => {
     expect(texts(main(drawBook(2026, LOADING_STATE)), 'p')).toEqual([book.label]);
     const failed = drawBook(2026, readyState(EMPTY_JOURNAL, 'load-failed'));
-    expect(texts(main(failed), 'p')).toEqual([book.label, journalText.notices['load-failed']]);
-    for (const root of [drawBook(2026, LOADING_STATE), failed]) {
+    expect(texts(main(failed), 'p')).toEqual([book.label, journalText.notices['load-failed'], '']);
+    for (const [root, offered] of [[drawBook(2026, LOADING_STATE), []], [failed, [journalText.retryLoad]]] as const) {
       expect(texts(root, 'h1')).toEqual(['2026']);
-      expect([switches(root), buttons(root), map(root)]).toEqual([[], [], undefined]);
+      expect([switches(root), buttons(root), map(root)]).toEqual([[], offered, undefined]);
     }
   });
 

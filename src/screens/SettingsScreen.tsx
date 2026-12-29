@@ -3,6 +3,8 @@ import { BackupStatusLine } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
 import { useIntro } from '../components/introContext';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { PRIMARY_BUTTON, SECONDARY_BUTTON, TEXT_BUTTON } from '../components/buttonClasses';
+import { Status, type StatusLine } from '../components/Status';
 import {
   backupText,
   exceedsBackupLimit,
@@ -29,8 +31,6 @@ import { strings } from '../strings';
 import { useLoaded } from './copies/useLoaded';
 import { HomeScreenSection } from './settings/HomeScreenSection';
 import { RestoreConfirmPanel } from './settings/RestoreConfirmPanel';
-import { PRIMARY_BUTTON, SECONDARY_BUTTON, TEXT_BUTTON } from './settings/buttonClasses';
-import { Status, type StatusLine } from './settings/Status';
 import {
   backupFailureMessage,
   backupOutcomeMessage,

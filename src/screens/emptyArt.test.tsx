@@ -37,7 +37,7 @@ const textAfterArt = (markup: string, name: ArtName) => {
 
 // Metinler çizimlerden önceki sürümden birebir (konum cümlesi sonradan genişledi); strings.ts'ten okunmaz ki değişiklik fark edilsin.
 const JOURNAL_TEXT = ['Defterin boş', 'Gittiğin yeri ya da yediğin lezzeti işaretlediğinde burada görünür.'];
-const WISHES_TEXT = ['İstek listen boş', 'Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.'];
+const WISHES_TEXT = ['İstediklerin boş', 'Gitmek ya da tatmak istediğin kaydın dairesine dokunup listene ekle.'];
 const NEARBY_TEXT = [
   'Yakındaki yerleri görmek için konumunu kullan',
   "Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Uygulama, konumunu hiçbir yere göndermez; konumu telefonun kendisi hesaplar, çoğunlukla Google Play hizmetleriyle. Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.",

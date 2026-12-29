@@ -28,7 +28,7 @@ const FOOD = '23-harput-koftesi';
 const [VENUE] = venuesForFood(getAtlas(23, atlasByPlate) as AtlasFile, FOOD);
 const RECORD_HASH = `#/il/23/yer/${PLACE}`;
 const JOURNAL_HASH = '#/defterim';
-const CIRCLE = 'Harput Kalesi: istek listende, seçenekleri aç';
+const CIRCLE = 'Harput Kalesi: İstediklerinde, seçenekleri aç';
 
 type Entries = Record<string, JournalRecord>;
 
@@ -647,7 +647,7 @@ describe("Defterim'de açılan bölüm", () => {
     await tapLater('Bitti');
     await wait(0);
     expect(pressed()).toEqual(['İstediklerim', 'Hepsi']);
-    expect(page.textContent).toContain('İstek listen boş');
+    expect(page.textContent).toContain('İstediklerin boş');
     await tapLater('Gittiklerim');
     expect(view.getState().section).toBe('visited');
   });

@@ -58,7 +58,7 @@ Yükseltme önerileri Dependabot'tan gelir (`.github/dependabot.yml`); yukarıda
 Dependabot pull request'i şöyle incelenir:
 - Pull request kendiliğinden birleştirilmez; otomatik birleştirme açılmaz.
 - Her eylemin sürüm notu okunur; ana sürüm değişiyorsa girdi adlarının değişip değişmediğine bakılır. Bir commit'in etiketi yoksa Dependabot en son commit'i önerebilir; bu en son sürümle aynı olmayabilir, sürüm notu adımı bunu yakalar.
-- `actions/download-artifact` imza anahtarının bulunduğu işte (`imzala-yayimla`) çalışır: bu eylemin yükseltmesi, eski ve yeni SHA arasındaki fark GitHub'da gözden geçirilmeden birleştirilmez. İmzalanacak dosyayı taşıdığı için `actions/upload-artifact` için de aynı özen gösterilir.
+- Beş eylemden (`actions/checkout`, `actions/setup-node`, `actions/setup-java`, `actions/upload-artifact`, `actions/download-artifact`) hangisi yükselirse yükselsin, eski ve yeni SHA arasındaki fark GitHub'da gözden geçirilmeden birleştirilmez. İlk üçü imzalanacak APK'yı üreten işte (`derle`) çalışır, yani çıktıyı değiştirebilir; `upload-artifact` aynı işte o dosyayı imzalamaya taşır; `download-artifact` ise imza anahtarının bulunduğu işte (`imzala-yayimla`) çalışır.
 - “Denetim” iş akışının iki işi de yeşil olmalıdır. “Denetim” `upload-artifact` ve `download-artifact` eylemlerini çalıştırmaz; biri yükseldiyse birleştirmeden sonraki ilk yayın `taslak` ile denenir.
 - Dependabot dalından “APK derle” elle başlatılmaz: o çalışmayı başlatan kişi sayılır ve `yayin` onayı verilirse henüz birleştirilmemiş eylem imza anahtarının bulunduğu işte çalışır.
 

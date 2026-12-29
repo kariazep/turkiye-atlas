@@ -163,7 +163,7 @@ describe('anahtarlar', () => {
       const first = states();
       expect(first).toEqual([
         ['true', 'Notlarım4 notun kitaba girer'],
-        ['true', 'Kiminle3 ziyarette yazılı'],
+        ['false', 'KiminleKiminle bilgisi kitaba girmez'],
         ['false', 'Atlasın anlatımıYalnızca kendi yazdıkların basılır'],
       ]);
       await flip('notes');
@@ -172,7 +172,7 @@ describe('anahtarlar', () => {
       await flip('narrative');
       expect(states()).toEqual([
         ['false', 'NotlarımNotların kitaba girmez'],
-        ['false', 'KiminleKiminle bilgisi kitaba girmez'],
+        ['true', 'Kiminle3 ziyarette yazılı'],
         ['true', 'Atlasın anlatımıKayıtların kısa anlatımı da basılır'],
       ]);
       await flip('notes');
@@ -188,7 +188,7 @@ describe('anahtarlar', () => {
     for (const hash of [YEAR_HASH, TRIP_HASH]) {
       const documents: { paper: string; whole: string }[] = [];
       open(async () => void documents.push({ paper: printedPage(), whole: wholePage() }), hash, markedJournal());
-      const shown = { notes: true, companions: true, narrative: false };
+      const shown = { notes: true, companions: false, narrative: false };
       for (const wanted of BOOK_OPTIONS) {
         for (const option of ['notes', 'companions', 'narrative'] as const) {
           if (shown[option] !== wanted[option]) {
@@ -234,10 +234,13 @@ describe('anahtarlar', () => {
     for (const hash of [YEAR_HASH, TRIP_HASH]) {
       const full = await paperOf(hash, markedJournal());
       expect(full).toContain(MARKS.visitNote);
+      // “Kiminle” kapalı gelir; açılınca adlar kâğıda geçer.
+      expect(full).not.toContain(MARKS.companion);
+      expect(await paperOf(hash, markedJournal(), ['companions'])).toContain(MARKS.companion);
       expect(await paperOf(hash, markedJournal(), ['notes'])).toBe(await paperOf(hash, markedJournal({ notes: false })));
-      expect(await paperOf(hash, markedJournal(), ['companions'])).toBe(await paperOf(hash, markedJournal({ companions: false })));
-      expect(await paperOf(hash, markedJournal(), ['notes', 'companions'])).toBe(await paperOf(hash, markedJournal({ notes: false, companions: false })));
-      expect(await paperOf(hash, markedJournal(), ['notes', 'notes', 'narrative', 'narrative'])).toBe(full);
+      expect(full).toBe(await paperOf(hash, markedJournal({ companions: false })));
+      expect(await paperOf(hash, markedJournal(), ['notes'])).toBe(await paperOf(hash, markedJournal({ notes: false, companions: false })));
+      expect(await paperOf(hash, markedJournal(), ['notes', 'notes', 'companions', 'companions', 'narrative', 'narrative'])).toBe(full);
     }
   });
 

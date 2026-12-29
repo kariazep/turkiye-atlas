@@ -30,7 +30,7 @@ const WORKING = 'Widget hazırlanıyor…';
 const ASKED = 'Eklemek için telefonunun sorusunu onayla.';
 const FAILED = 'Widget hazırlanamadı. Yeniden dene.';
 const MANUAL = "Ana ekranda boş bir yere basılı tut, widget listesinden Türkiye Atlası'nı seç.";
-const UNREADABLE = 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor.';
+const UNREADABLE = 'Kayıt dosyası okunamadı. Eski dosyaya dokunulmaması için değişiklikler kaydedilmiyor; bu sırada yaptığın işaretler kalmaz.';
 
 const NOW = new Date(2026, 11, 24, 15, 30);
 const journal: Journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
@@ -196,7 +196,7 @@ describe('bölümün hâlleri', () => {
 
   it('defter okunamadıysa düğme kapalıdır; nedeni defter bildiriminin sözüdür ve düğmenin açıklamasıdır', async () => {
     const { loadWriter, pin } = await start({ state: readyState(EMPTY_JOURNAL, 'load-failed') });
-    expect(lines()).toEqual([LABEL, INTRO, UNREADABLE, ADD]);
+    expect(lines()).toEqual([LABEL, INTRO, UNREADABLE, 'Yeniden dene', ADD]);
     expect(button()?.attributes.has('disabled')).toBe(true);
     const reason = page.descendants().find((node) => node.attributes.get('id') === button()?.attributes.get('aria-describedby'));
     expect(reason?.textContent).toBe(UNREADABLE);

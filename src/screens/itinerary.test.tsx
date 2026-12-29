@@ -480,7 +480,7 @@ describe('durak seçimi sayfası', () => {
     await start({ route: undefined, entries: {} });
     await openSheet();
     expect(sheetTexts()).toEqual([
-      "İstek listende haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
+      "İstediklerinde haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup “Gitmek istiyorum”u seç.",
     ]);
   });
 

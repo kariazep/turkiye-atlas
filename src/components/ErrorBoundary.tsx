@@ -10,10 +10,10 @@ import { useNavigation } from '../lib/navigation';
 import type { PrefsController } from '../lib/prefs/controller';
 import { NEARBY_ROUTE, formatRoute } from '../lib/route';
 import { appVersion } from '../lib/version';
-import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '../screens/settings/buttonClasses';
-import { Status, type StatusLine } from '../screens/settings/Status';
 import { strings } from '../strings';
+import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './buttonClasses';
 import { Screen, ScreenHeader } from './Screen';
+import { Status, type StatusLine } from './Status';
 
 export interface Failure {
   error: unknown;

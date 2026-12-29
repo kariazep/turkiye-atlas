@@ -117,7 +117,7 @@ describe('rotadaki kendi yerin', () => {
     // Atlasın iki durağı görünür, kendi yerin bilinmez.
     expect(shown()).toContain('2 DURAK');
     const buttons = all('main')[0].descendants().filter(({ nodeName }) => nodeName === 'BUTTON').map(nameOf);
-    expect(buttons.filter((name) => name !== strings.viewToggle.list && name !== strings.viewToggle.map && !name.startsWith('Geri'))).toEqual([]);
+    expect(buttons.filter((name) => name !== strings.viewToggle.list && name !== strings.viewToggle.map && !name.startsWith('Geri'))).toEqual([strings.journal.retryLoad]);
     expect(all('select')).toEqual([]);
     await tap(strings.viewToggle.map);
     expect(target(text.addStops)).toBeUndefined();

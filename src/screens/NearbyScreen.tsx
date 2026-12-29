@@ -9,6 +9,7 @@ import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { ViewToggle } from '../components/ViewToggle';
+import { SECONDARY_BUTTON } from '../components/buttonClasses';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import {
   NEARBY_KINDS,
@@ -41,7 +42,6 @@ import { formatClockTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { listTags, withOwnMeta, withVisitsMeta } from './recordText';
-import { SECONDARY_BUTTON } from './settings/buttonClasses';
 
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 const PRIMARY_BUTTON =

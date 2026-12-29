@@ -163,11 +163,14 @@ describe('kaydı az ya da okunamayan defter', () => {
 
   it.each([
     ['yüklenirken yalnızca başlık', LOADING_STATE, []],
-    ['dosya okunamadıysa başlık ve bildirim', readyState(EMPTY_JOURNAL, 'load-failed'), [strings.journal.notices['load-failed']]],
+    ['dosya okunamadıysa başlık ve bildirim', readyState(EMPTY_JOURNAL, 'load-failed'), [strings.journal.notices['load-failed'], '']],
   ])('%s', (_name, state, paragraphs) => {
     const root = draw(state);
     expect(texts(root, 'h1')).toEqual(['İstatistik']);
     expect(texts(root, 'p')).toEqual(paragraphs);
+    // Yalnız simgeli düğme adıyla sayılır: geri düğmesi ve okunamayan dosyada yeniden deneme dışında düğme yoktur.
+    const names = byTag(root, 'button').map((button) => textOf(button) || button.attrs['aria-label']);
+    expect(names).toEqual(state.notice === 'load-failed' ? [strings.nav.back, strings.journal.retryLoad] : [strings.nav.back]);
     expect([...byTag(root, 'h2'), ...byTag(root, 'li')]).toEqual([]);
   });
 });

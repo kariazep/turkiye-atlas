@@ -1,4 +1,4 @@
-// Ayarlar'ın tam genişlikteki düğmeleri.
+// Ortak düğme sınıfları: tam genişlikteki birincil ve ikincil düğme, yazı düğmesi.
 export const PRIMARY_BUTTON =
   'flex min-h-touch w-full items-center justify-center rounded-full bg-accent px-margin font-sans text-body font-semibold text-on-accent disabled:opacity-50';
 export const SECONDARY_BUTTON =

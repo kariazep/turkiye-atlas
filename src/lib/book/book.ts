@@ -26,7 +26,7 @@ export interface BookOptions {
   readonly narrative: boolean;
 }
 
-export const DEFAULT_BOOK_OPTIONS: BookOptions = Object.freeze({ notes: true, companions: true, narrative: false });
+export const DEFAULT_BOOK_OPTIONS: BookOptions = Object.freeze({ notes: true, companions: false, narrative: false });
 
 export interface BookCover {
   readonly kind: BookRequest['kind'];

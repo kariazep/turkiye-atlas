@@ -13,12 +13,12 @@ const { tableSection: text } = strings.exports;
 const BODY = 'px-margin font-sans text-body text-ink';
 const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
-// "TABLO (EXCEL)": bütün ziyaretler ve istekler. Notlar ve “kiminle” her açılışta dosyaya girer durumda gelir; seçim
-// saklanmaz.
+// "TABLO (EXCEL)": bütün ziyaretler ve istekler. Her açılışta notlar dosyaya girer, “kiminle” girmez durumda gelir
+// (kişi adları yalnızca kullanıcı açarsa gider); seçim saklanmaz.
 export function TableSection({ journal }: { journal: Journal }) {
   const source = useAtlas();
   const [notes, setNotes] = useState(true);
-  const [companions, setCompanions] = useState(true);
+  const [companions, setCompanions] = useState(false);
   // Ekrandaki sayılar ve paylaşılan dosya aynı tablodandır.
   const table = useMemo(() => journalTable(journal, source, { notes, companions }), [journal, source, notes, companions]);
   const { visits, wishes, noteCount, companionCount } = table;

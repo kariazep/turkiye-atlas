@@ -594,7 +594,7 @@ describe('defter hazır değilken', () => {
     start('#/geziler', EMPTY_JOURNAL, 'load-failed');
     for (const [address, title] of ADDRESSES) {
       await enterAddress(address);
-      expect(shown()).toBe(`${title}${strings.journal.notices['load-failed']}`);
+      expect(shown()).toBe(`${title}${strings.journal.notices['load-failed']}${strings.journal.retryLoad}`);
     }
   });
 

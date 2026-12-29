@@ -67,7 +67,7 @@ describe('metin', () => {
     expect(undoText(undoable('visit-first', 'lezzet:a'))).toBe('Yedim olarak işaretlendi');
     expect(undoText(undoable('visit-added', 'lezzet:a'))).toBe('Ziyaret eklendi');
     expect(undoText(undoable('visit-added'))).toBe('Ziyaret eklendi');
-    expect(undoText(wish)).toBe('İstek listene eklendi');
+    expect(undoText(wish)).toBe('İstediklerine eklendi');
     expect(undoText(undoable('wish-removed'))).toBe('İstekten çıkarıldı');
     expect(undoText(undoable('visit-removed'))).toBe('Ziyaret silindi');
   });
@@ -88,7 +88,7 @@ describe('çubuk', () => {
     const bar = /<div role="status">([\s\S]*?)<\/button>/.exec(markup)?.[1] ?? '';
     expect(bar).toContain('bg-ink');
     expect(bar).toContain('text-paper');
-    expect(bar).toContain('>İstek listene eklendi</span>');
+    expect(bar).toContain('>İstediklerine eklendi</span>');
     expect(bar).toMatch(/<button [^>]*min-h-touch-min[^>]*>Geri al$/);
   });
 

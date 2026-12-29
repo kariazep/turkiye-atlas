@@ -2,6 +2,8 @@ import { useCallback, useId, useLayoutEffect, useRef, useState, type ReactNode }
 import { ConfirmDelete } from '../components/ConfirmDelete';
 import { Screen, ScreenHeader } from '../components/Screen';
 import { BELOW_STATUS_BAR } from '../components/scrollClasses';
+import { SECONDARY_BUTTON } from '../components/buttonClasses';
+import { Status, type StatusLine } from '../components/Status';
 import {
   BACKUP_MIME_TYPE,
   readBackupFile,
@@ -23,8 +25,6 @@ import { strings } from '../strings';
 import { useCopyDetails, type CopyDetail } from './copies/useCopyDetails';
 import { useLoaded } from './copies/useLoaded';
 import { RestoreConfirmPanel } from './settings/RestoreConfirmPanel';
-import { SECONDARY_BUTTON } from './settings/buttonClasses';
-import { Status, type StatusLine } from './settings/Status';
 import { restoreFailureMessage } from './settingsText';
 
 const BODY = 'font-sans text-body text-ink';

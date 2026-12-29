@@ -174,13 +174,13 @@ describe('ekran', () => {
 
   it('defter ya da ayarlar okunurken yalnızca başlık vardır; dosyası okunamayan defterde nedeni de yazar', () => {
     const unread = parseMarkup(renderToStaticMarkup(<JournalProvider initialState={readyState(journal)}><ExportScreen /></JournalProvider>));
-    for (const [root, paragraphs] of [
-      [draw(LOADING_STATE), ['AYARLAR']],
-      [unread, ['AYARLAR']],
-      [draw(readyState(EMPTY_JOURNAL, 'load-failed')), ['AYARLAR', journalText.notices['load-failed']]],
+    for (const [root, paragraphs, offered] of [
+      [draw(LOADING_STATE), ['AYARLAR'], []],
+      [unread, ['AYARLAR'], []],
+      [draw(readyState(EMPTY_JOURNAL, 'load-failed')), ['AYARLAR', journalText.notices['load-failed'], ''], [journalText.retryLoad]],
     ] as const) {
       expect([texts(root, 'h1'), texts(root, 'h2'), texts(root, 'p')]).toEqual([['Dışa ve içe aktar'], [], paragraphs]);
-      expect(texts(root, 'button').filter(Boolean)).toEqual([]);
+      expect(texts(root, 'button').filter(Boolean)).toEqual(offered);
     }
   });
 
@@ -206,8 +206,10 @@ describe('tablo bölümü', () => {
     expect(lines(TABLE)).toEqual(['Ziyaretlerin ve isteklerin; tablo uygulamalarında açılır.', '113 ziyaret, 12 istek. Konum girmez.', '']);
     expect(switchTexts()).toEqual([
       ['Notlarım4 notun dosyaya girer', 'true'],
-      ['Kiminle12 ziyarette yazılı', 'true'],
+      ['KiminleKiminle bilgisi dosyaya girmez', 'false'],
     ]);
+    await flip('Kiminle');
+    expect(switchTexts()[1]).toEqual(['Kiminle12 ziyarette yazılı', 'true']);
     expect(lines(POINTS)).toEqual(['69 nokta. Konumu olmayan 44 lezzet girmez.', '']);
   });
 
@@ -238,7 +240,7 @@ describe('tablo bölümü', () => {
     };
     expect(await summaryOf(journalWith({ [FOOD]: [{}] }))).toEqual(['1 ziyaret. Konum girmez.', []]);
     expect(await summaryOf(journalWith({ [FOOD]: [{ note: 'x' }, {}] }))).toEqual(['2 ziyaret. Konum girmez.', ['Notlarım1 notun dosyaya girer']]);
-    expect(await summaryOf(journalWith({ [FOOD]: [{ with: 'x' }] }))).toEqual(['1 ziyaret. Konum girmez.', ['Kiminle1 ziyarette yazılı']]);
+    expect(await summaryOf(journalWith({ [FOOD]: [{ with: 'x' }] }))).toEqual(['1 ziyaret. Konum girmez.', ['KiminleKiminle bilgisi dosyaya girmez']]);
     expect(await summaryOf({ ...EMPTY_JOURNAL, entries: { [KALE]: { wish: '2026-10-07' } } })).toEqual(['1 istek. Konum girmez.', []]);
   });
 
@@ -258,11 +260,11 @@ describe('tablo bölümü', () => {
 });
 
 describe('anahtarlar', () => {
-  it('“Notlarım” ve “Kiminle” açık, “Kendi yerlerimin konumu” kapalı gelir; açıklama duruma göredir', async () => {
+  it('“Notlarım” açık, “Kiminle” ve “Kendi yerlerimin konumu” kapalı gelir; açıklama duruma göredir', async () => {
     await openApp('#/aktar', { journal });
     expect(switchTexts()).toEqual([
       ['Notlarım2 notun dosyaya girer', 'true'],
-      ['Kiminle2 ziyarette yazılı', 'true'],
+      ['KiminleKiminle bilgisi dosyaya girmez', 'false'],
       ['Kendi yerlerimin konumu2 noktan var; açmazsan girmez', 'false'],
     ]);
     for (const name of ['Notlarım', 'Kiminle', 'Kendi']) {
@@ -270,7 +272,7 @@ describe('anahtarlar', () => {
     }
     expect(switchTexts()).toEqual([
       ['NotlarımNotların dosyaya girmez', 'false'],
-      ['KiminleKiminle bilgisi dosyaya girmez', 'false'],
+      ['Kiminle2 ziyarette yazılı', 'true'],
       ['Kendi yerlerimin konumu2 noktan dosyaya girer', 'true'],
     ]);
   });
@@ -402,6 +404,12 @@ describe('harita noktaları bölümü', () => {
 });
 
 describe('paylaşılan dosya', () => {
+  it('anahtarlara dokunmadan paylaşılan tabloda notlar vardır, “kiminle” adı yoktur', async () => {
+    await openApp('#/aktar', { journal });
+    await tap('Tabloyu paylaş');
+    expect([/ZZNOT/.test(lastFile().text), lastFile().text.includes('ZZKIMINLE')]).toEqual([true, false]);
+  });
+
   it('tablo, ekrandaki iki anahtarın dört durumunda da tam olarak o durumun tablosudur', async () => {
     await openApp('#/aktar', { journal, around: located });
     const source = atlasFor(journal);
