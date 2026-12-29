@@ -66,7 +66,7 @@ describe('GÖRÜNÜM bölümü', () => {
   it('grubun ekran okuyucu adı, hemen üstünde görünen etiketle aynıdır; her çip durumunu bildirir', () => {
     const markup = render(EMPTY_PREFS);
     for (const [name] of GROUPS) {
-      expect(markup).toMatch(new RegExp(`<p [^>]*>${name}</p><div role="group" aria-label="${name}"`));
+      expect(markup).toMatch(new RegExp(`<h3 [^>]*>${name}</h3><div role="group" aria-label="${name}"`));
       for (const { tag } of chips(markup, name)) {
         expect(tag).toMatch(/ aria-pressed="(true|false)"/);
       }

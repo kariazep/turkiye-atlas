@@ -104,8 +104,8 @@ export function ScreenHeader({
   );
 }
 
-// Üst etiket satırı: "23 · DOĞU ANADOLU". heading: aynı görünümde ikinci düzey başlık.
-export function LabelLine({ children, heading = false }: { children: ReactNode; heading?: boolean }) {
-  const Tag = heading ? 'h2' : 'p';
+// Üst etiket satırı: "23 · DOĞU ANADOLU". heading: aynı görünümde başlık; true ikinci, 3 üçüncü düzey.
+export function LabelLine({ children, heading = false }: { children: ReactNode; heading?: boolean | 3 }) {
+  const Tag = heading === 3 ? 'h3' : heading ? 'h2' : 'p';
   return <Tag className="font-sans text-label font-semibold tracking-label text-ink-muted">{children}</Tag>;
 }

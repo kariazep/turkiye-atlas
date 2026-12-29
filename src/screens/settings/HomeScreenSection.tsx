@@ -108,7 +108,7 @@ function HomeScreen({ api, loadWriter }: { api: WidgetApi; loadWriter: () => Pro
   return (
     <section className="border-t border-divider pt-5 pb-6">
       <div className="flex flex-col gap-3 px-margin pb-3">
-        <LabelLine>{text.label}</LabelLine>
+        <LabelLine heading>{text.label}</LabelLine>
         <p className="font-sans text-body text-ink">{text.intro}</p>
         {ready !== null && ready.count > 0 ? <p className="font-sans text-body text-ink">{text.added}</p> : null}
       </div>
