@@ -145,6 +145,8 @@ export interface FilterVisibility {
   readonly foodCategories: readonly FoodCategory[];
   readonly registrations: readonly RegistrationOption[];
   readonly practical: readonly PracticalFilter[];
+  // Her süzgecin tek başına bulduğu kayıt sayısı (çipte yazar); sıfır olan süzgeç practical'da yer almaz.
+  readonly practicalCounts: Readonly<Record<PracticalFilter, number>>;
   // Mevsim ve pratik bilgi alanlarından en az biri yazılı kayıt sayısı (nottaki N).
   readonly practicalCount: number;
 }
@@ -184,12 +186,16 @@ export function filterScope(
     const categories = new Set(
       listed.map((hit) => (kind === 'lezzet' && hit.type === 'lezzet' ? hit.record.category : null)),
     );
+    const practicalCounts = Object.fromEntries(
+      PRACTICAL_FILTERS.map((filter) => [filter, listed.filter((hit) => PRACTICAL_MATCHERS[filter](hit, month)).length]),
+    ) as Record<PracticalFilter, number>;
     return {
       districts: province === 'all' ? [] : [...districts].sort(compareTr),
       placeKinds: PLACE_KINDS.filter((value) => placeKinds.has(value)),
       foodCategories: FOOD_CATEGORIES.filter((value) => categories.has(value)),
       registrations: REGISTRATION_OPTIONS.filter((value) => listed.some((hit) => matchesRegistration(hit, value))),
-      practical: PRACTICAL_FILTERS.filter((filter) => listed.some((hit) => PRACTICAL_MATCHERS[filter](hit, month))),
+      practical: PRACTICAL_FILTERS.filter((filter) => practicalCounts[filter] > 0),
+      practicalCounts,
       practicalCount: listed.filter(hasPracticalInfo).length,
     };
   };

@@ -148,7 +148,8 @@ function FilterGroups({ filters, scope, lists, actions }: Required<Pick<FilterSh
                 selected={filters[filter]}
                 onClick={() => actions.setPractical(filter, !filters[filter])}
               >
-                {FILTER_NAMES[filter](true)}
+                {text.practicalChip(FILTER_NAMES[filter](true), visible.practicalCounts[filter])}
+                <span className="sr-only">{text.practicalChipSpokenUnit}</span>
               </Chip>
             ))}
           </ChipGroup>

@@ -4,7 +4,7 @@ import { distanceKm } from '../../lib/distance';
 import type { Journal } from '../../lib/journal/model';
 import { RADIUS_OPTIONS } from '../../lib/location/controller';
 import { atlasByPlate } from './index';
-import { filterNearby, nearbyRecords, nearestRecord, recordsByDistance, type NearbyFilters } from './nearby';
+import { currentPlate, filterNearby, nearbyRecords, nearestRecord, recordsByDistance, unlocatedVenueCount, type NearbyFilters } from './nearby';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from './types';
 
 const BASE = { sources: ['test'], verifiedOn: '2026-12-13' };
@@ -168,5 +168,36 @@ describe('Yakınımda derlemesi (gerçek Elazığ verisi)', () => {
         expect(item.entry.plate).toBe(23);
       }
     });
+  });
+});
+
+describe('haritada yeri olmayan mekânlar', () => {
+  const source: Record<number, AtlasFile> = {
+    23: atlas(
+      23,
+      [place('yer', 'Yer', 39.0, 39.0)],
+      [
+        venue('iki-yok', 'İkisi yok', null, null),
+        venue('lat-yok', 'Enlem yok', null, 39.0),
+        venue('lon-yok', 'Boylam yok', 39.0, null),
+        { ...venue('kapali', 'Kapanmış', null, null), status: 'kapandi' },
+        { ...venue('gecici', 'Geçici kapalı', null, null), status: 'gecici-kapali' },
+        venue('konumlu', 'Konumlu', 39.0, 39.0),
+      ],
+    ),
+    24: atlas(24, [], [venue('b-konumlu', 'Konumlu', 38.0, 39.0)]),
+  };
+
+  it('koordinatı eksik ve kapanmamış mekânlar sayılır', () => {
+    expect(unlocatedVenueCount(23, source)).toBe(4);
+    expect(unlocatedVenueCount(24, source)).toBe(0);
+    expect(unlocatedVenueCount(25, source)).toBe(0);
+  });
+
+  it('bulunulan il provinceAt\'ten; o null ise en yakın kayıttan; kayıt da yoksa null', () => {
+    expect(currentPlate({ lat: 39.0, lon: 39.0 }, source, () => 44)).toBe(44);
+    expect(currentPlate({ lat: 38.0, lon: 39.0 }, source, () => null)).toBe(24);
+    expect(currentPlate({ lat: 39.0, lon: 39.0 }, source, () => null)).toBe(23);
+    expect(currentPlate({ lat: 39.0, lon: 39.0 }, {}, () => null)).toBeNull();
   });
 });

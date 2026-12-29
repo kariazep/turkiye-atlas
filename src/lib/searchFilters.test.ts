@@ -303,6 +303,24 @@ describe('filterScope', () => {
     expect(tunceli).toEqual(['Merkez', 'Merkez / Ovacık', 'Merkez / Pülümür', 'Ovacık', 'Pülümür']);
   });
 
+  it('çip sayısı, aynı il ve türde o süzgeç tek başına açılınca bulunan kayıt sayısıdır; sıfır olan çip gizlidir', () => {
+    for (const province of ['all', ELAZIG, MALATYA] as const) {
+      for (const month of [7, 12]) {
+        const { visible } = filterScope(province, month, atlasByPlate);
+        for (const kind of KIND_FILTERS) {
+          for (const filter of PRACTICAL_FILTERS) {
+            const found = allHits(atlasByPlate).filter((hit) =>
+              matchesFilters(hit, filters({ province, kind, [filter]: true }), EMPTY_JOURNAL, month),
+            );
+            const label = `${province}/${month}/${kind}/${filter}`;
+            expect(visible[kind].practicalCounts[filter], label).toBe(found.length);
+            expect(visible[kind].practical.includes(filter), label).toBe(found.length > 0);
+          }
+        }
+      }
+    }
+  });
+
   it('türler ve öncelik kapsamdan okunur', () => {
     const elazig = filterScope(23, 1, SAMPLE);
     expect([...elazig.visible.yer.placeKinds].sort()).toEqual(['gol', 'kale', 'muze']);
@@ -357,6 +375,7 @@ describe('görünen seçenekler', () => {
       foodCategories: [],
       registrations: [],
       practical: [],
+      practicalCounts: { thisMonth: 0, free: 0, museumCard: 0, kids: 0, accessible: 0 },
       practicalCount: 0,
     });
   });
