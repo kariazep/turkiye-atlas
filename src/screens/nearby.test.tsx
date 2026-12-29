@@ -6,9 +6,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chipClass } from '../components/Chip';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { foodsForVenue, getAtlas, sortByName, venuesForFood } from '../data/atlas/lookup';
-import { filterNearby, nearbyRecords, nearestRecord, type NearbyFilters } from '../data/atlas/nearby';
+import { filterNearby, nearbyRecords, nearestRecord, unlocatedVenueCount, type NearbyFilters } from '../data/atlas/nearby';
 import type { AtlasFile, Venue } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
+import { provinceAt } from '../data/turkeyMap';
 import { formatDistance, sortByDistance } from '../lib/distance';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
 import { EMPTY_JOURNAL, type JournalRecord } from '../lib/journal/model';
@@ -22,6 +23,7 @@ import {
   type LocationState,
 } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
+import { MapViewProvider, createMapViewStore } from '../lib/mapViewState';
 import { formatRoute, type RecordType } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
 import { strings } from '../strings';
@@ -511,6 +513,116 @@ describe('Yakınımda: tür ve durum çipleri', () => {
       expect(main, status).not.toContain('role="group"');
       expect(main, status).not.toContain('aria-pressed');
       expect(main, status).not.toContain('Bu süzgeçle sonuç yok');
+    }
+  });
+});
+
+describe('Yakınımda: haritada yeri olmayan mekânlar satırı', () => {
+  const HREF = `href="${formatRoute({ name: 'province', plate: 23, section: 'mekanlar' })}"`;
+  const unlocated = atlas.venues.filter(({ status, lat, lon }) => status !== 'kapandi' && (lat === null || lon === null));
+  const line = (count: number, name = 'Elazığ') => esc(strings.nearby.unlocatedVenues(name, count));
+  // Satırın değişmeyen kısmı: hiç çizilmediğini sınamak için.
+  const FIXED = 'mekânın haritada yeri yok';
+  const draw = (state: LocationState, journal: Partial<typeof EMPTY_JOURNAL> = {}) =>
+    mainRegion(
+      renderToStaticMarkup(
+        <JournalProvider initialState={readyState({ ...EMPTY_JOURNAL, ...journal })}>
+          <LocationProvider initialState={state}>
+            <NearbyScreen />
+          </LocationProvider>
+        </JournalProvider>,
+      ),
+    );
+
+  it('ilin sayısını yazar, mekân listesine götürür; listenin altında, mesafe notunun üstündedir', () => {
+    expect(unlocated.length).toBeGreaterThan(0);
+    expect(strings.nearby.unlocatedVenues('Elazığ', 4)).toBe(
+      "Elazığ'da 4 mekânın haritada yeri yok; burada görünmez. İlin mekânlarına git",
+    );
+    // Sayılı özneyle yüklem tekil kalır; bir mekânda da aynı cümle.
+    expect(strings.nearby.unlocatedVenues('Iğdır', 1)).toBe(
+      "Iğdır'da 1 mekânın haritada yeri yok; burada görünmez. İlin mekânlarına git",
+    );
+    expect(HREF).toBe('href="#/il/23/mekanlar"');
+    const main = draw(located());
+    expect(main).toContain(`>${line(unlocated.length)}</a>`);
+    expect(main).toContain(HREF);
+    const at = main.indexOf(line(unlocated.length));
+    expect(at).toBeGreaterThan(main.indexOf(`aria-label="${esc(strings.nearby.listLabel)}"`));
+    expect(at).toBeLessThan(main.indexOf(strings.nearby.straightLine));
+    // Sonuç sayısına girmez.
+    expect(main).toContain(`>${strings.nearby.countLabel(20, nearbyRecords(CENTER, 20, atlasByPlate).length)}</p>`);
+  });
+
+  it('koordinatsız mekânı olmayan ilde satır yok', () => {
+    const batman = { lat: 37.8874, lon: 41.1322 };
+    expect(unlocatedVenueCount(72, atlasByPlate)).toBe(0);
+    expect(draw(located({}, batman))).not.toContain(FIXED);
+  });
+
+  it('senin "kapandı" dediğin mekân sayılmaz, eklediğin noktasız mekân sayılır', () => {
+    const closed = [`mekan:${unlocated[0].id}`];
+    expect(draw(located(), { closed })).toContain(line(unlocated.length - 1));
+    const own = { 'mekan:kendi-deneme': { name: 'Deneme', province: 23, addedOn: '2026-12-01' } };
+    expect(draw(located(), { own })).toContain(line(unlocated.length + 1));
+  });
+
+  it('tür süzgeci "Gezilecek" iken yok; "Mekânlar" ve "Hepsi" iken var; durum ve yarıçap sayıyı değiştirmez', () => {
+    expect(draw(located({ filters: { kind: 'yer', status: 'all' } }))).not.toContain(FIXED);
+    for (const kind of ['all', 'mekan'] as const) {
+      for (const status of ['all', 'unvisited', 'wished'] as const) {
+        const main = draw(located({ radiusKm: 5, filters: { kind, status } }));
+        expect(main, `${kind}/${status}`).toContain(line(unlocated.length));
+      }
+    }
+  });
+
+  it('süzgeçle sonuç yokken ve yarıçapta kayıt yokken de çizilir', () => {
+    const filtered = draw(located({ filters: { kind: 'all', status: 'wished' } }));
+    expect(filtered).toContain(esc(strings.nearby.emptyFiltered));
+    expect(filtered).toContain(line(unlocated.length));
+    // Türkiye dışında provinceAt il bulamaz: en yakın kaydın ili kullanılır.
+    const plate = nearestRecord(FAR_FROM_TURKEY, atlasByPlate)?.entry.plate ?? 0;
+    const count = unlocatedVenueCount(plate, atlasByPlate);
+    expect(count).toBeGreaterThan(0);
+    const empty = draw(located({ radiusKm: 100 }, FAR_FROM_TURKEY));
+    expect(empty).toContain(esc(strings.nearby.emptyTitle));
+    expect(empty).toContain(line(count, provinces[plate - 1].name));
+  });
+
+  it('bulunulan il il sınırından okunur, en yakın kaydın ilinden değil; bağlantı o ile gider', () => {
+    // Antalya sınırının içinde, en yakın kaydı Muğla'da olan bir nokta.
+    const border = { lat: 36.5, lon: 29.5 };
+    expect(provinceAt(border.lat, border.lon)).toBe(7);
+    expect(nearestRecord(border, atlasByPlate)?.entry.plate).toBe(48);
+    const count = unlocatedVenueCount(7, atlasByPlate);
+    expect(count).toBeGreaterThan(0);
+    const main = draw(located({}, border));
+    expect(main).toContain(line(count, 'Antalya'));
+    expect(main).toContain('href="#/il/7/mekanlar"');
+  });
+
+  it('harita görünümünde de haritanın altında, mesafe notunun üstünde çizilir', () => {
+    const mapView = createMapViewStore();
+    mapView.setNearbyView('map');
+    const main = mainRegion(
+      render(
+        <MapViewProvider store={mapView}>
+          <NearbyScreen />
+        </MapViewProvider>,
+        located(),
+      ),
+    );
+    expect(main).not.toContain(`aria-label="${esc(strings.nearby.listLabel)}"`);
+    expect(main).toContain('data-map-position=""');
+    const at = main.indexOf(line(unlocated.length));
+    expect(at).toBeGreaterThan(main.indexOf('data-map-position=""'));
+    expect(at).toBeLessThan(main.indexOf(strings.nearby.straightLine));
+  });
+
+  it('konum yokken çizilmez', () => {
+    for (const status of ['idle', 'prompt', 'denied', 'off', 'error', 'locating'] as const) {
+      expect(draw({ ...IDLE_STATE, status }), status).not.toContain(FIXED);
     }
   });
 });

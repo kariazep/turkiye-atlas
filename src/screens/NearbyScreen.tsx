@@ -12,15 +12,18 @@ import { atlasByPlate } from '../data/atlas/index.ts';
 import {
   NEARBY_KINDS,
   NEARBY_STATUSES,
+  currentPlate,
   filterNearby,
   isDefaultFilters,
   nearbyRecords,
   nearestRecord,
+  unlocatedVenueCount,
   type NearbyFilters,
   type NearbyItem,
   type NearbyRecord,
 } from '../data/atlas/nearby';
 import { provinces } from '../data/provinces';
+import { provinceAt } from '../data/turkeyMap';
 import { recordOfTheDay, type DiscoverRecord } from '../lib/discover';
 import { formatDistance } from '../lib/distance';
 import { entryKey, todayIso, visitCount } from '../lib/journal/model';
@@ -164,10 +167,29 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
           ))}
         </ul>
       )}
+      {location.filters.kind === 'yer' ? null : <UnlocatedVenues position={position} />}
       <footer className="px-margin pt-4 pb-margin">
         <p className="font-sans text-meta text-ink-muted">{strings.nearby.straightLine}</p>
       </footer>
     </>
+  );
+}
+
+// Bulunulan ilin haritada yeri olmayan mekânları Yakınımda'ya giremez: kaç tane olduğu söylenir, ilin mekân listesine
+// gidilir. Yarıçapa ve durum süzgecine bakmaz; tür süzgeci "Gezilecek" iken çizilmez.
+function UnlocatedVenues({ position }: { position: LocationPosition }) {
+  const source = useAtlas();
+  const plate = currentPlate(position, source, provinceAt);
+  const count = plate === null ? 0 : unlocatedVenueCount(plate, source);
+  if (plate === null || count === 0) {
+    return null;
+  }
+  return (
+    <div className="px-margin pt-2">
+      <Link to={{ name: 'province', plate, section: 'mekanlar' }} className={TEXT_LINK}>
+        {strings.nearby.unlocatedVenues(provinceName(plate), count)}
+      </Link>
+    </div>
   );
 }
 

@@ -2,6 +2,7 @@
 // Lezzetlerin konumu yoktur; bu listede yer almaz. Kapanan (status 'kapandi') kayıtlar da girmez.
 import { sortByDistance, type Coordinates } from '../../lib/distance.ts';
 import { isVisited, isWished, type Journal } from '../../lib/journal/model';
+import type { ProvinceAt } from '../provinceGeometry.ts';
 import type { AtlasSource, Place, Venue } from './types.ts';
 
 export type NearbyRecord =
@@ -21,18 +22,21 @@ export interface LocatedEntry {
   entry: NearbyRecord;
 }
 
+// Kapanmamış kayıt: Yakınımda'nın listesi de haritada yeri olmayanların sayısı da aynı kurala bakar.
+const isOpen = (record: Place | Venue) => record.status !== 'kapandi';
+
 // Koordinatı olan ve kapanmamış bütün kayıtlar, plaka sırasıyla: Yakınımda'nın, Yol üstü'nün ve Rotam'ın adayları.
 export function locatedEntries(source: AtlasSource): LocatedEntry[] {
   const result: LocatedEntry[] = [];
   for (const atlas of Object.values(source)) {
     const plate = atlas.province;
     for (const place of atlas.places) {
-      if (place.status !== 'kapandi' && place.lat !== null && place.lon !== null) {
+      if (isOpen(place) && place.lat !== null && place.lon !== null) {
         result.push({ name: place.name, lat: place.lat, lon: place.lon, entry: { type: 'yer', plate, record: place } });
       }
     }
     for (const venue of atlas.venues) {
-      if (venue.status !== 'kapandi' && venue.lat !== null && venue.lon !== null) {
+      if (isOpen(venue) && venue.lat !== null && venue.lon !== null) {
         result.push({ name: venue.name, lat: venue.lat, lon: venue.lon, entry: { type: 'mekan', plate, record: venue } });
       }
     }
@@ -67,6 +71,17 @@ export function nearestRecord(
   source: AtlasSource,
 ): NearbyItem | undefined {
   return recordsByDistance(origin, source)[0];
+}
+
+// Bir ilin kapanmamış olup koordinatı bilinmeyen mekânlarının sayısı. Yalnızca mekânlar sayılır: atlasın yerlerinin
+// hepsinin koordinatı vardır (kendi eklediğin yer noktasız olabilir, o sayılmaz), lezzetlerin konumu olmaz.
+export function unlocatedVenueCount(plate: number, source: AtlasSource): number {
+  return source[plate]?.venues.filter((venue) => isOpen(venue) && (venue.lat === null || venue.lon === null)).length ?? 0;
+}
+
+// Bulunulan il: provinceAt'in verdiği il; o bulamazsa en yakın kaydın ili; hiç kayıt da yoksa null.
+export function currentPlate(origin: Coordinates, source: AtlasSource, provinceAt: ProvinceAt): number | null {
+  return provinceAt(origin.lat, origin.lon) ?? nearestRecord(origin, source)?.entry.plate ?? null;
 }
 
 // Tür ve durum süzgeci. unvisited: ziyareti olmayan her kayıt (istekliler dahil).

@@ -228,6 +228,9 @@ export const strings = {
     retry: 'Yeniden dene',
     coarse: 'Yaklaşık konum kullanılıyor; mesafeler kabaca doğrudur.',
     straightLine: 'Mesafeler kuş uçuşudur.',
+    // Bulunulan ilin mekân listesine giden satır: "Elazığ'da 8 mekânın haritada yeri yok; …".
+    unlocatedVenues: (provinceName: string, count: number) =>
+      `${placeLocative(provinceName)} ${count} mekânın haritada yeri yok; burada görünmez. İlin mekânlarına git`,
     locating: 'Konum alınıyor…',
     goToProvinces: 'İllere git',
     prompt: {
@@ -1849,6 +1852,9 @@ export const strings = {
     thisMonth: 'Bu ay',
     withKids: 'Çocukla',
     practicalNote: (count: number) => `Bu bilgiler ${count} kayıtta yazılı.`,
+    // Süzgeç sayfasındaki çip: "Çocukla · 14"; ekran okuyucu sonuna "kayıt" ekleyerek okur.
+    practicalChip: (name: string, count: number) => `${name}${SEPARATOR}${count}`,
+    practicalChipSpokenUnit: ' kayıt',
     districtNote: 'İlçe seçilince lezzetler listelenmez.',
     reset: 'Sıfırla',
     showResults: (count: number) => `${count} sonucu göster`,

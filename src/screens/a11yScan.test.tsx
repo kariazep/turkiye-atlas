@@ -1577,12 +1577,13 @@ function openFilterSheet(filters: Partial<AtlasFilters>, journal = emptyJournal)
 
 // Bugünkü veride karşılığı olmayan çipler de görünür: örnek kapsam, sayfanın kendisi Ara'nın üstünde çizilir.
 const REAL_SCOPE = filterScope(23, 7, atlasByPlate);
+const SAMPLE_COUNTS = { thisMonth: 1, free: 1, museumCard: 1, kids: 1, accessible: 1 };
 const WIDE_SCOPE: FilterScope = {
   ...REAL_SCOPE,
   visible: {
     ...REAL_SCOPE.visible,
-    all: { ...REAL_SCOPE.visible.all, registrations: REGISTRATION_OPTIONS, practical: PRACTICAL_FILTERS },
-    yer: { ...REAL_SCOPE.visible.yer, practical: PRACTICAL_FILTERS },
+    all: { ...REAL_SCOPE.visible.all, registrations: REGISTRATION_OPTIONS, practical: PRACTICAL_FILTERS, practicalCounts: SAMPLE_COUNTS },
+    yer: { ...REAL_SCOPE.visible.yer, practical: PRACTICAL_FILTERS, practicalCounts: SAMPLE_COUNTS },
     lezzet: { ...REAL_SCOPE.visible.lezzet, registrations: REGISTRATION_OPTIONS },
   },
 };
@@ -2511,7 +2512,8 @@ describe('taranan ekranlar', () => {
       expect.arrayContaining([
         ...[sections.gezilecek, sections.lezzetler, sections.mekanlar, placeKinds.kale, foodCategories.yemek],
         ...['Gittim', 'Gitmedim', 'İstiyorum', 'Coğrafi işaretli', 'Menşe adı', 'Mahreç işareti', 'Geleneksel ürün adı'],
-        ...['Tescilsiz', 'Bu ay', 'Ücretsiz', 'Müzekart geçer', 'Çocukla', 'Erişilebilir'],
+        'Tescilsiz',
+        ...['Bu ay', 'Ücretsiz', 'Müzekart geçer', 'Çocukla', 'Erişilebilir'].map((name) => `${name} · 1 kayıt`),
       ]),
     );
     const lastButtons = ['bütün çipler, hepsi', 'bütün çipler, yer'].map((state) => {

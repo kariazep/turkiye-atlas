@@ -81,6 +81,9 @@ const REAL = {
   sourceQuery: 'goturkiye',
 };
 const ARA = '#/ara';
+// Mevsim ve pratik bilgi çipinin okunan adı: ad, eşleşen kayıt sayısı ve ekran okuyucuya söylenen birim.
+const practical = (name: string, count: number) =>
+  `${strings.search.practicalChip(name, count)}${strings.search.practicalChipSpokenUnit}`;
 
 const filtersOf = (patch: Partial<AtlasFilters>): AtlasFilters => ({ ...DEFAULT_ATLAS_FILTERS, ...patch });
 
@@ -333,7 +336,10 @@ describe('Süzgeçler sayfası', () => {
   it('Aralık’ta Elazığ’da yalnızca “Bu ay” ve “Ücretsiz” vardır, not kayıt sayısını yazar; Malatya’da grup yoktur', async () => {
     open({ filters: filtersOf({ province: ELAZIG }) });
     await openSheet();
-    expect(chips('Mevsim ve pratik bilgi')).toEqual(['Bu ay', 'Ücretsiz']);
+    expect(chips('Mevsim ve pratik bilgi')).toEqual(['Bu ay · 1 kayıt', 'Ücretsiz · 2 kayıt']);
+    // "kayıt" sözü yalnızca ekran okuyucu içindir.
+    const unit = all('span', sheet() as FakeNode).filter((node) => node.attributes.get('class') === 'sr-only');
+    expect(unit.map((node) => node.textContent)).toEqual([' kayıt', ' kayıt']);
     expect(sheet()?.textContent).toContain(`Bu bilgiler ${REAL.practicalCount} kayıtta yazılı.`);
     await choose('İl', 'Malatya');
     expect(chips('Mevsim ve pratik bilgi')).toBeNull();
@@ -349,12 +355,12 @@ describe('Süzgeçler sayfası', () => {
     );
     open();
     await openSheet();
-    expect(chips('Mevsim ve pratik bilgi')).toContain(name);
-    await tap(name);
+    expect(chips('Mevsim ve pratik bilgi')).toContain(practical(name, places.length));
+    await tap(practical(name, places.length));
     expect(showButton().textContent).toBe(`${places.length} sonucu göster`);
     const other = places.find(({ province }) => province !== 'Elazığ')?.province ?? '';
     await choose('İl', other);
-    expect(pressed('Mevsim ve pratik bilgi')).toEqual([name]);
+    expect(pressed('Mevsim ve pratik bilgi')).toEqual([practical(name, places.filter(({ province }) => province === other).length)]);
     await tapNode(showButton());
     await settle();
     const names = places.filter(({ province }) => province === other).map(({ place }) => place.name);
@@ -366,7 +372,8 @@ describe('Süzgeçler sayfası', () => {
     await openSheet();
     await tap('Gezilecek');
     await choose('İlçe', 'Palu');
-    expect(chips('Mevsim ve pratik bilgi')).toEqual(['Bu ay', 'Ücretsiz']);
+    // Sayı ilçe süzgecine bakmaz: kapsam il ve türdür.
+    expect(chips('Mevsim ve pratik bilgi')).toEqual([practical('Bu ay', 1), practical('Ücretsiz', 2)]);
     expect(sheet()?.textContent).toContain(`Bu bilgiler ${REAL.placeInfoCount} kayıtta yazılı.`);
     await tap('Mekânlar');
     const districts = new Set(
@@ -379,7 +386,7 @@ describe('Süzgeçler sayfası', () => {
     vi.setSystemTime(new Date(2026, 6, 22, 12));
     open({ filters: filtersOf({ province: ELAZIG, kind: 'lezzet' }) });
     await openSheet();
-    expect(chips('Mevsim ve pratik bilgi')).toEqual(['Bu ay']);
+    expect(chips('Mevsim ve pratik bilgi')).toEqual([practical('Bu ay', 3)]);
     expect(sheet()?.textContent).toContain(`Bu bilgiler ${REAL.foodInfoCount} kayıtta yazılı.`);
   });
 
@@ -389,11 +396,12 @@ describe('Süzgeçler sayfası', () => {
     await tap('Gitmedim');
     await tap('İstiyorum');
     expect(pressed('Durum')).toEqual(['İstiyorum']);
-    await tap('Bu ay');
-    await tap('Ücretsiz');
-    expect(pressed('Mevsim ve pratik bilgi')).toEqual(['Bu ay', 'Ücretsiz']);
-    await tap('Bu ay');
-    expect(pressed('Mevsim ve pratik bilgi')).toEqual(['Ücretsiz']);
+    const [month, free] = [practical('Bu ay', 1), practical('Ücretsiz', 2)];
+    await tap(month);
+    await tap(free);
+    expect(pressed('Mevsim ve pratik bilgi')).toEqual([month, free]);
+    await tap(month);
+    expect(pressed('Mevsim ve pratik bilgi')).toEqual([free]);
     expect(store.getState().filters).toEqual(filtersOf({ province: ELAZIG, status: 'wished', free: true }));
   });
 
