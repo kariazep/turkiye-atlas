@@ -2112,6 +2112,7 @@ describe('taranan ekranlar', () => {
       expect(paragraphs(state), state).toContain(point.storage);
     }
     expect(texts('record: kendi yerin', 'h2')).toEqual([mark.sectionLabel, strings.lists.sectionLabel, strings.record.nearbyLabel]);
+    expect(texts('record: kendi yerin, konumlu', 'h2')).toEqual([mark.sectionLabel, strings.record.mapsHeading, strings.lists.sectionLabel, strings.record.nearbyLabel]);
     expect(texts('record: kendi yerin, konumlu', 'a')).toEqual(expect.arrayContaining([ownText.edit, strings.record.openInMaps, strings.record.directions]));
     expect(texts('record: kendi yerin, konumsuz mekân', 'a')).not.toContain(strings.record.openInMaps);
     expect(texts('record: kendi yerin, kaydetme kapalı', 'a')).not.toContain(ownText.edit);

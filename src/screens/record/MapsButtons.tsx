@@ -17,7 +17,7 @@ interface MapsButtonsProps {
 // sekme açılır. Atlas kaydında arama metni adla çalıştığı için koordinat olmasa da görünürler.
 // Yol tarifinde başlangıç verilmez; Haritalar cihazın kendi konumunu kullanır.
 // "Başka harita uygulamasında aç" koordinatla çalışır; koordinatı olmayan kayıtta çizilmez.
-export function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
+function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
   return (
     <div className="flex flex-col gap-2">
       <a
@@ -53,6 +53,18 @@ export function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
   );
 }
 
+// Uzaklık satırı ile harita düğmeleri tek öbek: defterin altında durur; ayırıcı (ekran okuyucuda görünmez başlık) onu
+// defterin parçası gibi göstermez. "sr-only" başlık akışın dışındadır, "gap" boşluğu üretmez.
+export function MapsSection({ position, ...buttons }: MapsButtonsProps & { position: Coordinates | null }) {
+  return (
+    <section className="flex flex-col gap-5 border-t border-divider pt-5">
+      <h2 className="sr-only">{strings.record.mapsHeading}</h2>
+      <DistanceLine position={position} lat={buttons.lat} lon={buttons.lon} />
+      <MapsButtons {...buttons} />
+    </section>
+  );
+}
+
 interface DistanceLineProps {
   // Bellekteki konum; kayıt ekranı verir (konum katmanını yalnızca ekranlar okur).
   position: Coordinates | null;
@@ -61,7 +73,7 @@ interface DistanceLineProps {
 }
 
 // "Kuş uçuşu 2,3 km": yalnızca bellekte konum ve kayıtta koordinat varsa.
-export function DistanceLine({ position, lat, lon }: DistanceLineProps) {
+function DistanceLine({ position, lat, lon }: DistanceLineProps) {
   if (position === null || lat === null || lon === null) {
     return null;
   }

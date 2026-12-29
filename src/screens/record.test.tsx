@@ -8,7 +8,8 @@ import { provinces, type Province } from '../data/provinces';
 import type { RecordType } from '../lib/route';
 import { searchAtlas } from '../lib/searchCore';
 import { DEFAULT_ATLAS_FILTERS } from '../lib/searchFilters';
-import { EMPTY_JOURNAL } from '../lib/journal/model';
+import { EMPTY_JOURNAL, type Journal } from '../lib/journal/model';
+import { JournalProvider } from '../lib/journal/react';
 import { IDLE_STATE } from '../lib/location/controller';
 import { LocationProvider } from '../lib/location/react';
 import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl } from '../lib/maps';
@@ -180,14 +181,14 @@ describe('ölçüt 1: yeni alanı olmayan kayıt bugünkü gibi', () => {
     }
     const footer = ['KAYNAKLAR', 'Kaynak A', 'Kaynak B', 'Son doğrulama: 01.12.2026'];
     expectInOrder(place, [
-      'ELAZIĞ · GEZİLECEK', 'Örnek Yer', 'Kale · Merkez', 'Yerin notu.', "Haritalar'da aç", 'Yol tarifi', 'Gittim', ...footer,
+      'ELAZIĞ · GEZİLECEK', 'Örnek Yer', 'Kale · Merkez', 'Yerin notu.', 'Gittim', "Haritalar'da aç", 'Yol tarifi', ...footer,
     ]);
     expectInOrder(food, [
       'ELAZIĞ · LEZZETLER', 'Örnek Lezzet', 'Yemek', 'Lezzetin notu.', 'Yedim', 'Nerede yenir', 'Örnek Mekân', ...footer,
     ]);
     expectInOrder(venue, [
-      'ELAZIĞ · MEKÂNLAR', 'Örnek Mekân', 'Merkez', 'ADRES', 'Örnek Cadde No:1', 'Mekânın notu.', "Haritalar'da aç",
-      'Yol tarifi', 'Gittim', 'Ne yenir', 'Örnek Lezzet', ...footer,
+      'ELAZIĞ · MEKÂNLAR', 'Örnek Mekân', 'Merkez', 'ADRES', 'Örnek Cadde No:1', 'Mekânın notu.', 'Gittim',
+      "Haritalar'da aç", 'Yol tarifi', 'Ne yenir', 'Örnek Lezzet', ...footer,
     ]);
   });
 
@@ -238,10 +239,10 @@ describe('mekânın türü ve eksik parçaları', () => {
 });
 
 describe('8.1 sırası: bütün alanları dolu kayıt', () => {
-  it('yer: etiket, durum, kanca, künye şeridi, not, Haritalar', () => {
+  it('yer: etiket, durum, kanca, künye şeridi, not, Gittim, Haritalar', () => {
     const markup = renderPlace({ priority: 'mutlaka', status: 'gecici-kapali', hook: 'Kanca cümlesi.', fee: 'ucretsiz' });
     expectInOrder(markup, [
-      'Kale · Merkez', 'Mutlaka', 'Geçici olarak kapalı', 'Kanca cümlesi.', 'Ücretsiz', 'Yerin notu.', "Haritalar'da aç", 'Gittim',
+      'Kale · Merkez', 'Mutlaka', 'Geçici olarak kapalı', 'Kanca cümlesi.', 'Ücretsiz', 'Yerin notu.', 'Gittim', "Haritalar'da aç",
     ]);
     const hook = /<p class="([^"]*)">Kanca cümlesi\.<\/p>/.exec(markup)?.[1].split(' ');
     expect(hook).toEqual(expect.arrayContaining(['font-serif', 'italic', 'text-hook']));
@@ -511,6 +512,111 @@ describe('Başka harita uygulamasında aç', () => {
     for (const value of ['38.123', '39.654']) {
       expect(markup).not.toContain(value);
     }
+  });
+});
+
+describe('kayıt sayfasının sırası: defter harita düğmelerinden önce', () => {
+  const OWN_ID = 'kmja3kb12';
+  const OWN_KEY = `yer:${OWN_ID}`;
+  const WRAPPER = ['flex', 'flex-col', 'gap-5', 'border-t', 'border-divider', 'pt-5'];
+  const POSITION = { lat: 38.65, lon: 39.25, accuracy: 12, at: 0 };
+
+  function renderWith(type: RecordType, id: string, journal: Journal, located = false): string {
+    const state = located ? { ...IDLE_STATE, status: 'ready' as const, position: POSITION } : IDLE_STATE;
+    return renderToStaticMarkup(
+      <JournalProvider initialJournal={journal}>
+        <LocationProvider initialState={state}>
+          <RecordScreen province={elazig} type={type} id={id} />
+        </LocationProvider>
+      </JournalProvider>,
+    );
+  }
+
+  function ownJournal(coordinates: { lat?: number; lon?: number } = { lat: 38.6, lon: 39.2 }): Journal {
+    return { ...EMPTY_JOURNAL, own: { [OWN_KEY]: { name: 'Kendi Yerim', province: 23, note: 'Kendi notum.', ...coordinates } } };
+  }
+
+  // Harita öbeğinin sarmalayıcıları: ayırıcılı ve ilk çocuğu görünmez harita başlığı olan "section"lar.
+  const HEADING = `<h2 class="sr-only">${strings.record.mapsHeading}</h2>`;
+  const OPENING = `<section class="${WRAPPER.join(' ')}">${HEADING}`;
+  const wrappers = (markup: string) => markup.split(OPENING).slice(1);
+
+  // Başlıklar, belge sırasıyla: "düzey metin".
+  const headings = (markup: string) =>
+    [...markup.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g)].map(([, level, body]) => `h${level} ${body.replace(/<[^>]*>/g, '')}`);
+
+  const PAGES = [
+    { name: 'yer', type: 'yer', id: basePlace.id, note: 'Yerin notu.', journal: EMPTY_JOURNAL },
+    { name: 'mekân', type: 'mekan', id: baseVenue.id, note: 'Mekânın notu.', journal: EMPTY_JOURNAL },
+    { name: 'kendi yerin', type: 'yer', id: OWN_ID, note: 'Kendi notum.', journal: ownJournal() },
+  ] as const;
+
+  beforeEach(() => {
+    setAtlas({ places: [basePlace], venues: [baseVenue] });
+  });
+
+  it.each(PAGES)('$name: defter ve "Gittim", uzaklık ve harita düğmeleri, listeler', ({ type, id, note, journal }) => {
+    expectInOrder(renderWith(type, id, journal, true), [
+      note, strings.mark.sectionLabel, strings.mark.word[type], 'Kuş uçuşu', strings.record.openInMaps,
+      strings.record.directions, strings.record.openInOtherMap, strings.lists.sectionLabel,
+    ]);
+  });
+
+  it.each(PAGES)('$name: ziyaretli kayıtta harita düğmeleri defterin tamamından sonradır', ({ type, id, journal }) => {
+    const visited: Journal = { ...journal, entries: { [`${type}:${id}`]: { visits: [{ date: '2026-09-05' }, {}] } } };
+    expectInOrder(renderWith(type, id, visited, true), [
+      strings.mark.sectionLabel, strings.mark.visited(type, 2), strings.mark.addVisit, strings.mark.again[type],
+      strings.mark.againYes, strings.mark.againNo, 'Kuş uçuşu', strings.record.openInMaps, strings.lists.sectionLabel,
+    ]);
+  });
+
+  it('mekânda "burada yediklerin" de harita düğmelerinden öncedir', () => {
+    const journal: Journal = {
+      ...EMPTY_JOURNAL,
+      entries: { [`lezzet:${baseFood.id}`]: { visits: [{ date: '2026-09-05', where: { venue: baseVenue.id } }] } },
+    };
+    expectInOrder(renderWith('mekan', baseVenue.id, journal), [
+      strings.mark.sectionLabel, strings.mark.tastingsLabel, 'Örnek Lezzet', strings.record.openInMaps, strings.lists.sectionLabel,
+    ]);
+  });
+
+  it.each(PAGES)('$name: uzaklık ve harita öbeği tek ayırıcılı sarmalayıcıdadır', ({ type, id, journal }) => {
+    const located = renderWith(type, id, journal, true);
+    expect(wrappers(located)).toHaveLength(1);
+    expect(wrappers(located)[0]).toMatch(/^<p [^>]*>Kuş uçuşu/);
+    // Konum yokken uzaklık satırı çizilmez, düğmeler aynı sarmalayıcıda kalır.
+    const unlocated = renderWith(type, id, journal);
+    expect(wrappers(unlocated)).toHaveLength(1);
+    expect(textOf(unlocated)).not.toContain('Kuş uçuşu');
+    expect(wrappers(unlocated)[0]).toMatch(/^<div [^>]*><a /);
+  });
+
+  it.each(PAGES)('$name: başlık sırasında defter, harita ve yol tarifi, listeler', ({ type, id, journal }) => {
+    const [first, ...rest] = headings(renderWith(type, id, journal));
+    expect(first).toMatch(/^h1 /);
+    expect(rest.slice(0, 3)).toEqual([
+      `h2 ${strings.mark.sectionLabel}`, `h2 ${strings.record.mapsHeading}`, `h2 ${strings.lists.sectionLabel}`,
+    ]);
+    expect(rest.filter((heading) => !heading.startsWith('h2 '))).toEqual([]);
+  });
+
+  it('koordinatsız kendi yerinde öbek de ayırıcısı da başlığı da çizilmez', () => {
+    for (const located of [false, true]) {
+      const markup = renderWith('yer', OWN_ID, ownJournal({}), located);
+      expectInOrder(markup, ['Kendi notum.', strings.mark.sectionLabel, strings.mark.word.yer, strings.lists.sectionLabel]);
+      expect(wrappers(markup)).toEqual([]);
+      expect(headings(markup)).not.toContain(`h2 ${strings.record.mapsHeading}`);
+      expect(textOf(markup)).not.toContain(strings.record.openInMaps);
+    }
+  });
+
+  it('lezzette sıra değişmez: defter, listeler, katmanlar; harita öbeği yoktur', () => {
+    const markup = renderWith('lezzet', baseFood.id, EMPTY_JOURNAL, true);
+    expectInOrder(markup, [
+      'Lezzetin notu.', strings.mark.sectionLabel, strings.mark.word.lezzet, strings.lists.sectionLabel, 'Nerede yenir',
+    ]);
+    expect(wrappers(markup)).toEqual([]);
+    expect(headings(markup)).not.toContain(`h2 ${strings.record.mapsHeading}`);
   });
 });
 
