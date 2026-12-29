@@ -699,7 +699,7 @@ describe('60’ar çizim', () => {
     act(() => store.setStatus('unmarked'));
     expect(recordRows()).toHaveLength(ROW_STEP);
     // Bütün mekân satırlarını çizdiği için süresi listeyle büyür; yüklü makinede 5 saniyelik varsayılan sınırı aşabiliyor.
-  }, 20_000);
+  });
 
   it('sınır gruplar boyunca sayılır, il satırları girmez', async () => {
     open({ query: 'an' });
