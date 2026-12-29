@@ -310,6 +310,8 @@ export const strings = {
   },
   record: {
     addressLabel: 'ADRES',
+    // Ekranda görünmez; başlıkla gezen ekran okuyucu harita bağlantılarını defterden ayırsın.
+    mapsHeading: 'Harita ve yol tarifi',
     openInMaps: "Haritalar'da aç",
     openInMapsLabel: (name: string) => `${name} kaydını Google Haritalar'da aç`,
     directions: 'Yol tarifi',

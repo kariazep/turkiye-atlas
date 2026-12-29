@@ -21,7 +21,7 @@ import { FoodLayers } from './record/FoodLayers';
 import { Freshness } from './record/Freshness';
 import { JournalSection } from './record/JournalSection';
 import { ListsSection } from './record/ListsSection';
-import { DistanceLine, MapsButtons } from './record/MapsButtons';
+import { MapsSection } from './record/MapsButtons';
 import { MatchSection } from './record/MatchSection';
 import { OwnRecord } from './record/OwnRecord';
 import { PlaceFacts } from './record/PlaceFacts';
@@ -115,16 +115,17 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
         ) : null}
         {text === undefined ? null : <p className="font-sans text-body text-ink">{text}</p>}
         {found.type === 'lezzet' ? <FoodDetails food={found.record} /> : null}
-        {found.type !== 'lezzet' ? <DistanceLine position={position} lat={found.record.lat} lon={found.record.lon} /> : null}
+        {/* Defter harita düğmelerinden önce: temel eylem ("Gittim") kaydırmadan görünsün. */}
+        <JournalSection type={type} id={id} />
         {found.type !== 'lezzet' ? (
-          <MapsButtons
+          <MapsSection
+            position={position}
             name={record.name}
             query={mapsQueryFor(found.record, province.name)}
             lat={found.record.lat}
             lon={found.record.lon}
           />
         ) : null}
-        <JournalSection type={type} id={id} />
         <ListsSection type={type} id={id} />
       </div>
       {found.type === 'lezzet' ? <FoodLayers plate={province.plate} atlas={atlas} food={found.record} position={position} /> : null}

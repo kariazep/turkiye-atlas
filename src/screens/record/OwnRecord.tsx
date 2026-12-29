@@ -18,7 +18,7 @@ import { placeMeta, statusText, venueDetailMeta } from '../recordText';
 import { JournalSection } from './JournalSection';
 import { ListsSection } from './ListsSection';
 import { ClosedNote } from './ClosedNote';
-import { DistanceLine, MapsButtons } from './MapsButtons';
+import { MapsSection } from './MapsButtons';
 import { RelatedRecords } from './RelatedRecords';
 
 interface OwnRecordProps {
@@ -93,9 +93,12 @@ export function OwnRecord({ province, type, id, position }: OwnRecordProps) {
       <div className="pb-margin">
         <div className="flex flex-col gap-5 px-margin">
           {why === undefined ? null : <p className="font-sans text-body text-ink wrap-anywhere">{why}</p>}
-          <DistanceLine position={position} lat={lat} lon={lon} />
-          {lat === null || lon === null ? null : <MapsButtons name={name} query={mapsPointQuery({ lat, lon })} lat={lat} lon={lon} />}
+          {/* Defter harita düğmelerinden önce: temel eylem ("Gittim") kaydırmadan görünsün. */}
           <JournalSection type={type} id={id} />
+          {/* Koordinatsız yerde uzaklık da düğme de yoktur; boş ayırıcı çizilmez. */}
+          {lat === null || lon === null ? null : (
+            <MapsSection position={position} name={name} query={mapsPointQuery({ lat, lon })} lat={lat} lon={lon} />
+          )}
           <ListsSection type={type} id={id} />
         </div>
         <RelatedRecords entry={{ ...found, plate }} />
