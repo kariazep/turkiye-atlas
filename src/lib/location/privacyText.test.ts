@@ -71,6 +71,13 @@ describe('konum cümleleri', () => {
     }
   });
 
+  it('Kaynaklar ekranındaki Google Play cümlesi: göndermeyen uygulamadır; konum için genel bir "gönderilmez" sözü yoktur', () => {
+    const { playServices } = strings.sources;
+    expect(playServices).toContain('Uygulama konumu hiçbir sunucuya göndermez;');
+    expect(playServices).toContain('Google ile veri alışverişi yapabilir.');
+    expect(TEXTS['src/strings.ts']).not.toMatch(/konum(?:u)? hiçbir sunucuya gönderilm/i);
+  });
+
   it('kendi yerin formundaki açıklama noktanın yazıldığını söyler', () => {
     const { point } = strings.ownPlace;
     expect(point.storage).toMatch(/defterine yazılır; yedeğe de girer/);
