@@ -102,6 +102,37 @@ describe('onayda', () => {
     expect(copy.entries['lezzet:23-harput-koftesi'].visits?.[0].note).toBe('henüz yazılmadı');
   });
 
+  // Kopya yazılırken (geri yükleme onaylandı, defter henüz değişmedi) araya giren değişiklik.
+  it.each([
+    ['ziyaret', (controller: JournalController) => void controller.addVisit('yer', '23-buzluk-magarasi')],
+    ['henüz yazılmamış not', (controller: JournalController) => controller.updateVisit('lezzet', '23-harput-koftesi', 0, { note: 'araya giren' })],
+  ])('kopya yazılırken giren değişiklik (%s) kaybolmaz: son alınan kopya onu da taşır', async (_name, edit) => {
+    const memory = seeded();
+    let during: (() => void) | undefined;
+    const controller = await openWith({
+      ...memory,
+      async writeText(name, text) {
+        if (name.startsWith('onceki-kayit-')) {
+          during?.();
+          during = undefined;
+        }
+        await memory.writeText(name, text);
+      },
+    });
+    let edited: Journal | undefined;
+    during = () => {
+      edit(controller);
+      edited = controller.getState().journal;
+    };
+    expect(await controller.replaceJournal(fromBackup)).toBe('saved');
+    expect(edited).not.toEqual(current);
+    expect(memory.files.get(keptCopyFileName(TIME, 1))).toBe(serializeJournal(edited as Journal));
+    // İlk kopya silinmez; geri yüklenen defter bellekte de dosyada da yedektekidir.
+    expect(memory.files.get(keptCopyFileName(TIME, 0))).toBe(serializeJournal(current));
+    expect(controller.getState().journal).toEqual(fromBackup);
+    expect(parseJournalFile(memory.files.get(CURRENT_FILE) ?? '').journal).toEqual(fromBackup);
+  });
+
   it('aynı anda alınan kopyalar birbirinin üzerine yazılmaz', async () => {
     const memory = seeded();
     const controller = await openWith(memory);

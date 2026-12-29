@@ -8,7 +8,7 @@
 //   kapanır ve diskteki dosya olduğu gibi kalır.
 // - Dosya okunamadıysa retryLoad() aynı okumayı yineler; başarırsa defter gelir ve kaydetme açılır.
 // - replaceJournal (yedekten geri yükleme): önce o anki defterin ayrı bir kopyası yazılır; kopya yazılamazsa
-//   defter değişmez. Sonra defter değiştirilir ve olağan kaydetme yoluyla yazılır.
+//   defter değişmez. Kopya yazılırken giren değişiklik için kopya yeniden alınır. Sonra defter değiştirilir ve olağan kaydetme yoluyla yazılır.
 // - Geri al tek adımdır ve yalnızca bellektedir: geri alınabilir işlem önceki defteri undoable'da saklar, başka her
 //   değişiklik onu siler. Yeni eklenen ziyaretin (scope) ayrıntılarını girmek saklananı korur.
 import type { OwnType, RecordType } from '../route';
@@ -560,13 +560,18 @@ export function createJournalController({
       if (!ready() || saveBlocked) {
         throw new JournalReplaceError('blocked');
       }
-      // Bekleyen not ve süren yazmalar önce biter; kopya o anki defterin tamamını taşır.
-      await flush();
-      try {
-        await storage.keepCopy(state.journal);
-      } catch (error) {
-        throw new JournalReplaceError('copy-failed', { cause: error });
-      }
+      // Bekleyen not ve süren yazmalar önce biter; kopya o anki defterin tamamını taşır. Kopya yazılırken defter
+      // değiştiyse değişiklik de kaybolmasın diye yeni bir kopya alınır (öncekiler silinmez).
+      let copied: Journal;
+      do {
+        await flush();
+        copied = state.journal;
+        try {
+          await storage.keepCopy(copied);
+        } catch (error) {
+          throw new JournalReplaceError('copy-failed', { cause: error });
+        }
+      } while (state.journal !== copied);
       clearDebounce();
       setState({ journal: next, undoable: null });
       requestSave();
