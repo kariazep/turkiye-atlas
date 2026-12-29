@@ -641,7 +641,7 @@ export const strings = {
     unlocated: 'Lezzetler ve haritada yeri olmayan mekânlar rotaya eklenemez.',
     full: (max: number) => `Rota en çok ${max} durak alır.`,
     noWishes:
-      "İstediklerinde haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup İstiyorum'u seç.",
+      "İstediklerinde haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup “Gitmek istiyorum”u seç.",
   },
   // Gezinin rotası (ekranın geri kalanı Rotam'la ortaktır) ve Rotam'dan geziye taşıma.
   tripRoute: {
