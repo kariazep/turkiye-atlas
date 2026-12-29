@@ -38,7 +38,7 @@ const has = (...names: string[]) => (element: Element) => names.every((name) => 
 
 describe('sayfaların öğeleri', () => {
   it('yıl kitabı: bölüm adı ikinci, gün üçüncü düzey başlıktır; satırda ad, tür, ilçe, puan ve notlar vardır', () => {
-    const root = draw(YEAR, markedJournal());
+    const root = draw(YEAR, markedJournal(), { notes: true, companions: true, narrative: false });
     expect(texts(root, 'h1', 'h2', 'h3')).toEqual(['2026', 'Doğu turu', '12 Temmuz · Trabzon', '13 Temmuz · Elazığ', '14 Temmuz · Elazığ']);
     const [place, food, venueOrOwn] = byTag(root, 'li');
     const { places, foods } = atlasByPlate[61];
@@ -129,9 +129,9 @@ describe('gizli kalanlar', () => {
     for (const secret of MARKS.never) {
       expect(screen()).not.toContain(secret);
     }
-    // Kitap baştaki seçeneklerle açılır.
+    // Kitap baştaki seçeneklerle açılır: notlar girer, “kiminle” adları girmez.
     expect(screen()).toContain(MARKS.visitNote);
-    expect(screen()).toContain(MARKS.companion);
+    expect(screen()).not.toContain(MARKS.companion);
     expect(screen()).not.toContain(atlasByPlate[61].places[0].why);
   });
 });
@@ -170,7 +170,7 @@ describe('sayfa kırılması ve taşma', () => {
     );
     const breakable = (item: Element | null): boolean => item !== null && (has('wrap-anywhere')(item) || breakable(item.parent));
     for (const request of [YEAR, { kind: 'trip', id: 'g1' }] as const) {
-      const drawn = draw(request, long);
+      const drawn = draw(request, long, { notes: true, companions: true, narrative: false });
       for (const [letter, length] of [['N', 500], ['K', 40], ['G', 60], ['T', 500], ['Y', 80]] as const) {
         const holders = descendants(drawn).filter(({ children }) => children.some((child) => typeof child === 'string' && child.includes(word(letter, length))));
         expect(holders.length, `${request.kind} ${letter}`).toBeGreaterThan(0);

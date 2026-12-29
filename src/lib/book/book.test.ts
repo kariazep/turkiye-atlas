@@ -27,6 +27,8 @@ const contentOf = (request: BookRequest, journal: Journal, options: BookOptions 
   bookContent(request, journal, atlasFor(journal), atlasByPlate, options);
 const yearBook = (year: number, journal: Journal, options?: BookOptions) => contentOf({ kind: 'year', year }, journal, options) as Book;
 const tripBookOf = (id: string, journal: Journal, options?: BookOptions) => contentOf({ kind: 'trip', id }, journal, options) as Book;
+// “Kiminle” kapalı gelir; adlara bakan testler anahtarı açar.
+const WITH_COMPANIONS: BookOptions = { ...DEFAULT_BOOK_OPTIONS, companions: true };
 
 const stats = ({ cover }: Book) => cover.stats.map(({ value, label }) => `${value} ${label}`).join(' · ');
 const heading = ({ heading: found }: BookSection) => (found ? [found.kicker, found.title] : undefined);
@@ -277,6 +279,7 @@ describe('yıl kitabının bölümleri', () => {
         [place(RIZ)]: [{ date: day, with: 'Ayşe' }],
         [place(IST)]: [day],
       }),
+      WITH_COMPANIONS,
     );
     expect(allDays(book).map(({ title, companions }) => [title, companions])).toEqual([
       ['2 Temmuz · İstanbul', undefined],
@@ -321,7 +324,7 @@ describe('gezi kitabı', () => {
       },
       { [trip]: { name: 'Yaz', start: '2026-07-10', end: '2026-07-14', note: 'Yazın notu' } },
     );
-    const book = tripBookOf(trip, journal);
+    const book = tripBookOf(trip, journal, WITH_COMPANIONS);
     expect(headings(book)).toEqual([undefined, ['TARİHİ BİLİNMEYEN', undefined]]);
     expect(days(book)).toEqual([['1 Haziran · Rize', '12 Temmuz · Trabzon'], ['İstanbul', 'Trabzon']]);
     expect(book.sections.map(({ note }) => note)).toEqual(['Yazın notu', undefined]);
@@ -423,8 +426,8 @@ describe('seçenekler', () => {
   const requests: BookRequest[] = [{ kind: 'year', year: 2026 }, { kind: 'trip', id: MARKS.tripId }];
   const written = (request: BookRequest, options: BookOptions) => JSON.stringify(contentOf(request, journal, options));
 
-  it('varsayılan: notlar ve “kiminle” açık, atlasın anlatımı kapalı', () => {
-    expect(DEFAULT_BOOK_OPTIONS).toEqual({ notes: true, companions: true, narrative: false });
+  it('varsayılan: notlar açık, “kiminle” ve atlasın anlatımı kapalı', () => {
+    expect(DEFAULT_BOOK_OPTIONS).toEqual({ notes: true, companions: false, narrative: false });
   });
 
   it('notlar kapalıyken ziyaretin ve gezinin notu, “kiminle” kapalıyken adlar tarifte hiç yoktur', () => {

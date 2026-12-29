@@ -411,7 +411,7 @@ async function printedBook(print: () => Promise<void>): Promise<Element> {
   unmount();
   return root;
 }
-// Üç anahtarın öteki durumu: notlar ve “kiminle” kapalı, atlasın anlatımı açık.
+// Üç anahtarın öteki durumu: notlar kapalı, “kiminle” ve atlasın anlatımı açık.
 function switchedBook(route: BookRoute): Element {
   const unmount = mount(<JournalProvider initialState={markedBook}>{bookScreen(route)}</JournalProvider>);
   page
@@ -2254,11 +2254,12 @@ describe('taranan ekranlar', () => {
     expect(texts('bookYear: dolu', 'dt')).toHaveLength(6);
     expect(texts('bookYear: dolu', 'li')).toHaveLength(64);
     expect(texts('bookYear: gezili ve notlu', 'h2')).toEqual(['Doğu turu']);
-    expect(shown('gezili ve notlu')).toEqual(expect.arrayContaining([MARKS.tripNote, MARKS.companion, MARKS.visitNote]));
+    expect(shown('gezili ve notlu')).toEqual(expect.arrayContaining([MARKS.tripNote, MARKS.visitNote]));
+    expect(shown('anahtarların öteki durumu')).toContain(MARKS.companion);
     const checked = (state: string) => descendants(rootOf(state)).filter(({ attrs }) => attrs.role === 'switch').map(({ attrs }) => attrs['aria-checked']);
     for (const [name, full] of [['bookYear', 'gezili ve notlu'], ['bookTrip', 'notlu']]) {
-      expect(checked(`${name}: ${full}`), name).toEqual(['true', 'true', 'false']);
-      expect(checked(`${name}: anahtarların öteki durumu`), name).toEqual(['false', 'false', 'true']);
+      expect(checked(`${name}: ${full}`), name).toEqual(['true', 'false', 'false']);
+      expect(checked(`${name}: anahtarların öteki durumu`), name).toEqual(['false', 'true', 'true']);
       expect(checked(`${name}: dolu`), name).toEqual(['false']);
     }
     // Kendi yerlerinden oluşan kitabın anlatım anahtarı, notu da yoksa hiçbir anahtarı yoktur.
@@ -2346,7 +2347,7 @@ describe('taranan ekranlar', () => {
     for (const state of ['rota kümesi', 'anahtarların öteki durumu']) {
       expect(texts(at(state), 'p'), state).toContain(pointsSection.ownWarning);
     }
-    expect([checked('rota kümesi'), checked('anahtarların öteki durumu')]).toEqual([['true', 'true', 'false'], ['false', 'false', 'true']]);
+    expect([checked('rota kümesi'), checked('anahtarların öteki durumu')]).toEqual([['true', 'false', 'false'], ['false', 'true', 'true']]);
     expect(textOf(rootOf(at('rota kümesi, kapandı notlarıyla')))).toContain(text.points.skipped.closed(2));
     expect(off('girecek nokta yok')).toEqual([pointsSection.share]);
     expect(off('menü açık')).toEqual([tableSection.share, pointsSection.share]);

@@ -1685,7 +1685,7 @@ export const strings = {
       {
         question: 'Gezi kitabına ne giriyor?',
         answer:
-          'O yılın ya da gezinin kayıtları, gün gün; puanların, notların ve kiminle gittiğin. “Notlarım” ve “Kiminle” anahtarlarını kapatırsan o bilgiler kitaba hiç girmez. Kendi yerinin konumu ve formuna yazdığın not girmez. Tarihi bilinmeyen ziyaret yalnızca gezisinin kitabındadır, yılın kitabında yoktur.',
+          'O yılın ya da gezinin kayıtları, gün gün; puanların ve notların. Kiminle gittiğin yalnızca “Kiminle” anahtarını açarsan girer; “Notlarım”ı kapatırsan notların kitaba hiç girmez. Kendi yerinin konumu ve formuna yazdığın not girmez. Tarihi bilinmeyen ziyaret yalnızca gezisinin kitabındadır, yılın kitabında yoktur.',
       },
       {
         question: "Google Haritalar'daki yerlerimi alabilir miyim?",

@@ -154,12 +154,12 @@ describe('gezinin kitabı', () => {
 describe('anahtarlar', () => {
   const marked = [drawBook(2026, markedJournal()), drawTrip(MARKS.tripId, markedJournal())];
 
-  it('“Notlarım” ve “Kiminle” açık, “Atlasın anlatımı” kapalı gelir; sayılar kitaptakilerdir', () => {
+  it('“Notlarım” açık, “Kiminle” ve “Atlasın anlatımı” kapalı gelir; sayılar kitaptakilerdir', () => {
     for (const root of marked) {
       // İki ziyaretin notu, kendi yerinin ziyaret notu ve gezinin notu.
       expect(switches(root)).toEqual([
         ['Notlarım', '4 notun kitaba girer', 'true'],
-        ['Kiminle', '3 ziyarette yazılı', 'true'],
+        ['Kiminle', 'Kiminle bilgisi kitaba girmez', 'false'],
         ['Atlasın anlatımı', 'Yalnızca kendi yazdıkların basılır', 'false'],
       ]);
       const notes = byTag(main(root), 'p').map(textOf).filter((line) => /-NOT|GEZI-NOTU/.test(line));
@@ -181,7 +181,7 @@ describe('anahtarlar', () => {
     expect([names(drawBook(2026, elsewhere)), names(drawTrip('g1', elsewhere))]).toEqual([['Atlasın anlatımı'], ['Atlasın anlatımı']]);
     expect(switches(drawBook(2025, elsewhere)).slice(0, 2)).toEqual([
       ['Notlarım', '1 notun kitaba girer', 'true'],
-      ['Kiminle', '1 ziyarette yazılı', 'true'],
+      ['Kiminle', 'Kiminle bilgisi kitaba girmez', 'false'],
     ]);
   });
 
