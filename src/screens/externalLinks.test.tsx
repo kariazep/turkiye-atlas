@@ -56,7 +56,12 @@ describe('internet isteyen bağlantıların listeleri', () => {
     expect(anchors).toBe(LINKS.length - 1);
     expect(sources['/src/screens/record/SourceList.tsx'].split('<ExternalLink ')).toHaveLength(3);
     // Bağlantı dışında bir yolla dışarı çıkılmaz.
-    for (const [path, code] of Object.entries(sources)) {
+    // Tek istisna, eski WebView denetiminin uygulama içindeki sayfaya yönlendiren satırı (src/lib/updatePage.ts);
+    // adresin yerel bir dosya adı olduğunu scripts/webview.test.mjs denetler. Yalnızca bu satır, birebir ve bir kez düşülür.
+    const guardLine = 'location.replace(${JSON.stringify(page)});';
+    expect(sources['/src/lib/updatePage.ts'].split(guardLine)).toHaveLength(2);
+    for (const [path, source] of Object.entries(sources)) {
+      const code = path === '/src/lib/updatePage.ts' ? source.replace(guardLine, '') : source;
       expect(code, path).not.toMatch(/window\.open\(|location\.(?:href|assign|replace)\b/);
     }
   });

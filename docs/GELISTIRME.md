@@ -16,6 +16,8 @@ Uygulamayı bilgisayarda çalıştırmak, APK'yı derlemek ve kayıtları günce
 ## Komutlar
 Node.js 24 ya da üstü gerekir.
 
+Uygulamanın açıldığı en eski WebView sürümü `capacitor.config.ts` dosyasındaki `MIN_WEBVIEW_VERSION` değeridir; derleme hedefi de ondan kurulur. Derlemede `index.html`'in başına küçük bir denetim betiği eklenir: tarayıcı kimliğindeki `Chrome/` sayısı bu değerden küçükse `dist/update-webview.html` sayfasına yönlendirir, sayıyı okuyamazsa uygulamayı açar. Betik ve sayfa `src/lib/updatePage.ts` dosyasından üretilir; sayfanın metni `src/strings.ts`, renkleri `src/theme.css`'tendir. `npm run dev` ikisini de eklemez. Capacitor'ın `server.errorPath` ayarı bilerek kullanılmaz: sürümü WebView paketinin adından okur, bazı telefonlarda bu ad Chromium sürümü değildir ([ionic-team/capacitor#8811](https://github.com/ionic-team/capacitor/issues/8811)).
+
 | Komut | Ne yapar |
 |---|---|
 | `npm install` | Bağımlılıkları kurar |
