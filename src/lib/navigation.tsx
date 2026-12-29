@@ -1,4 +1,4 @@
-// Kitaplıksız gezinme: hash adresleri, tarayıcı geçmişi ve giriş başına kaydırma konumu.
+// Kitaplıksız gezinme: hash adresleri, tarayıcı geçmişi, giriş başına kaydırma konumu ve ekran değişince odağın yeri.
 // Kaynak gerçek React durumudur; geçmiş (History API) kısıtlıysa gezinme bellekte sürer.
 import {
   createContext,
@@ -13,6 +13,7 @@ import {
   type ReactNode,
   type Ref,
 } from 'react';
+import { focusMain } from './overlay';
 import { NEARBY_ROUTE, formatRoute, parentRoute, parseRoute, sameRoute, type Route } from './route';
 
 export interface NavigateOptions {
@@ -72,6 +73,16 @@ interface HistoryEntryState {
 
 type PendingScroll = { kind: 'top' } | { kind: 'restore'; key: string };
 
+// Çizimden sonra odağın gideceği yer. main: ana bölge (before: gezinme anındaki odaklı öğe). ifLost: yalnızca odak
+// boşa düştüyse ana bölge. return: girişten çıkılan rotanın bağlantısı.
+type PendingFocus = { kind: 'main'; before: Element | null } | { kind: 'ifLost' } | { kind: 'return'; key: string };
+
+// Girişten ileri gidişle çıkılan rota; index: dokunulan bağlantının o rotaya giden bağlantılar arasındaki sırası.
+interface Departure {
+  route: Route;
+  index: number;
+}
+
 const hasWindow = () => typeof window !== 'undefined';
 
 // Oturum içinde benzersiz giriş kimliği; yeniden yüklemede eski kimliklerle karışmasın diye önek taşır.
@@ -128,6 +139,30 @@ function scrollToY(y: number): void {
   }
 }
 
+function currentFocus(): Element | null {
+  return typeof document === 'undefined' ? null : document.activeElement;
+}
+
+// Verilen rotaya giden bağlantılar: önce ana bölgedekiler, sonra dışındakiler (alt gezinme), belge sırasıyla.
+function linksTo(route: Route): HTMLAnchorElement[] {
+  if (typeof document === 'undefined') {
+    return [];
+  }
+  const href = formatRoute(route);
+  const main = document.querySelector('main');
+  const links = Array.from(document.querySelectorAll('a')).filter((link) => link.getAttribute('href') === href);
+  const isInMain = (link: Node) => main?.contains(link) === true;
+  return [...links.filter(isInMain), ...links.filter((link) => !isInMain(link))];
+}
+
+// Kayıtlı sıradaki bağlantıya, o sırada yoksa ilkine odaklanır; bağlantı yoksa ya da odak alamıyorsa false.
+function focusLink({ route, index }: Departure): boolean {
+  const links = linksTo(route);
+  const link = links[index] ?? links[0];
+  link?.focus({ preventScroll: true });
+  return link !== undefined && document.activeElement === link;
+}
+
 function readInitialEntry(): Entry {
   if (!hasWindow()) {
     return { key: 'initial', route: NEARBY_ROUTE, depth: 0 };
@@ -151,11 +186,15 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   // Giriş kimliği → son kaydırma konumu (yalnızca bellekte).
   const scrollPositionsRef = useRef(new Map<string, number>());
   const pendingScrollRef = useRef<PendingScroll | null>(null);
+  // Giriş kimliği → o girişten ileri gidişle nereye çıkıldığı (yalnızca bellekte).
+  const leftForRef = useRef(new Map<string, Departure>());
+  const pendingFocusRef = useRef<PendingFocus | null>(null);
   const historyFailedRef = useRef(false);
   const movedRef = useRef(false);
 
-  const commit = useCallback((next: Entry, pending: PendingScroll | null) => {
+  const commit = useCallback((next: Entry, pending: PendingScroll | null, focus: PendingFocus | null) => {
     pendingScrollRef.current = pending;
+    pendingFocusRef.current = focus;
     entryRef.current = next;
     movedRef.current = true;
     // İkisi aynı çizimde değişir.
@@ -189,15 +228,23 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
         return;
       }
       saveScroll(current.key);
+      // Geriye ya da adres yazılarak ayrılınan girişin kaydı bayattır. İleriye ayrılınca kalır: ileri girişi o girişten
+      // son gidilen yerdir.
+      if (!saved || saved.atlasDepth < current.depth) {
+        leftForRef.current.delete(current.key);
+      }
       let next: Entry;
       let pending: PendingScroll;
+      let focus: PendingFocus;
       if (saved) {
         next = { key: saved.atlasKey, route, depth: saved.atlasDepth };
         pending = { kind: 'restore', key: saved.atlasKey };
+        focus = { kind: 'return', key: saved.atlasKey };
       } else {
         // Tarayıcının kendisi yeni giriş ekledi (elle yazılan adres ya da işleyicisiz bağlantı).
         next = { key: newKey(), route, depth: current.depth + 1 };
         pending = { kind: 'top' };
+        focus = { kind: 'main', before: currentFocus() };
         try {
           window.history.replaceState(toEntryState(next), '');
         } catch {
@@ -212,7 +259,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       } else {
         stack.push(next);
       }
-      commit(next, pending);
+      commit(next, pending, focus);
     };
     window.addEventListener('popstate', onHistoryChange);
     window.addEventListener('hashchange', onHistoryChange);
@@ -222,14 +269,41 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     };
   }, [commit, saveScroll]);
 
-  // Ekran çizildikten sonra: ileri gidişte başa, geri gidişte o girişin eski konumuna kaydır.
+  // Ekran çizildikten sonra: ileri gidişte başa, geri gidişte o girişin eski konumuna kaydır; sonra odağı yerleştir.
   useLayoutEffect(() => {
-    const pending = pendingScrollRef.current;
-    pendingScrollRef.current = null;
-    if (pending === null) {
+    // Çizilen ekran bu çizimin içinde yönlendirdiyse (ör. silinmiş kendi yerin) bekleyenler yeni girişindir: burada
+    // tüketilirse odak sökülecek ana bölgeye gider. Sonraki çizimde işlenir.
+    if (entry !== entryRef.current) {
       return;
     }
-    scrollToY(pending.kind === 'top' ? 0 : (scrollPositionsRef.current.get(pending.key) ?? 0));
+    const pending = pendingScrollRef.current;
+    const focus = pendingFocusRef.current;
+    pendingScrollRef.current = null;
+    pendingFocusRef.current = null;
+    if (pending !== null) {
+      scrollToY(pending.kind === 'top' ? 0 : (scrollPositionsRef.current.get(pending.key) ?? 0));
+    }
+    if (focus === null || typeof document === 'undefined') {
+      return;
+    }
+    if (focus.kind === 'ifLost') {
+      if (!document.activeElement || document.activeElement === document.body) {
+        focusMain();
+      }
+      return;
+    }
+    if (focus.kind === 'main') {
+      // Ekran bu çizimde odağı kendisi aldıysa (ör. arama kutusunun autoFocus'u) dokunulmaz.
+      const active = document.activeElement;
+      if (!active || active === document.body || active === focus.before) {
+        focusMain();
+      }
+      return;
+    }
+    const departure = leftForRef.current.get(focus.key);
+    if (!departure || !focusLink(departure)) {
+      focusMain();
+    }
   }, [entry]);
 
   const navigate = useCallback(
@@ -257,7 +331,20 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       } else {
         stack.push(next);
       }
-      commit(next, options.keepScroll === true ? null : { kind: 'top' });
+      const keep = options.keepScroll === true;
+      const active = currentFocus();
+      if (!replace) {
+        if (keep) {
+          // Kayıt yazılmayan yeni gidiş: girişin eski kaydı artık ileride olmayan bir ekranı gösterir.
+          leftForRef.current.delete(current.key);
+        } else {
+          // Dokunulan bağlantı çizimden önce okunur. Odak bir bağlantıda değilse sıra -1'dir: dönüşte ilk bağlantı.
+          const index = linksTo(route).findIndex((link) => link === active);
+          leftForRef.current.set(current.key, { route, index });
+        }
+      }
+      const focus: PendingFocus = replace ? { kind: 'ifLost' } : { kind: 'main', before: active };
+      commit(next, keep ? null : { kind: 'top' }, keep ? null : focus);
     },
     [commit, saveScroll],
   );
@@ -277,9 +364,10 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       const stack = stackRef.current;
       if (stack.length > 1) {
         saveScroll(current.key);
+        leftForRef.current.delete(current.key);
         stack.pop();
         const previous = stack[stack.length - 1];
-        commit(previous, { kind: 'restore', key: previous.key });
+        commit(previous, { kind: 'restore', key: previous.key }, { kind: 'return', key: previous.key });
         return;
       }
     }

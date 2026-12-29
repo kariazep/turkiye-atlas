@@ -325,7 +325,9 @@ describe('dokunuştan sonra odağın yeri', () => {
   }
   const focused = () => {
     const { activeElement: node } = page;
-    return `${node.nodeName} ${node === page.body ? '' : (node.attributes.get('aria-label') ?? node.textContent)}`.trim();
+    // Ana bölgenin okunuşu bütün ekrandır: yalnızca adı yazılır.
+    const named = node !== page.body && node.nodeName !== 'MAIN';
+    return `${node.nodeName} ${named ? (node.attributes.get('aria-label') ?? node.textContent) : ''}`.trim();
   };
 
   beforeEach(() => {
@@ -337,7 +339,7 @@ describe('dokunuştan sonra odağın yeri', () => {
     ['gezi formu kapanınca', '#/geziler', [trips.create, formSheet.cancel], `BUTTON ${trips.create}`],
     ['geziyi silme onayı açılınca', TRIP, [trips.edit, trips.form.delete], `BUTTON ${formSheet.cancel}`],
     // Yeni ekran, öteki ekran geçişleri gibi başından okunur.
-    ['gezi silinince', TRIP, [trips.edit, trips.form.delete, trips.form.delete], 'BODY'],
+    ['gezi silinince', TRIP, [trips.edit, trips.form.delete, trips.form.delete], 'MAIN'],
     ['“daha göster”den sonra', '#/geziler', [trips.showMore(5)], 'BUTTON 09.01.2026, Elazığ, 1 kayıt: gezi yap', LONG],
     ['görünüm değişince', '#/geziler', [trips.calendar.calendar], `BUTTON ${trips.calendar.calendar}`],
     ['ay değişince', '#/geziler', [trips.calendar.calendar, trips.calendar.previousMonth], `BUTTON ${trips.calendar.previousMonth}`],
@@ -350,7 +352,7 @@ describe('dokunuştan sonra odağın yeri', () => {
     ['o formdan vazgeçilince', '#/rotam', [tripRoute.move, trips.create, formSheet.cancel], `H2 ${tripRoute.move}`],
     ['liste formu kapanınca', '#/listeler', [lists.create, formSheet.cancel], `BUTTON ${lists.create}`],
     ['listeyi silme onayı açılınca', LIST, [lists.edit, lists.form.delete], `BUTTON ${formSheet.cancel}`],
-    ['liste silinince', LIST, [lists.edit, lists.form.delete, lists.form.delete], 'BODY'],
+    ['liste silinince', LIST, [lists.edit, lists.form.delete, lists.form.delete], 'MAIN'],
   ])('%s', async (_event, hash, taps, target, journal = JOURNAL) => {
     open(hash, journal);
     for (const name of taps) {
@@ -390,7 +392,7 @@ describe('dokunuştan sonra odağın yeri', () => {
     ['“Yerini yeniden sor”dan sonra', RANKING, [ranking.askAgainSpoken(CASTLES[2].name)], `H1 ${ranking.question}`],
     ['sıralamayı silme onayı açılınca', RANKING, [ranking.delete], `BUTTON ${formSheet.cancel}`],
     ['sıralamayı silmekten vazgeçilince', RANKING, [ranking.delete, formSheet.cancel], `BUTTON ${ranking.delete}`],
-    ['sıralama silinince', RANKING, [ranking.delete, ranking.delete], 'BODY'],
+    ['sıralama silinince', RANKING, [ranking.delete, ranking.delete], 'MAIN'],
     ['kapandı işareti konunca', HARPUT, [record.closedNote.mark], `BUTTON ${record.closedNote.unmark}`],
     ['kapandı işareti kalkınca', HARPUT, [record.closedNote.mark, record.closedNote.unmark], `BUTTON ${record.closedNote.mark}`],
     ['kendi yerini silme onayı açılınca', EDIT, [ownPlace.delete], `BUTTON ${formSheet.cancel}`],
@@ -398,7 +400,7 @@ describe('dokunuştan sonra odağın yeri', () => {
     ['konum silinince', EDIT, [ownPlace.point.remove], `BUTTON ${ownPlace.point.locate}`],
     ['konum silinip formdan vazgeçilince', EDIT, [ownPlace.point.remove, formSheet.cancel], `P ${formSheet.discardQuestion}`],
     ['forma dönülünce', EDIT, [ownPlace.point.remove, formSheet.cancel, formSheet.backToForm], `BUTTON ${formSheet.cancel}`],
-    ['form kapanınca', EDIT, [formSheet.cancel], 'BODY'],
+    ['form kapanınca', EDIT, [formSheet.cancel], 'MAIN'],
     ['yarışma başlayınca', '#/yarisma', [quiz.start], `H1 ${questionHeading}`],
     ['soru yanıtlanınca', '#/yarisma', [provinceOf(0, false)], `BUTTON ${quiz.next}`, NEW, playedGame([])],
     ['tur bitince', '#/yarisma', [provinceOf(QUIZ_LENGTH - 1, true), quiz.finish], `H1 ${quiz.score(QUIZ_LENGTH)}`, NEW, playedGame(Array<boolean>(QUIZ_LENGTH - 1).fill(true))],
