@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { useJournal } from '../lib/journal/react';
-import type { Route } from '../lib/route';
+import { Link, useNavigation } from '../lib/navigation';
+import { JOURNAL_ROUTE, type Route } from '../lib/route';
 import { strings } from '../strings';
 import { BackButton } from './BackButton';
 import { BottomNav, type NavItem } from './BottomNav';
@@ -36,10 +37,12 @@ export function Screen({ children, nav = 'provinces' }: { children: ReactNode; n
 // Kaydetme başarısızsa alt gezinmenin hemen üstünde ince çubuk (yeri: theme.css, data-bottom-bars).
 function SaveErrorBanner() {
   const { saveState, notice, retrySave } = useJournal();
+  const { route } = useNavigation();
   if (saveState !== 'error') {
     return null;
   }
-  // Kaydetme bir uyarı yüzünden kapalıyken yeniden denemek bir şey yazmaz: yalnız metin durur.
+  // Kaydetme bir uyarı yüzünden kapalıyken yeniden denemek bir şey yazmaz: düğmenin yerine uyarıyı gösteren Defterim'e
+  // bağlantı durur. Defterim'de uyarı zaten ekrandadır. Ölçüt rotadır; alt gezinmede "Defterim" başka ekranlarda da etkin.
   const isBlocked = notice === 'load-failed' || notice === 'migration-blocked';
   return (
     <div
@@ -47,11 +50,15 @@ function SaveErrorBanner() {
       className="flex items-center justify-between gap-inline bg-ink py-2 pr-[calc(var(--spacing-margin)+env(safe-area-inset-right))] pl-[calc(var(--spacing-margin)+env(safe-area-inset-left))] font-sans text-body text-paper"
     >
       <span>{strings.journal.saveFailed}</span>
-      {isBlocked ? null : (
+      {!isBlocked ? (
         <button type="button" onClick={retrySave} className="min-h-touch-min font-semibold underline">
           {strings.journal.retrySave}
         </button>
-      )}
+      ) : route.name !== 'journal' ? (
+        <Link to={JOURNAL_ROUTE} className="flex min-h-touch-min items-center font-semibold underline">
+          {strings.journal.blockedReason}
+        </Link>
+      ) : null}
     </div>
   );
 }

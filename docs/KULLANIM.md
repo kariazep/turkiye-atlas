@@ -269,7 +269,7 @@ Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya 
 
 ## Sorun olursa
 - Uygulama yerine “Telefonunun sayfa göstericisi eski” yazısı açılırsa Play Store’dan “Android System WebView”i (Android 8 ve 9’da çoğu telefonda “Google Chrome”u) güncelle, sonra uygulamayı kapatıp yeniden aç. Güncelleme çıkmıyorsa ya da yazı yine açılıyorsa uygulamayı silme, kayıtların da silinir; durumu, uygulamayı indirdiğin sayfadan bildir.
-- “Kaydedilemedi.” çubuğunda “Yeniden dene” varsa ona dokun; sürerse hemen yedek al. Çubukta düğme yoksa kaydetme bir uyarı yüzünden kapalıdır; Defterim'deki uyarının dediğine bak.
+- “Kaydedilemedi.” çubuğunda “Yeniden dene” varsa ona dokun; sürerse hemen yedek al. Çubukta bu düğme yoksa kaydetme bir uyarı yüzünden kapalıdır: “Nedeni Defterim'de”ye dokunup uyarıyı oku; Defterim'deysen uyarı zaten ekrandadır.
 - Defterim'de “Kayıt dosyası okunamadı” uyarısı çıkarsa uygulamayı silme; eski dosya korunur. Uyarının altında “Yeniden dene” düğmesi varsa önce ona dokun; uyarı kalkmazsa ya da düğme yoksa durumu bildir. Düğmeli uyarı dururken yaptığın işaretler kalmaz; bu sırada Pasaport, İstatistik, yıl özeti, Geziler, Listelerim, Yarışma ve “Dışa ve içe aktar” da yalnızca bu uyarıyı gösterir, Rotam değiştirilemez.
 - Defterim'de “Defter yeni biçime geçirilemedi…” uyarısı çıkarsa uygulamayı silme; kayıtların duruyor ama yaptığın değişiklikler kaydedilmez; gezi, liste, sıralama, kendi yer ve kapandı notu düğmeleri de çıkmaz. Uygulamayı kapatıp yeniden aç; uyarı sürerse bildir.
 - Konum gelmiyorsa telefonun Konum ayarının açık olduğuna ve izne bak; açık havada yeniden dene. Kendi yerini eklerken konum yerine koordinat da yapıştırabilirsin.

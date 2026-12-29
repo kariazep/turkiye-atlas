@@ -751,6 +751,8 @@ export const strings = {
     retryLoadFailed: 'Dosya yine okunamadı.',
     saveFailed: 'Kaydedilemedi.',
     retrySave: 'Yeniden dene',
+    // Kaydetme bir uyarı yüzünden kapalıyken çubuktaki düğmenin yerindeki bağlantı.
+    blockedReason: "Nedeni Defterim'de",
     // Defterim'in altında Ayarlar'a giden küçük bağlantı.
     backupLink: 'Yedek al ve geri yükle',
   },

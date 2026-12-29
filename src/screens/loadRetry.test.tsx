@@ -1,6 +1,7 @@
 // Okunamayan defter dosyası: uyarının altındaki "Yeniden dene". Gerçek denetleyici ve depo, bellekteki dosyayla.
 import { act } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { all, manageApps, openApp, tap as tapByName, target } from './app.testHelper';
 import { FakeNode, mount, page } from './dom.testHelper';
 import { JournalNotice } from '../components/JournalNotice';
 import { Screen } from '../components/Screen';
@@ -8,7 +9,10 @@ import { createJournalController, type JournalController } from '../lib/journal/
 import { EMPTY_JOURNAL, addVisit, parseJournalFile, serializeJournal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
+import { JOURNAL_ROUTE, formatRoute } from '../lib/route';
 import { strings } from '../strings';
+
+vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
 
 const { journal: text } = strings;
 const SAVED = serializeJournal(addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01'));
@@ -219,7 +223,8 @@ describe('“Kaydedilemedi.” çubuğu', () => {
     const storage = createJournalStorage(createMemoryAdapter());
     vi.spyOn(storage, 'load').mockRejectedValue(new Error('okunamıyor'));
     await openScreen(storage);
-    expect(bar().textContent).toBe(text.saveFailed);
+    // Düğmenin yerinde bağlantı vardır.
+    expect(bar().textContent).toBe(`${text.saveFailed}${text.blockedReason}`);
     expect(retryButtons()).toHaveLength(1);
     expect(bar().descendants()).not.toContain(retryButtons()[0]);
   });
@@ -228,7 +233,7 @@ describe('“Kaydedilemedi.” çubuğu', () => {
     const storage = createJournalStorage(createMemoryAdapter());
     vi.spyOn(storage, 'load').mockResolvedValue({ journal: EMPTY_JOURNAL, migration: 'copy-failed' });
     await openScreen(storage);
-    expect(bar().textContent).toBe(text.saveFailed);
+    expect(bar().textContent).toBe(`${text.saveFailed}${text.blockedReason}`);
     expect(retryButtons()).toEqual([]);
   });
 
@@ -254,5 +259,55 @@ describe('“Kaydedilemedi.” çubuğu', () => {
     expect(write.mock.calls.length).toBeGreaterThan(1);
     expect(bar()).toBeUndefined();
     expect(Object.keys(parseJournalFile(files.files.get(CURRENT_FILE) as string).journal.entries)).toEqual(['yer:23-buzluk-magarasi']);
+  });
+});
+
+describe('“Kaydedilemedi.” çubuğundaki Defterim bağlantısı', () => {
+  manageApps();
+
+  // Uygulama, verilen adreste ve gerçek denetleyiciyle; bir işaret konmuş, yani kaydetme hatası çubuğu çıkmıştır.
+  async function openBlocked(hash: string, load: 'unreadable' | 'copy-failed') {
+    const storage = createJournalStorage(createMemoryAdapter());
+    const spy = vi.spyOn(storage, 'load');
+    if (load === 'unreadable') {
+      spy.mockRejectedValue(new Error('okunamıyor'));
+    } else {
+      spy.mockResolvedValue({ journal: EMPTY_JOURNAL, migration: 'copy-failed' });
+    }
+    const controller = createJournalController({ storage });
+    await openApp(hash, { around: (app) => <JournalProvider controller={controller}>{app}</JournalProvider> });
+    await act(async () => void controller.addVisit('yer', '23-buzluk-magarasi'));
+  }
+  const bar = () => all('div').find((node) => node.attributes.get('role') === 'alert') as FakeNode;
+  const link = () => bar().descendants().find((node) => node.nodeName === 'A');
+
+  it.each([
+    ['il ekranında', '#/il/23', 'unreadable'],
+    // Alt gezinmede "Defterim" etkin ama ekran Defterim değil.
+    ['Geziler ekranında', '#/geziler', 'unreadable'],
+    ['il ekranında, kopya alınamayınca', '#/il/23', 'copy-failed'],
+  ] as const)('%s bağlantı Defterim’e gider', async (_name, hash, load) => {
+    await openBlocked(hash, load);
+    expect(bar().textContent).toBe(`${text.saveFailed}${text.blockedReason}`);
+    expect(link()).toBe(target(text.blockedReason));
+    expect(link()?.attributes.get('href')).toBe(formatRoute(JOURNAL_ROUTE));
+    expect(link()?.attributes.get('class')).toContain('min-h-touch-min');
+  });
+
+  it('dokununca Defterim açılır: uyarı ve tek “Yeniden dene” oradadır, bağlantı kalkar', async () => {
+    await openBlocked('#/il/23', 'unreadable');
+    expect(page.textContent).not.toContain(text.notices['load-failed']);
+    await tapByName(text.blockedReason);
+    expect(window.location.hash).toBe(formatRoute(JOURNAL_ROUTE));
+    expect(page.textContent).toContain(text.notices['load-failed']);
+    expect(all('button').filter((node) => node.textContent === text.retrySave)).toHaveLength(1);
+    expect(bar().textContent).toBe(text.saveFailed);
+    expect(link()).toBeUndefined();
+  });
+
+  it.each(['unreadable', 'copy-failed'] as const)('Defterim’de (%s) bağlantı yoktur', async (load) => {
+    await openBlocked('#/defterim', load);
+    expect(bar().textContent).toBe(text.saveFailed);
+    expect(link()).toBeUndefined();
   });
 });
