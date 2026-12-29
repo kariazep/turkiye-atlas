@@ -31,6 +31,18 @@ function absoluteClaims(text: string): string[] {
   });
 }
 
+// Gönderenin kim olduğunu söylemeyen edilgen söz: uygulama göndermez, ama konumu Google Play hizmetleri hesaplar.
+const PASSIVE_SEND = /gönderil(?:m|em)/i;
+
+// absoluteClaims gibi: konumdan söz eden bir cümlede ya da onun ardından gelende. Defter kayıtlarının cümlesi konum
+// anmadığı için takılmaz.
+function passiveSendClaims(text: string): string[] {
+  return text.split('\n').flatMap((line) => {
+    const sentences = line.split(/(?<=[.!?;])\s+/);
+    return sentences.filter((sentence, index) => LOCATION.test(`${sentences[index - 1] ?? ''} ${sentence}`) && PASSIVE_SEND.test(sentence));
+  });
+}
+
 // Kod yorumları kullanıcı metni değildir.
 const withoutComments = (code: string) =>
   code
@@ -68,6 +80,39 @@ describe('konum cümleleri', () => {
     expect(lines[0]).toContain('**Nokta ne zaman saklanır**');
     for (const [name, text] of Object.entries(TEXTS)) {
       expect(text, name).not.toMatch(/senin yazdığın noktadır|(?:yalnızca|ancak|nokta|formda) “Kaydet”e basınca/i);
+    }
+  });
+
+  it('Kaynaklar ekranındaki Google Play cümlesi: göndermeyen uygulamadır; konum için genel bir "gönderilmez" sözü yoktur', () => {
+    const { playServices } = strings.sources;
+    expect(playServices).toContain('Uygulama konumu hiçbir sunucuya göndermez;');
+    expect(playServices).toContain('Google ile veri alışverişi yapabilir.');
+    expect(playServices).toContain('çoğunlukla');
+    expect(TEXTS['src/strings.ts']).not.toMatch(/konum(?:u)? hiçbir sunucuya gönderilm/i);
+  });
+
+  it('izin metni göndermeyenin uygulama olduğunu ve konumu Google Play hizmetlerinin hesapladığını söyler', () => {
+    const { body } = strings.nearby.prompt;
+    expect(body).toContain('Uygulama, konumunu hiçbir yere göndermez');
+    expect(body).toContain('Google Play hizmetleri');
+    // Play hizmetleri kullanılamazsa Android'in kendi konum servisi hesaplar: kesin söz yazılmaz.
+    expect(body).toContain('çoğunlukla');
+  });
+
+  it('src/strings.ts: konum için öznesiz "gönderilmez" kalmadı; defter kayıtlarının cümlesi takılmaz', () => {
+    expect(passiveSendClaims(TEXTS['src/strings.ts'])).toEqual([]);
+    for (const text of [
+      'Konumun yalnızca uygulama açıkken kullanılır. Hiçbir yere gönderilmez.',
+      'Konum hiçbir sunucuya gönderilmez.',
+      'Bulunduğun yer gönderilmiyor.',
+    ]) {
+      expect(passiveSendClaims(text), text).toHaveLength(1);
+    }
+    for (const text of [
+      'Yalnızca bu telefonda, uygulamanın kendi klasöründe. Hiçbir yere gönderilmez; Google yedeğine de girmez.',
+      'Uygulama, konumunu hiçbir yere göndermez; konumu telefonun kendisi hesaplar, çoğunlukla Google Play hizmetleriyle.',
+    ]) {
+      expect(passiveSendClaims(text), text).toEqual([]);
     }
   });
 

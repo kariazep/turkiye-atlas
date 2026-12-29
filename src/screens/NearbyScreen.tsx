@@ -4,6 +4,7 @@ import { EmptyArt } from '../components/EmptyArt';
 import { EmptyFiltered, KindStatusChips } from '../components/KindStatusChips';
 import { useMapZoom } from '../components/map/useMapZoom';
 import { MapView } from '../components/MapView';
+import { PhoneSettingsButton } from '../components/PhoneSettingsButton';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -34,11 +35,13 @@ import { toMapItems } from '../lib/map/items';
 import { NEARBY_FRAME, nearbyBaseBox } from '../lib/map/nearby';
 import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
+import { platformPhoneSettings, type PhoneSettingsApi } from '../lib/phoneSettings/plugin';
 import { PROVINCES_ROUTE, sectionForType, type Route } from '../lib/route';
 import { formatClockTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
 import { listTags, withOwnMeta, withVisitsMeta } from './recordText';
+import { SECONDARY_BUTTON } from './settings/buttonClasses';
 
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
 const PRIMARY_BUTTON =
@@ -61,7 +64,8 @@ const MAP_ID = 'yakinimda';
 const mapContext = (radiusKm: number, { kind, status }: NearbyFilters) => `${radiusKm}/${kind}/${status}`;
 
 // "Yakınımda": konuma en yakın yer ve mekânlar, il sınırına bakılmadan. Üst düzey ekran; geri düğmesi yok.
-export function NearbyScreen() {
+// phoneSettings: telefonun ayar eklentisi; testler taklidini verir. null ise (tarayıcı) ayar düğmesi çizilmez.
+export function NearbyScreen({ phoneSettings = platformPhoneSettings() }: { phoneSettings?: PhoneSettingsApi | null }) {
   const location = useLocation();
   const { journal } = useJournal();
   const source = useAtlas();
@@ -98,7 +102,7 @@ export function NearbyScreen() {
       ) : (
         <>
           <DailyRecord />
-          <NoPosition location={location} />
+          <NoPosition location={location} phoneSettings={phoneSettings} />
         </>
       )}
     </Screen>
@@ -328,7 +332,7 @@ function EmptyRadius({ position }: { position: LocationPosition }) {
 }
 
 // Konum yokken: izin, konum servisi ya da hata durumu.
-function NoPosition({ location }: { location: LocationApi }) {
+function NoPosition({ location, phoneSettings }: { location: LocationApi; phoneSettings: PhoneSettingsApi | null }) {
   switch (location.status) {
     case 'idle':
     case 'ready':
@@ -346,13 +350,19 @@ function NoPosition({ location }: { location: LocationApi }) {
     case 'error': {
       const text = strings.nearby[location.status];
       const firstTime = location.status === 'prompt';
+      // İzin ya da konum servisi kapalıyken telefonda ilk yol ayar sayfasıdır; yeniden deneme ikinci düğme olur.
+      const settingsStatus = location.status === 'denied' || location.status === 'off' ? location.status : null;
+      const settings = settingsStatus === null ? null : phoneSettings;
       return (
         <section className="px-margin pt-2">
           {/* Çizim yalnızca konum daha istenmemişken; izin ve konum hatalarında yok. */}
           {firstTime ? <EmptyArt name="nearby" /> : null}
           <h2 className={`${firstTime ? 'mt-3 ' : ''}font-serif text-item font-semibold text-ink`}>{text.title}</h2>
-          <p className={`mt-2 ${BODY_MUTED}`}>{text.body}</p>
-          <button type="button" onClick={location.request} className={`mt-5 ${PRIMARY_BUTTON}`}>
+          <p className={`mt-2 ${BODY_MUTED}`}>{settings && settingsStatus === 'off' ? strings.nearby.off.phoneBody : text.body}</p>
+          {settings && settingsStatus ? (
+            <PhoneSettingsButton key={settingsStatus} status={settingsStatus} settings={settings} className={`mt-5 ${PRIMARY_BUTTON}`} />
+          ) : null}
+          <button type="button" onClick={location.request} className={settings ? `mt-3 ${SECONDARY_BUTTON}` : `mt-5 ${PRIMARY_BUTTON}`}>
             {text.action}
           </button>
           <Link to={PROVINCES_ROUTE} className={TEXT_LINK}>

@@ -44,9 +44,10 @@ describe('ana etkinlik', () => {
     expect(body.indexOf('super.onCreate(savedInstanceState);')).toBeGreaterThan(registered);
   });
 
-  it('uygulamanın kendi Java dosyaları bilinenlerdir: yazdırma, widget ve ana etkinlik', () => {
+  it('uygulamanın kendi Java dosyaları bilinenlerdir: yazdırma, ayarlar, widget ve ana etkinlik', () => {
     expect(readdirSync(new URL('java/', main), { recursive: true }).filter((name) => /\.\w+$/.test(name)).map((name) => name.split(/[\\/]/).at(-1)).sort()).toEqual([
       'AtlasPrintPlugin.java',
+      'AtlasSettingsPlugin.java',
       'AtlasWidgetPlugin.java',
       'AtlasWidgetProvider.java',
       'MainActivity.java',

@@ -1,10 +1,11 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { ConfirmDelete } from '../components/ConfirmDelete';
 import { FIELD_LABEL, LINE_INPUT } from '../components/fieldClasses';
 import { sortKinds } from '../components/filterText';
 import { FormField } from '../components/FormField';
 import { JournalNotice } from '../components/JournalNotice';
+import { PhoneSettingsButton } from '../components/PhoneSettingsButton';
 import { useDistrictMaps } from '../components/map/useDistrictMaps';
 import { Picker } from '../components/Picker';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
@@ -28,6 +29,7 @@ import { COARSE_ACCURACY_M } from '../lib/location/controller';
 import { useLocation } from '../lib/location/react';
 import { Link, useNavigation } from '../lib/navigation';
 import { NEW_PLACE, useOwnDrafts } from '../lib/ownDrafts';
+import { platformPhoneSettings, type PhoneSettingsApi } from '../lib/phoneSettings/plugin';
 import { EMPTY_OWN_FORM, ownFormOf, ownInfo, pointMismatch, pointOf, readPoint, sameNamedRecord, type OwnFormValues } from '../lib/ownForm';
 import { JOURNAL_ROUTE, sectionForType, type OwnType, type Route } from '../lib/route';
 import { compareTr } from '../lib/turkish';
@@ -61,7 +63,14 @@ const recordRoute = ({ type, id }: OwnTarget, plate: number): Route => ({ name: 
 // Kendi yerini ekleme (target yok) ve düzenleme. Telefonun konumu yalnızca buradan deftere geçebilir (içe alma dosyadaki
 // noktaları yazar): konum yalnızca "Bulunduğum yeri yaz"a basınca istenir, önce taslağa girer ve ancak "Kaydet" ile, bu
 // yerin bilgisi olarak yazılır.
-export function OwnPlaceScreen({ target }: { target?: OwnTarget }) {
+export function OwnPlaceScreen({
+  target,
+  // Telefonun ayar eklentisi; testler taklidini verir. null ise (tarayıcı) ayar düğmesi çizilmez.
+  phoneSettings = platformPhoneSettings(),
+}: {
+  target?: OwnTarget;
+  phoneSettings?: PhoneSettingsApi | null;
+}) {
   const journal = useReadableJournal();
   const editable = useEditableJournal();
   const own = target && journal?.own?.[entryKey(target.type, target.id)];
@@ -88,7 +97,7 @@ export function OwnPlaceScreen({ target }: { target?: OwnTarget }) {
         <h1 className={`${HEADING} wrap-anywhere`}>{target ? (own?.name ?? text.unnamed) : text.create}</h1>
       </ScreenHeader>
       <JournalNotice />
-      {journal && editable ? <OwnPlaceForm journal={journal} target={target} own={own} /> : null}
+      {journal && editable ? <OwnPlaceForm journal={journal} target={target} own={own} phoneSettings={phoneSettings} /> : null}
     </Screen>
   );
 }
@@ -101,9 +110,10 @@ interface OwnPlaceFormProps {
   target: OwnTarget | undefined;
   // Düzenlenen yerin kayıtlı hâli.
   own: OwnPlace | undefined;
+  phoneSettings: PhoneSettingsApi | null;
 }
 
-function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
+function OwnPlaceForm({ journal, target, own, phoneSettings }: OwnPlaceFormProps) {
   const { createOwn, updateOwn, deleteOwn } = useJournal();
   const { navigate, back, backTo } = useNavigation();
   const { prefill, drafts, edit, discard } = useOwnDrafts();
@@ -128,10 +138,13 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
   const left = useRef(false);
   const [asking, setAsking] = useState(false);
   const isArmed = useTapGuard(asking, now, false);
+  // İzin ya da konum servisi kapalıyken ayar düğmesi çizilir.
+  const settingsStatus = locationStatus === 'denied' || locationStatus === 'off' ? locationStatus : null;
   const questionRef = useRef<HTMLParagraphElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
   const locateRef = useRef<HTMLButtonElement>(null);
   const pointInputRef = useRef<HTMLInputElement>(null);
+  const focusLocate = useCallback(() => locateRef.current?.focus(), []);
   const [pointLabelId, pointInputId, pointProblemId, nameProblemId, provinceProblemId] = [useId(), useId(), useId(), useId(), useId()];
 
   const stopWaiting = () => {
@@ -367,7 +380,7 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
               </p>
             ) : null}
             {isPointRemoved ? <p className={BODY}>{text.point.removed}</p> : null}
-            <LocationNote status={locationStatus} locating={locating} />
+            <LocationNote status={locationStatus} locating={locating} onPhone={phoneSettings !== null} />
             {values.accuracy !== null && values.accuracy > COARSE_ACCURACY_M ? (
               <p className={BODY}>{text.point.coarse(values.accuracy)}</p>
             ) : null}
@@ -377,6 +390,15 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
               </p>
             )}
           </div>
+          {phoneSettings && settingsStatus ? (
+            <PhoneSettingsButton
+              key={settingsStatus}
+              status={settingsStatus}
+              settings={phoneSettings}
+              onFocusedRemoval={focusLocate}
+              className={`${TEXT_BUTTON} self-start text-left text-accent`}
+            />
+          ) : null}
           {values.coordinates === '' ? null : (
             <button
               type="button"
@@ -440,7 +462,16 @@ function OwnPlaceForm({ journal, target, own }: OwnPlaceFormProps) {
 
 // Konum isteği neden sonuç vermedi ya da neyi bekliyor. İzin metinleri bu ekranındır (nokta burada saklanır); konumu kapalı
 // telefon ve hata metinleri Yakınımda ile ortaktır.
-function LocationNote({ status, locating }: { status: ReturnType<typeof useLocation>['status']; locating: Locating }) {
+function LocationNote({
+  status,
+  locating,
+  onPhone,
+}: {
+  status: ReturnType<typeof useLocation>['status'];
+  locating: Locating;
+  // Telefonda konum ayarları düğmesi vardır; kapalı konumun sözü ona göredir.
+  onPhone: boolean;
+}) {
   if (locating?.state === 'running') {
     return (
       <>
@@ -460,7 +491,7 @@ function LocationNote({ status, locating }: { status: ReturnType<typeof useLocat
     return (
       <>
         <p className={`${BODY} font-semibold`}>{strings.nearby[status].title}</p>
-        <p className={BODY}>{strings.nearby[status].body}</p>
+        <p className={BODY}>{status === 'off' && onPhone ? text.point.offOnPhone : strings.nearby[status].body}</p>
       </>
     );
   }

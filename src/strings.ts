@@ -232,10 +232,16 @@ export const strings = {
     unlocatedVenues: (provinceName: string, count: number) =>
       `${placeLocative(provinceName)} ${count} mekânın haritada yeri yok; burada görünmez. İlin mekânlarına git`,
     locating: 'Konum alınıyor…',
+    // Telefonun ayar sayfasını açan düğmeler; kendi yerin formunda da geçer.
+    openAppSettings: 'Ayarları aç',
+    openLocationSettings: 'Konum ayarlarını aç',
+    // "Ayarları aç"ın altında: uygulama sayfasından izne giden yol.
+    appSettingsSteps: "Açılan sayfada İzinler'e, sonra Konum'a dokunup izin ver.",
+    settingsFailed: 'Ayarlar açılamadı. Telefonun ayarlarından elle açabilirsin.',
     goToProvinces: 'İllere git',
     prompt: {
       title: 'Yakındaki yerleri görmek için konumunu kullan',
-      body: `Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Hiçbir yere gönderilmez. ${LOCATION_EXCEPTION}`,
+      body: `Konumun yalnızca uygulama açıkken kullanılır: mesafeleri hesaplamak, yerini haritada göstermek, Rotam'ı sıralamak ve Yol üstü'nde başlangıç ilini seçmek için. Uygulama, konumunu hiçbir yere göndermez; konumu telefonun kendisi hesaplar, çoğunlukla Google Play hizmetleriyle. ${LOCATION_EXCEPTION}`,
       action: 'Konumu kullan',
     },
     denied: {
@@ -246,6 +252,8 @@ export const strings = {
     off: {
       title: 'Telefonun konumu kapalı',
       body: "Hızlı ayarlardan Konum'u açıp yeniden dene.",
+      // Telefonda, altında "Konum ayarlarını aç" varken. Yakınımda dönüşte konumu kendisi alır.
+      phoneBody: "Konum ayarlarından Konum'u açıp geri dön.",
       action: 'Yeniden dene',
     },
     error: {
@@ -1158,6 +1166,8 @@ export const strings = {
       permission: 'Bulunduğun noktayı yazmak için konum izni gerekir.',
       denied: 'Konum izni kapalı. Telefonun ayarlarından açabilir ya da koordinat yapıştırabilirsin.',
       paste: 'ya da koordinat yapıştır: 38.44512, 39.31240',
+      // Telefonda konum servisi kapalıyken: form noktayı kendiliğinden yazmaz, düğmeye yeniden basılır.
+      offOnPhone: "Konum ayarlarından Konum'u açıp geri dön, sonra “Bulunduğum yeri yaz”a dokun.",
       // Telefonun verdiği nokta: "38.44512, 39.31240 · yaklaşık 12 m".
       located: (coordinates: string, accuracy: number) => `${coordinates}${SEPARATOR}yaklaşık ${accuracyText(accuracy)}`,
       coarse: (accuracy: number) =>
@@ -1813,7 +1823,7 @@ export const strings = {
     // "react · MIT".
     componentLine: (name: string, license: string) => `${name}${SEPARATOR}${license}`,
     playServices:
-      "Konum, Android'de Google Play hizmetlerinin konum kitaplığıyla hesaplanır; konum hiçbir sunucuya gönderilmez.",
+      "Konumu, Android'de çoğunlukla Google Play hizmetlerinin konum kitaplığı hesaplar; o kullanılamadığında Android'in kendi konum servisi hesaplar. Uygulama konumu hiçbir sunucuya göndermez; Google Play hizmetleri ise telefonun konum ayarlarına göre Google ile veri alışverişi yapabilir.",
   },
   // Arama ve süzgeç (F1-07).
   search: {

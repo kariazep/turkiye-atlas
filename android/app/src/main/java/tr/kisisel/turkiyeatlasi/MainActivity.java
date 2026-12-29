@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
         // Köprü super.onCreate içinde kurulur; sonra kaydedilen eklenti ona girmez.
         registerPlugin(AtlasPrintPlugin.class);
         registerPlugin(AtlasWidgetPlugin.class);
+        registerPlugin(AtlasSettingsPlugin.class);
         // Android uygulamayı yeniden kurarken ve son uygulamalardan açarken ilk niyeti yeniden verir, köprü de onu
         // super.onCreate içinde okur: saatler önceki widget dokunuşu aynı ekranı bir daha açardı.
         Intent intent = getIntent();
