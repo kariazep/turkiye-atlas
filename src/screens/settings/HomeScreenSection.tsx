@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { JournalNotice } from '../../components/JournalNotice';
 import { LabelLine } from '../../components/Screen';
+import { SECONDARY_BUTTON } from '../../components/buttonClasses';
+import { Status, type StatusLine } from '../../components/Status';
 import { todayIso, type Journal } from '../../lib/journal/model';
 import { useJournal, useReadableJournal } from '../../lib/journal/react';
 import { appearanceOf, type ThemeChoice } from '../../lib/prefs/prefs';
@@ -9,8 +11,6 @@ import { loadWidgetWriter } from '../../lib/widget/loadWriter';
 import { NO_WIDGET, platformWidgetApi } from '../../lib/widget/plugin';
 import type { WidgetApi, WidgetStatus, WidgetWriter } from '../../lib/widget/types';
 import { strings } from '../../strings';
-import { SECONDARY_BUTTON } from './buttonClasses';
-import { Status, type StatusLine } from './Status';
 
 const text = strings.settings.homeScreen;
 

@@ -3,7 +3,7 @@ import type { RestorePanelInputs } from '../../lib/backup/backup';
 import { JOURNAL_SCHEMA_VERSION } from '../../lib/journal/model';
 import { formatDateTr } from '../../lib/turkish';
 import { strings } from '../../strings';
-import { PRIMARY_BUTTON, TEXT_BUTTON } from './buttonClasses';
+import { PRIMARY_BUTTON, TEXT_BUTTON } from '../../components/buttonClasses';
 
 const BODY = 'font-sans text-body text-ink';
 const BODY_MUTED = 'font-sans text-body text-ink-muted';
