@@ -136,7 +136,7 @@ describe('Pasaport', () => {
     expect(cell(venueOnly, 23)).toEqual({ lines: ['Elazığ', 'Yer 0/5', 'Lezzet 0/3'], spoken: 'Elazığ: yer 0/5, lezzet 0/3', drawing: 'çerçeve' });
   });
 
-  it('hücre tek bağlantıdır, en az 44 pikseldir; içindeki çizim gizlidir', () => {
+  it('hücre tek bağlantıdır, en az 48 pikseldir; içindeki çizim gizlidir', () => {
     for (const link of cells(passport())) {
       expect(classesOf(link)).toEqual(expect.arrayContaining(['min-h-touch-min', 'min-w-touch-min']));
       expect(byTag(link, 'a').concat(byTag(link, 'button'))).toEqual([]);
@@ -286,7 +286,7 @@ describe('il sayfasındaki damga satırı', () => {
     [53, 'Damgalandı · 14.07.2026'],
     [23, 'Damgalandı'],
     [42, 'Damgaya 5 yer, 3 lezzet kaldı'],
-  ])('%i: “%s”, ilin pasaport sayfasına en az 44 piksellik bağlantı', (plate, text) => {
+  ])('%i: “%s”, ilin pasaport sayfasına en az 48 piksellik bağlantı', (plate, text) => {
     const [link, ...rest] = line(plate);
     expect(rest).toEqual([]);
     expect(textOf(link)).toBe(text);

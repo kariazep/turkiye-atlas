@@ -69,9 +69,19 @@ const MAP_SHAPES = [
   ['ölçek çubuğu', 'ink', 'paper'],
 ];
 
+// Harita il sınırı (WCAG 1.4.11): her sınır komşu olduğu dolguya karşı seçilir. Gidilmemiş ilin dışı kıyıda "paper"dır;
+// il haritasının (MapGround) tek dolgusu "paper-alt"tır. Gidilmiş ile gidilmemiş dolgunun arası da sınanır: o kenarı
+// hangi çizgi üstte kalırsa kalsın dolgu farkı ayırır.
+const BORDER_SHAPES = [
+  ['gidilmemiş il sınırı ve il haritasının alanları', 'map-border', 'paper-alt'],
+  ['gidilmemiş ilin kıyısı', 'map-border', 'paper'],
+  ['gidilmiş il sınırı', 'map-border-visited', 'accent'],
+  ['gidilmiş ve gidilmemiş dolgu', 'accent', 'paper-alt'],
+];
+
 // Damga ve boş çerçeve (sayfada ve basılı hücrede ikinci zeminin üstünde de çizilir), çubuk ve yılın haritası.
-// Bilgi taşımayan çizgilerde eşik aranmaz: gidilmemiş ilin soluk çerçevesi (durum metinle yazılıdır), Defterim
-// kutularının çerçevesi ve haritadaki il sınırı. Parçaların bu adları kullandığını kendi testleri sınar (stamp, barRow,
+// Bilgi taşımayan çizgilerde eşik aranmaz: gidilmemiş ilin soluk çerçevesi (durum metinle yazılıdır) ve Defterim
+// kutularının çerçevesi. Parçaların bu adları kullandığını kendi testleri sınar (stamp, barRow,
 // year).
 const STAMP_SHAPES = [
   ...onGrounds('damga', 'accent'),
@@ -107,6 +117,8 @@ const mapCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => [
 
 const stampCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => STAMP_SHAPES.map((item) => [name, ...item, 3]));
 
+const borderCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => BORDER_SHAPES.map((item) => [name, ...item, 3]));
+
 const listCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => LIST_SHAPES.map((item) => [name, ...item, 3]));
 
 const switchCases = Object.keys(PALETTE_SELECTORS).flatMap((name) => SWITCH_SHAPES.map((item) => [name, ...item, 3]));
@@ -130,6 +142,10 @@ describe('kontrast', () => {
   });
 
   it.each(stampCases)('pasaport, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
+    expectContrast(name, front, back, minimum);
+  });
+
+  it.each(borderCases)('il sınırı, %s: %s (%s ile %s) en az %s', (name, _part, front, back, minimum) => {
     expectContrast(name, front, back, minimum);
   });
 

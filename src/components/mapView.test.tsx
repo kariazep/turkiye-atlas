@@ -47,9 +47,9 @@ beforeEach(() => {
 const MARDIN_VENUES = venueCount(47);
 // Atlas kayıtlarına bağlı beklentiler; Elazığ'ın içeriği değişince yalnızca burası güncellenir.
 const DATA = {
-  elazigMarks: ['14 kayıt, yaklaş', '6 kayıt, yaklaş', '3 kayıt, yaklaş', '2 kayıt, yaklaş'],
-  elazigCount: '27 KAYIT · 6 İŞARET',
-  elazigZoomed: '14 KAYIT · 5 İŞARET',
+  elazigMarks: ['16 kayıt, yaklaş', '6 kayıt, yaklaş', '3 kayıt, yaklaş'],
+  elazigCount: '27 KAYIT · 5 İŞARET',
+  elazigZoomed: '16 KAYIT · 3 İŞARET',
   elazigVenues: ['10 kayıt, yaklaş'],
   mardinCount: new RegExp(`^${MARDIN_VENUES.located} KAYIT · \\d İŞARET$`),
   mardinUnlocated: `Haritada yeri yok (${MARDIN_VENUES.unlocated})`,
@@ -138,9 +138,9 @@ const pinEntry = places.find(({ found }) => found.record.id === DATA.pin.id) as 
 const cave = places.find(({ found }) => found.record.id === DATA.cave) as MapEntry;
 
 describe('işaretler ve sayı satırı', () => {
-  it('Elazığ, Gezilecek: dört küme ve iki iğne; sayı satırı kayıtları ve işaretleri sayar', () => {
+  it('Elazığ, Gezilecek: üç küme ve iki iğne; sayı satırı kayıtları ve işaretleri sayar', () => {
     const root = draw(places);
-    expect(markButtons(root)).toHaveLength(6);
+    expect(markButtons(root)).toHaveLength(5);
     expect(labels(root)).toEqual(expect.arrayContaining(DATA.elazigMarks));
     expect(paragraphs(root)).toContain(DATA.elazigCount);
     expect(paragraphs(draw(places, {}, { zoom: 1 }))).toContain(DATA.elazigZoomed);
@@ -178,7 +178,7 @@ describe('işaretler ve sayı satırı', () => {
     expect(frames(draw(places, {}, { zoom: 2 })).map(({ attrs }) => attrs.style)).toEqual(['aspect-ratio:312 / 250']);
   });
 
-  it('iki işaretin merkezi 44 pikselden yakın değildir', () => {
+  it('iki işaretin merkezi 48 pikselden yakın değildir', () => {
     const cases = [23, 34, 42].flatMap((plate) => [0, 1, 2].map((zoom) => draw(entriesOf(plate, 'places'), {}, { zoom })));
     for (const root of cases) {
       const height = Number(ground(root).attrs.viewbox.split(' ')[3]);
@@ -232,7 +232,7 @@ describe('iğne', () => {
 
 describe('renkler', () => {
   // Öğenin (ve içindekilerin) renk adları; kontrastları scripts/lib/contrast.test.mjs'te bu adlarla ölçülür.
-  const COLOR = /^(?:fill|stroke|border|bg|text)-(?:paper(?:-alt)?|divider|track|ink(?:-muted)?|accent|on-accent)$/;
+  const COLOR = /^(?:fill|stroke|border|bg|text)-(?:paper(?:-alt)?|divider|map-border(?:-visited)?|track|ink(?:-muted)?|accent|on-accent)$/;
   const colorsOf = (...items: Element[]) => [...new Set(items.flatMap((item) => (item.attrs.class ?? '').split(' ').filter((name) => COLOR.test(name))))].sort();
   const withAttr = (root: Element, name: string) => descendants(root).filter(({ attrs }) => attrs[name] !== undefined);
 
@@ -242,7 +242,7 @@ describe('renkler', () => {
     const root = draw(places, { line: [centerOf(23), centerOf(44)], circle: { center: centerOf(23), radiusKm: 20 }, position: at });
     const svg = ground(root);
     const [area, outline] = [all(svg, 'path')[0], all(svg, 'path').at(-1) as Element];
-    expect(colorsOf(area)).toEqual(['fill-paper-alt', 'stroke-divider']);
+    expect(colorsOf(area)).toEqual(['fill-paper-alt', 'stroke-map-border']);
     expect(colorsOf(outline, ...all(svg, 'polyline'), ...all(svg, 'ellipse'))).toEqual(['stroke-ink']);
     expect(colorsOf(...all(svg, 'rect'))).toEqual(['fill-ink']);
     expect(colorsOf(...all(svg, 'text'))).toEqual(['fill-ink-muted', 'stroke-paper-alt']);
@@ -279,7 +279,7 @@ describe('durakların haritası', () => {
     const merged = draw([far, near, twin], { numbered: true });
     expect(markButtons(merged).map(textOf).sort()).toEqual(['1', '2+']);
     expect(labels(merged)).toContain('2 durak, ilki 2. durak, listele');
-    expect(labels(draw(places, { numbered: true })).filter((name) => /^14 durak, ilki \d+\. durak, yaklaş$/.test(name))).toHaveLength(1);
+    expect(labels(draw(places, { numbered: true })).filter((name) => /^16 durak, ilki \d+\. durak, yaklaş$/.test(name))).toHaveLength(1);
   });
 
   it('numaralı iğnede de durum yalnızca renkle ayrılmaz: istekte köşe noktası, gidilmişte dolgu vardır', () => {
@@ -325,7 +325,7 @@ describe('altlık', () => {
     expect(groundNames(root)).toContain('İlçe 23');
     expect(paragraphs(root)).toContain(districtSource);
     expect(paragraphs(root)).not.toContain(strings.map.source);
-    expect(markButtons(root)).toHaveLength(6);
+    expect(markButtons(root)).toHaveLength(5);
   });
 
   it('il haritası dosya sonuçlanana dek aynı oranda boş çerçevedir; öteki haritada işaretler hemen çizilir', () => {
@@ -335,7 +335,7 @@ describe('altlık', () => {
     expect(all(waiting, 'svg').filter(({ attrs }) => attrs.viewbox?.startsWith('0 0 312'))).toEqual([]);
     expect(descendants(waiting).some(({ attrs }) => attrs.style === 'aspect-ratio:312 / 250')).toBe(true);
     const other = draw(places, auto, { zoom: 1 });
-    expect(markButtons(other)).toHaveLength(5);
+    expect(markButtons(other)).toHaveLength(3);
     expect(paths(other)).toEqual([]);
   });
 
@@ -411,7 +411,7 @@ describe('çizgi, daire, konum ve ölçek', () => {
 
   it('ölçek çubuğu görünüme göre değişir', () => {
     const scaleOf = (zoom: number) => marked(draw(places, {}, { zoom }), 'data-map-scale').map(textOf);
-    expect([scaleOf(0), scaleOf(1)]).toEqual([['50 km'], ['2 km']]);
+    expect([scaleOf(0), scaleOf(1)]).toEqual([['50 km'], ['10 km']]);
     expect(strings.mapView.scale(500)).toBe('500 m');
   });
 
@@ -439,7 +439,7 @@ describe('erişilebilirlik taramaları', () => {
     ['taban', () => draw(places)],
     ['yaklaşmış', () => draw(places, { position: centerOf(23) }, { zoom: 1 })],
     ['iki kez yaklaşmış', () => draw(places, {}, { zoom: 2 })],
-    ['küme listesi açık', () => draw(places, {}, { zoom: 3 })],
+    ['küme listesi açık', () => draw(places, {}, { zoom: 5 })],
     ['konumsuzlu', () => draw(venues)],
     ['tek iğne seçili', () => draw([cave], {}, { zoom: 1 })],
     ['duraklar', () => draw(places, { numbered: true }, { zoom: 1 })],

@@ -115,7 +115,7 @@ describe('satırın metni', () => {
     }
   });
 
-  it('30 gün ve üstünde vurgu renginde; "Yedek al" bağlantısı Ayarlar\'a götürür, en az 44 dokunma hedefi', () => {
+  it('30 gün ve üstünde vurgu renginde; "Yedek al" bağlantısı Ayarlar\'a götürür, en az 48 dokunma hedefi', () => {
     for (const [on, days] of [
       ['2026-11-22', 30],
       ['2026-09-13', 100],

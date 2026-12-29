@@ -487,7 +487,7 @@ describe('Başka harita uygulamasında aç', () => {
     expect(textOf(food)).not.toContain(OTHER_MAP);
   });
 
-  it('adı kayıt adıyla başlar, hedefi en az 44, metni sarabilir, öteki dış bağlantılar gibi açılır', () => {
+  it('adı kayıt adıyla başlar, hedefi en az 48, metni sarabilir, öteki dış bağlantılar gibi açılır', () => {
     const tag = anchor(renderPlace(), OTHER_MAP) ?? '';
     expect(tag).toContain('aria-label="Örnek Yer: başka harita uygulamasında aç"');
     expect(tag).toContain('target="_blank"');
@@ -589,7 +589,7 @@ describe('ölçüt 8: güncellik', () => {
 });
 
 describe('ölçüt 9: erişilebilirlik', () => {
-  it('her bağlantının dokunma hedefi en az 44', () => {
+  it('her bağlantının dokunma hedefi en az 48', () => {
     const pages = [
       renderPlace({ sources: ['DHA', 'Wikidata'], ids: { wikidata: 'Q42' }, links: [{ label: 'Resmî', url: 'https://ornek.test/' }] }),
       renderFood({ sources: ['DHA'] }, [baseVenue, { ...baseVenue, id: '23-satis', role: 'satis' }]),
@@ -604,7 +604,7 @@ describe('ölçüt 9: erişilebilirlik', () => {
         expect(anchorMarkup).toMatch(/\bmin-h-touch(-min)?\b|\bsize-touch\b/);
       }
     }
-    // Kısa kaynak adlarında ("DHA") genişlik de 44'ün altına inmez.
+    // Kısa kaynak adlarında ("DHA") genişlik de 48'in altına inmez.
     expect(classesOf(anchor(pages[0], 'DHA') ?? '')).toEqual(expect.arrayContaining(['min-h-touch-min', 'min-w-touch-min']));
   });
 

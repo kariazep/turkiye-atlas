@@ -22,11 +22,11 @@ interface RatingInputProps {
   labelId: string;
 }
 
-// Puan seçimi: 44×44 dokunma hedefi içinde 20 piksellik daireler. Seçili puana yeniden dokunmak puanı siler.
+// Puan seçimi: 48×48 dokunma hedefi içinde 20 piksellik daireler. Seçili puana yeniden dokunmak puanı siler.
 export function RatingInput({ rating, onRate, labelId }: RatingInputProps) {
   return (
-    // Solda ilk daire etiketle hizalanır: (44 − 20) / 2 = 12.
-    <div role="group" aria-labelledby={labelId} className="-ml-3 flex">
+    // Solda ilk daire etiketle hizalanır: (48 − 20) / 2 = 14.
+    <div role="group" aria-labelledby={labelId} className="-ml-3.5 flex">
       {RATINGS.map((value) => (
         <button
           key={value}

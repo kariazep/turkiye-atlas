@@ -35,7 +35,7 @@ vi.mock('../data/districts', () => ({
 
 // Elazığ kayıtlarına bağlı beklentiler (il merkezi, 20 km'ye kadar yalnızca Elazığ'dır); içerik değişince burası güncellenir.
 const ELAZIG = { lat: 38.6667, lon: 39.2167 };
-const COUNTS: Readonly<Record<number, string>> = { 5: '13 KAYIT · 5 İŞARET', 20: '24 KAYIT · 6 İŞARET' };
+const COUNTS: Readonly<Record<number, string>> = { 5: '13 KAYIT · 5 İŞARET', 20: '24 KAYIT · 5 İŞARET' };
 const CLUSTER = '13 kayıt, yaklaş';
 const ZOOMED = /^13 KAYIT · \d+ İŞARET$/;
 // 20 km'de tabanda tek başına duran bir kayıt.

@@ -44,7 +44,7 @@ interface MapMarkProps {
   onTap: () => void;
 }
 
-// Haritadaki işaret: çizimin üstünde duran gerçek bir düğme. Hedef daire biçimindedir; merkezleri 44 piksel uzak iki
+// Haritadaki işaret: çizimin üstünde duran gerçek bir düğme. Hedef daire biçimindedir; merkezleri 48 piksel uzak iki
 // daire üst üste binmez.
 export function MapMark({ left, top, found, stops, action, selected, onTap }: MapMarkProps) {
   const { journal } = useJournal();

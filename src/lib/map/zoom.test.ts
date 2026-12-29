@@ -18,11 +18,11 @@ import {
 // Atlas kayıtlarına bağlı beklentiler (Elazığ); içerik değişince yalnızca burası güncellenir.
 const ELAZIG = {
   places: 27,
-  // Gezilecek: taban, en büyük kümeye bir ve iki kez yaklaşınca işaretlerin üye sayıları.
-  placeMarks: [[14, 6, 3, 2, 1, 1], [10, 1, 1, 1, 1], [3, 2, 2, 1, 1, 1]],
+  // Gezilecek: taban, en büyük kümeye bir, iki, üç ve dört kez yaklaşınca işaretlerin üye sayıları.
+  placeMarks: [[16, 6, 3, 1, 1], [14, 1, 1], [11, 1, 1, 1], [8, 2, 1], [2, 2, 1, 1, 1, 1]],
   // Mekânlar: taban ve bir yaklaşma.
   venueMarks: [[10], [4, 3, 2, 1]],
-  scaleMeters: [50_000, 2000],
+  scaleMeters: [50_000, 10_000],
 };
 
 type Section = 'places' | 'venues';
@@ -57,23 +57,22 @@ const elazig = scene(23, 'places');
 const start = emptyZoom('23 yer');
 
 describe('yaklaşma', () => {
-  it('Elazığ, Gezilecek: 14 → 5 işaret, 10 → 6 işaret; üç küme listelenir', () => {
+  it('Elazığ, Gezilecek: en büyük küme dört yaklaşmada çözülür; son düzeyde iki küme listelenir', () => {
     const base = draw(elazig, start);
     expect(sizes(base)).toEqual(ELAZIG.placeMarks[0]);
     expect(base.items).toHaveLength(ELAZIG.places);
 
-    const first = tapMark(start, largest(base));
-    const firstLayout = draw(elazig, first);
-    expect(first.levels).toHaveLength(1);
-    expect(firstLayout.items).toHaveLength(ELAZIG.placeMarks[0][0]);
-    expect(sizes(firstLayout)).toEqual(ELAZIG.placeMarks[1]);
-
-    const second = tapMark(first, largest(firstLayout));
-    const secondLayout = draw(elazig, second);
-    expect(second.levels).toHaveLength(2);
-    expect(sizes(secondLayout)).toEqual(ELAZIG.placeMarks[2]);
-    const clusters = secondLayout.marks.filter(({ members }) => members.length > 1);
-    expect(clusters.map(({ action }) => action)).toEqual(['list', 'list', 'list']);
+    let state = start;
+    let layout = base;
+    ELAZIG.placeMarks.slice(1).forEach((expected, index) => {
+      state = tapMark(state, largest(layout));
+      layout = draw(elazig, state);
+      expect(state.levels).toHaveLength(index + 1);
+      expect(layout.items).toHaveLength(ELAZIG.placeMarks[index][0]);
+      expect(sizes(layout)).toEqual(expected);
+    });
+    const clusters = layout.marks.filter(({ members }) => members.length > 1);
+    expect(clusters.map(({ action }) => action)).toEqual(['list', 'list']);
   });
 
   it('görünüm kümenin üyelerinin kutusuna sığar ve yalnızca onları çizer', () => {
@@ -102,7 +101,7 @@ describe('yaklaşma', () => {
     expect(sizes(draw(venues, tapMark(start, base.marks[0])))).toEqual(ELAZIG.venueMarks[1]);
   });
 
-  it('ölçek çubuğu: il görünümünde 50 km, Merkez kümesine yaklaşınca 2 km', () => {
+  it('ölçek çubuğu: il görünümünde 50 km, Merkez kümesine yaklaşınca 10 km', () => {
     const base = draw(elazig, start);
     expect(scaleBar(base.view)?.meters).toBe(ELAZIG.scaleMeters[0]);
     expect(scaleBar(draw(elazig, tapMark(start, largest(base))).view)?.meters).toBe(ELAZIG.scaleMeters[1]);
@@ -235,9 +234,10 @@ describe('işareti kaybolan seçim', () => {
 });
 
 describe('gerçek veride ilerleme', () => {
-  // Bütün haritalar dolaşılır: en derin yaklaşma, ilerlemeyen yaklaşmalar ve birbirine fazla yakın işaretler.
+  // Bütün haritalar dolaşılır: en derin yaklaşma, dördüncü yaklaşma isteyen iller, ilerlemeyen yaklaşmalar ve birbirine
+  // fazla yakın işaretler.
   const walk = (section: Section) => {
-    const result = { records: 0, deepest: 0, stuck: [] as string[], close: 0 };
+    const result = { records: 0, deepest: 0, fourth: new Set<number>(), stuck: [] as string[], close: 0 };
     for (const plate of Object.keys(atlasByPlate).map(Number)) {
       const current = scene(plate, section);
       result.records += current.items.length;
@@ -246,6 +246,7 @@ describe('gerçek veride ilerleme', () => {
         const layout = draw(current, state);
         const depth = state.levels.length;
         result.deepest = Math.max(result.deepest, depth);
+        if (depth === 4) result.fourth.add(plate);
         if (depth > 0 && layout.marks.length < 2) result.stuck.push(`${plate} düzey ${depth}`);
         layout.marks.forEach((a, i) => {
           for (const b of layout.marks.slice(i + 1)) {
@@ -260,10 +261,15 @@ describe('gerçek veride ilerleme', () => {
     return result;
   };
 
-  it.each(['places', 'venues'] as const)('81 ilin %s haritalarında her kayda en çok 3 yaklaşmada inilir', (section) => {
+  // Dördüncü yaklaşma yalnızca sayılan illerde gerekir.
+  it.each([
+    ['places', [23, 34]],
+    ['venues', [34]],
+  ] as const)('81 ilin %s haritalarında her kayda en çok 4 yaklaşmada inilir', (section, fourth) => {
     const result = walk(section);
     expect(result.records).toBeGreaterThan(section === 'places' ? 1000 : 40);
-    expect(result.deepest).toBeLessThanOrEqual(3);
+    expect(result.deepest).toBe(4);
+    expect([...result.fourth].sort((a, b) => a - b)).toEqual(fourth);
     expect(result.stuck).toEqual([]);
     expect(result.close).toBe(0);
   });

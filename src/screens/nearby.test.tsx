@@ -387,7 +387,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
         options.map(([value, text]) => ({ text, pressed: value === 'all', className: chipClass(value === 'all') })),
       );
     }
-    // En küçük dokunma hedefi (44) çip sınıfındadır.
+    // En küçük dokunma hedefi (48) çip sınıfındadır.
     expect(chipClass(false)).toContain('min-h-touch-min');
     expect(chipClass(true)).toContain('min-h-touch-min');
   });

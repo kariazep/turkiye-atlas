@@ -92,7 +92,7 @@ function groundSvg({ transform, areas, outlines, centers, names }: MapScene, { s
   // Çizgi kalınlığı ölçeğe bölünür: her çizim programı "non-scaling-stroke"u tanımaz.
   return [
     `<g transform="${transform}">`,
-    ...areas.map(({ d }) => `<path d="${d}" fill="${colors['paper-alt']}" stroke="${colors.divider}" stroke-width="${1 / scale}"/>`),
+    ...areas.map(({ d }) => `<path d="${d}" fill="${colors['paper-alt']}" stroke="${colors['map-border']}" stroke-width="${1 / scale}"/>`),
     ...outlines.map(({ d }) => `<path d="${d}" fill="none" stroke="${colors.ink}" stroke-width="${1.5 / scale}"/>`),
     '</g>',
     ...lines,
@@ -192,10 +192,16 @@ function writeNeighborhood(plate: number, states: boolean, theme: string, folder
   const others = provinces.filter((province) => province.plate !== plate);
   const visited = new Set(states ? [plate, ...others.filter((_, index) => index % 2 === 1).map((province) => province.plate)] : []);
   const [paint, plain] = [colors.accent, colors['paper-alt']];
+  const border = (shape: (typeof provinces)[number], fill: string, color: string) =>
+    `<path d="${shape.d}" fill="${fill}" stroke="${color}" stroke-width="${1 / view.scale}"/>`;
   const name = ['harita', plate, 'komsular', ...(states ? ['durumlar'] : []), ...(theme === 'light' ? [] : [theme])].join('-');
   writeSheet(folder, name, frame, colors, `${provinces.length} İL · ${names.length} AD`, [
     `<g transform="${transform}">`,
-    ...provinces.map((shape) => `<path d="${shape.d}" fill="${visited.has(shape.plate) ? paint : plain}" stroke="${colors.divider}" stroke-width="${1 / view.scale}"/>`),
+    ...provinces.map((shape) =>
+      visited.has(shape.plate) ? border(shape, paint, colors['map-border-visited']) : border(shape, plain, colors['map-border']),
+    ),
+    // Uygulamadaki gibi: gidilmiş illerin sınırı en üstte bir kez daha çizilir.
+    ...provinces.filter((shape) => visited.has(shape.plate)).map((shape) => border(shape, 'none', colors['map-border-visited'])),
     `<path d="${outline}" fill="none" stroke="${colors.ink}" stroke-width="${2 / view.scale}"/>`,
     '</g>',
     ...names.flatMap((label) => {

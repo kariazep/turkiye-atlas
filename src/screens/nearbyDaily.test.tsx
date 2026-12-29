@@ -159,7 +159,7 @@ describe('Yakınımda: günün kaydı', () => {
     expectRow(filtered, daily());
   });
 
-  it('bağlantı ve daire 44\'lük hedef taşır; yazıda sabit yükseklik ve satır kırmama yok', () => {
+  it('bağlantı ve daire 48\'lik hedef taşır; yazıda sabit yükseklik ve satır kırmama yok', () => {
     const list = dailyList(draw()) as Element;
     expect(touchProblems(list)).toEqual([]);
     expect(textProblems(list)).toEqual([]);

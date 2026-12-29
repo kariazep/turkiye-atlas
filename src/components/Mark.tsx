@@ -14,7 +14,7 @@ export function markState(journal: Journal, type: RecordType, id: string): MarkS
   return isWished(journal, type, id) ? 'wished' : 'none';
 }
 
-// Durum dairesinin görünümü: 44×44, tam yuvarlak, 1,5 piksel kenar.
+// Durum dairesinin görünümü: 48×48, tam yuvarlak, 1,5 piksel kenar.
 // Boş: mürekkep kenar. İstek: vurgu kenar, ortada 7 piksel nokta. Gidilmiş: vurgu zemin, beyaz onay simgesi.
 const CIRCLE_BASE = 'flex size-touch-min shrink-0 items-center justify-center rounded-full border-[1.5px]';
 const CIRCLE_CLASS: Readonly<Record<MarkState, string>> = {

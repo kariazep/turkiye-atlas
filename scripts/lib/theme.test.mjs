@@ -8,6 +8,8 @@ const EXPECTED = {
     paper: '#f3eddf',
     'paper-alt': '#ebe3d0',
     divider: '#d9cdb4',
+    'map-border': '#5c5a4e',
+    'map-border-visited': '#f3eddf',
     track: '#ddd2bc',
     ink: '#22302a',
     'ink-muted': '#5c5a4e',
@@ -24,6 +26,8 @@ const EXPECTED = {
     paper: '#f3eddf',
     'paper-alt': '#ebe3d0',
     divider: '#8c8068',
+    'map-border': '#3b3a31',
+    'map-border-visited': '#f3eddf',
     track: '#c9bc9f',
     ink: '#141c18',
     'ink-muted': '#3b3a31',
@@ -40,6 +44,8 @@ const EXPECTED = {
     paper: '#18201c',
     'paper-alt': '#212a25',
     divider: '#38443d',
+    'map-border': '#aaa695',
+    'map-border-visited': '#18201c',
     track: '#2e3933',
     ink: '#ece5d5',
     'ink-muted': '#aaa695',
@@ -56,6 +62,8 @@ const EXPECTED = {
     paper: '#0f1512',
     'paper-alt': '#18201c',
     divider: '#7d8a81',
+    'map-border': '#d3cebd',
+    'map-border-visited': '#0f1512',
     track: '#46544c',
     ink: '#fbf6ea',
     'ink-muted': '#d3cebd',
@@ -79,8 +87,14 @@ describe('renk takımları', () => {
     expect(paletteOf('light')).toEqual(EXPECTED.light);
   });
 
-  it.each(['lightHigh', 'dark', 'darkHigh'])('%s takımı on dört adın hepsini tasarımdaki değerle yazar', (name) => {
+  it.each(['lightHigh', 'dark', 'darkHigh'])('%s takımı on altı adın hepsini tasarımdaki değerle yazar', (name) => {
     expect(paletteOf(name)).toEqual(EXPECTED[name]);
+  });
+
+  it.each(Object.keys(PALETTE_SELECTORS))('%s: harita sınırı gidilmemişte ink-muted, gidilmişte paper değerindedir', (name) => {
+    const palette = paletteOf(name);
+    expect(palette['map-border']).toBe(palette['ink-muted']);
+    expect(palette['map-border-visited']).toBe(palette.paper);
   });
 
   it('renk yalnızca bu dört blokta ve baskıda tanımlanır', () => {
@@ -88,7 +102,7 @@ describe('renk takımları', () => {
     expect(owners.map((rule) => rule.selector).sort()).toEqual(Object.values(PALETTE_SELECTORS).sort());
     expect(colorRules().filter(inPrint)).toHaveLength(1);
     // Okuyucunun tanımadığı bir biçimde yazılmış renk de listeden kaçmasın.
-    expect(themeCss.match(/--color-[\w-]+\s*:/g)).toHaveLength(5 * 14);
+    expect(themeCss.match(/--color-[\w-]+\s*:/g)).toHaveLength(5 * 16);
   });
 
   it('görünüm öznitelikleri yalnızca bilinen değerleri alır', () => {
@@ -213,9 +227,9 @@ describe('baskı', () => {
     expect(palettes.every((rule) => at(rule) < at(print))).toBe(true);
   });
 
-  it('her renk açık takımınkidir, zemin beyazdır; zemin ve boyalı alanlar olduğu gibi basılır', () => {
+  it('her renk açık takımınkidir, zemin ve gidilmiş il sınırı beyazdır; zemin ve boyalı alanlar olduğu gibi basılır', () => {
     const colors = Object.fromEntries(Object.entries(print.declarations).filter(([name]) => name.startsWith('--color-')));
-    expect(colors).toEqual(Object.fromEntries(Object.entries({ ...paletteOf('light'), paper: '#ffffff' }).map(([name, value]) => [`--color-${name}`, value])));
+    expect(colors).toEqual(Object.fromEntries(Object.entries({ ...paletteOf('light'), paper: '#ffffff', 'map-border-visited': '#ffffff' }).map(([name, value]) => [`--color-${name}`, value])));
     expect(print.declarations).toMatchObject({ 'color-scheme': 'light', 'print-color-adjust': 'exact', '-webkit-print-color-adjust': 'exact' });
   });
 
@@ -244,5 +258,13 @@ describe('baskı', () => {
     expect(readRules().filter(({ selector }) => selector.startsWith('@page')).map(({ selector, parents, declarations }) => [selector, parents, declarations])).toEqual([
       ['@page', [], { margin: '16mm 17mm' }],
     ]);
+  });
+});
+
+describe('dokunma hedefi', () => {
+  it('iki adın değeri de 48 pikseldir (Android önerisi 48 dp)', () => {
+    const theme = ruleOf('@theme');
+    expect(theme['--spacing-touch-min']).toBe('48px');
+    expect(theme['--spacing-touch']).toBe('48px');
   });
 });

@@ -635,7 +635,7 @@ describe('girişler', () => {
 
   it('Ayarlar’daki bağlantı kümesiz açar: odak bölüme taşınmaz; geri düğmesi Ayarlar’a döner', async () => {
     await openApp('#/ayarlar', { journal });
-    expect(all('p').map((node) => node.textContent)).toContain('DIŞA VE İÇE AKTAR');
+    expect(all('h2').map((node) => node.textContent)).toContain('DIŞA VE İÇE AKTAR');
     const scrolls = watchScrolls();
     await tap('Dışa ve içe aktar');
     expect(scrolls).toEqual([TO_TOP]);

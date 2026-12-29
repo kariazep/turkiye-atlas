@@ -308,12 +308,12 @@ function openProvinceMap(plate: number, section: Section, taps: readonly (string
 }
 
 // İl haritasının taranan durumları.
-const ZOOM_IN = /^14 kayıt, yaklaş$/;
+const ZOOM_IN = /^16 kayıt, yaklaş$/;
 const PROVINCE_MAPS: Case[] = [
   ['taban', openProvinceMap(23, 'gezilecek')],
   ['yaklaşmış', openProvinceMap(23, 'gezilecek', [ZOOM_IN])],
   ['tek iğne seçili', openProvinceMap(23, 'gezilecek', [ZOOM_IN, /, gitmedim$/])],
-  ['küme listesi açık', openProvinceMap(23, 'gezilecek', [ZOOM_IN, /^10 kayıt, yaklaş$/, /^3 kayıt, listele$/])],
+  ['küme listesi açık', openProvinceMap(23, 'gezilecek', [ZOOM_IN, /^14 kayıt, yaklaş$/, /^11 kayıt, yaklaş$/, /^8 kayıt, yaklaş$/, /^2 kayıt, listele$/])],
   ['ilçe seçili', openProvinceMap(23, 'gezilecek', [], 'Merkez')],
   ['Haritada yeri yok açık', openProvinceMap(47, 'mekanlar', [/^Haritada yeri yok/])],
   ['boş', openProvinceMap(44, 'mekanlar', [], 'Battalgazi')],
@@ -1934,9 +1934,9 @@ describe('taranan ekranlar', () => {
     expect(buttonsOf('taban')).not.toContain(mapView.zoomOut);
     expect(buttonsOf('yaklaşmış')).toEqual(expect.arrayContaining([mapView.zoomOut, mapView.wholeProvince]));
     expect(texts('province: harita, tek iğne seçili', 'p')).toContain(mapView.selectedLabel);
-    expect(texts('province: harita, küme listesi açık', 'p')).toContain(mapView.hereLabel(3));
+    expect(texts('province: harita, küme listesi açık', 'p')).toContain(mapView.hereLabel(2));
     expect(buttonsOf('ilçe seçili')).toContain(mapView.wholeProvince);
-    expect(['tek iğne seçili', 'küme listesi açık', 'Haritada yeri yok açık'].map(rowsOf)).toEqual([1, 3, venueCount(47).unlocated]);
+    expect(['tek iğne seçili', 'küme listesi açık', 'Haritada yeri yok açık'].map(rowsOf)).toEqual([1, 2, venueCount(47).unlocated]);
     expect(texts('province: harita, boş', 'p')).toContain(mapView.empty);
     for (const [state, root] of PROVINCE_MAPS) {
       expect(mapMarks(root).length > 0, state).toBe(state !== 'boş');
@@ -2539,15 +2539,15 @@ function usedExceptions(scan: (root: Element, used: Set<string>) => string[], ca
 const MAP_CASES = ALL.filter(([state]) => /harita|^map: |^itinerary: |^tripRoute: |^corridor: |^durak seçimi|Yol üstü/.test(state));
 
 describe('dokunma hedefi', () => {
-  it.each(ALL)('%s: her düğme, bağlantı ve form alanı en az 44 piksellik hedef sınıfı taşır', (_state, root) => {
+  it.each(ALL)('%s: her düğme, bağlantı ve form alanı en az 48 piksellik hedef sınıfı taşır', (_state, root) => {
     expect(touchProblems(root)).toEqual([]);
   });
 
-  it.each(ALL)('%s: kısa yazılı düğme ve bağlantı en az 44 piksel genişliktedir', (_state, root) => {
+  it.each(ALL)('%s: kısa yazılı düğme ve bağlantı en az 48 piksel genişliktedir', (_state, root) => {
     expect(widthProblems(root)).toEqual([]);
   });
 
-  it.each(ALL)('%s: haritadaki iki işaretin merkezi 44 pikselden yakın değildir', (_state, root) => {
+  it.each(ALL)('%s: haritadaki iki işaretin merkezi 48 pikselden yakın değildir', (_state, root) => {
     expect(markDistanceProblems(root)).toEqual([]);
   });
 
@@ -2682,8 +2682,8 @@ describe('taramaların kendisi eksikleri yakalar', () => {
   it('birbirine yakın iki harita işareti', () => {
     const map = (left: number) =>
       `<div style="aspect-ratio:312 / 250"><button style="left:50%;top:50%">A</button><button style="left:${left}%;top:50%">B</button></div>`;
-    expect(scan(markDistanceProblems, map(64))).toHaveLength(1);
-    expect(scan(markDistanceProblems, map(64.2))).toEqual([]);
+    expect(scan(markDistanceProblems, map(65.3))).toHaveLength(1);
+    expect(scan(markDistanceProblems, map(65.4))).toEqual([]);
     // 30 piksel uzaklık, çapraz da.
     expect(scan(markDistanceProblems, map(50 + (30 / 312) * 100))).toHaveLength(1);
     expect(scan(markDistanceProblems, map(50).replace('left:50%;top:50%">B', 'left:56.8%;top:58.5%">B'))).toHaveLength(1);

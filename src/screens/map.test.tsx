@@ -124,8 +124,11 @@ describe('Harita ekranı', () => {
     const svg = svgRegion(render(<MapScreen />, readyState(elazigMarked)));
     expect(svg).toContain(`viewBox="${turkeyMap.viewBox}"`);
     expect(svg).toMatch(/^<svg [^>]*class="block h-auto w-full"/);
-    expect(svg.match(/vector-effect="non-scaling-stroke"/g)).toHaveLength(81);
-    expect(svg.match(/stroke-divider/g)).toHaveLength(81);
+    // 81 il ve üstte gidilmiş tek ilin (23) sınırı.
+    expect(svg.match(/vector-effect="non-scaling-stroke"/g)).toHaveLength(82);
+    expect(svg.match(/stroke-map-border(?!-)/g)).toHaveLength(80);
+    expect(svg.match(/stroke-map-border-visited/g)).toHaveLength(2);
+    expect(svg).not.toContain('stroke-divider');
     expect(svg).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
     expect(svg).not.toContain('fill="');
   });

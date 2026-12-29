@@ -143,7 +143,7 @@ export function SettingsScreen() {
         <h1 className="font-serif text-title font-semibold text-ink">{strings.settings.title}</h1>
       </ScreenHeader>
       <section className="flex flex-col gap-3 px-margin pb-6">
-        <LabelLine>{strings.settings.backupLabel}</LabelLine>
+        <LabelLine heading>{strings.settings.backupLabel}</LabelLine>
         <p className={BODY}>{strings.settings.backupIntro}</p>
         <p className={BODY}>{strings.settings.backupUnencrypted}</p>
         <BackupButton
@@ -200,7 +200,7 @@ export function SettingsScreen() {
         ) : null}
       </section>
       <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
-        <LabelLine>{strings.settings.exportLabel}</LabelLine>
+        <LabelLine heading>{strings.settings.exportLabel}</LabelLine>
         <Link to={EXPORT_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
           {strings.exports.title}
         </Link>
@@ -209,7 +209,7 @@ export function SettingsScreen() {
       <HomeScreenSection />
       <HelpSection />
       <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
-        <LabelLine>{strings.settings.sourcesLabel}</LabelLine>
+        <LabelLine heading>{strings.settings.sourcesLabel}</LabelLine>
         <Link to={SOURCES_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
           {strings.settings.sourcesLink}
         </Link>
@@ -218,7 +218,7 @@ export function SettingsScreen() {
         <Link to={WHATS_NEW_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
           {strings.settings.whatsNewLink}
         </Link>
-        <LabelLine>{strings.settings.versionLabel}</LabelLine>
+        <LabelLine heading>{strings.settings.versionLabel}</LabelLine>
         <p className="font-sans text-meta text-ink-muted">{strings.app.versionLabel(appVersion)}</p>
         <BuildAgeLine />
         <NewVersionLink />
@@ -235,7 +235,7 @@ function AppearanceSection() {
   const disabled = prefs === null;
   return (
     <section className="flex flex-col gap-5 border-t border-divider px-margin pt-5 pb-6">
-      <LabelLine>{text.label}</LabelLine>
+      <LabelLine heading>{text.label}</LabelLine>
       <ChoiceChips
         label={text.themeLabel}
         options={THEMES}
@@ -278,7 +278,7 @@ function HelpSection() {
   const text = strings.settings.help;
   return (
     <section className="flex flex-col gap-1 border-t border-divider px-margin pt-5 pb-5">
-      <LabelLine>{text.label}</LabelLine>
+      <LabelLine heading>{text.label}</LabelLine>
       <Link to={HELP_ROUTE} className="inline-flex min-h-touch items-center font-sans text-body font-semibold text-accent">
         {text.guideLink}
       </Link>
@@ -346,7 +346,7 @@ function ChoiceChips<T extends string>({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <LabelLine>{label}</LabelLine>
+      <LabelLine heading={3}>{label}</LabelLine>
       <ChipGroup label={label}>
         {options.map((option) => (
           <Chip

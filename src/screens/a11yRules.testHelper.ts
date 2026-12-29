@@ -116,7 +116,7 @@ function report(found: Element[], exceptions: readonly Exception[], used: Set<st
 
 /* Dokunma hedefi */
 
-// theme.css'teki touch-min (44), touch (48) ve nav-item (52) ölçülerinden gelen, bugün kullanılan sınıflar.
+// theme.css'teki touch-min (48), touch (48) ve nav-item (52) ölçülerinden gelen, bugün kullanılan sınıflar.
 export const TOUCH_CLASSES = ['min-h-touch-min', 'min-h-touch', 'min-h-nav-item', 'size-touch-min', 'size-touch'];
 const isTouchClass = (name: string) => TOUCH_CLASSES.includes(name);
 const TARGET_TAGS = ['button', 'a', 'input', 'textarea', 'select'];
@@ -135,7 +135,7 @@ export const TOUCH_EXCEPTIONS: readonly Exception[] = [
   },
   {
     name: 'Mekânı da işaretle kutusu',
-    reason: 'Kutu 20 pikseldir; hedef onu ve yazısını saran, en az 44 yüksekliğindeki etikettir.',
+    reason: 'Kutu 20 pikseldir; hedef onu ve yazısını saran, en az 48 yüksekliğindeki etikettir.',
     matches: (element) =>
       element.attrs.type === 'checkbox' && element.parent?.tag === 'label' && classesOf(element.parent).some(isTouchClass),
   },
@@ -146,7 +146,7 @@ export function touchProblems(root: Element, used = new Set<string>()): string[]
   return report(small, TOUCH_EXCEPTIONS, used);
 }
 
-// Yatay dolgusu olmayan düğmenin genişliği yazısından gelir: gövde boyunda altı harf 44 pikseli bulmayabilir ("Yenile").
+// Yatay dolgusu olmayan düğmenin genişliği yazısından gelir: gövde boyunda altı harf 48 pikseli bulmayabilir ("Yenile").
 const SHORT_TEXT = 6;
 // En az genişliği veren sınıflar; alt gezinme öğesi satırın dörtte biridir.
 const WIDTH_CLASS = /^(?:min-w-touch-min|size-touch(?:-min)?|w-full|px-.+|min-h-nav-item)$/;

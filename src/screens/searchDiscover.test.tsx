@@ -283,7 +283,7 @@ describe('Ara, yazmadan önce: “Şansıma”', () => {
 });
 
 describe('Ara, yazmadan önce: erişilebilirlik', () => {
-  it('satırlar ve düğmeler 44\'lük hedef taşır; yazıda sabit yükseklik ve satır kırmama yok; hepsinin adı var', () => {
+  it('satırlar ve düğmeler 48\'lik hedef taşır; yazıda sabit yükseklik ve satır kırmama yok; hepsinin adı var', () => {
     open(JULY);
     const root = fromFake(page.body);
     expect([touchProblems(root), textProblems(root), widthProblems(root), nameProblems(root)]).toEqual([[], [], [], []]);

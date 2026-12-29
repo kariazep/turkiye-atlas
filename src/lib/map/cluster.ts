@@ -1,4 +1,4 @@
-// Yakın işaretlerin kümelenmesi (saf işlev): birbirine 44 pikselden yakın iki işaret kaldıkça en yakın çift
+// Yakın işaretlerin kümelenmesi (saf işlev): birbirine 48 pikselden yakın iki işaret kaldıkça en yakın çift
 // birleşir; birleşen işaretin yeri bütün üyelerinin ortalamasıdır.
 import { compareTr } from '../turkish.ts';
 import { MIN_MARK_DISTANCE } from './constants.ts';

@@ -37,10 +37,10 @@ describe('harita föyü', { timeout: SLOW }, () => {
   it('ilin haritasını tek başına açılan bir SVG olarak yazar: sayı satırı, işaretler, adlar, ölçek çubuğu', () => {
     const svg = sheet('23');
     expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" [^>]+>[\s\S]+<\/svg>\n$/);
-    for (const text of ['27 KAYIT · 6 İŞARET', '>14<', '>Elazığ<', '>Palu<', '>50 km<']) {
+    for (const text of ['27 KAYIT · 5 İŞARET', '>16<', '>Elazığ<', '>Palu<', '>50 km<']) {
       expect(svg).toContain(text);
     }
-    expect(svg.match(/<circle /g)).toHaveLength(6);
+    expect(svg.match(/<circle /g)).toHaveLength(5);
     // Ölçek çubuğu çizimin altındadır: çerçeve 312 piksel genişliğinde, yazının yeri onun yüksekliğinden sonradır.
     const height = Number(/<clipPath id="cerceve"><rect width="312" height="([\d.]+)"/.exec(svg)[1]);
     expect(Number(/ y="([\d.]+)"[^>]*>50 km</.exec(svg)[1])).toBeGreaterThan(height);
@@ -58,7 +58,7 @@ describe('harita föyü', { timeout: SLOW }, () => {
     expect(svg).toContain('>Örnek İlçe<');
     expect(svg).toContain(paletteOf('dark').paper);
     expect(svg).not.toContain(paletteOf('light').paper);
-    expect(sheet('23', 'gezilecek', '--zoom', '1', '--states')).toContain('14 KAYIT · 5 İŞARET');
+    expect(sheet('23', 'gezilecek', '--zoom', '1', '--states')).toContain('16 KAYIT · 3 İŞARET');
   });
 
   it('ilçe seçili görünümde o ilçenin kayıtlarını çizer, çerçeve ilinkidir; çizimi varsa ilçeyi vurgular', () => {
@@ -140,7 +140,7 @@ describe('harita föyü', { timeout: SLOW }, () => {
     const sample = { plate: 23, source: 'x', osmBase: 'x', outline: d, districts: [{ name: 'Örnek İlçe', d, lx: 710, ly: 260 }] };
     writeFileSync(join(folder, '23.json'), JSON.stringify(sample));
     const svg = sheet(...near, '--districts', folder);
-    expect(svg).toContain('24 KAYIT · 6 İŞARET');
+    expect(svg).toContain('24 KAYIT · 5 İŞARET');
     expect(svg).toContain(`d="${d}"`);
   });
 

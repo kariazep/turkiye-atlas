@@ -17,7 +17,7 @@ export const POSITION_RING_SIZE = 48;
 // Yazı boyu ayarının katsayıları (theme.css, --text-scale): haritadaki adların yeri yazının boyuna göre hesaplanır.
 export const TEXT_SCALES = { normal: 1, large: 1.15, largest: 1.3 } as const;
 // İki işaretin merkezleri arasındaki en az uzaklık (dokunma hedefi).
-export const MIN_MARK_DISTANCE = 44;
+export const MIN_MARK_DISTANCE = 48;
 
 // Üyeleri birbirine bundan yakın kümeye yaklaşılmaz, üyeler listelenir (km).
 export const LIST_SPREAD_KM = 0.3;
