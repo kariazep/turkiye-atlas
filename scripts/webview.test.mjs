@@ -1,15 +1,22 @@
 // En düşük WebView sürümü: Capacitor ayarı, derleme hedefi, index.html'deki denetim betiği ve betiğin yönlendirdiği
-// sayfa birbirini tutar. Sınananlar gerçek derlemenin çıktısıdır (diske yazılmaz).
-import { readFileSync } from 'node:fs';
+// sayfa birbirini tutar. Derlenen sayfaların içerik güvenlik politikası (CSP) da burada: derleme bir kez yapılsın.
+// Sınananlar gerçek derlemenin çıktısıdır (diske yazılmaz).
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import { Linter } from 'eslint';
-import { build, resolveConfig } from 'vite';
+import { build, createServer, resolveConfig } from 'vite';
 import { beforeAll, describe, expect, it } from 'vitest';
 import capacitorConfig, { MIN_WEBVIEW_VERSION, UPDATE_PAGE } from '../capacitor.config.ts';
-import { buildUpdatePage, buildVersionGuard } from '../src/lib/updatePage.ts';
+import { buildUpdatePagePolicy } from '../src/lib/csp.ts';
+import { buildUpdatePage, buildUpdatePageStyle, buildVersionGuard } from '../src/lib/updatePage.ts';
 import { strings } from '../src/strings.ts';
 import { checkBuiltFile, findHtmlRefs, findUrls } from './lib/offline-check.mjs';
 
 const themeCss = readFileSync(new URL('../src/theme.css', import.meta.url), 'utf8');
+
+// Tarayıcı özeti, satır sonlarını LF'ye indirerek okuduğu metinden alır.
+const sha256 = (text) => createHash('sha256').update(text.replace(/\r\n?/g, '\n'), 'utf8').digest('base64');
+const updatePolicy = buildUpdatePagePolicy(sha256(buildUpdatePageStyle(themeCss)));
 
 const files = new Map();
 beforeAll(async () => {
@@ -135,11 +142,14 @@ describe("eski WebView'de açılan sayfa", () => {
   const page = () => files.get(UPDATE_PAGE);
 
   it('derlemenin dist köküne yazdığı dosyadır', () => {
-    expect(page()).toBe(buildUpdatePage(themeCss));
+    expect(page()).toBe(buildUpdatePage(themeCss, updatePolicy));
   });
 
   it('betik, olay özniteliği, form, dış adres, dış kaynak ve ağ çağrısı içermez', () => {
-    expect(page()).not.toMatch(
+    // Tek http-equiv politikadır; taramadan yalnızca o satır düşülür (özetinde "//" geçebilir).
+    const meta = `<meta http-equiv="Content-Security-Policy" content="${updatePolicy}">\n`;
+    expect(page().split(meta)).toHaveLength(2);
+    expect(page().replace(meta, '')).not.toMatch(
       /<script|[\s/"']on[a-z]+\s*=|javascript:|<form|action\s*=|https?:|\/\/|<link|<img|<iframe|<object|<embed|@import|url\(|http-equiv/i,
     );
     expect(findUrls(page())).toEqual([]);
@@ -173,7 +183,7 @@ describe("eski WebView'de açılan sayfa", () => {
   // Aynı sözlerle elle yazılmış bir cümle de yakalansın.
   it('her cümle verilen metinden gelir', () => {
     const marked = Object.fromEntries(Object.keys(strings.webViewUpdate).map((key) => [key, `[${key}] <&>`]));
-    const visible = buildUpdatePage(themeCss, marked)
+    const visible = buildUpdatePage(themeCss, updatePolicy, marked)
       .split('<body>')[1]
       .split(/<[^>]+>/)
       .map((part) => part.trim())
@@ -195,9 +205,131 @@ describe("eski WebView'de açılan sayfa", () => {
   it('ölçü ve yazı tipi theme.css değişince değişir', () => {
     const changed = buildUpdatePage(
       themeCss.replace('--spacing-margin: 24px;', '--spacing-margin: 31px;').replace('--font-serif: "Source', '--font-serif: "Deneme'),
+      updatePolicy,
     );
     expect(changed).toContain('padding: 31px;');
     expect(changed).toContain('font-family: "Deneme Serif 4 Variable", Georgia, serif;');
     expect(changed).not.toContain('var(--');
+  });
+});
+
+describe('içerik güvenlik politikası', () => {
+  const CSP_META = /<meta http-equiv="Content-Security-Policy" content="([^"]*)">/g;
+  const html = (name) => files.get(name);
+  const policies = (name) => [...html(name).matchAll(CSP_META)].map(([, content]) => content.replaceAll('&#39;', "'"));
+  // Yönergeler tarayıcının ayırdığı gibi: ";" ile bölünür, ilk sözcük addır, aynı adın ilki geçer.
+  function directives(name) {
+    const found = new Map();
+    for (const part of policies(name)[0].split(';')) {
+      const [directive, ...sources] = part.trim().split(/\s+/);
+      if (directive && !found.has(directive)) found.set(directive, sources);
+    }
+    return Object.fromEntries(found);
+  }
+  const elements = (name, tag) =>
+    [...html(name).matchAll(new RegExp(`<${tag}\\b([^>]*)>([\\s\\S]*?)</${tag}>`, 'gi'))].map(([, attributes, content]) => ({
+      attributes,
+      content,
+    }));
+  const inlineScripts = () => elements('index.html', 'script').filter(({ attributes }) => !/\ssrc=/i.test(attributes));
+  const PAGES = ['index.html', UPDATE_PAGE];
+
+  it.each(PAGES)('%s: tek politika vardır; her betik, stil ve bağlantıdan önce durur', (name) => {
+    expect(policies(name)).toHaveLength(1);
+    const meta = html(name).search(CSP_META);
+    expect(meta).toBeGreaterThan(html(name).indexOf('<head>'));
+    expect(meta).toBeLessThan(html(name).search(/<(script|style|link|img|base)\b/i));
+  });
+
+  it('uygulama sayfasında yönergeler tam olarak bunlardır', () => {
+    expect(directives('index.html')).toEqual({
+      'default-src': ["'none'"],
+      'base-uri': ["'none'"],
+      'form-action': ["'none'"],
+      'script-src': ["'self'", `'sha256-${sha256(inlineScripts()[0].content)}'`],
+      'style-src': ["'self'"],
+      'img-src': ["'self'", 'blob:'],
+      'font-src': ["'self'"],
+      'connect-src': ["'none'"],
+      'object-src': ["'none'"],
+    });
+  });
+
+  it('eski WebView sayfasında yönergeler daha dardır; tek izin kendi stilinin özetidir', () => {
+    const styles = elements(UPDATE_PAGE, 'style');
+    expect(styles).toHaveLength(1);
+    expect(directives(UPDATE_PAGE)).toEqual({
+      'default-src': ["'none'"],
+      'base-uri': ["'none'"],
+      'form-action': ["'none'"],
+      'style-src': [`'sha256-${sha256(styles[0].content)}'`],
+    });
+  });
+
+  it.each(PAGES)('%s: kapılar kapalıdır; betik ve stil için gevşek kaynak yoktur', (name) => {
+    const policy = directives(name);
+    // default-src'tan devralan yönergeler yazılmamışsa onun değeri geçerlidir.
+    const effective = (directive) => policy[directive] ?? policy['default-src'];
+    expect(policy['default-src']).toEqual(["'none'"]);
+    expect(policy['base-uri']).toEqual(["'none'"]);
+    expect(effective('connect-src')).toEqual(["'none'"]);
+    expect(effective('object-src')).toEqual(["'none'"]);
+    for (const directive of ['script-src', 'style-src']) {
+      for (const source of ["'unsafe-inline'", "'unsafe-eval'", "'unsafe-hashes'", '*', 'data:', 'blob:', 'http:', 'https:']) {
+        expect(effective(directive), `${directive} ${source}`).not.toContain(source);
+      }
+    }
+    for (const sources of Object.values(policy)) {
+      for (const source of ['*', 'http:', 'https:']) expect(sources).not.toContain(source);
+    }
+    // Meta etiketinde tarayıcının yok saydığı yönergeler.
+    for (const directive of ['frame-ancestors', 'report-uri', 'sandbox']) expect(policy).not.toHaveProperty(directive);
+  });
+
+  // Politikanın engelleyeceği bir şey sayfaya yazılmışsa sessizce çalışmaz: burada görünsün.
+  it.each(PAGES)('%s: politikanın izin vermediği bir öğe taşımaz', (name) => {
+    const tags = html(name)
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/(<(script|style)\b[^>]*>)[\s\S]*?(<\/\2>)/gi, '$1$3');
+    expect(tags).not.toMatch(/<[^>]*\s(style|on[a-z]+)\s*=/i);
+    expect(tags).not.toMatch(/<(base|iframe|frame|object|embed|form|audio|video)\b|javascript:/i);
+    for (const { value } of findHtmlRefs(tags)) expect(value).toMatch(/^\.\/assets\/[\w.-]+$/);
+  });
+
+  it('uygulama sayfasında stil öğesi yoktur; satır içi tek betiğin özeti politikadadır', () => {
+    expect(html('index.html')).not.toMatch(/<style\b/i);
+    expect(inlineScripts()).toHaveLength(1);
+    expect(directives('index.html')['script-src']).toContain(`'sha256-${sha256(inlineScripts()[0].content)}'`);
+  });
+
+  // Konum eklentisinin kendi düğmesine eklediği stili style-src engeller (src/lib/csp.ts). Düğme kullanılmadığı sürece
+  // zararsızdır. Bu test kırılırsa düğme kullanılmaya başlanmış demektir: politika yeniden değerlendirilmeli.
+  it('uygulama kodu eklentinin konum düğmesini kullanmaz', () => {
+    const root = new URL('../src/', import.meta.url);
+    const sources = readdirSync(root, { recursive: true }).filter((name) => /\.(tsx?|css)$/.test(name) && !/\.test\./.test(name));
+    expect(sources.length).toBeGreaterThan(0);
+    const users = sources.filter((name) => {
+      const code = readFileSync(new URL(name.replaceAll('\\', '/'), root), 'utf8').replace(/^\s*\/\/.*$/gm, '');
+      return code.includes('os-location-button');
+    });
+    expect(users).toEqual([]);
+  });
+
+  // Geliştirme sunucusu satır içi betik ve WebSocket ister.
+  it('geliştirme sunucusunun sayfasında politika yoktur', async () => {
+    const server = await createServer({
+      logLevel: 'silent',
+      appType: 'custom',
+      server: { middlewareMode: true, ws: false, watch: null },
+      optimizeDeps: { noDiscovery: true, include: [] },
+    });
+    try {
+      const source = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+      const served = await server.transformIndexHtml('/', source);
+      expect(served).toContain('<div id="root"></div>');
+      expect(served).not.toMatch(/Content-Security-Policy/i);
+    } finally {
+      await server.close();
+    }
   });
 });

@@ -70,7 +70,7 @@ Sürümler aynı anahtarla imzalanır. İmza sertifikasının SHA-256 özeti `32
 ## Gizlilik
 
 - Hesap, sunucu, reklam ve izleme yok.
-- Uygulama İnternet izni istemez, bu yüzden kendiliğinden hiçbir yere veri gönderemez. Haritalar ve kaynak bağlantıları telefonundaki başka uygulamada açılır.
+- Uygulama İnternet izni istemez, bu yüzden kendiliğinden hiçbir yere veri gönderemez; derlenen sayfadaki içerik güvenlik politikası da sayfanın dış adreslerden kaynak yüklemesini ve arka planda istek atmasını engeller. Haritalar ve kaynak bağlantıları telefonundaki başka uygulamada açılır.
 - Konumun saklanmaz; tek istisna, kendi eklediğin yer için senin yazdığın ya da dosyadan aldığın noktadır.
 - Paylaşmayı ve yedeği yalnızca sen başlatırsın.
 - Güvenlik açığı bulduysan herkese açık issue açma; [güvenlik politikasındaki](SECURITY.md) özel yoldan bildir.
