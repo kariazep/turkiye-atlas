@@ -2303,7 +2303,7 @@ describe('taranan ekranlar', () => {
       expect(shown(`${card}: kaydetme kapalı`)).toContain(journal.notices['migration-blocked']);
     }
     expect(shown('cardMap: görsel verildi')).toContain(strings.share.shared);
-    expect(shown('cardMap: görsel verilemedi')).toContain(strings.share.failed);
+    expect(shown('cardMap: görsel verilemedi')).toContain(strings.share.menuFailed);
     expect(descendants(rootOf('cardMap: menü açık')).filter(({ attrs }) => attrs['aria-disabled'] === 'true').map(textOf)).toEqual([text.share]);
     expect(texts('cardYear: dolu', 'label')).toEqual([text.yearLabel]);
     expect(texts('cardTrip: dolu', 'label')).toEqual([text.tripLabel]);
@@ -2357,7 +2357,7 @@ describe('taranan ekranlar', () => {
     expect([texts(at('yükleniyor'), 'p'), texts(at('ekranın kodu yükleniyor'), 'p')]).toEqual([[title], [title]]);
     expect(texts(at('ekranın kodu yüklenemedi'), 'p')).toEqual([title, shareText.failed]);
     expect(texts(at('tablo verildi'), 'p')).toContain(shareText.shared);
-    expect(texts(at('noktalar verilemedi'), 'p')).toContain(shareText.failed);
+    expect(texts(at('noktalar verilemedi'), 'p')).toContain(shareText.menuFailed);
     // İçe almanın bölümü: okunurken, hatada ve kaydetme kapalıyken.
     const { section, errors } = importPlaces;
     expect([texts(at('dosya okunuyor'), 'p').at(-1), off('dosya okunuyor')]).toEqual([section.reading, [section.choose]]);

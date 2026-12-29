@@ -22,11 +22,24 @@ vi.mock('../lib/backup/exporter', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../lib/backup/exporter')>()),
   platformExporterDeps: () => ({
     native: true,
+    now: () => 1,
     loadShare: async () => ({ share }),
-    loadCacheFiles: async () => ({ writeText: async (name: string) => `file:///cache/${name}` }),
+    loadCacheFiles: async () => ({
+      list: async () => [],
+      write: async (path: string) => {
+        if (disk.full) {
+          throw new Error('disk dolu');
+        }
+        return `file:///cache/${path}`;
+      },
+      removeFolder: async () => {},
+      removeFile: async () => {},
+    }),
     download: () => {},
   }),
 }));
+
+const disk = vi.hoisted(() => ({ full: false }));
 
 // Boyut sınırı sınamada küçültülebilir: 32 MB'lık defter kurulmaz. undefined: gerçek sınır.
 const limit = vi.hoisted(() => ({ bytes: undefined as number | undefined, fails: false }));
@@ -85,6 +98,7 @@ function start(notice: JournalNotice | null = null, drafts = createOwnDraftStore
 beforeEach(() => {
   vi.useFakeTimers({ now: NOW });
   share.mockReset();
+  disk.full = false;
 });
 
 afterEach(() => {
@@ -131,6 +145,26 @@ describe('“Yedek al”', () => {
     await tap('Yedek al');
     expect(share).toHaveBeenCalledTimes(1);
     expect(page.textContent).toContain(NEVER);
+    expect(prefs).toEqual(EMPTY_PREFS);
+  });
+
+  it('tanınmayan paylaşım reddinde menüye verilemediği yazar, son yedek kaydı yazılmaz', async () => {
+    share.mockRejectedValue(new Error('Failed to find configured root that contains /data/cache/yedek.json'));
+    start();
+    await tap('Yedek al');
+    expect(page.textContent).toContain(strings.share.menuFailed);
+    expect(page.textContent).not.toContain(strings.settings.backupFailed);
+    expect(page.textContent).toContain(NEVER);
+    expect(prefs).toEqual(EMPTY_PREFS);
+  });
+
+  it('dosya yazılamazsa yedeğin hazırlanamadığı yazar, menü açılmaz', async () => {
+    disk.full = true;
+    start();
+    await tap('Yedek al');
+    expect(page.textContent).toContain(strings.settings.backupFailed);
+    expect(page.textContent).not.toContain(strings.share.menuFailed);
+    expect(share).not.toHaveBeenCalled();
     expect(prefs).toEqual(EMPTY_PREFS);
   });
 
@@ -189,7 +223,7 @@ describe('“Yedek al”: boyut uyarısı', () => {
     share.mockRejectedValue(new Error('Sharing is not available'));
     start();
     await tap('Yedek al');
-    expect(page.textContent).toContain(strings.settings.backupFailed);
+    expect(page.textContent).toContain(strings.share.menuFailed);
     expect(page.textContent).not.toContain(WARNING);
   });
 

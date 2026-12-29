@@ -1,8 +1,8 @@
 // Önbellekte biriken eski kopyaların temizliği. Yalnızca iki kalıba uyan silinir, ikisi de 24 saatten eskiyse:
 //   paylas/<an>/                          önceki bir paylaşmanın klasörü (<an>: yalnızca rakam, milisaniye)
-//   turkiye-atlasi-yedek-YYYY-AA-GG.json  yedek almanın önbelleğin kökünde bıraktığı kopya
+//   turkiye-atlasi-yedek-YYYY-AA-GG.json  eski sürümlerde yedek almanın önbelleğin kökünde bıraktığı kopya
 // Silinecek yol her zaman kalıba tam uyan bir addan kurulur; önbelleğin kökü ve paylas klasörünün kendisi silinmez.
-// Bir günlük pay, dosyayı geç okuyan uygulamalar içindir.
+// Bir günlük pay, dosyayı geç okuyan uygulamalar içindir. Temizlik her paylaşmada ve yedek almada çalışır.
 import type { CacheEntry, CacheFiles } from './cacheFiles';
 
 export const SHARE_FOLDER = 'paylas';
@@ -29,7 +29,7 @@ async function listOrEmpty(files: CacheFiles, folder: string): Promise<CacheEntr
   }
 }
 
-// Hata fırlatmaz: silinemeyen kopya bir sonraki paylaşmaya kalır, ötekiler ve paylaşma sürer.
+// Hata fırlatmaz: silinemeyen kopya bir sonraki paylaşmaya ya da yedeğe kalır, ötekiler ve iş sürer.
 async function attempt(removal: () => Promise<void>): Promise<void> {
   try {
     await removal();

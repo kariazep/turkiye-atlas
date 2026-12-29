@@ -1,26 +1,25 @@
 // Yedek alma: telefonda paylaşım sayfası, tarayıcıda (geliştirme) dosya indirme.
-// Telefonda dosya önce uygulamanın önbellek klasörüne (Directory.Cache) yazılır, sonra Android'in paylaşım
+// Telefonda dosya önce uygulamanın önbellek klasöründe paylas/<an>/<ad> yoluna yazılır, sonra Android'in paylaşım
 // sayfası açılır; kullanıcı Drive, Dosyalar ya da başka bir yer seçer. Uygulama hiçbir sunucuya bağlanmaz;
 // dosyanın nereye gideceğini paylaşım sayfasında kullanıcı seçer.
-// Menüyü açan, sonucu ayıran ve indiren ortak parçalar ../share/shareMenu.ts'tedir. Yedeğin önbellekteki kopyasını
-// sonraki dosya paylaşımı siler (../share/cleanup.ts); ad ya da klasör değişirse orası da değişmelidir.
+// Menüyü açan, sonucu ayıran ve indiren ortak parçalar ../share/shareMenu.ts'te, dosyayı yazan ../share/shareFile.ts'tedir.
+// Yedek alırken de eski kopyalar temizlenir (../share/cleanup.ts): yedeğin önbellekteki kopyasını, 24 saati geçince,
+// sonraki yedek alma ya da dosya paylaşımı siler.
 import type { Journal } from '../journal/model';
+import { loadCacheFiles, type CacheFiles } from '../share/cacheFiles';
+import { writeShareCopy } from '../share/shareFile';
 import { ExportError, downloadBlob, isPhone, loadShare, openShareMenu, type ExportOutcome, type ShareApi } from '../share/shareMenu';
 import { BACKUP_MIME_TYPE, backupFileName, backupText } from './backup';
 
 export { ExportError as BackupExportError, classifyShareError, loadShare } from '../share/shareMenu';
 export type { ExportOutcome, ShareRequest } from '../share/shareMenu';
 
-// Eklenti yüzü: düz nesne (eklenti Proxy'si değil; shareMenu.ts'teki TUZAK notuna bakın).
-export interface CacheFileApi {
-  // Önbellek klasörüne UTF-8 metin yazar ve dosyanın file:// adresini döndürür.
-  writeText(name: string, text: string): Promise<string>;
-}
-
 export interface BackupExporterDeps {
   native: boolean;
+  // Şimdiki an (milisaniye); kopyanın klasörü ve eskilerin yaşı bundan bulunur.
+  now(): number;
   loadShare: () => Promise<ShareApi>;
-  loadCacheFiles: () => Promise<CacheFileApi>;
+  loadCacheFiles: () => Promise<CacheFiles>;
   download: (name: string, text: string) => void;
 }
 
@@ -29,7 +28,7 @@ export interface ShareTexts {
   dialogTitle: string;
 }
 
-// Yedeği hazırlar ve verir. Hata (dosya yazılamadı, paylaşım açılamadı) BackupExportError olarak fırlar.
+// Yedeği hazırlar ve verir. Hata (dosya yazılamadı, menüye verilemedi) BackupExportError olarak fırlar.
 export async function exportBackup(
   journal: Journal,
   today: string,
@@ -45,26 +44,11 @@ export async function exportBackup(
   let uri: string;
   try {
     const files = await deps.loadCacheFiles();
-    uri = await files.writeText(name, text);
+    uri = await writeShareCopy(files, deps.now(), name, { kind: 'text', text, mimeType: BACKUP_MIME_TYPE });
   } catch (error) {
-    throw new ExportError('Yedek dosyası yazılamadı', { cause: error });
+    throw new ExportError('Yedek dosyası yazılamadı', 'file', { cause: error });
   }
   return openShareMenu({ title: texts.title, files: [uri], dialogTitle: texts.dialogTitle }, deps.loadShare);
-}
-
-let cacheFilesPromise: Promise<CacheFileApi> | undefined;
-
-export function loadCacheFiles(): Promise<CacheFileApi> {
-  cacheFilesPromise ??= import('@capacitor/filesystem').then(
-    ({ Filesystem, Directory, Encoding }): CacheFileApi => ({
-      async writeText(name, text) {
-        await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
-        const result = await Filesystem.getUri({ path: name, directory: Directory.Cache });
-        return result.uri;
-      },
-    }),
-  );
-  return cacheFilesPromise;
 }
 
 // Tarayıcıda (geliştirme) indirme.
@@ -75,6 +59,7 @@ export function downloadInBrowser(name: string, text: string): void {
 export function platformExporterDeps(): BackupExporterDeps {
   return {
     native: isPhone(),
+    now: Date.now,
     loadShare,
     loadCacheFiles,
     download: downloadInBrowser,

@@ -1,6 +1,6 @@
 // Ayarlar ekranının durum metinleri (saf işlevler; ekran testleri ve birim testleri aynı yolu kullanır).
 import type { BackupError } from '../lib/backup/backup';
-import type { ExportOutcome } from '../lib/backup/exporter';
+import { BackupExportError, type ExportOutcome } from '../lib/backup/exporter';
 import { JournalReplaceError, type ReplaceOutcome } from '../lib/journal/controller';
 import { strings } from '../strings';
 
@@ -14,6 +14,11 @@ export function backupOutcomeMessage(outcome: ExportOutcome): string | null {
     case 'cancelled':
       return null;
   }
+}
+
+// Yedek verilemediyse: dosya mı hazırlanamadı, hazır dosya mı paylaşma menüsüne verilemedi.
+export function backupFailureMessage(error: unknown): string {
+  return error instanceof BackupExportError && error.stage === 'menu' ? strings.share.menuFailed : strings.settings.backupFailed;
 }
 
 // Geçersiz yedek: neden ve "Hiçbir şey değişmedi."

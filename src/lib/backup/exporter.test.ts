@@ -6,13 +6,14 @@ import {
   BackupExportError,
   classifyShareError,
   exportBackup,
-  loadCacheFiles,
   loadShare,
   type BackupExporterDeps,
   type ShareRequest,
 } from './exporter';
+import { loadCacheFiles } from '../share/cacheFiles';
 
 const TODAY = '2026-12-14';
+const NOW = 1_800_000_000_000;
 const TEXTS = { title: 'Türkiye Atlası yedeği', dialogTitle: 'Yedeği nereye kaydedeceğini seç' };
 const journal = addVisit(EMPTY_JOURNAL, 'yer', '23-harput-kalesi', '2026-10-01');
 
@@ -24,14 +25,18 @@ function fakeDeps(overrides: Partial<BackupExporterDeps> & { shareError?: unknow
   };
   const deps: BackupExporterDeps = {
     native: true,
+    now: () => NOW,
     loadCacheFiles: async () => ({
-      async writeText(name, text) {
+      list: async () => [],
+      async write(path, content) {
         if (overrides.writeError !== undefined) {
           throw overrides.writeError;
         }
-        seen.written.push({ name, text });
-        return `file:///data/user/0/app/cache/${name}`;
+        seen.written.push({ name: path, text: content.kind === 'text' ? content.text : '' });
+        return `file:///data/user/0/app/cache/${path}`;
       },
+      removeFolder: async () => {},
+      removeFile: async () => {},
     }),
     loadShare: async () => ({
       async share(request) {
@@ -54,28 +59,31 @@ describe('telefonda', () => {
   it('önbelleğe kayıt dosyasının birebir aynısı yazılır, paylaşım sayfası o dosyayla açılır', async () => {
     const { deps, seen } = fakeDeps();
     expect(await exportBackup(journal, TODAY, TEXTS, deps)).toBe('shared');
-    expect(seen.written).toEqual([{ name: 'turkiye-atlasi-yedek-2026-12-14.json', text: serializeJournal(journal) }]);
+    expect(seen.written).toEqual([{ name: `paylas/${NOW}/turkiye-atlasi-yedek-2026-12-14.json`, text: serializeJournal(journal) }]);
     expect(seen.shared).toEqual([
       {
         title: TEXTS.title,
         dialogTitle: TEXTS.dialogTitle,
-        files: ['file:///data/user/0/app/cache/turkiye-atlasi-yedek-2026-12-14.json'],
+        files: [`file:///data/user/0/app/cache/paylas/${NOW}/turkiye-atlasi-yedek-2026-12-14.json`],
       },
     ]);
     expect(seen.downloaded).toEqual([]);
   });
 
   it('paylaşım iptal edilirse sessiz: hata yok, sonuç cancelled', async () => {
-    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }, 'canceled']) {
+    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }, '  share canceled']) {
       const { deps } = fakeDeps({ shareError: error });
       expect(await exportBackup(journal, TODAY, TEXTS, deps)).toBe('cancelled');
     }
   });
 
-  it('ayırt edilemeyen paylaşım reddi iptal sayılır (sessiz)', async () => {
-    for (const error of [new Error(''), new Error('bilinmeyen'), undefined, null, 42]) {
-      const { deps } = fakeDeps({ shareError: error ?? new Error() });
-      expect(await exportBackup(journal, TODAY, TEXTS, deps)).toBe('cancelled');
+  it('tanınmayan paylaşım reddi iptal değildir: menü aşamasında BackupExportError olur', async () => {
+    const provider = new Error('Failed to find configured root that contains /data/data/app/cache/yedek.json');
+    for (const error of [provider, new Error(''), new Error('bilinmeyen'), { code: 'X' }, 'düz dize', 42, null]) {
+      const { deps } = fakeDeps({ shareError: error });
+      const result = exportBackup(journal, TODAY, TEXTS, deps);
+      await expect(result, String(error)).rejects.toBeInstanceOf(BackupExportError);
+      await expect(result, String(error)).rejects.toMatchObject({ stage: 'menu', cause: error });
     }
   });
 
@@ -86,7 +94,9 @@ describe('telefonda', () => {
 
   it('dosya yazılamazsa paylaşım açılmaz ve hata fırlar', async () => {
     const { deps, seen } = fakeDeps({ writeError: new Error('disk dolu') });
-    await expect(exportBackup(journal, TODAY, TEXTS, deps)).rejects.toBeInstanceOf(BackupExportError);
+    const result = exportBackup(journal, TODAY, TEXTS, deps);
+    await expect(result).rejects.toBeInstanceOf(BackupExportError);
+    await expect(result).rejects.toMatchObject({ stage: 'file' });
     expect(seen.shared).toEqual([]);
   });
 
@@ -117,14 +127,34 @@ describe('tarayıcıda (geliştirme)', () => {
 });
 
 describe('classifyShareError', () => {
-  it('iptal, tanınan hata ve ayırt edilemeyen', () => {
-    expect(classifyShareError(new Error('Share canceled'))).toBe('cancelled');
-    expect(classifyShareError(new Error('Must provide a URL or Message or files'))).toBe('failed');
-    expect(classifyShareError(new Error('only file urls are supported'))).toBe('failed');
-    expect(classifyShareError(new Error('Share API not available in this browser'))).toBe('failed');
-    expect(classifyShareError(new Error('"Share" plugin is not implemented on android'))).toBe('failed');
-    expect(classifyShareError(new Error('başka bir şey'))).toBe('cancelled');
-    expect(classifyShareError(undefined)).toBe('cancelled');
+  it('yalnızca iptal iletisi iptaldir', () => {
+    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }, '  share canceled']) {
+      expect(classifyShareError(error)).toBe('cancelled');
+    }
+  });
+
+  it('tanınan, tanınmayan ve boş iletili her ret hatadır', () => {
+    for (const error of [
+      new Error('Must provide a URL or Message or files'),
+      new Error('only file urls are supported'),
+      new Error('Share API not available in this browser'),
+      new Error('"Share" plugin is not implemented on android'),
+      new Error('Failed to find configured root that contains /data/data/app/cache/a.json'),
+      new Error('Failed to find configured root that contains /data/user/0/app/cache/paylas/1/cancel-listesi.gpx'),
+      'canceled',
+      new Error('Abort due to cancellation of share.'),
+      new Error(''),
+      new Error('başka bir şey'),
+      { message: null },
+      {},
+      'düz dize',
+      '',
+      undefined,
+      null,
+      42,
+    ]) {
+      expect(classifyShareError(error), String(error)).toBe('failed');
+    }
   });
 });
 
@@ -159,15 +189,16 @@ describe('gerçek eklenti yükleyicileri', () => {
     ).toBe('sonuçlandı');
   });
 
-  it('loadCacheFiles düz nesne döndürür ve writeText askıda kalmaz', async () => {
+  it('loadCacheFiles düz nesne döndürür ve write askıda kalmaz', async () => {
     expect(await settlesInTime(() => loadCacheFiles())).toBe('sonuçlandı');
     const files = await loadCacheFiles();
-    expect(Object.keys(files)).toEqual(['writeText']);
-    expect(await settlesInTime(() => files.writeText('deneme.json', '{}'))).toBe('sonuçlandı');
+    expect(Object.keys(files)).toEqual(['list', 'write', 'removeFolder', 'removeFile']);
+    const content = { kind: 'text', text: '{}', mimeType: 'application/json' } as const;
+    expect(await settlesInTime(() => files.write('deneme.json', content))).toBe('sonuçlandı');
   });
 
   it('exportBackup gerçek yükleyicilerle askıda kalmaz (Node: hata ya da sonuç)', async () => {
-    const deps: BackupExporterDeps = { native: true, loadShare, loadCacheFiles, download: () => {} };
+    const deps: BackupExporterDeps = { native: true, now: Date.now, loadShare, loadCacheFiles, download: () => {} };
     expect(await settlesInTime(() => exportBackup(journal, TODAY, TEXTS, deps))).toBe('sonuçlandı');
   });
 });

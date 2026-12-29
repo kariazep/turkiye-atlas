@@ -32,6 +32,7 @@ import { RestoreConfirmPanel } from './settings/RestoreConfirmPanel';
 import { PRIMARY_BUTTON, SECONDARY_BUTTON, TEXT_BUTTON } from './settings/buttonClasses';
 import { Status, type StatusLine } from './settings/Status';
 import {
+  backupFailureMessage,
   backupOutcomeMessage,
   restoreErrorMessage,
   restoreFailureMessage,
@@ -89,8 +90,8 @@ export function SettingsScreen() {
           // Boyut ölçülemedi: uyarısız, başarı satırı kalır.
         }
       }
-    } catch {
-      setBackupStatus({ text: strings.settings.backupFailed, tone: 'error' });
+    } catch (error) {
+      setBackupStatus({ text: backupFailureMessage(error), tone: 'error' });
     } finally {
       setBackupWorking(false);
     }

@@ -6,10 +6,11 @@ import { isEmptyJournal } from '../journal/model';
 import { byteLength, createJournalStorage, createMemoryAdapter, type FileAdapter, type LoadResult } from '../journal/storage';
 import { takeBackup } from '../prefs/backupActions';
 import type { PrefsController } from '../prefs/controller';
-import type { BackupExporterDeps, ExportOutcome, ShareTexts } from './exporter';
+import { BackupExportError, type BackupExporterDeps, type ExportOutcome, type ShareTexts } from './exporter';
 
-// empty: yedeklenecek kayıt yok. read-failed: defter okunamadı. export-failed: dosya hazırlanamadı ya da verilemedi.
-export type RescueOutcome = ExportOutcome | 'empty' | 'read-failed' | 'export-failed';
+// empty: yedeklenecek kayıt yok. read-failed: defter okunamadı. export-failed: dosya hazırlanamadı ya da indirilemedi.
+// menu-failed: hazır dosya paylaşma menüsüne verilemedi.
+export type RescueOutcome = ExportOutcome | 'empty' | 'read-failed' | 'export-failed' | 'menu-failed';
 
 export interface RescueResult {
   outcome: RescueOutcome;
@@ -86,7 +87,7 @@ export async function rescueBackup(
     const outcome = await takeBackup(journal, today, texts, deps, recordBackup);
     const delivered = outcome !== 'cancelled';
     return { outcome, fromCopy: delivered && (recovered === 'from-new' || recovered === 'from-previous') };
-  } catch {
-    return failure('export-failed');
+  } catch (error) {
+    return failure(error instanceof BackupExportError && error.stage === 'menu' ? 'menu-failed' : 'export-failed');
   }
 }

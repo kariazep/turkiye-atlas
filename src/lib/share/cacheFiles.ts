@@ -1,6 +1,6 @@
 // Önbellek klasörünün paylaşmaya yetecek kadarı. Bütün çağrılar Directory.Cache'edir, defterin durduğu klasöre
-// (Directory.Data) çağrı yapılmaz; dosya sağlayıcısı da (file_paths.xml) önbelleğin altını verebilir. Yolu kuranlar
-// (shareFile.ts, cleanup.ts) adı önce kalıpla denetler.
+// (Directory.Data) çağrı yapılmaz; dosya sağlayıcısı (file_paths.xml) da yalnız önbellekteki paylas/ klasörünün
+// altını verebilir. Yolu kuranlar (shareFile.ts, cleanup.ts) adı kalıpla denetler ya da uygulamanın kurduğu adı alır.
 export type FileContent =
   | { kind: 'text'; text: string; mimeType: string }
   | { kind: 'binary'; bytes: Uint8Array; mimeType: string };

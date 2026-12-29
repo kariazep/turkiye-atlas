@@ -402,7 +402,7 @@ describe('docs/KULLANIM.md', () => {
     // Ekranlardaki girişler.
     const screens = section('Ekranlar');
     expect([card.fromMap, strings.share.sectionLabel, strings.settings.exportLabel].filter((name) => !screens.includes(`“${name}”`))).toEqual([]);
-    expect(section('Uygulamanın saklamadıkları')).toMatch(/Paylaştığın dosyanın bir kopyası[^.]*geçici klasöründe kalır; bir günden eski kopyalar sonraki paylaşmada silinir/);
+    expect(section('Uygulamanın saklamadıkları')).toMatch(/Paylaştığın dosyanın bir kopyası[^.]*geçici klasöründe kalır; bir günden eski kopyalar sonraki paylaşmada ya da yedek almada silinir/);
   });
 
   it('Ayarlar’ın bölümleri ekrandaki sırayla yazar', () => {

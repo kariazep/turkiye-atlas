@@ -1044,11 +1044,15 @@ function exporterDeps(overrides: Partial<BackupExporterDeps> = {}) {
   const written: string[] = [];
   const deps: BackupExporterDeps = {
     native: true,
+    now: () => 1,
     loadCacheFiles: async () => ({
-      async writeText(name, text) {
-        written.push(text);
-        return `file:///cache/${name}`;
+      list: async () => [],
+      write: async (path, content) => {
+        written.push(content.kind === 'text' ? content.text : '');
+        return `file:///cache/${path}`;
       },
+      removeFolder: async () => {},
+      removeFile: async () => {},
     }),
     loadShare: async () => ({ share: async () => ({}) }),
     download: (_name, text) => {
@@ -1084,6 +1088,20 @@ describe('yedek alınca', () => {
     expect(await takeBackup(journal, TODAY, TEXTS, deps, record)).toBe('cancelled');
     await settle();
     expect(prefs.getState()).toStrictEqual(EMPTY_PREFS);
+    expect(files.has(PREFS_FILE)).toBe(false);
+  });
+
+  it('tanınmayan paylaşım reddi iptal sayılmaz: hata çağırana gider, tarih yazılmaz', async () => {
+    const { files, record, settle } = recorder();
+    const { deps } = exporterDeps({
+      loadShare: async () => ({
+        share: async () => {
+          throw new Error('');
+        },
+      }),
+    });
+    await expect(takeBackup(journal, TODAY, TEXTS, deps, record)).rejects.toMatchObject({ stage: 'menu' });
+    await settle();
     expect(files.has(PREFS_FILE)).toBe(false);
   });
 

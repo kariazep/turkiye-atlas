@@ -25,10 +25,32 @@ import { CopiesScreen, copyShareName, copyTimeText } from './CopiesScreen';
 import { SettingsScreen } from './SettingsScreen';
 
 const download = vi.hoisted(() => vi.fn<(name: string, content: FileContent) => void>());
+// Verilirse telefon gibi davranılır ve paylaşma menüsü bu reddi döndürür.
+const menu = vi.hoisted(() => ({ rejection: null as Error | null }));
 
 vi.mock('../lib/share/shareFile', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../lib/share/shareFile')>();
-  return { ...actual, platformShareDeps: () => ({ ...actual.platformShareDeps(), native: false, download }) };
+  return {
+    ...actual,
+    platformShareDeps: () => {
+      const { rejection } = menu;
+      const base = { ...actual.platformShareDeps(), native: false, download };
+      if (rejection === null) {
+        return base;
+      }
+      return {
+        ...base,
+        native: true,
+        loadShare: async () => ({ share: () => Promise.reject(rejection) }),
+        loadCacheFiles: async () => ({
+          list: async () => [],
+          write: async (path: string) => `file:///cache/${path}`,
+          removeFolder: async () => {},
+          removeFile: async () => {},
+        }),
+      };
+    },
+  };
 });
 
 const NOW = new Date(2026, 11, 22, 15, 30);
@@ -93,6 +115,7 @@ const { copies: text, settings } = strings;
 beforeEach(() => {
   vi.useFakeTimers({ now: NOW });
   download.mockReset();
+  menu.rejection = null;
 });
 
 afterEach(() => {
@@ -220,6 +243,19 @@ describe('paylaşma ve silme', () => {
     await tap(() => buttons(text.share)[0]);
     expect(disk).not.toBe(serializeJournal(saved));
     expect(download.mock.calls[0][1]).toEqual({ kind: 'text', text: disk, mimeType: 'application/json' });
+  });
+
+  it('telefonda tanınmayan menü reddi satırda yazar; vazgeçilince satır çıkmaz', async () => {
+    for (const [message, expected] of [['Failed to find configured root', true], ['Share canceled', false]] as const) {
+      menu.rejection = new Error(message);
+      world({ [KEPT]: serializeJournal(saved) });
+      await tap(() => buttons(text.share)[0]);
+      expect(shown().includes(strings.share.menuFailed), message).toBe(expected);
+      expect(shown()).not.toContain(strings.share.failed);
+      expect(shown()).not.toContain(strings.share.shared);
+      cleanup.forEach((run) => run());
+      cleanup = [];
+    }
   });
 
   it('paylaşım adı türü, sürümü, zamanı ve eki taşır', () => {

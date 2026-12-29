@@ -138,25 +138,35 @@ describe('temizlikle birlikte', () => {
 });
 
 describe('sonuçlar', () => {
-  it('menü kapatılırsa ya da nedeni ayırt edilemezse iptaldir', async () => {
-    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }, new Error('bilinmeyen'), undefined]) {
+  it('menü kapatılırsa iptaldir', async () => {
+    for (const error of [new Error('Share canceled'), { message: 'Share cancelled' }]) {
       current.share = () => Promise.reject(error);
       expect(await shareFile(CARD, deps())).toBe('cancelled');
+    }
+  });
+
+  it('tanınmayan menü reddi iptal değildir: menü aşamasında ExportError olur', async () => {
+    const provider = new Error('Failed to find configured root that contains /data/data/app/cache/a.png');
+    for (const error of [provider, new Error('bilinmeyen'), new Error(''), {}, 'düz dize', undefined]) {
+      current.share = () => Promise.reject(error);
+      const result = shareFile(CARD, deps());
+      await expect(result, String(error)).rejects.toBeInstanceOf(ExportError);
+      await expect(result, String(error)).rejects.toMatchObject({ stage: 'menu' });
     }
   });
 
   it('tanınan menü hatası ve yüklenemeyen eklenti hatadır', async () => {
     current.share = () => Promise.reject(new Error("Can't share while sharing is in progress"));
     await expect(shareFile(CARD, deps())).rejects.toBeInstanceOf(ExportError);
-    await expect(shareFile(CARD, deps({ loadShare: () => Promise.reject(new Error('yok')) }))).rejects.toBeInstanceOf(ExportError);
+    await expect(shareFile(CARD, deps({ loadShare: () => Promise.reject(new Error('yok')) }))).rejects.toMatchObject({ name: 'ExportError', stage: 'menu' });
   });
 
   it('dosya yazılamazsa ya da adresi alınamazsa menü açılmaz', async () => {
     for (const failing of ['writeFile', 'getUri']) {
       fake.failWhen(({ method }) => method === failing);
-      await expect(shareFile(CARD, deps()), failing).rejects.toBeInstanceOf(ExportError);
+      await expect(shareFile(CARD, deps()), failing).rejects.toMatchObject({ name: 'ExportError', stage: 'file' });
     }
-    await expect(shareFile(CARD, deps({ loadCacheFiles: () => Promise.reject(new Error('yok')) }))).rejects.toBeInstanceOf(ExportError);
+    await expect(shareFile(CARD, deps({ loadCacheFiles: () => Promise.reject(new Error('yok')) }))).rejects.toMatchObject({ stage: 'file' });
     expect(menus).toEqual([]);
   });
 });

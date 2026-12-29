@@ -1,5 +1,6 @@
 // Android'in paylaşma menüsü ve tarayıcıda (geliştirme) indirme. Yedek (backup/exporter.ts) ve paylaşılan dosyalar
-// (shareFile.ts) aynı yolu kullanır: iptal, hata ve başarı ikisinde de aynı biçimde ayrılır.
+// (shareFile.ts) aynı yolu kullanır: iptal, hata ve başarı ikisinde de aynı biçimde ayrılır. Yalnızca tanınan iptal
+// iletisi iptaldir; menüden dönen başka her ret hatadır.
 import { Capacitor } from '@capacitor/core';
 
 // shared: paylaşım sayfasında bir hedef seçildi; downloaded: tarayıcıda indirildi; cancelled: paylaşım kapatıldı.
@@ -17,26 +18,25 @@ export interface ShareApi {
   share(request: ShareRequest): Promise<unknown>;
 }
 
-// Dosya yazılamadı ya da paylaşım açılamadı; iptal hata değildir.
+// file: dosya menüden önce hazırlanamadı ya da yazılamadı; menu: hazır dosya paylaşma menüsüne verilemedi.
+// Kullanıcıya görünen cümle aşamaya göre seçilir.
+export type ExportStage = 'file' | 'menu';
+
+// Dosya yazılamadı ya da menüye verilemedi; iptal hata değildir.
 export class ExportError extends Error {
-  constructor(message: string, options?: { cause?: unknown }) {
+  readonly stage: ExportStage;
+
+  constructor(message: string, stage: ExportStage, options?: { cause?: unknown }) {
     super(message, options);
     this.name = 'ExportError';
+    this.stage = stage;
   }
 }
 
-// Eklentinin iptal iletisi (Android SharePlugin: "Share canceled"; iOS: "Share canceled").
-const CANCEL_PATTERN = /cancel/i;
-
-// Eklentinin iptal dışındaki, tanınan hata iletileri (Android SharePlugin kaynağından, 9.0.2).
-const KNOWN_FAILURES = [
-  /must provide a url or message or files/i,
-  /unsupported url/i,
-  /only file urls are supported/i,
-  /while sharing is in progress/i,
-  /not available/i,
-  /not implemented/i,
-];
+// Eklentinin iptal iletisi (Android SharePlugin: "Share canceled"; iOS: "Share canceled"). Kalıp iletinin başına
+// bağlıdır: dosya sağlayıcısının hata iletisi dosya yolunu taşır; yolda "cancel" geçmesi hatayı sessiz iptale
+// çevirmemelidir. Eklentinin iletisi değişirse scripts/android-share.test.mjs kırılır.
+const CANCEL_PATTERN = /^\s*share cancell?ed/i;
 
 function errorMessage(error: unknown): string {
   if (error instanceof Error) {
@@ -49,26 +49,21 @@ function errorMessage(error: unknown): string {
   return typeof error === 'string' ? error : '';
 }
 
-// Paylaşımın reddedilmesini sınıflandırır: iptal mi, gerçek hata mı.
-// İptal iletisi tanınırsa iptal; tanınan bir hata iletisiyse hata; ayırt edilemiyorsa iptal sayılır (sessiz kalınır).
+// Paylaşımın reddedilmesini sınıflandırır: iptal mi, hata mı. Yalnızca tanınan iptal iletisi iptaldir (sessiz
+// kalınır); tanınmayan ve boş ileti de hatadır. Android eklentisi (9.0.2) dosya sağlayıcısı dosyayı veremezse
+// sağlayıcının kendi iletisiyle, ileti yoksa boş iletiyle reddeder ve menüyü yine de dosyasız açar; bu yüzden
+// bilinen hata iletileri listesine güvenilmez.
 export function classifyShareError(error: unknown): 'cancelled' | 'failed' {
-  const message = errorMessage(error);
-  if (CANCEL_PATTERN.test(message)) {
-    return 'cancelled';
-  }
-  if (KNOWN_FAILURES.some((pattern) => pattern.test(message))) {
-    return 'failed';
-  }
-  return 'cancelled';
+  return CANCEL_PATTERN.test(errorMessage(error)) ? 'cancelled' : 'failed';
 }
 
-// Paylaşma menüsünü açar ve kapanmasını bekler. Açılamazsa ExportError fırlar.
+// Paylaşma menüsünü açar ve kapanmasını bekler. Dosya menüye verilemezse 'menu' aşamasında ExportError fırlar.
 export async function openShareMenu(request: ShareRequest, load: () => Promise<ShareApi>): Promise<'shared' | 'cancelled'> {
   let share: ShareApi;
   try {
     share = await load();
   } catch (error) {
-    throw new ExportError('Paylaşım açılamadı', { cause: error });
+    throw new ExportError('Paylaşım açılamadı', 'menu', { cause: error });
   }
   try {
     await share.share(request);
@@ -77,7 +72,7 @@ export async function openShareMenu(request: ShareRequest, load: () => Promise<S
     if (classifyShareError(error) === 'cancelled') {
       return 'cancelled';
     }
-    throw new ExportError('Paylaşım açılamadı', { cause: error });
+    throw new ExportError('Paylaşım açılamadı', 'menu', { cause: error });
   }
 }
 
