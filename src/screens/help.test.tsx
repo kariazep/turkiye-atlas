@@ -65,7 +65,7 @@ const FAQ: [question: string, answer: string][] = [
   ],
   [
     'Rotam yedeğe giriyor mu?',
-    "Hayır. Rotam yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. Bir gezinin rotası ise yedeğe girer: Rotam'daki “Geziye taşı” durakları geziye geçirir.",
+    "Hayır. Rotam yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. Bir gezinin rotası ise yedeğe girer: Rotam'daki “" + strings.tripRoute.move + "” durakları geziye geçirir.",
   ],
   [
     'Ziyaretim neden yanlış gezide?',
