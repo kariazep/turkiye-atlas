@@ -1,7 +1,7 @@
 import { useEffect, useMemo, type ReactNode } from 'react';
 import { BackupStatusLine, showsBackupOnTop } from '../components/BackupStatusLine';
 import { Chip, ChipGroup } from '../components/Chip';
-import { Counter } from '../components/Counter';
+import { Counter, CounterGrid } from '../components/Counter';
 import { EmptyArt } from '../components/EmptyArt';
 import { JournalNotice } from '../components/JournalNotice';
 import { RecordIcon } from '../components/RecordIcon';
@@ -68,14 +68,14 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
         <>
           {/* Gecikmiş yedek satırı, defter boş değilse en üstte; öteki durumlarda listenin altında. */}
           {backupOnTop ? <div className="px-margin pb-3 empty:hidden">{backupLine}</div> : null}
-          {/* Dar aralık: yazı büyütülünce "Lezzet" ve "Mekân" sütuna sığsın, sözcük içinden bölünmesin. */}
-          <dl aria-label={strings.journal.countersLabel} className="grid grid-cols-5 gap-1 px-margin pb-5">
+          {/* Yazı büyütülünce sayaçlar alt satıra geçer; "Lezzet" ve "Mekân" sözcük içinden bölünmez. */}
+          <CounterGrid label={strings.journal.countersLabel} className="pb-5">
             <Counter value={counters.places} label={strings.journal.counters.places} />
             <Counter value={counters.foods} label={strings.journal.counters.foods} />
             <Counter value={counters.venues} label={strings.journal.counters.venues} />
             <Counter value={counters.provinces} label={strings.journal.counters.provinces} />
             <Counter value={counters.wishes} label={strings.journal.counters.wishes} />
-          </dl>
+          </CounterGrid>
           {readable ? <JournalBoxes journal={readable} today={today} /> : null}
           <JournalNotice />
           {readable ? <OnThisDay journal={readable} today={today} /> : null}
@@ -161,7 +161,6 @@ function VisitedRow({ entry }: { entry: JournalEntry }) {
       )}
       tags={statusTags(entry)}
       text={entry.latest.note}
-      wrapMeta
     />
   );
 }
@@ -182,7 +181,6 @@ function WishedRow({ entry }: { entry: WishEntry }) {
       )}
       tags={statusTags(entry)}
       markable
-      wrapMeta
     />
   );
 }

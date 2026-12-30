@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Counter } from '../../components/Counter';
+import { Counter, CounterGrid } from '../../components/Counter';
 import { ShareSection } from '../../components/ShareSection';
 import { useCloseGuard } from '../../components/useCloseGuard';
 import { useLostFocusRescue } from '../../components/useLostFocusRescue';
@@ -52,13 +52,13 @@ function TripFacts({ summary: { trip, days, provinces, places, foods, venues } }
   const { counters, countersLabel } = strings.journal;
   return (
     <>
-      <dl aria-label={countersLabel} className="grid grid-cols-5 gap-1 px-margin pb-5">
+      <CounterGrid label={countersLabel} className="pb-5">
         <Counter value={days} label={text.days} />
         <Counter value={provinces.length} label={counters.provinces} />
         <Counter value={places} label={counters.places} />
         <Counter value={foods} label={counters.foods} />
         <Counter value={venues} label={counters.venues} />
-      </dl>
+      </CounterGrid>
       {trip.note === undefined ? null : (
         <p className="px-margin pb-5 font-sans text-body whitespace-pre-line text-ink-muted wrap-anywhere">{trip.note}</p>
       )}

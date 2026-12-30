@@ -215,7 +215,7 @@ const lists = (): { label: string | undefined; rows: Row[] }[] =>
     label: list.attributes.get('aria-label'),
     rows: all('li', list).map((row) => ({
       name: lines(row, 'font-serif'),
-      meta: lines(row, 'truncate'),
+      meta: lines(row, 'font-sans text-meta'),
       extra: lines(row, 'mt-0.5 truncate'),
     })),
   }));

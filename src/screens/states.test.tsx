@@ -84,7 +84,7 @@ describe('küçük ekran: uzun kelime ekranı yana taşırmaz', () => {
 
   it('kayıt ve il adları liste satırında ve başlıkta her yerden bölünebilir', () => {
     const province = render(<ProvinceScreen province={elazig} section="gezilecek" />);
-    expect(province).toMatch(/<h1 class="[^"]*wrap-anywhere[^"]*">Elazığ<\/h1>/);
+    expect(province).toMatch(/<h1 class="[^"]*wrap-anywhere[^"]*"[^>]*>Elazığ<\/h1>/);
     const record = render(<RecordScreen province={elazig} type="yer" id="23-harput-kalesi" />);
     expect(record).toMatch(/<h1 class="[^"]*wrap-anywhere[^"]*">Harput Kalesi<\/h1>/);
   });

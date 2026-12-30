@@ -114,8 +114,8 @@ function selected(markup: string, group: string): string[] {
   return [...body.matchAll(/<button [^>]*aria-pressed="true"[^>]*>([^<]*)<\/button>/g)].map((m) => m[1]);
 }
 
-// Ek bilgi satırı; Defterim'de alt satıra geçer, öteki listelerde tek satırda kesilir.
-const META = /<span class="(?:truncate )?font-sans text-meta text-ink-muted">([^<]*)</;
+// Ek bilgi satırı; her listede alt satıra geçer.
+const META = /<span class="font-sans text-meta text-ink-muted wrap-anywhere">([^<]*)</;
 
 interface Row {
   name: string;
@@ -172,9 +172,10 @@ describe('üst etiket ve sayaçlar', () => {
       ['İl', '1'],
       ['İstek', '2'],
     ]);
-    expect(markup).toMatch(/<dl [^>]*class="[^"]*grid-cols-5/);
-    // Dar aralık: büyütülmüş yazıda sayaç adları sözcük içinden bölünmesin.
-    expect(/<dl [^>]*class="([^"]*)"/.exec(markup)?.[1].split(' ')).toContain('gap-1');
+    // Sütun sayısı sabit değildir: büyütülmüş yazıda sayaç adları sözcük içinden bölünmek yerine alt satıra geçer.
+    const grid = /<dl [^>]*class="([^"]*)"/.exec(markup)?.[1].split(' ') ?? [];
+    expect(grid).toEqual(expect.arrayContaining(['grid', 'grid-cols-counters', 'gap-1', 'text-meta']));
+    expect(grid.filter((name) => /^grid-cols-\d/.test(name))).toEqual([]);
     expect(visitedRows(markup)).toHaveLength(2);
     view.setSection('wished');
     expect(wishedRows(journalScreen(open(MIXED), view))).toHaveLength(2);
@@ -252,7 +253,7 @@ describe('bölüm seçici', () => {
 
 describe('ek bilgi satırı', () => {
   const metaClasses = (markup: string) =>
-    [...markup.matchAll(/<span class="([^"]*text-meta text-ink-muted)">[^<]* · [^<]*</g)].map((m) => m[1].split(' '));
+    [...markup.matchAll(/<span class="([^"]*text-meta text-ink-muted[^"]*)">[^<]* · [^<]*</g)].map((m) => m[1].split(' '));
 
   it("Defterim'in iki bölümünde kesilmez, alt satıra geçer", () => {
     for (const section of ['visited', 'wished'] as const) {
@@ -266,7 +267,7 @@ describe('ek bilgi satırı', () => {
     }
   });
 
-  it('il sayfası, Yakınımda ve Ara satırlarında tek satırda kesilir', () => {
+  it('il sayfası, Yakınımda ve Ara satırlarında da kesilmez', () => {
     const controller = open({ [`mekan:${VENUE.id}`]: { visits: [{ date: '2026-08-14' }, { date: '2026-08-15' }] } });
     const location: LocationState = {
       ...IDLE_STATE,
@@ -286,7 +287,8 @@ describe('ek bilgi satırı', () => {
       const classes = metaClasses(render(screen, controller));
       expect(classes.length).toBeGreaterThan(0);
       for (const names of classes) {
-        expect(names).toContain('truncate');
+        expect(names).not.toContain('truncate');
+        expect(names).toContain('wrap-anywhere');
       }
     }
   });

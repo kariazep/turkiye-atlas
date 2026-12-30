@@ -49,7 +49,7 @@ export function ProvincesScreen() {
               <span className="flex min-h-touch items-center gap-inline border-b border-divider py-3 group-last:border-b-0">
                 <span
                   aria-label={`${strings.provinces.plateLabel} ${formatPlate(province.plate)}`}
-                  className="w-8 shrink-0 font-sans text-body font-semibold tabular-nums text-accent"
+                  className="w-plate shrink-0 font-sans text-body font-semibold tabular-nums wrap-normal text-accent"
                 >
                   {formatPlate(province.plate)}
                 </span>

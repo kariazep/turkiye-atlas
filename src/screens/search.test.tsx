@@ -82,7 +82,7 @@ function list(markup: string, label: string): { hrefs: string[]; names: string[]
   return {
     hrefs: [...body.matchAll(/<a href="([^"]*)"/g)].map((m) => m[1]),
     names: [...body.matchAll(/<span class="font-serif[^"]*">([^<]*)<\/span>/g)].map((m) => m[1]),
-    metas: [...body.matchAll(/<span class="truncate[^"]*">([^<]*)<\/span>/g)].map((m) => m[1]),
+    metas: [...body.matchAll(/<span class="font-sans text-meta text-ink-muted[^"]*">([^<]*)<\/span>/g)].map((m) => m[1]),
   };
 }
 

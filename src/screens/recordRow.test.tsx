@@ -101,7 +101,7 @@ function items(markup: string, label: string): string[] {
 }
 
 const nameOf = (item: string) => unesc(/<span class="font-serif[^"]*">([^<]*)</.exec(item)?.[1] ?? '');
-const metaOf = (item: string) => unesc(/<span class="truncate[^"]*">([^<]*)</.exec(item)?.[1] ?? '');
+const metaOf = (item: string) => unesc(/<span class="font-sans text-meta text-ink-muted[^"]*">([^<]*)</.exec(item)?.[1] ?? '');
 const tagsOf = (item: string) => [...item.matchAll(TAG)].map((match) => match[1]);
 // Satırın ilk simgesi: ekran okuyucu adı; gizliyse null.
 function iconLabel(item: string): string | null {
@@ -166,6 +166,12 @@ describe('satır düzeni', () => {
       expect(classes.length).toBeGreaterThan(1);
       expect(classes.filter((name) => /shadow|border|rounded|ring|outline/.test(name))).toEqual([]);
     }
+  });
+
+  it('ek bilgi kesilmez, alt satıra geçer; boşluksuz uzun sözcük de bölünüp satıra sığar', () => {
+    const classes = rowClasses(markup, /<span class="([^"]*)">Ek bilgi</);
+    expect(classes).toEqual(expect.arrayContaining(['text-meta', 'text-ink-muted', 'wrap-anywhere']));
+    expect(classes.filter((name) => /^(truncate|line-clamp|whitespace-nowrap|text-nowrap|overflow-)/.test(name))).toEqual([]);
   });
 
   it('etiketler sığmazsa alta geçer ama kendi içinde bölünmez; ek satır tek satırda kesilir', () => {

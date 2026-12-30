@@ -128,8 +128,8 @@ function Entries() {
   const stops = stopsOf(routeOf(prefs).stops, useAtlas());
   return (
     <ul className="mt-5 border-y border-divider">
-      <RecordRow to={ITINERARY_ROUTE} name={strings.itinerary.title} meta={stops.length === 0 ? strings.itinerary.none : routeSummary(stops)} wrapMeta />
-      <RecordRow to={CORRIDOR_ROUTE} name={strings.corridor.title} meta={strings.corridor.entryMeta} wrapMeta />
+      <RecordRow to={ITINERARY_ROUTE} name={strings.itinerary.title} meta={stops.length === 0 ? strings.itinerary.none : routeSummary(stops)} />
+      <RecordRow to={CORRIDOR_ROUTE} name={strings.corridor.title} meta={strings.corridor.entryMeta} />
     </ul>
   );
 }

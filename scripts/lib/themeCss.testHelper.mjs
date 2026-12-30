@@ -50,6 +50,29 @@ export function ruleOf(selector, parents = null) {
   return found[0].declarations;
 }
 
+// Temadaki bir uzunluğun verilen ekran genişliğinde piksel karşılığı. variables: ad → theme.css'teki yazılışı. Yalnızca
+// temanın kullandıklarını tanır: var() (yalın yedekle de), env(safe-area-inset-*), calc(), min(), max(), px, vw ve dört
+// işlem; başkasında durur. insets: güvenli alan boşlukları (piksel), verilmeyen yan 0'dır.
+export function pixelsOf(name, width, variables, insets = {}) {
+  const expand = (reference, fallback) => {
+    const value = variables[reference] ?? fallback;
+    if (value === undefined) {
+      throw new Error(`theme.css: "${reference}" tanımsız`);
+    }
+    return `(${value.replace(/var\((--[\w-]+)(?:,\s*([^()]+))?\)/g, (_, inner, spare) => expand(inner, spare))})`;
+  };
+  const expression = expand(name)
+    .replace(/env\(safe-area-inset-(top|right|bottom|left)\)/g, (_, side) => String(insets[side] ?? 0))
+    .replace(/([\d.]+)vw/g, (_, share) => String((share * width) / 100))
+    .replace(/([\d.]+)px/g, '$1')
+    .replace(/\bcalc\(/g, '(')
+    .replace(/\b(min|max)\(/g, 'Math.$1(');
+  if (!/^(?:Math\.(?:min|max)|[\d.\s()+\-*/,])+$/.test(expression)) {
+    throw new Error(`theme.css: "${name}" hesaplanamadı: ${expression}`);
+  }
+  return new Function(`return ${expression};`)();
+}
+
 // Bir takımın renkleri: { paper: '#f3eddf', … }
 export function paletteOf(name) {
   return Object.fromEntries(

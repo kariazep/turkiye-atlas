@@ -153,7 +153,7 @@ describe('Ara, yazmadan önce: “Bu ay”', () => {
   it('satırlar sonuç listesindeki Ara satırının aynısıdır: adlı simge, ek bilgi, daire; etiket ve ek satır yok', async () => {
     const [first] = recordsOfMonth(JULY + 1, atlasByPlate);
     open(JULY, visit(visit(EMPTY_JOURNAL, first), first));
-    expect(rows().map((row) => line(row, 'truncate'))).toEqual([`${REAL.julyMetas[0]} · 2 kez`, ...REAL.julyMetas.slice(1)]);
+    expect(rows().map((row) => line(row, 'font-sans text-meta'))).toEqual([`${REAL.julyMetas[0]} · 2 kez`, ...REAL.julyMetas.slice(1)]);
     // Aynı kaydın iki listedeki çizimi, öğe öğe.
     const drawn = (node: FakeNode): unknown => [node.nodeName, node.nodeValue, [...node.attributes], node.childNodes.map(drawn)];
     const before = new Map(rows().map((row) => [line(row, 'font-serif'), drawn(row)]));

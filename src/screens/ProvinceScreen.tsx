@@ -33,6 +33,7 @@ import {
 } from '../lib/provinceSort';
 import { chosenDistrict, useProvinceView } from '../lib/provinceViewState';
 import { DEFAULT_SECTION, SECTIONS, type Section } from '../lib/route';
+import { titleWordStyle } from '../lib/titleFit';
 import { formatDateTr, formatPlate, toUpperTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { strings } from '../strings';
@@ -73,7 +74,9 @@ export function ProvinceScreen({ province, section }: ProvinceScreenProps) {
           {strings.separator}
           {toUpperTr(province.region)}
         </LabelLine>
-        <h1 className="font-serif text-title font-semibold text-ink wrap-anywhere">{province.name}</h1>
+        <h1 className="title-word-fit font-serif text-title font-semibold text-ink wrap-anywhere" style={titleWordStyle(province.name)}>
+          {province.name}
+        </h1>
         {atlas?.tagline ? <p className="font-serif text-hook text-ink italic">{atlas.tagline}</p> : null}
         {atlas?.badges ? (
           <div className="flex flex-wrap gap-x-inline gap-y-1.5">
