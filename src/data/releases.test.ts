@@ -84,8 +84,25 @@ describe('releases.json', () => {
     }
   });
 
-  it('en üstte 1.35.0 vardır: atlas verisi değişmedi', () => {
+  it('en üstte 1.35.1 vardır: atlas verisi değişmedi', () => {
     const { notes, ...counts } = releases[0];
+    expect(counts).toEqual({ version: '1.35.1', dataDate: '2026-12-27', added: 0, updated: 0 });
+    expect(notes).toHaveLength(3);
+  });
+
+  it('1.35.1 notları geri tuşunu, durum çubuğu simgelerini ve telefonun büyük yazısını anlatır', () => {
+    const { notes } = releaseOf('1.35.1');
+    expect(notes[0]).toContain('açık sekmeye yeniden dokunsan da geri tuşu artık aynı ekranda takılmaz');
+    expect(notes[0]).toContain('bir basışta önceki ekrana döner');
+    expect(notes[1]).toMatch(/^Tema telefonunkinden farklıyken bazı telefonlarda saat ve pil okunmuyordu;/);
+    expect(notes[1]).toContain('bunlarda simgeler artık telefonun açık ya da koyu moduna uyar');
+    expect(notes[2]).toMatch(/^Telefonun yazı boyu büyükken başlık ve alttaki sekme adları taşmaz,/);
+    expect(notes[2]).toContain('uzun il adı tek satıra sığar');
+    expect(notes[2]).toContain('listede adın altındaki bilgi kesilmez');
+  });
+
+  it('1.35.0 atlas verisini değiştirmedi', () => {
+    const { notes, ...counts } = releaseOf('1.35.0');
     expect(counts).toEqual({ version: '1.35.0', dataDate: '2026-12-27', added: 0, updated: 0 });
     expect(notes).toHaveLength(3);
   });
@@ -309,12 +326,12 @@ describe('releases.json', () => {
   });
 
   it('1.18.0 – 1.11.1 atlas verisini değiştirmedi: kayıt sayıları sıfırdır', () => {
-    expect(releases.slice(16, 25).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
-    for (const release of releases.slice(16, 25)) {
+    expect(releases.slice(17, 26).map((release) => release.version)).toEqual(['1.18.0', '1.17.0', '1.16.1', '1.16.0', '1.15.0', '1.14.0', '1.13.0', '1.12.0', '1.11.1']);
+    for (const release of releases.slice(17, 26)) {
       expect(release).toMatchObject({ dataDate: '2026-12-22', added: 0, updated: 0 });
     }
     // 1.18.0'ın ve 1.17.0'ın ikişer yeniliği vardır; düzeltme sürümünün tek notu vardır.
-    expect(releases.slice(16, 25).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
+    expect(releases.slice(17, 26).map(({ notes }) => notes.length)).toEqual([2, 2, 1, 3, 3, 3, 3, 3, 3]);
   });
 
   it("1.18.0 notları widget'ı ve sürüm bağlantısını anar; ana ekranı görenin illeri de gördüğünü ve sayfanın tarayıcıda açıldığını söyler", () => {
