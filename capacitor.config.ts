@@ -26,7 +26,8 @@ const config: CapacitorConfig = {
       // index.html'deki viewport-fit=cover ile aynı; açılışta sayfa kaymasını önler.
       initialViewportFitValueHint: 'cover',
       // Açılış değeri: atlas açık temayla açılır, kâğıt zemin üzerinde koyu simgeler. Tema seçimi okununca
-      // src/lib/appearance.ts çalışırken değiştirir.
+      // src/lib/appearance.ts çalışırken değiştirir. Eski WebView'de (sayfa çubukların altına uzanmaz) biçim temayı değil
+      // telefonun kipini izler.
       style: 'LIGHT',
     },
   },

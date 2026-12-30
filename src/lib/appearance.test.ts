@@ -1,8 +1,17 @@
 // Görünümün çözülmesi ve uygulanması: <html> öznitelikleri, theme-color etiketi, Android çubukları, telefon tercihi.
 // Belge, medya sorgusu, platform ve çubuk eklentisi taklittir.
 import { SystemBarsStyle } from '@capacitor/core';
-import { describe, expect, it, vi } from 'vitest';
-import { applyAppearance, bindAppearance, resolveAppearance, type AppearanceDeps, type AppearanceRoot } from './appearance';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  applyAppearance,
+  bindAppearance,
+  platformAppearanceDeps,
+  resolveAppearance,
+  webViewMajorVersion,
+  WEBVIEW_VERSION_WITH_SAFE_AREA_FIX,
+  type AppearanceDeps,
+  type AppearanceRoot,
+} from './appearance';
 import { createMemoryAdapter } from './journal/storage';
 import { EMPTY_JOURNAL } from './journal/model';
 import { createPrefsController } from './prefs/controller';
@@ -35,7 +44,7 @@ function fakeSystemDark(matches: boolean) {
   };
 }
 
-function setup(appearance: Partial<Appearance> = {}, { phoneDark = false, native = true } = {}) {
+function setup(appearance: Partial<Appearance> = {}, { phoneDark = false, native = true, pageUnderBars = true } = {}) {
   const page = fakeRoot();
   const systemDark = fakeSystemDark(phoneDark);
   const setStyle = vi.fn<AppearanceDeps['systemBars']['setStyle']>(async () => {});
@@ -49,6 +58,7 @@ function setup(appearance: Partial<Appearance> = {}, { phoneDark = false, native
     readPaper: () => ` zemin-${page.attributes()['data-theme'] ?? 'açık'}`,
     systemDark: systemDark as unknown as AppearanceDeps['systemDark'],
     native,
+    pageUnderBars,
     systemBars: { setStyle },
   };
   return { ...page, systemDark, setStyle, controller, deps };
@@ -202,5 +212,85 @@ describe('bindAppearance', () => {
     systemDark.change(true);
     void controller.setAppearance({ theme: 'dark' });
     expect(attributes()).toEqual({});
+  });
+});
+
+describe('bindAppearance: sayfa çubukların altına uzanmıyorken (eski WebView)', () => {
+  it.each([
+    ['uygulama koyu, telefon açık', 'dark', false],
+    ['uygulama açık, telefon koyu', 'light', true],
+    ['telefonla aynı, telefon açık', 'system', false],
+    ['telefonla aynı, telefon koyu', 'system', true],
+  ] as const)('%s: simge rengi telefonun kipine bırakılır', (_name, theme, phoneDark) => {
+    const { deps, controller, setStyle } = setup({ theme }, { phoneDark, pageUnderBars: false });
+    bindAppearance(controller, deps);
+    expect(setStyle).toHaveBeenCalledExactlyOnceWith({ style: SystemBarsStyle.Default });
+  });
+
+  it('tema değişince de koyu ya da açık biçim gönderilmez', () => {
+    const { deps, controller, systemDark, attributes, setStyle } = setup({ theme: 'system' }, { pageUnderBars: false });
+    bindAppearance(controller, deps);
+    systemDark.change(true);
+    void controller.setAppearance({ theme: 'light' });
+    void controller.setAppearance({ theme: 'dark' });
+    expect(attributes()).toEqual({ 'data-theme': 'dark' });
+    expect(new Set(setStyle.mock.calls.map(([options]) => options.style))).toEqual(new Set([SystemBarsStyle.Default]));
+  });
+
+  it('tarayıcıda çubuk eklentisi yine çağrılmaz', () => {
+    const { deps, controller, systemDark, setStyle } = setup({ theme: 'system' }, { native: false, pageUnderBars: false });
+    bindAppearance(controller, deps);
+    systemDark.change(true);
+    expect(setStyle).not.toHaveBeenCalled();
+  });
+});
+
+// Android WebView'in gerçek kimlik biçimi; yalnızca ana sürüm değişir.
+const webViewAgent = (version: string) =>
+  `Mozilla/5.0 (Linux; Android 13; Pixel 6 Build/TQ3A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/${version} Mobile Safari/537.36`;
+
+describe('webViewMajorVersion', () => {
+  it.each([
+    [webViewAgent('113.0.5672.136'), 113],
+    [webViewAgent('140.0.7339.51'), 140],
+    ['Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0', 0],
+    ['', 0],
+  ])('kimlik %s → %i', (userAgent, expected) => {
+    expect(webViewMajorVersion(userAgent)).toBe(expected);
+  });
+});
+
+describe('WebView eşiği', () => {
+  it('Capacitor’ın SystemBars eklentisindeki eşikle aynıdır', () => {
+    const [source] = Object.values(
+      import.meta.glob<string>('/node_modules/@capacitor/android/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java', {
+        query: '?raw',
+        import: 'default',
+        eager: true,
+      }),
+    );
+    expect(source, 'SystemBars.java bulunamadı: Capacitor’da dosyanın yeri değişmiş olabilir').toBeDefined();
+    const match = /WEBVIEW_VERSION_WITH_SAFE_AREA_FIX\s*=\s*(\d+)\s*;/.exec(source);
+    expect(match, 'SystemBars.java içinde WEBVIEW_VERSION_WITH_SAFE_AREA_FIX satırı bulunamadı').not.toBeNull();
+    expect(WEBVIEW_VERSION_WITH_SAFE_AREA_FIX).toBe(Number(match?.[1]));
+  });
+});
+
+describe('platformAppearanceDeps: sayfanın çubukların altına uzanması', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    ['113', webViewAgent('113.0.5672.136'), false],
+    ['139', webViewAgent('139.0.7258.158'), false],
+    ['140', webViewAgent('140.0.7339.51'), true],
+    ['141', webViewAgent('141.0.7390.43'), true],
+    ['okunamayan', 'Mozilla/5.0', false],
+  ])('WebView sürümü %s', (_version, userAgent, expected) => {
+    vi.stubGlobal('document', { documentElement: {} });
+    vi.stubGlobal('window', { matchMedia: () => fakeSystemDark(false) });
+    vi.stubGlobal('navigator', { userAgent });
+    expect(platformAppearanceDeps().pageUnderBars).toBe(expected);
   });
 });
