@@ -3,15 +3,22 @@
 //
 // Kaydetme sırası (her adımda en az bir okunabilir, geçerli dosya kalır):
 //   1. Yeni içerik defter.yeni.json'a yazılır, geri okunup doğrulanır ve diske zorlanır (sync; telefonda). Zorlanamazsa
-//      kayıt hata verir, öteki dosyalara dokunulmaz. Klasör zorlanmaz; ayrı kopyalar ve açılıştaki taşımalar da.
-//      Güç kesintisinde son ad değişiklikleri bu yüzden kaybolabilir: eski defter.json'un yanında daha yeni
-//      defter.yeni.json kalırsa açılış geçerli asıl dosyayı okur, son kayıt uyarısız kaybolur (dosya bozulmaz).
+//      kayıt hata verir, öteki dosyalara dokunulmaz. Klasör ve ayrı kopyalar zorlanmaz. Klasör zorlanmadığı için güç
+//      kesintisinde son ad değişiklikleri kaybolabilir ve eski defter.json'un yanında daha yeni defter.yeni.json
+//      kalabilir; açılış yarım kalan kaydı tamamlar (aşağıda). Açılışta yarım kalan kayıt tamamlanırken yeni dosya
+//      taşınmadan önce zorlanır; defter.json yokken ya da bozukken açılışta yapılan taşıma zorlanmaz (o taşıma
+//      açılışta bitirilemezse ilk kayıttaki yeniden deneme zorlar).
 //   2. defter.json varsa: eski defter.onceki.json silinir, defter.json → defter.onceki.json.
 //   3. defter.yeni.json → defter.json.
 // Hedef dosya her taşımadan önce boşaltıldığı için eklentinin "hedef varsa" davranışına güvenilmez.
 //
 // Açılış sırası: defter.json; yoksa ya da bozuksa defter.yeni.json (geçerliyse defter.json yapılır);
 // sonra defter.onceki.json; hiçbiri yoksa boş defter.
+// Yarım kalan kayıt: defter.json geçerliyken yanında geçerli, içeriği farklı ve biçim sürümü daha eski olmayan
+// defter.yeni.json duruyorsa o daha sonra yazılmıştır: 2. ve 3. adım tamamlanır, defter ondan yüklenir. Tamamlanamazsa
+// defter yine ondan yüklenir ve ilk kayıt, defter.yeni.json'a yazmadan önce yeniden dener. Aynı oturumda son adımları
+// düşen kayıttan sonraki kayıt yeni dosyanın üzerine yazar (bellekteki defter daha yenidir); o yazma da yarıda
+// kesilirse önceki denemenin içeriği kaybolabilir.
 // Bozuk: içeriği okundu ama biçimi doğrulanamadı. defter.json bozuksa asla üzerine yazılmaz ya da silinmez:
 // defter.bozuk-<zaman>.json adıyla kenara alınır.
 // Var ama okunamayan dosya bozuk sayılmaz (sorun geçici olabilir): sırası gelen üç dosyadan biri okunamazsa açılış
@@ -22,9 +29,9 @@
 // hiçbir dosya yazılmadan ya da taşınmadan önce metni olduğu gibi, dosyanın sürümünü taşıyan adla (defter.s1-<zaman>.json,
 // defter.s3-<zaman>.json) yazılır ve geri okunup karşılaştırılır; bu kopyanın üzerine hiçbir zaman yazılmaz ve
 // uygulama onu kendiliğinden silmez. Kopya doğrulanamazsa var olan dosyalara dokunulmaz; çağıran kaydetmeyi kapatır (migration: 'copy-failed').
-// Yüklenen eski dosya defter.json ise yarım kalmış bir kayıttan duran defter.yeni.json da okunur: geçerliyse ve içeriği
-// farklıysa onun da birebir kopyası kalır (ilk kayıt üstüne yazacaktır). Okunamazsa hiçbir dosya yazılmaz, sonuç yine
-// 'copy-failed'dır; defter.json'un kayıtları görünür.
+// defter.json eski biçimdeyse yanında duran defter.yeni.json geçerli ve içeriği farklıysa onun da birebir kopyası kalır
+// (yarım kalan kayıt tamamlanmıyorsa ilk kayıt üstüne yazacaktır). Okunamazsa hiçbir dosya yazılmaz, sonuç yine
+// 'copy-failed'dır; defter.json'un kayıtları görünür. defter.json bugünkü biçimdeyken okunamazsa açılış hata verir.
 // İstisna: bu kural okunabilir dosyalar içindir. Bozuk defter.json, eski biçimin kopyası yazılmadan önce
 // defter.bozuk-<zaman>.json adıyla kenara alınabilir; içeriği silinmez, yalnızca adı değişir.
 //
@@ -74,7 +81,8 @@ export interface FileAdapter {
   exists(name: string): Promise<boolean>;
 }
 
-// from-new: defter.json yoktu ya da bozuktu, yarıda kalan kaydın yeni dosyası yüklendi; içerik en son yazılandır.
+// from-new: yarıda kalan kaydın yeni dosyası yüklendi (defter.json yoktu, bozuktu ya da ondan eskiydi); içerik en son
+// yazılandır.
 // from-previous: defter.json yoktu ya da bozuktu, bir önceki kopya yüklendi; son değişiklikler eksik olabilir.
 // corrupt-set-aside: defter.json bozuktu, kenara alındı, sağlam kopya bulunamadı; defter boş başladı.
 export type Recovery = 'from-new' | 'from-previous' | 'corrupt-set-aside';
@@ -131,8 +139,20 @@ async function tryRead(adapter: FileAdapter, name: string): Promise<ReadOutcome>
 }
 
 export function createJournalStorage(adapter: FileAdapter, now: () => Date = () => new Date()): JournalStorage {
-  // Defter defter.yeni.json'dan yüklendi ama dosya defter.json yapılamadı: o okunabilir dosyanın üzerine yazılmaz.
-  let newFileIsOnlyCopy = false;
+  // Açılışta defter.yeni.json defter.json yapılamadı: en yeni içerik yalnız oradadır, tamamlanmadan o dosyanın
+  // üzerine yazılmaz.
+  let newFileNotPromoted = false;
+
+  // Kaydın son adımları: asıl dosya önceki kopya olur, yeni dosya asıl olur.
+  async function promoteNewFile(): Promise<void> {
+    if (await adapter.exists(CURRENT_FILE)) {
+      if (await adapter.exists(PREVIOUS_FILE)) {
+        await adapter.remove(PREVIOUS_FILE);
+      }
+      await adapter.rename(CURRENT_FILE, PREVIOUS_FILE);
+    }
+    await adapter.rename(NEW_FILE, CURRENT_FILE);
+  }
 
   // Bozuk dosyayı mevcut hiçbir dosyanın üzerine gelmeyecek bir ada taşır.
   async function setAsideCorrupt(): Promise<string> {
@@ -169,31 +189,63 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
     return file.sourceVersion === JOURNAL_SCHEMA_VERSION ? {} : { migration: await keepOlderCopy(file) };
   }
 
-  // Eski biçimli asıl dosyanın ve varsa farklı içerikli yeni dosyanın kopyaları. Yeni dosya önce okunur: okunamıyorsa
-  // hiçbir şey yazılmamış olur.
-  async function migrationOfCurrent(current: ValidFile): Promise<{ migration?: Migration }> {
+  const hasSameContent = (a: ValidFile, b: ValidFile) => journalContentText(a.journal) === journalContentText(b.journal);
+
+  // Eski biçimli asıl dosyanın ve varsa farklı içerikli yeni dosyanın kopyaları.
+  async function migrationOfCurrent(current: ValidFile, unfinished: ReadOutcome): Promise<{ migration?: Migration }> {
     if (current.sourceVersion === JOURNAL_SCHEMA_VERSION) {
       return {};
-    }
-    let unfinished: ReadOutcome;
-    try {
-      unfinished = await tryRead(adapter, NEW_FILE);
-    } catch {
-      return { migration: 'copy-failed' };
     }
     const migration = await keepOlderCopy(current);
     if (migration === 'copy-failed' || unfinished.state !== 'valid') {
       return { migration };
     }
-    const same = journalContentText(unfinished.journal) === journalContentText(current.journal);
-    return { migration: same ? migration : await keepOlderCopy(unfinished) };
+    return { migration: hasSameContent(unfinished, current) ? migration : await keepOlderCopy(unfinished) };
+  }
+
+  // defter.json geçerli. Yanındaki yeni dosya yazmadan ya da taşımadan önce okunur: okunamıyorsa hiçbir şey değişmez.
+  async function loadBesideCurrent(current: ValidFile): Promise<LoadResult> {
+    let fromNew: ReadOutcome;
+    try {
+      fromNew = await tryRead(adapter, NEW_FILE);
+    } catch (error) {
+      // Bugünkü biçimde kaydetme açık kalırdı ve ilk kayıt, belki en yeni içeriğin üzerine yazardı.
+      if (current.sourceVersion === JOURNAL_SCHEMA_VERSION) {
+        throw error;
+      }
+      return { journal: current.journal, migration: 'copy-failed' };
+    }
+    // Uygulama eski biçimde yazmaz: sürümü daha eski olan yeni dosya daha yeni olamaz.
+    const isUnfinishedSave =
+      fromNew.state === 'valid' && fromNew.sourceVersion >= current.sourceVersion && !hasSameContent(fromNew, current);
+    const migrated = await migrationOfCurrent(current, fromNew);
+    if (fromNew.state !== 'valid' || !isUnfinishedSave) {
+      return { journal: current.journal, ...migrated };
+    }
+    // Eski biçimin kopyası alınamadıysa hiçbir dosya taşınmaz.
+    if (migrated.migration !== 'copy-failed') {
+      try {
+        // Süreç zorlamadan önce ölmüş olabilir: önbellekten geçerli okunan dosya zorlanmadan asıl yapılmaz.
+        await adapter.sync?.(NEW_FILE);
+        await promoteNewFile();
+      } catch {
+        newFileNotPromoted = true;
+      }
+    }
+    // Yüklenen dosya bugünkü biçimdeyse yeniden kaydetmeye gerek yoktur; kopyanın alınamadığı yine bildirilir.
+    const resaveNeeded = fromNew.sourceVersion !== JOURNAL_SCHEMA_VERSION;
+    return {
+      journal: fromNew.journal,
+      recovered: 'from-new',
+      ...(migrated.migration === 'copy-failed' || resaveNeeded ? migrated : {}),
+    };
   }
 
   return {
     async load() {
       const current = await tryRead(adapter, CURRENT_FILE);
       if (current.state === 'valid') {
-        return { journal: current.journal, ...(await migrationOfCurrent(current)) };
+        return loadBesideCurrent(current);
       }
       // Dosyalara dokunmadan önce gerekenlerin hepsi okunur; biri okunamazsa hiçbir şey değişmemiş olur.
       const fromNew = await tryRead(adapter, NEW_FILE);
@@ -212,7 +264,7 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
             await adapter.rename(NEW_FILE, CURRENT_FILE);
           } catch {
             // Taşınamazsa yeni kopya yerinde kalır; açılış yine ondan yapılır, ilk kayıt önce taşımayı yeniden dener.
-            newFileIsOnlyCopy = true;
+            newFileNotPromoted = true;
           }
         }
         return { journal: fromNew.journal, recovered: 'from-new', ...extra, ...migrated };
@@ -227,13 +279,14 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
     },
 
     async save(journal) {
-      if (newFileIsOnlyCopy) {
+      if (newFileNotPromoted) {
         // Açılıştaki taşıma hata bildirdiği hâlde gerçekleşmiş olabilir; o zaman yeniden denenmez.
         const alreadyMoved = !(await adapter.exists(NEW_FILE)) && (await adapter.exists(CURRENT_FILE));
         if (!alreadyMoved) {
-          await adapter.rename(NEW_FILE, CURRENT_FILE);
+          await adapter.sync?.(NEW_FILE);
+          await promoteNewFile();
         }
-        newFileIsOnlyCopy = false;
+        newFileNotPromoted = false;
       }
       const text = serializeJournal(journal);
       await adapter.writeText(NEW_FILE, text);
@@ -245,13 +298,7 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
       parseJournalFile(written);
       // Geri okuma önbellekten gelebilir: ad değişmeden önce içerik diske indirilir.
       await adapter.sync?.(NEW_FILE);
-      if (await adapter.exists(CURRENT_FILE)) {
-        if (await adapter.exists(PREVIOUS_FILE)) {
-          await adapter.remove(PREVIOUS_FILE);
-        }
-        await adapter.rename(CURRENT_FILE, PREVIOUS_FILE);
-      }
-      await adapter.rename(NEW_FILE, CURRENT_FILE);
+      await promoteNewFile();
     },
 
     async keepCopy(journal) {

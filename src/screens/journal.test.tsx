@@ -7,9 +7,10 @@ import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas, venuesForFood } from '../data/atlas/lookup';
 import type { AtlasFile } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
-import { LOADING_STATE, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
-import { EMPTY_JOURNAL, addVisit, updateVisit, type Journal } from '../lib/journal/model';
+import { LOADING_STATE, createJournalController, readyState, type JournalNotice, type JournalState } from '../lib/journal/controller';
+import { EMPTY_JOURNAL, addVisit, serializeJournal, updateVisit, type Journal } from '../lib/journal/model';
 import { JournalProvider } from '../lib/journal/react';
+import { CURRENT_FILE, NEW_FILE, createJournalStorage, createMemoryAdapter } from '../lib/journal/storage';
 import type { RecordType } from '../lib/route';
 import { strings } from '../strings';
 import { JournalScreen } from './JournalScreen';
@@ -210,6 +211,16 @@ describe('Defterim ekranı', () => {
       expect(markup).toContain(esc(strings.journal.notices[notice]));
     });
   }
+
+  it('asıl dosyanın yanında daha yeni dosya kalmışsa açılışta yeni dosyadan yükleme uyarısı çıkar', async () => {
+    const memory = createMemoryAdapter({ [CURRENT_FILE]: serializeJournal(EMPTY_JOURNAL), [NEW_FILE]: serializeJournal(journal) });
+    const controller = createJournalController({ storage: createJournalStorage(memory) });
+    await controller.load();
+    const markup = render(<JournalScreen />, controller.getState());
+    controller.dispose();
+    expect(markup).toContain(esc(strings.journal.notices['from-new']));
+    expect(markup).toContain('>3 İŞARET · 0 İSTEK</p>');
+  });
 
   it('bildirim metinleri kart metniyle aynı', () => {
     expect(strings.journal.notices['from-new']).toBe(

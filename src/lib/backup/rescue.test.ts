@@ -62,6 +62,15 @@ describe('rescueBackup', () => {
     untouched();
   });
 
+  it('asıl dosya geçerli, yeni dosya farklı: yedek yeni dosyanın içeriğiyle alınır, diske yazılmaz, not yok', async () => {
+    const newer = serializeJournal(addVisit(EMPTY_JOURNAL, 'yer', '23-daha-yeni', '2026-10-02'));
+    const { deps, record, run, untouched } = setup({ [CURRENT_FILE]: TEXT, [NEW_FILE]: newer });
+    expect(await run()).toEqual({ outcome: 'downloaded', fromCopy: false });
+    expect(deps.download).toHaveBeenCalledWith(`turkiye-atlasi-yedek-${TODAY}.json`, newer);
+    expect(record).toHaveBeenCalledTimes(1);
+    untouched();
+  });
+
   it('okunamayan dosyada ve sağlam kopyası olmayan bozuk dosyada hata sonucu döner; hiçbir şey verilmez', async () => {
     const unreadable = setup({ [CURRENT_FILE]: TEXT });
     vi.spyOn(unreadable.adapter, 'readText').mockRejectedValue(new Error('okunamadı'));

@@ -47,9 +47,9 @@ async function openAndSettle(adapter: FileAdapter): Promise<JournalController> {
 const filesOf = (memory: Memory) => Object.fromEntries(memory.files);
 
 // Defter görünür ama kaydetme kapalıdır: hiçbir işlem dosyaya ulaşmaz.
-async function expectBlocked(controller: JournalController) {
+async function expectBlocked(controller: JournalController, journal = MIGRATED) {
   expect(controller.getState()).toMatchObject({ status: 'ready', notice: 'migration-blocked' });
-  expect(controller.getState().journal).toStrictEqual(MIGRATED);
+  expect(controller.getState().journal).toStrictEqual(journal);
   controller.addVisit('yer', '23-baska');
   controller.createTrip({ name: 'Gezi' });
   controller.retrySave();
@@ -129,11 +129,42 @@ describe('sürüm 3 dosyasıyla açılış', () => {
 describe('geçiş açılışında duran defter.yeni.json', () => {
   const v2 = v2FixtureText('s2-istekli.json');
   const v1 = v1FixtureText('s1-uc-tur.json');
+  // Yeni dosyanın içeriği farklı ve sürümü asıl dosyanınkinden eski değil: yarım kalan kayıt tamamlanır.
+  const completed: [name: string, files: Record<string, string>, copies: Record<string, string>, expected: Record<string, string>][] = [
+    [
+      'sürüm 3, farklı',
+      { [CURRENT_FILE]: V3, [NEW_FILE]: OTHER_V3 },
+      { [COPY]: V3, [SECOND_COPY]: OTHER_V3 },
+      { [CURRENT_FILE]: asCurrentVersion(OTHER_V3), [PREVIOUS_FILE]: OTHER_V3 },
+    ],
+    [
+      'sürüm 4, farklı',
+      { [CURRENT_FILE]: V3, [NEW_FILE]: CHANGED_V4 },
+      { [COPY]: V3, [COPY_V4]: CHANGED_V4 },
+      { [CURRENT_FILE]: CHANGED_V4, [PREVIOUS_FILE]: V3 },
+    ],
+    [
+      'asıl dosya sürüm 1',
+      { [CURRENT_FILE]: v1, [NEW_FILE]: V3 },
+      { [`defter.s1-${TIME}.json`]: v1, [COPY]: V3 },
+      { [CURRENT_FILE]: SAME_V4, [PREVIOUS_FILE]: V3 },
+    ],
+  ];
+  for (const [name, files, copies, rest] of completed) {
+    it(`${name}: kopyalar birebir, defter yeni dosyanınkidir, sonraki açılış kopya yazmaz`, async () => {
+      const memory = createMemoryAdapter(files);
+      const controller = await openAndSettle(memory);
+      expect(controller.getState()).toMatchObject({ notice: 'from-new', saveState: 'idle' });
+      expect(controller.getState().journal).toStrictEqual(parseJournalFile(files[NEW_FILE]).journal);
+      const expected = { ...copies, ...rest };
+      expect(filesOf(memory)).toEqual(expected);
+      expect((await openAndSettle(memory)).getState().notice).toBeNull();
+      expect(filesOf(memory)).toEqual(expected);
+    });
+  }
+
   const kept: [name: string, files: Record<string, string>, copies: Record<string, string>][] = [
-    ['sürüm 3, farklı', { [CURRENT_FILE]: V3, [NEW_FILE]: OTHER_V3 }, { [COPY]: V3, [SECOND_COPY]: OTHER_V3 }],
-    ['sürüm 4, farklı', { [CURRENT_FILE]: V3, [NEW_FILE]: CHANGED_V4 }, { [COPY]: V3, [COPY_V4]: CHANGED_V4 }],
     ['sürüm 2, farklı', { [CURRENT_FILE]: V3, [NEW_FILE]: v2 }, { [COPY]: V3, [`defter.s2-${TIME}.json`]: v2 }],
-    ['asıl dosya sürüm 1', { [CURRENT_FILE]: v1, [NEW_FILE]: V3 }, { [`defter.s1-${TIME}.json`]: v1, [COPY]: V3 }],
     ['aynı içerik, sürüm 4 (ilk kayıt yarıda kesilmiş)', { [CURRENT_FILE]: V3, [NEW_FILE]: SAME_V4 }, { [COPY]: V3 }],
     ['aynı içerik, başka girinti', { [CURRENT_FILE]: V3, [NEW_FILE]: JSON.stringify(JSON.parse(V3)) }, { [COPY]: V3 }],
     ['yarım yazılmış', { [CURRENT_FILE]: V3, [NEW_FILE]: SAME_V4.slice(0, 200) }, { [COPY]: V3 }],
@@ -176,8 +207,9 @@ describe('geçiş açılışında duran defter.yeni.json', () => {
       await expectBlocked(await openAndSettle(failing(memory)));
       expect(filesOf(memory)).toEqual(files);
       // Sorun geçince sonraki açılış tamamlanır.
-      expect((await openAndSettle(memory)).getState()).toMatchObject({ notice: null, saveState: 'idle' });
+      expect((await openAndSettle(memory)).getState()).toMatchObject({ notice: 'from-new', saveState: 'idle' });
       expect(memory.files.get(SECOND_COPY)).toBe(OTHER_V3);
+      expect(memory.files.get(CURRENT_FILE)).toBe(asCurrentVersion(OTHER_V3));
     });
   }
 
@@ -190,16 +222,28 @@ describe('geçiş açılışında duran defter.yeni.json', () => {
         await memory.writeText(name, text);
       },
     });
-    await expectBlocked(controller);
+    await expectBlocked(controller, parseJournalFile(CHANGED_V4).journal);
+    expect(controller.getState().journal).not.toStrictEqual(MIGRATED);
     expect(filesOf(memory)).toEqual({ [CURRENT_FILE]: V3, [NEW_FILE]: CHANGED_V4, [COPY]: V3 });
   });
 
-  it('asıl dosya yeni biçimdeyse okunmaz bile: okunamaması açılışı etkilemez', async () => {
+  it('asıl dosya yeni biçimdeyse daha eski biçimli farklı yeni dosya yeğlenmez, kopya da yazılmaz', async () => {
     const files = { [CURRENT_FILE]: SAME_V4, [NEW_FILE]: OTHER_V3 };
     const memory = createMemoryAdapter(files);
-    const controller = await openAndSettle(failures[1][1](memory));
+    const controller = await openAndSettle(memory);
     expect(controller.getState()).toMatchObject({ notice: null, saveState: 'idle' });
+    expect(controller.getState().journal).toStrictEqual(MIGRATED);
     expect(filesOf(memory)).toEqual(files);
+  });
+
+  it('asıl dosya yeni biçimdeyken yeni dosya okunamazsa yükleme başarısız olur, hiçbir dosya değişmez', async () => {
+    const files = { [CURRENT_FILE]: SAME_V4, [NEW_FILE]: OTHER_V3 };
+    for (const [, failing] of failures) {
+      const memory = createMemoryAdapter(files);
+      const controller = await openAndSettle(failing(memory));
+      expect(controller.getState()).toMatchObject({ notice: 'load-failed', journal: EMPTY_JOURNAL });
+      expect(filesOf(memory)).toEqual(files);
+    }
   });
 });
 
@@ -240,13 +284,14 @@ describe('kopya yazılamazsa ya da farklıysa', () => {
 });
 
 describe('geçiş yarıda kesilirse', () => {
-  const starts: [name: string, files: Record<string, string>][] = [
-    [CURRENT_FILE, { [CURRENT_FILE]: V3 }],
-    [NEW_FILE, { [NEW_FILE]: V3 }],
-    [PREVIOUS_FILE, { [PREVIOUS_FILE]: V3 }],
-    [`${CURRENT_FILE} ve farklı ${NEW_FILE}`, { [CURRENT_FILE]: V3, [NEW_FILE]: CHANGED_V4, [PREVIOUS_FILE]: OTHER_V3 }],
+  const starts: [name: string, files: Record<string, string>, latest: string][] = [
+    [CURRENT_FILE, { [CURRENT_FILE]: V3 }, V3],
+    [NEW_FILE, { [NEW_FILE]: V3 }, V3],
+    [PREVIOUS_FILE, { [PREVIOUS_FILE]: V3 }, V3],
+    [`${CURRENT_FILE} ve farklı ${NEW_FILE}`, { [CURRENT_FILE]: V3, [NEW_FILE]: CHANGED_V4, [PREVIOUS_FILE]: OTHER_V3 }, CHANGED_V4],
+    [`${CURRENT_FILE} ve farklı eski biçimli ${NEW_FILE}`, { [CURRENT_FILE]: V3, [NEW_FILE]: OTHER_V3 }, OTHER_V3],
   ];
-  for (const [name, files] of starts) {
+  for (const [name, files, latest] of starts) {
     for (const partialWrite of [false, true]) {
       it(`${name}, ${partialWrite ? 'yarım yazma' : 'hata'}: hangi değiştiren işlemden sonra kesilirse kesilsin defter tam açılır`, async () => {
         let interrupted = 0;
@@ -276,13 +321,13 @@ describe('geçiş yarıda kesilirse', () => {
           }
           interrupted += 1;
           const reopened = await openAndSettle(memory);
-          expect(reopened.getState().journal, `işlem ${failAt + 1}`).toStrictEqual(MIGRATED);
-          expect(memory.files.get(CURRENT_FILE)).toBe(SAME_V4);
+          expect(reopened.getState().journal, `işlem ${failAt + 1}`).toStrictEqual(parseJournalFile(latest).journal);
+          expect(memory.files.get(CURRENT_FILE)).toBe(serializeJournal(parseJournalFile(latest).journal));
           // Açılıştaki her geçerli içerik bir kopyada durur.
           const copies = [...memory.files].filter(([file]) => /^defter\.s\d-/.test(file)).map(([, text]) => text);
           expect(copies).toContain(V3);
-          if (files[NEW_FILE] === CHANGED_V4) {
-            expect(copies).toContain(CHANGED_V4);
+          if (files[NEW_FILE] !== undefined && files[NEW_FILE] !== V3) {
+            expect(copies).toContain(files[NEW_FILE]);
           }
         }
         expect(interrupted).toBeGreaterThanOrEqual(3);
