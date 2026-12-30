@@ -74,7 +74,8 @@ export interface FileAdapter {
   exists(name: string): Promise<boolean>;
 }
 
-// from-new / from-previous: defter.json yoktu ya da bozuktu, yedek kopya yüklendi.
+// from-new: defter.json yoktu ya da bozuktu, yarıda kalan kaydın yeni dosyası yüklendi; içerik en son yazılandır.
+// from-previous: defter.json yoktu ya da bozuktu, bir önceki kopya yüklendi; son değişiklikler eksik olabilir.
 // corrupt-set-aside: defter.json bozuktu, kenara alındı, sağlam kopya bulunamadı; defter boş başladı.
 export type Recovery = 'from-new' | 'from-previous' | 'corrupt-set-aside';
 

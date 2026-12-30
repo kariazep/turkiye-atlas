@@ -213,8 +213,12 @@ describe('Defterim ekranı', () => {
 
   it('bildirim metinleri kart metniyle aynı', () => {
     expect(strings.journal.notices['from-new']).toBe(
+      'Son kayıt yarıda kesilmiş; yazılan son kopya yüklendi.',
+    );
+    expect(strings.journal.notices['from-previous']).toBe(
       'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
     );
+    expect(strings.journal.notices['from-new']).not.toBe(strings.journal.notices['from-previous']);
     expect(strings.journal.notices['corrupt-set-aside']).toBe(
       'Kayıt dosyası okunamadı. Eski dosya silinmedi; Ayarlar’daki “Eski kopyalar” ekranında duruyor. Defter boş başlatıldı.',
     );

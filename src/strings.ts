@@ -740,7 +740,7 @@ export const strings = {
     emptyBody: 'Gittiğin yeri ya da yediğin lezzeti işaretlediğinde burada görünür.',
     goToProvinces: 'İllere git',
     notices: {
-      'from-new': 'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
+      'from-new': 'Son kayıt yarıda kesilmiş; yazılan son kopya yüklendi.',
       'from-previous': 'Kayıt dosyası son açılışta tam yazılamamış; bir önceki sağlam kopya yüklendi.',
       'corrupt-set-aside':
         'Kayıt dosyası okunamadı. Eski dosya silinmedi; Ayarlar’daki “Eski kopyalar” ekranında duruyor. Defter boş başlatıldı.',
