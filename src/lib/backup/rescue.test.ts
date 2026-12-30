@@ -50,12 +50,13 @@ describe('rescueBackup', () => {
   });
 
   it.each([
-    ['asıl dosya bozuk, yeni kopya sağlam', { [CURRENT_FILE]: 'bozuk', [NEW_FILE]: TEXT }],
-    ['asıl dosya bozuk, önceki kopya sağlam', { [CURRENT_FILE]: 'bozuk', [PREVIOUS_FILE]: TEXT }],
-    ['asıl dosya yok, yeni kopya sağlam', { [NEW_FILE]: TEXT }],
-  ] as [string, Record<string, string>][])('%s: yedek kopyadan verilir, diske yazılmaz', async (_name, files) => {
+    ['asıl dosya bozuk, yeni dosya sağlam', { [CURRENT_FILE]: 'bozuk', [NEW_FILE]: TEXT }, false],
+    ['asıl dosya yok, yeni dosya sağlam', { [NEW_FILE]: TEXT }, false],
+    ['asıl dosya bozuk, yalnız önceki kopya sağlam', { [CURRENT_FILE]: 'bozuk', [PREVIOUS_FILE]: TEXT }, true],
+    ['asıl dosya yok, yalnız önceki kopya sağlam', { [PREVIOUS_FILE]: TEXT }, true],
+  ] as [string, Record<string, string>, boolean][])('%s: yedek oradan verilir, diske yazılmaz', async (_name, files, fromCopy) => {
     const { deps, record, run, untouched } = setup(files);
-    expect(await run()).toEqual({ outcome: 'downloaded', fromCopy: true });
+    expect(await run()).toEqual({ outcome: 'downloaded', fromCopy });
     expect(deps.download).toHaveBeenCalledWith(`turkiye-atlasi-yedek-${TODAY}.json`, TEXT);
     expect(record).toHaveBeenCalledTimes(1);
     untouched();

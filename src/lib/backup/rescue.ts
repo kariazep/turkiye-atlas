@@ -14,7 +14,7 @@ export type RescueOutcome = ExportOutcome | 'empty' | 'read-failed' | 'export-fa
 
 export interface RescueResult {
   outcome: RescueOutcome;
-  // Verilen dosya asıl defterden değil, sağlam kalan bir kopyadan alındı.
+  // Verilen dosya bir önceki kopyadan alındı; son değişiklikler eksik olabilir.
   fromCopy: boolean;
 }
 
@@ -86,7 +86,8 @@ export async function rescueBackup(
   try {
     const outcome = await takeBackup(journal, today, texts, deps, recordBackup);
     const delivered = outcome !== 'cancelled';
-    return { outcome, fromCopy: delivered && (recovered === 'from-new' || recovered === 'from-previous') };
+    // Yeni dosyadan yüklenen içerik diske yazılan son içeriktir; "eksik olabilir" notu yalnız önceki kopyadan alınan yedekte gösterilir.
+    return { outcome, fromCopy: delivered && recovered === 'from-previous' };
   } catch (error) {
     return failure(error instanceof BackupExportError && error.stage === 'menu' ? 'menu-failed' : 'export-failed');
   }
