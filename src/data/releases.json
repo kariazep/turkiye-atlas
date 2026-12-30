@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.35.1",
+    "dataDate": "2026-12-27",
+    "added": 0,
+    "updated": 0,
+    "notes": [
+      "Alttaki açık sekmeye yeniden dokunsan da geri tuşu artık aynı ekranda takılmaz; bir basışta önceki ekrana döner.",
+      "Tema telefonunkinden farklıyken bazı telefonlarda saat ve pil okunmuyordu; bunlarda simgeler artık telefonun açık ya da koyu moduna uyar.",
+      "Telefonun yazı boyu büyükken başlık ve alttaki sekme adları taşmaz, uzun il adı tek satıra sığar, listede adın altındaki bilgi kesilmez."
+    ]
+  },
+  {
     "version": "1.35.0",
     "dataDate": "2026-12-27",
     "added": 0,
