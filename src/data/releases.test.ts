@@ -87,17 +87,21 @@ describe('releases.json', () => {
   it('en üstte 1.35.2 vardır: atlas verisi değişmedi', () => {
     const { notes, ...counts } = releases[0];
     expect(counts).toEqual({ version: '1.35.2', dataDate: '2026-12-27', added: 0, updated: 0 });
-    expect(notes).toHaveLength(2);
+    expect(notes).toHaveLength(3);
   });
 
-  it('1.35.2 notları diske işlemeyi ve yarıda kesilen kayıttan sonraki uyarıyı anlatır', () => {
+  it('1.35.2 notları diske işlemeyi, yarım kalan kaydın yüklenmesini ve uyarıyı anlatır', () => {
     const { notes } = releaseOf('1.35.2');
     expect(notes[0]).toMatch(/^Defter ve ayar dosyası yazılırken içerik,/);
     expect(notes[0]).toContain('eski dosyanın yerine geçmeden önce depolamaya işlenir');
     expect(notes[0]).toContain('telefonun ani kapanmasına karşı ek önlem');
-    expect(notes[1]).toMatch(/^Kayıt yarıda kesildikten sonraki açılışta/);
-    expect(notes[1]).toContain('son yazılan kopya yüklendiyse uyarı artık bunu söyler');
-    expect(notes[1]).toContain('"bir önceki sağlam kopya yüklendi" demez');
+    expect(notes[1]).toMatch(/^Kayıt yarıda kesilip son yazılan kopya sağlam eski dosyanın yerine geçememişse/);
+    expect(notes[1]).toContain('sağlam eski dosyanın yerine geçememişse');
+    expect(notes[1]).toContain('açılış artık onu yükler');
+    expect(notes[1]).toContain('önceden son işaret görünmüyordu');
+    expect(notes[2]).toMatch(/^Kayıt yarıda kesildikten sonraki açılışta/);
+    expect(notes[2]).toContain('son yazılan kopya yüklendiyse uyarı artık bunu söyler');
+    expect(notes[2]).toContain('"bir önceki sağlam kopya yüklendi" demez');
     // Tırnak içindeki söz ekrandaki eski uyarının metnidir; yeni uyarıda geçmez.
     const quoted = 'bir önceki sağlam kopya yüklendi';
     expect(strings.journal.notices['from-previous']).toContain(quoted);

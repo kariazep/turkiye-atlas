@@ -164,13 +164,13 @@ describe('her adımda çökme: geçerli bir defter hep açılabilir', () => {
 });
 
 describe('açılış sırası ve bozuk dosya', () => {
-  it('asıl dosya geçerliyse yalnızca o okunur', async () => {
-    const memory = createMemoryAdapter({
-      [CURRENT_FILE]: serializeJournal(journalB),
-      [NEW_FILE]: serializeJournal(journalC),
-      [PREVIOUS_FILE]: serializeJournal(journalA),
-    });
-    expect(await createJournalStorage(memory, FIXED_NOW).load()).toEqual({ journal: journalB });
+  it('asıl dosya geçerli ve yeni dosya yoksa asıl dosya açılır; hiçbir dosya değişmez', async () => {
+    const files = { [CURRENT_FILE]: serializeJournal(journalB), [PREVIOUS_FILE]: serializeJournal(journalA) };
+    const memory = createMemoryAdapter(files);
+    const probe = instrumented(memory);
+    expect(await createJournalStorage(probe.adapter, FIXED_NOW).load()).toEqual({ journal: journalB });
+    expect(writes(probe.log)).toEqual([]);
+    expect(Object.fromEntries(memory.files)).toEqual(files);
   });
 
   it('asıl yok, yeni bozuk: önceki kopyadan açılır', async () => {
@@ -258,6 +258,7 @@ describe('var ama okunamayan dosya', () => {
   // Okunamayan dosyaya sıra gelsin diye ondan öncekiler yok ya da bozuk.
   const cases: [string, Record<string, string>][] = [
     [CURRENT_FILE, { [CURRENT_FILE]: serializeJournal(journalC), [NEW_FILE]: serializeJournal(journalB), [PREVIOUS_FILE]: serializeJournal(journalA) }],
+    [NEW_FILE, { [CURRENT_FILE]: serializeJournal(journalB), [NEW_FILE]: serializeJournal(journalC), [PREVIOUS_FILE]: serializeJournal(journalA) }],
     [NEW_FILE, { [NEW_FILE]: serializeJournal(journalB), [PREVIOUS_FILE]: serializeJournal(journalA) }],
     [NEW_FILE, { [CURRENT_FILE]: 'bozuk', [NEW_FILE]: serializeJournal(journalB), [PREVIOUS_FILE]: serializeJournal(journalA) }],
     [PREVIOUS_FILE, { [PREVIOUS_FILE]: serializeJournal(journalA) }],
@@ -341,6 +342,154 @@ describe('taşıma gerçekleşip hata bildirirse', () => {
   });
 });
 
+describe('yarım kalan kayıt: asıl dosya geçerli, yeni dosya daha yeni', () => {
+  const journalD: Journal = addVisit(journalC, 'yer', '23-y', '2026-10-04');
+  const A = serializeJournal(journalA);
+  const B = serializeJournal(journalB);
+  const C = serializeJournal(journalC);
+  const start = { [CURRENT_FILE]: B, [NEW_FILE]: C, [PREVIOUS_FILE]: A };
+  const done = { [CURRENT_FILE]: C, [PREVIOUS_FILE]: B };
+  const filesOf = (memory: ReturnType<typeof createMemoryAdapter>) => Object.fromEntries(memory.files);
+
+  it('yeni dosyadan açılır; kayıt kendi sırasıyla tamamlanır', async () => {
+    const memory = createMemoryAdapter(start);
+    const probe = instrumented(memory);
+    const result = await createJournalStorage(probe.adapter, FIXED_NOW).load();
+    expect(result).toEqual({ journal: journalC, recovered: 'from-new' });
+    expect(writes(probe.log)).toEqual([
+      `remove ${PREVIOUS_FILE}`,
+      `rename ${CURRENT_FILE}>${PREVIOUS_FILE}`,
+      `rename ${NEW_FILE}>${CURRENT_FILE}`,
+    ]);
+    expect(filesOf(memory)).toEqual(done);
+  });
+
+  it('önceki kopya yokken silme yapılmaz', async () => {
+    const memory = createMemoryAdapter({ [CURRENT_FILE]: B, [NEW_FILE]: C });
+    const probe = instrumented(memory);
+    expect(await createJournalStorage(probe.adapter, FIXED_NOW).load()).toEqual({ journal: journalC, recovered: 'from-new' });
+    expect(writes(probe.log)).toEqual([`rename ${CURRENT_FILE}>${PREVIOUS_FILE}`, `rename ${NEW_FILE}>${CURRENT_FILE}`]);
+    expect(filesOf(memory)).toEqual(done);
+  });
+
+  it.each([
+    ['aynı metin', B],
+    ['aynı içerik, başka girinti', JSON.stringify(JSON.parse(B))],
+    ['yarım yazılmış', C.slice(0, 40)],
+    ['boş', ''],
+    ['bozuk', 'bozuk'],
+    ['ileri sürümlü', JSON.stringify({ schemaVersion: 5, entries: {} })],
+  ])('yeni dosya %s: asıl dosya açılır, uyarı yok, hiçbir dosya değişmez', async (_name, text) => {
+    const files = { [CURRENT_FILE]: B, [NEW_FILE]: text, [PREVIOUS_FILE]: A };
+    const memory = createMemoryAdapter(files);
+    const probe = instrumented(memory);
+    expect(await createJournalStorage(probe.adapter, FIXED_NOW).load()).toEqual({ journal: journalB });
+    expect(writes(probe.log)).toEqual([]);
+    expect(filesOf(memory)).toEqual(files);
+  });
+
+  it('yeni dosyanın varlığı okunamazsa açılış hata verir, hiçbir dosya değişmez', async () => {
+    const memory = createMemoryAdapter(start);
+    const failing: FileAdapter = {
+      ...memory,
+      async exists(name) {
+        if (name === NEW_FILE) throw new Error('erişilemedi');
+        return memory.exists(name);
+      },
+    };
+    await expect(createJournalStorage(failing, FIXED_NOW).load()).rejects.toThrow('erişilemedi');
+    expect(filesOf(memory)).toEqual(start);
+  });
+
+  // Tamamlamanın bir adımı; sorun sürdüğü sürece yalnız o işlem hata verir. moved: taşıma gerçekleşir, sonra hata döner.
+  const steps: [name: string, broken: (op: 'remove' | 'rename' | 'exists', detail: string) => boolean, moved: boolean][] = [
+    ['önceki kopyanın varlığı okunamaz', (op, name) => op === 'exists' && name === PREVIOUS_FILE, false],
+    ['önceki kopya silinemez', (op, name) => op === 'remove' && name === PREVIOUS_FILE, false],
+    ['asıl dosya taşınamaz', (op, detail) => op === 'rename' && detail === `${CURRENT_FILE}>${PREVIOUS_FILE}`, false],
+    ['yeni dosya taşınamaz', (op, detail) => op === 'rename' && detail === `${NEW_FILE}>${CURRENT_FILE}`, false],
+    ['asıl dosya taşınır ama hata döner', (op, detail) => op === 'rename' && detail === `${CURRENT_FILE}>${PREVIOUS_FILE}`, true],
+    ['yeni dosya taşınır ama hata döner', (op, detail) => op === 'rename' && detail === `${NEW_FILE}>${CURRENT_FILE}`, true],
+  ];
+
+  function breaking(memory: ReturnType<typeof createMemoryAdapter>, broken: (typeof steps)[number][1], moved: boolean) {
+    const state = { active: true };
+    const log: string[] = [];
+    const fails = (op: 'remove' | 'rename' | 'exists', detail: string) => state.active && broken(op, detail);
+    const adapter: FileAdapter = {
+      ...memory,
+      async writeText(name, text) {
+        log.push(`writeText ${name}`);
+        return memory.writeText(name, text);
+      },
+      async exists(name) {
+        if (fails('exists', name)) throw new Error('adım hatası');
+        return memory.exists(name);
+      },
+      async remove(name) {
+        if (fails('remove', name)) throw new Error('adım hatası');
+        return memory.remove(name);
+      },
+      async rename(from, to) {
+        const failing = fails('rename', `${from}>${to}`);
+        if (!failing || moved) await memory.rename(from, to);
+        if (failing) throw new Error('adım hatası');
+      },
+    };
+    return { adapter, log, state };
+  }
+
+  for (const [name, broken, moved] of steps) {
+    describe(`tamamlama açılışta bitmez (${name})`, () => {
+      it('defter yeni dosyadan açılır; en yeni içerik bir dosyada durur ve yeniden açılışta gelir', async () => {
+        const memory = createMemoryAdapter(start);
+        const { adapter, log } = breaking(memory, broken, moved);
+        expect(await createJournalStorage(adapter, FIXED_NOW).load()).toEqual({ journal: journalC, recovered: 'from-new' });
+        expect([memory.files.get(CURRENT_FILE), memory.files.get(NEW_FILE)]).toContain(C);
+        expect(log).toEqual([]);
+        expect((await createJournalStorage(memory, FIXED_NOW).load()).journal).toEqual(journalC);
+      });
+
+      it('ilk kayıt önce tamamlar, sonra yazar', async () => {
+        const memory = createMemoryAdapter(start);
+        const { adapter, state } = breaking(memory, broken, moved);
+        const storage = createJournalStorage(adapter, FIXED_NOW);
+        await storage.load();
+        state.active = false;
+        await storage.save(journalD);
+        expect(filesOf(memory)).toEqual({ [CURRENT_FILE]: serializeJournal(journalD), [PREVIOUS_FILE]: C });
+        expect(await createJournalStorage(memory, FIXED_NOW).load()).toEqual({ journal: journalD });
+      });
+    });
+  }
+
+  // Sürekli hata veren adımlar: tamamlama ilk kayıtta da bitirilemez.
+  for (const [name, broken] of steps.filter(([, , moved]) => !moved)) {
+    it(`tamamlama kayıtta da bitmezse (${name}) kayıt hata verir, yeni dosya değişmez`, async () => {
+      const memory = createMemoryAdapter(start);
+      const { adapter, log, state } = breaking(memory, broken, false);
+      const storage = createJournalStorage(adapter, FIXED_NOW);
+      await storage.load();
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        await expect(storage.save(journalD)).rejects.toThrow('adım hatası');
+        expect(memory.files.get(NEW_FILE)).toBe(C);
+        expect(log).toEqual([]);
+      }
+      state.active = false;
+      await storage.save(journalD);
+      expect(filesOf(memory)).toEqual({ [CURRENT_FILE]: serializeJournal(journalD), [PREVIOUS_FILE]: C });
+    });
+  }
+
+  it('tamamlamadan sonra olağan kayıt ve yeniden açılış', async () => {
+    const memory = createMemoryAdapter(start);
+    const storage = createJournalStorage(memory, FIXED_NOW);
+    await storage.load();
+    await storage.save(journalD);
+    expect(filesOf(memory)).toEqual({ [CURRENT_FILE]: serializeJournal(journalD), [PREVIOUS_FILE]: C });
+    expect(await createJournalStorage(memory, FIXED_NOW).load()).toEqual({ journal: journalD });
+  });
+});
+
 describe('bellek bağdaştırıcısı', () => {
   it('olmayan dosyada okuma, taşıma ve silme hata verir', async () => {
     const memory = createMemoryAdapter();
@@ -392,7 +541,8 @@ describe('yeni dosyanın diske zorlanması', () => {
     await expect(createJournalStorage(probe.adapter, FIXED_NOW).save(journalC)).rejects.toThrow('zorlanamadı');
     expect(snapshot(memory)).toEqual(before);
     expect(writes(probe.log)).toEqual([`writeText ${NEW_FILE}`, `sync ${NEW_FILE}`]);
-    expect((await createJournalStorage(memory, FIXED_NOW).load()).journal).toEqual(journalB);
+    // Geri okunmuş yeni dosya yerinde kalır; sonraki açılış yarım kalan kaydı tamamlar.
+    expect(await createJournalStorage(memory, FIXED_NOW).load()).toEqual({ journal: journalC, recovered: 'from-new' });
   });
 
   it('doğrulama başarısızsa zorlama çağrılmaz', async () => {
@@ -409,5 +559,116 @@ describe('yeni dosyanın diske zorlanması', () => {
     expect('sync' in shadowAdapter(syncing(memory).adapter)).toBe(false);
     await createJournalStorage(memory, FIXED_NOW).save(journalA);
     expect(memory.files.get(CURRENT_FILE)).toBe(serializeJournal(journalA));
+  });
+});
+
+describe('tamamlanamayan kaydın yeni dosyası: zorlama ve aynı oturumdaki sonraki kayıt', () => {
+  const journalD: Journal = addVisit(journalC, 'yer', '23-y', '2026-10-04');
+  const [A, B, C, D] = [journalA, journalB, journalC, journalD].map(serializeJournal);
+  const filesOf = (memory: ReturnType<typeof createMemoryAdapter>) => Object.fromEntries(memory.files);
+  const lastRename = `rename ${NEW_FILE}>${CURRENT_FILE}`;
+  const firstRename = `rename ${CURRENT_FILE}>${PREVIOUS_FILE}`;
+
+  // İşlemleri "sync" dahil günlüğe yazar; broken kümesindeki satıra denk gelen işlem yapılmadan hata verir.
+  function flaky(memory: ReturnType<typeof createMemoryAdapter>) {
+    const probe = instrumented(memory);
+    const broken = new Set<string>();
+    const check = (line: string) => {
+      if (!broken.has(line)) return;
+      probe.log.push(line);
+      throw new Error('adım hatası');
+    };
+    const adapter: FileAdapter = {
+      ...probe.adapter,
+      async rename(from, to) {
+        check(`rename ${from}>${to}`);
+        return probe.adapter.rename(from, to);
+      },
+      async sync(name) {
+        check(`sync ${name}`);
+        probe.log.push(`sync ${name}`);
+      },
+    };
+    return { adapter, log: probe.log, broken };
+  }
+
+  // B asıl, A önceki; C kaydı son adımlardan birinde düşer.
+  async function afterFailedSave(step: string) {
+    const memory = await storageWithHistory();
+    const probe = flaky(memory);
+    const storage = createJournalStorage(probe.adapter, FIXED_NOW);
+    probe.broken.add(step);
+    await expect(storage.save(journalC)).rejects.toThrow('adım hatası');
+    expect(memory.files.get(NEW_FILE)).toBe(C);
+    probe.log.length = 0;
+    return { memory, storage, ...probe };
+  }
+
+  it.each([
+    ['son taşıma', lastRename],
+    ['asıl dosyanın taşınması', firstRename],
+  ])('kayıtta düşen adım sürerse (%s) sonraki kayıt doğrudan yazar; açılış son defteri yükler', async (_name, step) => {
+    const { memory, storage, log } = await afterFailedSave(step);
+    await expect(storage.save(journalD)).rejects.toThrow('adım hatası');
+    expect(log[0]).toBe(`writeText ${NEW_FILE}`);
+    expect(memory.files.get(NEW_FILE)).toBe(D);
+    expect(await createJournalStorage(memory, FIXED_NOW).load()).toEqual({ journal: journalD, recovered: 'from-new' });
+  });
+
+  it('zorlama hatasından sonra bayrak kurulmaz: sonraki kayıt doğrudan yazar', async () => {
+    const { memory, storage, log, broken } = await afterFailedSave(`sync ${NEW_FILE}`);
+    broken.clear();
+    await storage.save(journalD);
+    expect(log[0]).toBe(`writeText ${NEW_FILE}`);
+    expect(filesOf(memory)).toEqual({ [CURRENT_FILE]: D, [PREVIOUS_FILE]: B });
+  });
+
+  const start = { [CURRENT_FILE]: B, [NEW_FILE]: C, [PREVIOUS_FILE]: A };
+
+  it('açılışta yeni dosya taşınmadan önce zorlanır', async () => {
+    const memory = createMemoryAdapter(start);
+    const { adapter, log } = flaky(memory);
+    expect(await createJournalStorage(adapter, FIXED_NOW).load()).toEqual({ journal: journalC, recovered: 'from-new' });
+    expect(writes(log)).toEqual([`sync ${NEW_FILE}`, `remove ${PREVIOUS_FILE}`, firstRename, lastRename]);
+  });
+
+  it('açılışta zorlama düşerse hiçbir dosya taşınmaz; ilk kayıt önce zorlayıp tamamlar', async () => {
+    const memory = createMemoryAdapter(start);
+    const { adapter, log, broken } = flaky(memory);
+    broken.add(`sync ${NEW_FILE}`);
+    const storage = createJournalStorage(adapter, FIXED_NOW);
+    expect(await storage.load()).toEqual({ journal: journalC, recovered: 'from-new' });
+    expect(filesOf(memory)).toEqual(start);
+    broken.clear();
+    log.length = 0;
+    await storage.save(journalD);
+    expect(writes(log).slice(0, 5)).toEqual([
+      `sync ${NEW_FILE}`,
+      `remove ${PREVIOUS_FILE}`,
+      firstRename,
+      lastRename,
+      `writeText ${NEW_FILE}`,
+    ]);
+    expect(filesOf(memory)).toEqual({ [CURRENT_FILE]: D, [PREVIOUS_FILE]: C });
+  });
+
+  it('yeniden denemede zorlama düşerse kayıt hata verir, yeni dosyaya dokunulmaz', async () => {
+    const memory = createMemoryAdapter(start);
+    const { adapter, log, broken } = flaky(memory);
+    broken.add(`sync ${NEW_FILE}`);
+    const storage = createJournalStorage(adapter, FIXED_NOW);
+    await storage.load();
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      await expect(storage.save(journalD)).rejects.toThrow('adım hatası');
+      expect(filesOf(memory)).toEqual(start);
+    }
+    expect(log).not.toContain(`writeText ${NEW_FILE}`);
+  });
+
+  it('asıl dosya yokken açılıştaki taşıma zorlamasız yapılır', async () => {
+    const memory = createMemoryAdapter({ [NEW_FILE]: C });
+    const { adapter, log } = flaky(memory);
+    await createJournalStorage(adapter, FIXED_NOW).load();
+    expect(writes(log)).toEqual([lastRename]);
   });
 });
