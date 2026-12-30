@@ -3,6 +3,7 @@
 // Tarayıcıda (geliştirme, testler) eklenti hiç yüklenmez: eklentinin web sürümü IndexedDB kullanır, kişisel
 // kayıt tarayıcı depolamasında tutulmaz. Onun yerine bellek kullanılır ve hiçbir şey kalıcı olmaz.
 import { Capacitor } from '@capacitor/core';
+import { platformFileSync } from './fileSync';
 import { createJournalStorage, createMemoryAdapter, type FileAdapter, type JournalStorage } from './storage';
 
 // Eklentinin "dosya yok" hata kodu (Android ve iOS).
@@ -43,6 +44,9 @@ export function createCapacitorAdapter(): FileAdapter {
     async writeText(name, text) {
       const { Filesystem, Directory, Encoding } = await loadFilesystem();
       await Filesystem.writeFile({ path: name, data: text, directory: Directory.Data, encoding: Encoding.UTF8 });
+    },
+    async sync(name) {
+      await platformFileSync()?.sync(name);
     },
     async rename(from, to) {
       const { Filesystem, Directory } = await loadFilesystem();

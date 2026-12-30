@@ -8,7 +8,7 @@ Uygulamayı bilgisayarda çalıştırmak, APK'yı derlemek ve kayıtları günce
 |---|---|
 | `src/` | Uygulama: ekranlar, bileşenler, defter ve harita hesabı |
 | `src/data/atlas/` | 81 ilin kayıtları, il başına bir JSON dosyası |
-| `android/` | Android projesi; widget, yazdırma ve ayar eklentileri |
+| `android/` | Android projesi; widget, yazdırma, ayar ve diske zorlama eklentileri |
 | `scripts/` | Doğrulama, veri çekme, föy ve aylık kontrol betikleri |
 | `data-raw/` | Kayıt hazırlarken başvurulan açık veri; uygulamaya paketlenmez ([ayrıntı](../data-raw/README.md)) |
 | `docs/` | Kullanım kılavuzu (uygulamada da görünür), içerik kuralları, kapsam tablosu |

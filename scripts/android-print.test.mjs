@@ -36,6 +36,43 @@ describe('yazdırma eklentisi', () => {
   });
 });
 
+describe('diske zorlama eklentisi', () => {
+  const plugin = java('AtlasFilePlugin');
+
+  it("adı AtlasFile'dır; JavaScript'e açılan tek yöntem sync'tir ve yalnızca dosya adını okur", () => {
+    expect(plugin).toMatch(/@CapacitorPlugin\(name = "AtlasFile"\)\s*public class AtlasFilePlugin extends Plugin/);
+    expect(plugin.match(/@PluginMethod\s+public void \w+\(PluginCall call\)/g)).toEqual([expect.stringMatching(/public void sync\(PluginCall call\)$/)]);
+    expect(plugin.match(/@PluginMethod/g)).toHaveLength(1);
+    expect(plugin.match(/call\.get\w+\([^)]*\)/g)).toEqual(['call.getString("name")']);
+  });
+
+  it('yalnız özel klasördeki düz bir adı kabul eder; dosya yoksa reddeder', () => {
+    expect(plugin).toMatch(/name == null \|\| name\.isEmpty\(\) \|\| name\.contains\("\/"\) \|\| name\.contains\("\\\\"\) \|\| name\.equals\("\."\) \|\| name\.equals\("\.\."\)/);
+    expect(plugin).toMatch(/"invalid-name"[\s\S]*new File\(getContext\(\)\.getFilesDir\(\), name\)[\s\S]*!file\.isFile\(\)[\s\S]*"missing"/);
+  });
+
+  it('dosyayı okumak için açıp diske zorlar, kesen ya da yazan hiçbir yol kullanmaz; hata sync-failed koduyla döner', () => {
+    expect(plugin).toMatch(/try \(FileInputStream stream = new FileInputStream\(file\)\) \{\s*stream\.getFD\(\)\.sync\(\);\s*\} catch \(Exception \w+\) \{/);
+    expect(plugin).toContain('"sync-failed"');
+    expect(plugin).not.toMatch(/FileOutputStream|RandomAccessFile|FileWriter|\.delete\(|renameTo|\bLog\b|Logger/);
+  });
+
+  it('üç reddin her biri hemen döner; sync-failed reddi catch içindedir, başarı yalnız catch bloğundan sonra bildirilir', () => {
+    expect(plugin.match(/call\.reject\([^;]*;(\s*return;)?/g)).toEqual(
+      ['invalid-name', 'missing', 'sync-failed'].map((code) => expect.stringMatching(new RegExp(`"${code}"[^;]*\\);\\s*return;$`))),
+    );
+    expect(plugin).toMatch(/\} catch \(Exception \w+\) \{\s*call\.reject\([^;]*"sync-failed"[^;]*\);\s*return;\s*\}\s*call\.resolve\(\);\s*\}\s*\}\s*$/);
+    expect(plugin.match(/call\.resolve/g)).toHaveLength(1);
+  });
+
+  it("super.onCreate'ten önce kaydedilir", () => {
+    const body = java('MainActivity');
+    const registered = body.indexOf('registerPlugin(AtlasFilePlugin.class);');
+    expect(registered).toBeGreaterThan(0);
+    expect(body.indexOf('super.onCreate(savedInstanceState);')).toBeGreaterThan(registered);
+  });
+});
+
 describe('ana etkinlik', () => {
   it("eklentiyi super.onCreate'ten önce kaydeder; sonra kaydedilen eklenti köprüye girmezdi", () => {
     const body = java('MainActivity');
@@ -44,8 +81,9 @@ describe('ana etkinlik', () => {
     expect(body.indexOf('super.onCreate(savedInstanceState);')).toBeGreaterThan(registered);
   });
 
-  it('uygulamanın kendi Java dosyaları bilinenlerdir: yazdırma, ayarlar, widget ve ana etkinlik', () => {
+  it('uygulamanın kendi Java dosyaları bilinenlerdir: diske zorlama, yazdırma, ayarlar, widget ve ana etkinlik', () => {
     expect(readdirSync(new URL('java/', main), { recursive: true }).filter((name) => /\.\w+$/.test(name)).map((name) => name.split(/[\\/]/).at(-1)).sort()).toEqual([
+      'AtlasFilePlugin.java',
       'AtlasPrintPlugin.java',
       'AtlasSettingsPlugin.java',
       'AtlasWidgetPlugin.java',

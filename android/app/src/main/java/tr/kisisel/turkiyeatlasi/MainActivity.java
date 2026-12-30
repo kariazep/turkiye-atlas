@@ -13,6 +13,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(AtlasPrintPlugin.class);
         registerPlugin(AtlasWidgetPlugin.class);
         registerPlugin(AtlasSettingsPlugin.class);
+        registerPlugin(AtlasFilePlugin.class);
         // Android uygulamayı yeniden kurarken ve son uygulamalardan açarken ilk niyeti yeniden verir, köprü de onu
         // super.onCreate içinde okur: saatler önceki widget dokunuşu aynı ekranı bir daha açardı.
         Intent intent = getIntent();

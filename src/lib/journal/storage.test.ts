@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { shadowAdapter } from '../backup/rescue';
 import { EMPTY_JOURNAL, addVisit, parseJournalFile, serializeJournal, type Journal } from './model';
 import {
   CURRENT_FILE,
@@ -347,5 +348,66 @@ describe('bellek bağdaştırıcısı', () => {
     await expect(memory.rename('x', 'y')).rejects.toThrow();
     await expect(memory.remove('x')).rejects.toThrow();
     expect(await memory.exists('x')).toBe(false);
+  });
+});
+
+describe('yeni dosyanın diske zorlanması', () => {
+  // Zorlayan bağdaştırıcı: instrumented'ın günlüğüne "sync <ad>" satırı ekler.
+  function syncing(inner: FileAdapter, fail = false) {
+    const probe = instrumented(inner);
+    const adapter: FileAdapter = {
+      ...probe.adapter,
+      async sync(name) {
+        probe.log.push(`sync ${name}`);
+        if (fail) throw new Error('zorlanamadı');
+      },
+    };
+    return { adapter, log: probe.log };
+  }
+
+  const snapshot = (memory: ReturnType<typeof createMemoryAdapter>) => [
+    memory.files.get(CURRENT_FILE),
+    memory.files.get(PREVIOUS_FILE),
+  ];
+
+  it('sıra: yaz, geri oku, zorla, sonra taşımalar; zorlama yeni dosya için bir kez', async () => {
+    const probe = syncing(await storageWithHistory());
+    await createJournalStorage(probe.adapter, FIXED_NOW).save(journalC);
+    expect(probe.log).toEqual([
+      `writeText ${NEW_FILE}`,
+      `readText ${NEW_FILE}`,
+      `sync ${NEW_FILE}`,
+      `exists ${CURRENT_FILE}`,
+      `exists ${PREVIOUS_FILE}`,
+      `remove ${PREVIOUS_FILE}`,
+      `rename ${CURRENT_FILE}>${PREVIOUS_FILE}`,
+      `rename ${NEW_FILE}>${CURRENT_FILE}`,
+    ]);
+  });
+
+  it('zorlama hata verirse kayıt reddedilir; asıl ve önceki dosya değişmez, taşıma ve silme yapılmaz', async () => {
+    const memory = await storageWithHistory();
+    const before = snapshot(memory);
+    const probe = syncing(memory, true);
+    await expect(createJournalStorage(probe.adapter, FIXED_NOW).save(journalC)).rejects.toThrow('zorlanamadı');
+    expect(snapshot(memory)).toEqual(before);
+    expect(writes(probe.log)).toEqual([`writeText ${NEW_FILE}`, `sync ${NEW_FILE}`]);
+    expect((await createJournalStorage(memory, FIXED_NOW).load()).journal).toEqual(journalB);
+  });
+
+  it('doğrulama başarısızsa zorlama çağrılmaz', async () => {
+    const memory = await storageWithHistory();
+    const probe = syncing(memory);
+    const stale: FileAdapter = { ...probe.adapter, readText: async () => serializeJournal(journalA) };
+    await expect(createJournalStorage(stale, FIXED_NOW).save(journalC)).rejects.toThrow('doğrulanamadı');
+    expect(writes(probe.log)).toEqual([`writeText ${NEW_FILE}`]);
+  });
+
+  it('bellek ve gölge bağdaştırıcılarında zorlama yoktur; kayıt onsuz da tamamlanır', async () => {
+    const memory = createMemoryAdapter();
+    expect('sync' in memory).toBe(false);
+    expect('sync' in shadowAdapter(syncing(memory).adapter)).toBe(false);
+    await createJournalStorage(memory, FIXED_NOW).save(journalA);
+    expect(memory.files.get(CURRENT_FILE)).toBe(serializeJournal(journalA));
   });
 });
