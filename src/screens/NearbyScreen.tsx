@@ -1,6 +1,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Chip, ChipGroup } from '../components/Chip';
 import { EmptyArt } from '../components/EmptyArt';
+import { JournalNotice } from '../components/JournalNotice';
 import { EmptyFiltered, KindStatusChips } from '../components/KindStatusChips';
 import { useMapZoom } from '../components/map/useMapZoom';
 import { MapView } from '../components/MapView';
@@ -93,6 +94,8 @@ export function NearbyScreen({ phoneSettings = platformPhoneSettings() }: { phon
           <h1 className="font-serif text-title font-semibold text-ink">{strings.nearby.title}</h1>
         </div>
       </ScreenHeader>
+      {/* Açılış ekranı: kayıtları ilgilendiren uyarı, Defterim'e girilmese de görülür. */}
+      <JournalNotice seriousOnly />
       {/* Konum varken sonuçlar öne gelir, günün kaydı onların altındadır; yokken üstte durur. */}
       {position ? (
         <>

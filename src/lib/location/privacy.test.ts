@@ -193,6 +193,7 @@ const PURE_MODULES = [
   '/src/screens/itinerary/routeText.ts',
   '/src/screens/journal/JournalBoxes.tsx',
   '/src/screens/journal/OnThisDay.tsx',
+  '/src/screens/journal/SetAsideHint.tsx',
   '/src/screens/lists/RankingSheet.tsx',
   '/src/screens/passport/ThresholdSheet.tsx',
   '/src/screens/province/ProvinceMap.tsx',

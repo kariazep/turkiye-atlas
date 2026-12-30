@@ -10,6 +10,7 @@ import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { stopsOf } from '../data/atlas/stops';
 import { provinces } from '../data/provinces';
 import { journalCounters, journalEntries, wishEntries, type JournalEntry, type WishEntry } from '../lib/journal/derived';
+import { isEmptyJournal } from '../lib/journal/model';
 import { useJournal, useReadableJournal } from '../lib/journal/react';
 import { JOURNAL_LISTS, openList, useJournalView } from '../lib/journalViewState';
 import { Link } from '../lib/navigation';
@@ -24,6 +25,7 @@ import { visitDateText } from '../lib/visitDate';
 import { strings } from '../strings';
 import { JournalBoxes } from './journal/JournalBoxes';
 import { OnThisDay } from './journal/OnThisDay';
+import { SetAsideHint } from './journal/SetAsideHint';
 import { kindLabel, statusTags, withOwnMeta } from './recordText';
 
 // "Defterim": sayaçlar, kutular (Pasaport, İstatistik, yıl, Geziler, Listelerim), "BUGÜN GEÇMİŞTE", gidilen ve istenen
@@ -57,6 +59,9 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
       setSection(list);
     }
   }, [hasRecords, section, list, setSection]);
+  // İpucu yalnız defterin tümü boşken (gezi, liste, hedef de yokken). Engelleyen ya da ayrılan dosyayı zaten söyleyen
+  // bir uyarı varken çizilmez.
+  const showsSetAsideHint = isEmptyJournal(journal) && (notice === null || notice === 'from-new' || notice === 'from-previous');
   return (
     <Screen nav="journal">
       <ScreenHeader back={false}>
@@ -78,6 +83,7 @@ export function JournalScreen({ today: readToday }: { today?: () => Date }) {
           </CounterGrid>
           {readable ? <JournalBoxes journal={readable} today={today} /> : null}
           <JournalNotice />
+          {showsSetAsideHint ? <SetAsideHint /> : null}
           {readable ? <OnThisDay journal={readable} today={today} /> : null}
           <div className="flex flex-col gap-3 px-margin pb-5">
             <ChipGroup label={strings.journal.listPickerLabel}>

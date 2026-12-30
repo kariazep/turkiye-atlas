@@ -1,6 +1,7 @@
 // Kabul ölçütü 3'ün (02-urun.md) telefonsuz kanıtı: işaretle, tarih ve not değiştir, uygulama kapanıp açılınca durur.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createJournalController, readyState, type JournalController } from './controller';
+import { corruptFileName, keptCopyFileName } from './copies';
 import { EMPTY_JOURNAL, addVisit, latestVisit, serializeJournal, type Journal } from './model';
 import { CURRENT_FILE, createJournalStorage, createMemoryAdapter, type FileAdapter, type JournalStorage } from './storage';
 
@@ -373,5 +374,73 @@ describe('kaydetme düzeni', () => {
     const controller = track(open(memory, { initialState: readyState(initial) }));
     await controller.load();
     expect(controller.getState().journal).toBe(initial);
+  });
+});
+
+describe('kenara ayrılan dosyanın uyarısı kurtarmayla kalkar', () => {
+  const RESTORED = addVisit(EMPTY_JOURNAL, 'yer', 'a', TODAY);
+  const OLD_CORRUPT = corruptFileName(1797000000000, 0);
+
+  // Bozuk dosyayla açılır: dosya kenara ayrılır, defter boş başlar. extra: önceden duran kopyalar.
+  async function setAside(extra: Record<string, string> = {}, override: (storage: JournalStorage) => Partial<JournalStorage> = () => ({})) {
+    const memory = createMemoryAdapter({ [CURRENT_FILE]: 'bozuk', ...extra });
+    const inner = createJournalStorage(memory, NOW);
+    const controller = track(createJournalController({ storage: { ...inner, ...override(inner) }, now: NOW }));
+    await controller.load();
+    expect(controller.getState().notice).toBe('corrupt-set-aside');
+    const corrupt = (await inner.listCopies()).filter((copy) => copy.kind === 'corrupt').map((copy) => copy.name);
+    return { controller, memory, corrupt };
+  }
+
+  it('başarılı geri yükleme uyarıyı kaldırır ve dinleyicilere bildirir', async () => {
+    const { controller } = await setAside();
+    const seen: (string | null)[] = [];
+    controller.subscribe(() => seen.push(controller.getState().notice));
+    await expect(controller.replaceJournal(RESTORED)).resolves.toBe('saved');
+    expect(controller.getState().notice).toBeNull();
+    expect(seen).toContain(null);
+  });
+
+  it('başarısız geri yükleme uyarıya dokunmaz', async () => {
+    const { controller } = await setAside({}, () => ({ keepCopy: () => Promise.reject(new Error('yer yok')) }));
+    await expect(controller.replaceJournal(RESTORED)).rejects.toMatchObject({ kind: 'copy-failed' });
+    expect(controller.getState().notice).toBe('corrupt-set-aside');
+  });
+
+  it('son ayrılan dosya silinince uyarı kalkar; öteki türden kopyalar sayılmaz', async () => {
+    const { controller, corrupt } = await setAside({ [keptCopyFileName(1797000000000, 0)]: serializeJournal(RESTORED) });
+    expect(corrupt).toHaveLength(1);
+    await controller.removeCopy(corrupt[0]);
+    expect(controller.getState().notice).toBeNull();
+  });
+
+  it('başka bir ayrılan dosya duruyorsa uyarı kalır', async () => {
+    const { controller } = await setAside({ [OLD_CORRUPT]: 'bozuk' });
+    await controller.removeCopy(OLD_CORRUPT);
+    expect(controller.getState().notice).toBe('corrupt-set-aside');
+  });
+
+  it('kalan liste okunamazsa uyarı kalır ve silme yine başarılı sayılır', async () => {
+    const { controller, memory, corrupt } = await setAside({}, () => ({ listCopies: () => Promise.reject(new Error('okunamıyor')) }));
+    await expect(controller.removeCopy(corrupt[0])).resolves.toBeUndefined();
+    expect(memory.files.has(corrupt[0])).toBe(false);
+    expect(controller.getState().notice).toBe('corrupt-set-aside');
+  });
+
+  it('silme başarısızsa hata aynen döner ve uyarı kalır', async () => {
+    const error = new Error('silinemedi');
+    const { controller, corrupt } = await setAside({}, () => ({ removeCopy: () => Promise.reject(error) }));
+    await expect(controller.removeCopy(corrupt[0])).rejects.toBe(error);
+    expect(controller.getState().notice).toBe('corrupt-set-aside');
+  });
+
+  it.each(['from-new', 'from-previous', 'load-failed', 'migration-blocked'] as const)('%s uyarısı etkilenmez', async (notice) => {
+    const name = keptCopyFileName(1797000000000, 0);
+    const memory = createMemoryAdapter({ [name]: serializeJournal(RESTORED) });
+    const controller = track(open(memory, { initialState: readyState(EMPTY_JOURNAL, notice) }));
+    await controller.removeCopy(name);
+    expect(controller.getState().notice).toBe(notice);
+    await controller.replaceJournal(RESTORED);
+    expect(controller.getState().notice).toBe(notice);
   });
 });
