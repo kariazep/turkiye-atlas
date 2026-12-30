@@ -9,7 +9,7 @@ import { strings } from '../strings';
 import { EMPTY_JOURNAL } from './journal/model';
 import { createMemoryAdapter } from './journal/storage';
 import { createPrefsController } from './prefs/controller';
-import { EXPORT_ROUTE, formatRoute } from './route';
+import { EXPORT_ROUTE, NEARBY_ROUTE, PROVINCES_ROUTE, formatRoute } from './route';
 
 vi.mock('../data/districts', () => ({ loadDistricts: () => Promise.resolve(null), peekDistricts: () => null }));
 
@@ -57,6 +57,37 @@ describe('silinen kendi yerin adresi (kayıt ekranı il sayfasına yönlendirir)
       expect(window.location.hash).toBe(PROVINCE);
       expect(page.activeElement).toBe(page.querySelector('main'));
     }
+  });
+});
+
+describe('alt gezinmede açık sekme', () => {
+  it('yeniden dokunmak giriş eklemez, odak sekmede kalır; tek geri önceki ekrana döner', async () => {
+    const prefs = createPrefsController(createMemoryAdapter(), { schemaVersion: 1, introSeen: true });
+    const unmount = mount(<App prefsController={prefs} />, formatRoute(NEARBY_ROUTE));
+    await wait(500);
+    const href = formatRoute(PROVINCES_ROUTE);
+    const tab = () =>
+      all('nav')
+        .flatMap((nav) => nav.descendants())
+        .find((node) => node.attributes.get('href') === href);
+    const touch = async () => {
+      await act(async () => {
+        tab()?.focus();
+        tab()?.dispatch('click');
+      });
+      await wait(500);
+    };
+    await touch();
+    expect(window.location.hash).toBe(href);
+    const length = window.history.length;
+    await touch();
+    await touch();
+    expect(window.history.length).toBe(length);
+    expect(page.activeElement).toBe(tab());
+    await act(async () => window.history.back());
+    await wait(500);
+    expect(window.location.hash).toBe(formatRoute(NEARBY_ROUTE));
+    unmount();
   });
 });
 

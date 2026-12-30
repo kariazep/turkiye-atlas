@@ -181,6 +181,7 @@ let entries: HistoryEntry[] = [{ state: null, hash: '' }];
 let position = 0;
 const fakeHistory = {
   get state() { return entries[position].state; },
+  get length() { return entries.length; },
   pushState(state: unknown, _title: string, hash = fakeLocation.hash) {
     entries = [...entries.slice(0, position + 1), { state: structuredClone(state), hash }];
     position += 1;

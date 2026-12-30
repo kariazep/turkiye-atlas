@@ -4,7 +4,15 @@ import { act, useEffect, useLayoutEffect, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FakeNode, browserBack, browserForward, enterAddress, mount, page } from '../screens/dom.testHelper';
 import { Link, NavigationProvider, useNavigation, type Navigation } from './navigation';
-import { JOURNAL_ROUTE, LISTS_ROUTE, MAP_ROUTE, SETTINGS_ROUTE, formatRoute, type Route } from './route';
+import {
+  DEFAULT_SECTION,
+  JOURNAL_ROUTE,
+  LISTS_ROUTE,
+  MAP_ROUTE,
+  SETTINGS_ROUTE,
+  formatRoute,
+  type Route,
+} from './route';
 
 const START = formatRoute(JOURNAL_ROUTE);
 const MAP = formatRoute(MAP_ROUTE);
@@ -130,12 +138,13 @@ describe('ileri gidiş', () => {
   });
 
   it('odağı kendisi alan ekrandaki öğe aynı kalırsa odak yine ana bölgeye geçer', async () => {
-    takesFocus = 'map';
+    takesFocus = 'province';
     open();
-    await tapNode(link('harita'));
-    expect(focused()).toBe(box());
-    await go(() => navigation.navigate(MAP_ROUTE));
-    expect(box()).toBeDefined();
+    await go(() => navigation.navigate({ name: 'province', plate: 6, section: DEFAULT_SECTION }));
+    const first = box();
+    expect(focused()).toBe(first);
+    await go(() => navigation.navigate({ name: 'province', plate: 18, section: DEFAULT_SECTION }));
+    expect(box()).toBe(first);
     expect(focused()).toBe(main());
   });
 
@@ -365,5 +374,101 @@ describe('geri ve ileri', () => {
     await go(() => navigation.back());
     expect(back).not.toHaveBeenCalled();
     expect(focused()).toBe(link('listeler'));
+  });
+});
+
+describe('açık ekrana yeniden gidiş', () => {
+  const TAB: [string, Route] = ['alt harita', MAP_ROUTE];
+  const province = (plate: number): Route => ({ name: 'province', plate, section: DEFAULT_SECTION });
+
+  it('açık sekmeye yeniden dokunmak giriş eklemez: tek geri önceki ekrana döner', async () => {
+    open({ outside: [TAB] });
+    await tapNode(link('alt harita'));
+    const length = window.history.length;
+    await tapNode(link('alt harita'));
+    await tapNode(link('alt harita'));
+    expect(window.history.length).toBe(length);
+    await go(() => window.history.back());
+    expect(window.location.hash).toBe(START);
+    // İlk dokunuşun dönüş kaydı da durur.
+    expect(focused()).toBe(link('alt harita'));
+  });
+
+  it('açık girişin dönüş kaydı silinmez: ileri ve geri sonrasında odak gidilen bağlantıdadır', async () => {
+    open({ outside: [['alt defterim', JOURNAL_ROUTE]] });
+    await tapNode(link('listeler'));
+    await browserBack(START);
+    await tapNode(link('alt defterim'));
+    await browserForward();
+    await browserBack(START);
+    expect(focused()).toBe(link('listeler'));
+  });
+
+  it('kullanıcıyı gezinmiş saymaz', async () => {
+    open({ outside: [['alt defterim', JOURNAL_ROUTE]] });
+    await tapNode(link('alt defterim'));
+    expect(navigation.peek().moved).toBe(false);
+  });
+
+  it('art arda üç kez navigate: geçmişe yazılmaz, giriş sayısı değişmez', async () => {
+    open();
+    await go(() => navigation.navigate(MAP_ROUTE));
+    const length = window.history.length;
+    const push = vi.spyOn(window.history, 'pushState');
+    const replace = vi.spyOn(window.history, 'replaceState');
+    for (let index = 0; index < 3; index += 1) {
+      await go(() => navigation.navigate(MAP_ROUTE));
+    }
+    expect(window.history.length).toBe(length);
+    expect(push).not.toHaveBeenCalled();
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it('sayfa başa döner, keepScroll ile dokunulmaz', async () => {
+    open();
+    const scroll = vi.spyOn(window, 'scrollTo');
+    await go(() => navigation.navigate(JOURNAL_ROUTE, { keepScroll: true }));
+    expect(scroll).not.toHaveBeenCalled();
+    await go(() => navigation.navigate(JOURNAL_ROUTE));
+    expect(scroll.mock.calls).toEqual([[0, 0]]);
+  });
+
+  it('odak dokunulan bağlantıda kalır', async () => {
+    open({ outside: [TAB] });
+    await tapNode(link('alt harita'));
+    await tapNode(link('alt harita'));
+    expect(focused()).toBe(link('alt harita'));
+  });
+
+  it('parametresi farklı aynı adlı ekran yeni giriş açar', async () => {
+    open();
+    await go(() => navigation.navigate(province(6)));
+    const length = window.history.length;
+    await go(() => navigation.navigate(province(18)));
+    expect(window.history.length).toBe(length + 1);
+    expect(window.location.hash).toBe(formatRoute(province(18)));
+  });
+
+  it('replace ile gidiş eskisi gibidir: giriş yerine yazılır, boşa düşen odak ana bölgeye verilir', async () => {
+    open();
+    const length = window.history.length;
+    const replace = vi.spyOn(window.history, 'replaceState');
+    const scroll = vi.spyOn(window, 'scrollTo');
+    await go(() => navigation.navigate(JOURNAL_ROUTE, { replace: true }));
+    expect(replace).toHaveBeenCalledTimes(1);
+    expect(window.history.length).toBe(length);
+    expect(scroll.mock.calls).toEqual([[0, 0]]);
+    expect(focused()).toBe(main());
+  });
+
+  it('geçmiş kullanılamıyorken de yığına kopya eklenmez', async () => {
+    vi.spyOn(window.history, 'pushState').mockImplementation(() => {
+      throw new Error('SecurityError');
+    });
+    open();
+    await go(() => navigation.navigate(MAP_ROUTE));
+    await go(() => navigation.navigate(MAP_ROUTE));
+    await go(() => navigation.back());
+    expect(navigation.route).toEqual(JOURNAL_ROUTE);
   });
 });
