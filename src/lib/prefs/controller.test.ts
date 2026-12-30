@@ -1181,3 +1181,103 @@ describe('geri yükleyince', () => {
     expect(await restoreAndRecord(journal, TODAY, async () => 'saved', record)).toBe('saved');
   });
 });
+
+describe('yeni ayar dosyasının diske zorlanması', () => {
+  const before: Prefs = { schemaVersion: 1, recentSearches: ['palu'] };
+  const older: Prefs = { schemaVersion: 1, recentSearches: ['sivrice'] };
+  const after: Prefs = { ...before, backup: recorded.backup };
+
+  // Her dosya işlemini günlüğe yazan, zorlayan bağdaştırıcı.
+  function syncing(files: Record<string, string>) {
+    const memory = createMemoryAdapter(files);
+    const log: string[] = [];
+    const file = { fail: false };
+    const adapter: FileAdapter = {
+      listFiles: () => memory.listFiles(),
+      readText: (name) => (log.push(`readText ${name}`), memory.readText(name)),
+      writeText: (name, text) => (log.push(`writeText ${name}`), memory.writeText(name, text)),
+      rename: (from, to) => (log.push(`rename ${from}>${to}`), memory.rename(from, to)),
+      remove: (name) => (log.push(`remove ${name}`), memory.remove(name)),
+      exists: (name) => (log.push(`exists ${name}`), memory.exists(name)),
+      sync: async (name) => {
+        log.push(`sync ${name}`);
+        if (file.fail) await failing();
+      },
+    };
+    const changes = () => log.filter((line) => !line.startsWith('readText') && !line.startsWith('exists'));
+    return { memory, adapter, log, file, changes };
+  }
+
+  const full = () => ({ [PREFS_FILE]: serializePrefs(before), [PREVIOUS_PREFS_FILE]: serializePrefs(older) });
+
+  async function record(probe: ReturnType<typeof syncing>) {
+    const prefs = createPrefsController(probe.adapter);
+    await prefs.load();
+    probe.log.length = 0;
+    await prefs.recordBackup(journal, TODAY);
+    return prefs;
+  }
+
+  it('sıra: yaz, geri oku, zorla, sonra öteki dosyalar; zorlama yeni dosya için bir kez', async () => {
+    const probe = syncing(full());
+    await record(probe);
+    expect(probe.log).toEqual([
+      `exists ${PREFS_FILE}`,
+      `readText ${PREFS_FILE}`,
+      `writeText ${NEW_PREFS_FILE}`,
+      `readText ${NEW_PREFS_FILE}`,
+      `sync ${NEW_PREFS_FILE}`,
+      `exists ${PREVIOUS_PREFS_FILE}`,
+      `remove ${PREVIOUS_PREFS_FILE}`,
+      `rename ${PREFS_FILE}>${PREVIOUS_PREFS_FILE}`,
+      `exists ${PREFS_FILE}`,
+      `rename ${NEW_PREFS_FILE}>${PREFS_FILE}`,
+    ]);
+  });
+
+  it('zorlama hata verirse asıl dosyaya ve önceki kopyaya dokunulmaz; yazma başarısız sayılır', async () => {
+    const probe = syncing(full());
+    probe.file.fail = true;
+    const prefs = await record(probe);
+    expect(prefs.getState()).toStrictEqual(before);
+    expect(probe.changes()).toEqual([`writeText ${NEW_PREFS_FILE}`, `sync ${NEW_PREFS_FILE}`]);
+    expect(Object.fromEntries(probe.memory.files)).toStrictEqual({ ...full(), [NEW_PREFS_FILE]: serializePrefs(after) });
+    probe.file.fail = false;
+    await prefs.recordBackup(journal, TODAY);
+    expect(probe.memory.files.get(PREFS_FILE)).toBe(serializePrefs(after));
+  });
+
+  // Asıl dosya yoksa sonraki açılış yeni dosyayı okur: "okunacak içerik yazılan içerikse başarılı" kuralı geçerlidir.
+  it('asıl dosya yokken zorlama hata verirse yazma başarılı sayılır; yeni dosya yerinde kalır, taşınmaz', async () => {
+    const cases: Record<string, string>[] = [{}, { [PREVIOUS_PREFS_FILE]: serializePrefs(older) }];
+    for (const files of cases) {
+      const probe = syncing(files);
+      probe.file.fail = true;
+      const prefs = await record(probe);
+      expect(prefs.getState()?.backup).toStrictEqual(recorded.backup);
+      expect(probe.changes()).toEqual([`writeText ${NEW_PREFS_FILE}`, `sync ${NEW_PREFS_FILE}`]);
+      expect(Object.fromEntries(probe.memory.files)).toStrictEqual({
+        ...files,
+        [NEW_PREFS_FILE]: serializePrefs(prefs.getState() as Prefs),
+      });
+    }
+  });
+
+  it('doğrulama başarısızsa zorlama çağrılmaz', async () => {
+    const probe = syncing(full());
+    const { writeText } = probe.adapter;
+    probe.adapter.writeText = (name, text) => writeText(name, text.slice(1));
+    await record(probe);
+    expect(probe.changes()).toEqual([`writeText ${NEW_PREFS_FILE}`]);
+  });
+
+  it('zorlaması olmayan bağdaştırıcıda yazma eskisi gibi tamamlanır', async () => {
+    const probe = syncing(full());
+    delete probe.adapter.sync;
+    await record(probe);
+    expect(Object.fromEntries(probe.memory.files)).toStrictEqual({
+      [PREFS_FILE]: serializePrefs(after),
+      [PREVIOUS_PREFS_FILE]: serializePrefs(before),
+    });
+  });
+});

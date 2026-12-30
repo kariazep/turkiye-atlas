@@ -6,7 +6,8 @@
 // dosyadaki ayarın üstüne uygulanıp yazılır. Hiç olmayan dosya okunmuş sayılır.
 //
 // Yazma sırası:
-//   1. Yeni içerik ayarlar.yeni.json'a yazılır ve geri okunup yazılan metinle karşılaştırılır.
+//   1. Yeni içerik ayarlar.yeni.json'a yazılır, geri okunup yazılan metinle karşılaştırılır ve diske zorlanır (sync;
+//      telefonda). Zorlanamazsa asıl dosyaya ve önceki kopyaya dokunulmaz.
 //   2. ayarlar.json geçerliyse önceki kopya elden geldiğince yenilenir: ayarlar.onceki.json silinir, ayarlar.json →
 //      ayarlar.onceki.json. Yenilenemezse yazma sürer; önceki kopya daha eski kalabilir ya da olmayabilir. Geçersiz
 //      ayarlar.json önceki kopyanın yerine geçmez.
@@ -16,9 +17,9 @@
 // ayarlar.onceki.json; hiçbiri yoksa boş ayar. Sırası gelen dosya okunamazsa sonuç "okunamadı"dır, boş ayar değil.
 // Yarım kalan taşıma: ayarlar.json yok ya da geçersiz, ayarlar.yeni.json geçerliyse sonraki yazma önce onu ayarlar.json
 // yapar; yapamazsa hiçbir şey yazmaz.
-// Güvence, uygulamanın kapanması ya da öldürülmesi ve dosya işleminin hata vermesi içindir. Yazılan içerik diske
-// zorlanmaz (fsync): ani güç kesintisinde önceki kopya kaybı azaltır, ortadan kaldırmaz; ilk yazmanın içeriği diske
-// inmeden gelen ikinci yazmadan sonra güç kesilirse iki dosya da eksik kalabilir.
+// Güvence, uygulamanın kapanması ya da öldürülmesi ve dosya işleminin hata vermesi içindir. Ani güç kesintisine karşı
+// yalnızca yeni dosyanın içeriği diske zorlanır (fsync), klasör zorlanmaz: son ad değişiklikleri kaybolabilir. Önceki
+// kopya kaybı azaltır, ortadan kaldırmaz.
 // Önceki kopya, bir sonraki başarılı yazmaya kadar bir önceki ayarı (silinmiş son aramalar ve Rotam durakları dahil)
 // taşır.
 // Açılıştan sonra ayarlar.json okunamazsa o yazma atlanır; sonraki değişiklik yeniden dener.
@@ -179,6 +180,8 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
       if ((await adapter.readText(NEW_PREFS_FILE)) !== text) {
         return false;
       }
+      // Geri okuma önbellekten gelebilir: öteki dosyalardan önce içerik diske indirilir.
+      await adapter.sync?.(NEW_PREFS_FILE);
       // Bozuk asıl dosya sağlam önceki kopyanın yerine geçmez.
       if (hasCurrent) {
         await renewPreviousCopy();
@@ -188,7 +191,8 @@ export function createPrefsController(adapter: FileAdapter, initialPrefs: Prefs 
       await adapter.rename(NEW_PREFS_FILE, PREFS_FILE);
       return true;
     } catch {
-      // Hata bildirilse de içerik diske inmiş olabilir: son bir kez okuma sırasına bakılır.
+      // Hata bildirilse de sonraki açılış bu içeriği okuyabilir: son bir kez okuma sırasına bakılır. Zorlama hatasında
+      // içeriğin kalıcılığı kesin değildir.
       return latestText().then(
         (saved) => saved === text,
         () => false,

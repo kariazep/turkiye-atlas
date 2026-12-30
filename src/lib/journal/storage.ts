@@ -2,7 +2,10 @@
 // telefonda Capacitor Filesystem, tarayıcıda ve testlerde bellek kullanılır.
 //
 // Kaydetme sırası (her adımda en az bir okunabilir, geçerli dosya kalır):
-//   1. Yeni içerik defter.yeni.json'a yazılır ve geri okunup doğrulanır.
+//   1. Yeni içerik defter.yeni.json'a yazılır, geri okunup doğrulanır ve diske zorlanır (sync; telefonda). Zorlanamazsa
+//      kayıt hata verir, öteki dosyalara dokunulmaz. Klasör zorlanmaz; ayrı kopyalar ve açılıştaki taşımalar da.
+//      Güç kesintisinde son ad değişiklikleri bu yüzden kaybolabilir: eski defter.json'un yanında daha yeni
+//      defter.yeni.json kalırsa açılış geçerli asıl dosyayı okur, son kayıt uyarısız kaybolur (dosya bozulmaz).
 //   2. defter.json varsa: eski defter.onceki.json silinir, defter.json → defter.onceki.json.
 //   3. defter.yeni.json → defter.json.
 // Hedef dosya her taşımadan önce boşaltıldığı için eklentinin "hedef varsa" davranışına güvenilmez.
@@ -62,6 +65,8 @@ export interface FileAdapter {
   readText(name: string): Promise<string>;
   // Dosyayı baştan yazar (varsa üzerine).
   writeText(name: string, text: string): Promise<void>;
+  // Dosyanın içeriğini diske zorlar; yöntem yoksa adım atlanır.
+  sync?(name: string): Promise<void>;
   // Hedef dosyanın olmadığı durumda çağrılır.
   rename(from: string, to: string): Promise<void>;
   remove(name: string): Promise<void>;
@@ -237,6 +242,8 @@ export function createJournalStorage(adapter: FileAdapter, now: () => Date = () 
         throw new Error('Yazılan defter dosyası doğrulanamadı');
       }
       parseJournalFile(written);
+      // Geri okuma önbellekten gelebilir: ad değişmeden önce içerik diske indirilir.
+      await adapter.sync?.(NEW_FILE);
       if (await adapter.exists(CURRENT_FILE)) {
         if (await adapter.exists(PREVIOUS_FILE)) {
           await adapter.remove(PREVIOUS_FILE);
