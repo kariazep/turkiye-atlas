@@ -47,6 +47,12 @@ export interface ValidateOptions {
   sourceNames?: ReadonlySet<string>;
   // Koordinat ilin sınırı içinde mi?
   contains?: (plate: number, lat: number, lon: number) => boolean;
+  // İlçe alanının ilin çizimlerinde bulunamayan parçaları (districtMap.ts).
+  unresolvedDistricts?: (plate: number, value: string) => readonly string[];
+  // Kaynak adı → sınıf (kaynak kütüğü).
+  sourceClasses?: ReadonlyMap<string, { readonly class: number }>;
+  // Bugün (YYYY-AA-GG); saf kalmak için dışarıdan gelir.
+  today?: string;
 }
 
 // Türkiye'yi kapsayan kutu (derece).
@@ -449,6 +455,9 @@ export function validateAtlas(
 
   file.date('updatedOn');
   const updatedOn = isIsoDate(root.updatedOn) ? root.updatedOn : null;
+  if (options.today !== undefined && updatedOn !== null && updatedOn > options.today) {
+    fileErr('updatedOn', `bugünden (${options.today}) sonra olamaz`);
+  }
 
   if (root.contentLevel !== 1 && root.contentLevel !== 2) {
     fileErr('contentLevel', '1 ya da 2 olmalı');
@@ -469,6 +478,14 @@ export function validateAtlas(
   const seenNames = new Map<string, Map<string, string>>();
   // 50 metre denetimi için koordinatı geçerli kayıtlar.
   const located: { id: string; lat: number; lon: number }[] = [];
+
+  // Boş ya da metin olmayan değeri alan denetimi zaten bildirir.
+  function checkDistrict(value: unknown, field: string, err: Report) {
+    if (!options.unresolvedDistricts || plate === null || typeof value !== 'string' || value.trim() === '') return;
+    for (const part of options.unresolvedDistricts(plate, value)) {
+      err(field, part === '' ? `"${value}" içinde boş ilçe adı var` : `"${part}" ilin ilçeleri arasında yok`);
+    }
+  }
 
   // Tek bir kaydın ortak alanlarını denetler; dönen fonksiyonlar bölümün kendi alanlarında kullanılır.
   function checkRecord(section: SectionName, index: number, item: unknown) {
@@ -571,6 +588,11 @@ export function validateAtlas(
           err(`sources[${i}]`, `"${source}" yineleniyor`);
         }
       });
+      // Dört yer bu kuralı henüz karşılamıyor; kaynakları tamamlanana kadar uyarı.
+      const classes = options.sourceClasses;
+      if (section === 'places' && classes && !sources.some((source) => [1, 2].includes(classes.get(source)?.class ?? 0))) {
+        warn('sources', 'en az bir kaynak sınıf 1 ya da 2 olmalı');
+      }
       const hasOwnRule = section === 'venues' && OWN_SOURCE_RULE_BASES.includes(rec.basis);
       if (sources.length === 1 && !hasOwnRule) {
         if (strict) {
@@ -582,6 +604,26 @@ export function validateAtlas(
     }
 
     checks.date('verifiedOn');
+
+    // Dosya son güncellendiği günden sonraki bir okumayı ya da tescili taşıyamaz.
+    const notAfterUpdate = (value: unknown, field: string) => {
+      if (updatedOn !== null && isIsoDate(value) && value > updatedOn) {
+        err(field, `updatedOn tarihinden (${updatedOn}) sonra olamaz`);
+      }
+    };
+    notAfterUpdate(rec.verifiedOn, 'verifiedOn');
+    if ((section === 'foods' || section === 'buys') && isRecord(rec.registration)) {
+      notAfterUpdate(rec.registration.date, 'registration.date');
+    }
+
+    // İlçe adları ilin çizimleriyle eşlenmeli.
+    const district = () => checkDistrict(rec.district, 'district', err);
+    const buyDistricts = () => {
+      const list: unknown[] = Array.isArray(rec.whereToBuy) ? rec.whereToBuy : [];
+      list.forEach((source, i) => {
+        if (isRecord(source)) checkDistrict(source.district, `whereToBuy[${i}].district`, err);
+      });
+    };
 
     // Ortak isteğe bağlı alanlar
     checks.optText('hook', MAX_HOOK_LENGTH);
@@ -639,7 +681,7 @@ export function validateAtlas(
       }
     };
 
-    return { ...checks, warn, coords, shelfLife, noOther };
+    return { ...checks, warn, coords, shelfLife, noOther, district, buyDistricts };
   }
 
   function checkSection(section: string): unknown[] {
@@ -664,6 +706,7 @@ export function validateAtlas(
     const c = checkRecord('places', index, item);
     if (!c) return;
     c.text('district');
+    c.district();
     c.oneOf('kind', PLACE_KINDS);
     c.noOther('kind');
     c.coords(true);
@@ -723,6 +766,7 @@ export function validateAtlas(
     c.optText('variants', MAX_SHORT_TEXT_LENGTH);
     c.optMonths('months');
     c.optWhereToBuy();
+    c.buyDistricts();
     c.optText('howToFind', MAX_SHORT_TEXT_LENGTH);
     if (strict && foodLayer(venuesForLayer, c.rec as unknown as AtlasFood) === 'none') {
       c.err('howToFind', 'bağlı mekân, whereToBuy ya da howToFind olmalı (düzey 2)');
@@ -734,6 +778,7 @@ export function validateAtlas(
     const c = checkRecord('venues', index, item);
     if (!c) return;
     c.text('district');
+    c.district();
     c.text('address', MAX_TEXT_LENGTH, true);
     if (c.coords(false) === 'absent') {
       counts.venuesWithoutCoords += 1;
@@ -776,6 +821,7 @@ export function validateAtlas(
     c.text('description');
     c.optRegistration();
     c.optWhereToBuy();
+    c.buyDistricts();
     c.shelfLife('alinir');
   });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createDistrictReader, findDistrict, findDistricts, isValidDistrictPath, parseDistrictMap, type DistrictMap } from './districtMap';
+import { createDistrictReader, findDistrict, findDistricts, unresolvedDistricts, isValidDistrictPath, parseDistrictMap, type DistrictMap } from './districtMap';
 import { loadDistricts, peekDistricts } from './districts';
 import { provinces } from './provinces';
 
@@ -84,6 +84,10 @@ describe('kaydın ilçe alanındaki ilçeler', () => {
     expect(namesOf('Merkez / Ovacık', withNames('Merkez / Ovacık', 'Ovacık'))).toEqual(['Merkez / Ovacık']);
     expect(namesOf('Şehir merkezi (ilçe doğrulanmadı)')).toEqual([]);
     expect(namesOf('')).toEqual([]);
+  });
+
+  it('adında ayraç geçen ilçe çözülemeyen parça sayılmaz', () => {
+    expect(unresolvedDistricts(withNames('Merkez / Ovacık'), 'Merkez / Ovacık', 'Tunceli')).toEqual([]);
   });
 });
 
