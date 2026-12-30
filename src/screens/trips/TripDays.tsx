@@ -87,7 +87,6 @@ function DayRow({ found, linkRef }: { found: DayRecord; linkRef: ((row: HTMLElem
       meta={withOwnMeta(record, withVisitsMeta(count, rated))}
       tags={statusTags(found)}
       markable
-      wrapMeta
       linkRef={linkRef}
     />
   );

@@ -308,8 +308,9 @@ const ONE_LINE = /^(?:whitespace-nowrap|text-nowrap|truncate)$/;
 
 const scrollsInside = (element: Element) => descendants(element).some((item) => classesOf(item).includes('overflow-y-auto'));
 const hasClass = (element: Element, name: string) => classesOf(element).includes(name);
+// Liste satırının ek satırı (RecordRow "extra"); ek bilgi satırı kesilmez, bu kurala girmez.
 const isRowLine = (element: Element) =>
-  element.tag === 'span' && hasClass(element, 'truncate') && ancestor(element, ({ tag }) => tag === 'a')?.parent?.tag === 'li';
+  element.tag === 'span' && hasClass(element, 'truncate') && hasClass(element, 'mt-0.5') && ancestor(element, ({ tag }) => tag === 'a')?.parent?.tag === 'li';
 const isVenuesLine = (element: Element) => /^Nere(?:de yenir|den alınır): /.test(textOf(element));
 
 export const TEXT_EXCEPTIONS: readonly Exception[] = [
@@ -325,7 +326,7 @@ export const TEXT_EXCEPTIONS: readonly Exception[] = [
     matches: (element) => hasClass(element, 'whitespace-nowrap') && hasClass(element, 'flex-wrap'),
   },
   {
-    name: 'Liste satırının ek bilgisi',
+    name: 'Arama satırının eşleşme satırı',
     reason: 'Tek satırdır, sığmazsa üç noktayla kesilir (tasarım 9.1); tamamı kaydın sayfasındadır.',
     matches: (element) => isRowLine(element) && !isVenuesLine(element),
   },

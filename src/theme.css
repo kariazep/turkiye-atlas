@@ -40,9 +40,14 @@
   --font-sans: "Inter Variable", system-ui, sans-serif; /* Gövde */
 
   /* Yazı boyları (boyut / satır yüksekliği). --text-scale ile çarpılanlar seçilen yazı boyuyla büyür; il adı ve
-     ayrıntı başlığı zaten büyüktür (uzun adlar taşardı), alt gezinmenin yüksekliği sabittir. */
-  --text-title: 44px; /* İl adı */
-  --text-title--line-height: 48px;
+     ayrıntı başlığı zaten büyüktür (uzun adlar taşardı), alt gezinme etiketi de büyümez.
+     Android ayrıca sistemin yazı boyunu bütün yazılara uygular (--text-zoom, src/lib/textZoom.ts ölçer). Tavan yalnız
+     başlıkta (il başlığı dahil) ve alt gezinme etiketinde vardır: büyümüş hâli ekran genişliğinden çıkan tavanı geçmez,
+     aşan sözcük ortasından bölünürdü; değer --text-zoom'a bölünerek yazılır, çünkü Android onu sonradan yine çarpar.
+     Ölçeklenen beş boy uygulamanın ayarıyla ve sistemin yazı boyuyla serbestçe büyür. */
+  /* İl adı */
+  --text-title: calc(min(44px * var(--text-zoom), var(--content-width) / var(--title-fit-em)) / var(--text-zoom));
+  --text-title--line-height: calc(var(--text-title) * 48 / 44);
   --text-heading: 28px; /* Ayrıntı başlığı */
   --text-heading--line-height: 34px;
   --text-item: calc(19px * var(--text-scale)); /* Kayıt adı */
@@ -55,8 +60,9 @@
   --text-meta--line-height: calc(18px * var(--text-scale));
   --text-label: calc(12px * var(--text-scale)); /* Üst etiket */
   --text-label--line-height: calc(16px * var(--text-scale));
-  --text-nav: 12px; /* Alt gezinme etiketi */
-  --text-nav--line-height: 16px;
+  /* Alt gezinme etiketi. 16px: gezinmenin iki yandaki dolgusu (px-2); 4: sütun sayısı. */
+  --text-nav: calc(min(12px * var(--text-zoom), (var(--safe-width) - 16px) / 4 / var(--nav-fit-em)) / var(--text-zoom));
+  --text-nav--line-height: calc(var(--text-nav) * 16 / 12);
 
   /* Kâğıtta, gezi kitabının bölüm ve gün başlığı (BookPages.tsx); ekranda ikisi ayrıntı başlığı ve kayıt adı boyundadır */
   --text-print-section: 23pt;
@@ -75,6 +81,14 @@
   /* Alt gezinme: öğe yüksekliği (örnek çizim) ve toplam yükseklik (güvenli alan hariç): 52 + 8 üst + 8 alt */
   --spacing-nav-item: 52px;
   --spacing-bottom-nav: 68px;
+
+  /* İller'de plaka sütununun genişliği. ch öğenin kendi yazı boyuna göredir: uygulamanın ayarıyla da sistemin yazı
+     boyuyla da büyür, iki hane bölünmez. Varsayılan boyda (14px) yaklaşık 32px. */
+  --spacing-plate: 3.6ch;
+  /* Sayaç ızgarası (Counter.tsx): sığan her hücre yan yana, sığmayan alt satıra. En küçük genişlik etiketin yazı
+     boyundaki ch ile verilir (kabın yazı boyu etiketinkidir); en uzun etikete (“Mekân”, yaklaşık 5,05ch) yeter.
+     Varsayılan ve “En büyük” boyda 360px genişlikte beş hücre tek satıra sığar. */
+  --grid-template-columns-counters: repeat(auto-fit, minmax(5.2ch, 1fr));
 
   /* Harita: iğne ve kümenin çapı, seçili iğnede halkayla arasındaki boşluk (iğne ve kümenin çapı src/lib/map/constants.ts
      ile aynıdır); konum noktası, işaretin altında kalan noktanın halkası (ikisi de o dosyadakiyle aynıdır) ve açıklama
@@ -110,6 +124,18 @@
   }
 }
 
+/* İl sayfası ile ilin pasaport sayfasının başlığı text-title ile birlikte bunu alır. --text-title kökte çözülür; il
+   adının genişliği (--title-word-em, src/lib/titleFit.ts) ise başlıkta verilir, bu yüzden boy burada yeniden hesaplanır.
+   Kısa adlarda bölen --title-fit-em'dir, yani öteki başlıklarla aynı boy; daha geniş adda adın kendi genişliği. Yalnızca
+   ekranda: kâğıtta kökteki nokta ölçüsü geçerlidir. Ad genişliği verilmezse yedek 0'dır: boy kısa adlardaki gibi olur,
+   bildirim geçersizleşmez. */
+@utility title-word-fit {
+  @media screen {
+    --text-title: calc(min(44px * var(--text-zoom), var(--content-width) / max(var(--title-word-em, 0), var(--title-fit-em))) / var(--text-zoom));
+    --text-title--line-height: calc(var(--text-title) * 48 / 44);
+  }
+}
+
 /* Baskının kâğıt boşluğu (gezi kitabı). */
 @page {
   margin: 16mm 17mm;
@@ -119,6 +145,19 @@
   :root {
     color-scheme: light;
     --text-scale: 1;
+    /* Sistemin yazı boyu çarpanı; açılışta ölçülüp kök öğeye yazılır. Ölçülemezse 1 kalır. */
+    --text-zoom: 1;
+    /* Yazının sığabileceği genişlikler; boy tavanları bunlardan çıkar. Güvenli alan boşlukları (yatay tutuşta çentik)
+       ekran gövdesinin ve alt gezinmenin yan dolgularıyla aynıdır (Screen.tsx, BottomNav.tsx). İçerik genişliğinde
+       ayrıca iki kenar boşluğu düşülür. */
+    --safe-width: calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+    --content-width: calc(var(--safe-width) - 2 * var(--spacing-margin));
+    /* Ekranda tek satıra sığması gereken en geniş sözcüğün em cinsinden genişliği ve küçük bir pay. Başlık: sabit
+       ekran başlıklarının en genişi “Yakınımda” (44px'te 230px, 5,23em). Alt gezinme: yine “Yakınımda” (12px yarı
+       kalında 60px, 5,0em). Daha uzun tek sözcüklü bir başlık ya da etiket eklenirse bu sayılar büyütülmelidir.
+       İl adları bu sayıda yoktur: bazıları daha geniştir, il başlığı kendi adının genişliğini kullanır (title-word-fit). */
+    --title-fit-em: 5.4;
+    --nav-fit-em: 5.2;
 
     /* Paylaşım kartı: başkasına giden görsel her takımda aynıdır, bu yüzden @theme'in dışında durur ve aşağıdaki
        takımlarda yinelenmez. Değerler açık temanınkidir; tek ek renk il sınırıdır (küçültülmüş görselde ayırıcı çizginin

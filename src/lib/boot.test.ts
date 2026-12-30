@@ -39,6 +39,7 @@ function start(readText: FileAdapter['readText']) {
   } as unknown as AppearanceDeps;
   const done = boot({
     controller,
+    measureTextZoom: () => events.push('ölçüm'),
     bindAppearance: () => void bindAppearance(controller, deps),
     render: () => events.push(`çizim (${theme})`),
   });
@@ -52,10 +53,10 @@ describe('açılış', () => {
       return DARK_FILE;
     });
     await vi.advanceTimersByTimeAsync(199);
-    expect(events).toEqual([]);
+    expect(events).toEqual(['ölçüm']);
     await vi.advanceTimersByTimeAsync(1);
     await done;
-    expect(events).toEqual(['tema dark', 'çizim (dark)']);
+    expect(events).toEqual(['ölçüm', 'tema dark', 'çizim (dark)']);
     expect(vi.getTimerCount()).toBe(0);
   });
 
@@ -65,17 +66,17 @@ describe('açılış', () => {
       return DARK_FILE;
     });
     await vi.advanceTimersByTimeAsync(299);
-    expect(events).toEqual([]);
+    expect(events).toEqual(['ölçüm']);
     await vi.advanceTimersByTimeAsync(1);
-    expect(events).toEqual(['çizim (açık)']);
+    expect(events).toEqual(['ölçüm', 'çizim (açık)']);
     await vi.advanceTimersByTimeAsync(700);
-    expect(events).toEqual(['çizim (açık)', 'tema dark']);
+    expect(events).toEqual(['ölçüm', 'çizim (açık)', 'tema dark']);
   });
 
   it('okuma hiç bitmese de uygulama açılır', async () => {
     const { events } = start(() => new Promise(() => {}));
     await vi.advanceTimersByTimeAsync(300);
-    expect(events).toEqual(['çizim (açık)']);
+    expect(events).toEqual(['ölçüm', 'çizim (açık)']);
   });
 
   it('okuma hata verirse uygulama beklemeden açık temayla açılır', async () => {
@@ -84,12 +85,12 @@ describe('açılış', () => {
     });
     await vi.advanceTimersByTimeAsync(0);
     await done;
-    expect(events).toEqual(['çizim (açık)']);
+    expect(events).toEqual(['ölçüm', 'çizim (açık)']);
   });
 
   it('denetleyicinin kendisi hata verse de uygulama çizilir', async () => {
     const render = vi.fn();
-    const done = boot({ controller: { load: () => Promise.reject(new Error('beklenmeyen')) }, bindAppearance: () => {}, render });
+    const done = boot({ controller: { load: () => Promise.reject(new Error('beklenmeyen')) }, measureTextZoom: () => {}, bindAppearance: () => {}, render });
     await vi.advanceTimersByTimeAsync(0);
     await done;
     expect(render).toHaveBeenCalledTimes(1);
@@ -100,7 +101,18 @@ describe('açılış', () => {
     const failing = () => {
       throw new Error('görünüm hatası');
     };
-    await expect(boot({ controller: { load: async () => {} }, bindAppearance: failing, render })).resolves.toBeUndefined();
+    await expect(boot({ controller: { load: async () => {} }, measureTextZoom: () => {}, bindAppearance: failing, render })).resolves.toBeUndefined();
+    expect(render).toHaveBeenCalledTimes(1);
+  });
+
+  it('yazı boyu ölçümü hata verse de görünüm uygulanır ve ekran çizilir', async () => {
+    const bind = vi.fn();
+    const render = vi.fn();
+    const measureTextZoom = () => {
+      throw new Error('ölçüm hatası');
+    };
+    await expect(boot({ controller: { load: async () => {} }, measureTextZoom, bindAppearance: bind, render })).resolves.toBeUndefined();
+    expect(bind).toHaveBeenCalledTimes(1);
     expect(render).toHaveBeenCalledTimes(1);
   });
 });

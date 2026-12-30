@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { BarRow } from '../components/BarRow';
 import { Chip, ChipGroup } from '../components/Chip';
-import { Counter } from '../components/Counter';
+import { Counter, CounterGrid } from '../components/Counter';
 import { JournalNotice } from '../components/JournalNotice';
 import { RecordIcon } from '../components/RecordIcon';
 import { RecordRow } from '../components/RecordRow';
@@ -152,12 +152,12 @@ function Summary({ summary, thisYear }: { summary: YearSummary; thisYear: boolea
           {text.provinces(year, thisYear, summary.provinces.length, summary.newProvinces.length)}
         </p>
       </div>
-      <dl aria-label={countersLabel} className="grid grid-cols-4 gap-1 px-margin pt-4">
+      <CounterGrid label={countersLabel} className="pt-4">
         <Counter value={places} label={counters.places} />
         <Counter value={foods} label={counters.foods} />
         <Counter value={venues} label={counters.venues} />
         <Counter value={tripDays} label={text.tripDays} />
-      </dl>
+      </CounterGrid>
       {stamps.length > 0 ? (
         <section className="px-margin pt-6">
           <LabelLine heading>{text.stampsLabel(year, thisYear)}</LabelLine>
@@ -225,7 +225,6 @@ function DatedRow({ entry, rating }: { entry: DatedRecord; rating?: Rating }) {
       meta={withOwnMeta(record, text.rowMeta(provinces[plate - 1].name, formatDateTr(date), rating))}
       tags={statusTags(entry)}
       markable
-      wrapMeta
     />
   );
 }

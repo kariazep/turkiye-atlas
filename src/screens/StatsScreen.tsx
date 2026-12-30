@@ -55,7 +55,6 @@ function Sections({ stats, years }: { stats: JournalStats; years: readonly YearS
             to={{ name: 'passportProvince', plate }}
             name={provinces.find((province) => province.plate === plate)?.name ?? String(plate)}
             meta={text.recordCount(count)}
-            wrapMeta
           />
         ))}
       </RowSection>
@@ -81,7 +80,7 @@ function YearRow({ summary }: { summary: YearSummary }) {
   const name = String(year);
   const meta = text.breakdown({ newProvinces: summary.newProvinces.length, places, foods, venues });
   return isSummaryYear(year) ? (
-    <RecordRow to={{ name: 'year', year }} name={name} meta={meta} wrapMeta />
+    <RecordRow to={{ name: 'year', year }} name={name} meta={meta} />
   ) : (
     <PlainRow name={name} meta={meta} />
   );

@@ -52,7 +52,6 @@ export function ListsScreen() {
                   icon={<ListSwatch color={color} />}
                   meta={ownMeta(summaryOf(journal, id, source), isListRanked(journal, id, source))}
                   arrow
-                  wrapMeta
                 />
               ))}
             </ul>
@@ -86,7 +85,6 @@ export function ListsScreen() {
                 icon={<ListSwatch color={null} />}
                 meta={againMeta(summaryOf(journal, AGAIN_LIST, source))}
                 arrow
-                wrapMeta
               />
               <RecordRow
                 to={{ name: 'list', id: OWN_PLACES_LIST }}
@@ -94,7 +92,6 @@ export function ListsScreen() {
                 icon={<ListSwatch color={null} />}
                 meta={ownPlacesMeta(summaryOf(journal, OWN_PLACES_LIST, source))}
                 arrow
-                wrapMeta
               />
             </ul>
           </section>
@@ -152,7 +149,6 @@ function Rankings({ journal, source }: { journal: Journal; source: AtlasSource }
               name={rankingTitle(kind)}
               meta={strings.ranking.progress(count, ranked)}
               arrow
-              wrapMeta
             />
           ))}
         </ul>

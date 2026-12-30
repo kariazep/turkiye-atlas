@@ -253,7 +253,6 @@ function ListedRow({ journal, entry }: { journal: Journal; entry: ListRecord }) 
       meta={withOwnMeta(record, withVisitsMeta(visitCount(journal, type, record.id), rowMeta(entry)))}
       tags={statusTags(entry)}
       markable
-      wrapMeta
     />
   );
 }

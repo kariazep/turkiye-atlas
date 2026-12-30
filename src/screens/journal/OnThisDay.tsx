@@ -49,7 +49,6 @@ export function OnThisDay({ journal, today }: { journal: Journal; today: string 
             meta={withOwnMeta(entry.record, strings.journal.onThisDayMeta(entry.yearsAgo, provinces[entry.plate - 1].name))}
             tags={statusTags(entry)}
             markable
-            wrapMeta
             linkRef={index === FIRST_ROWS ? addedRowRef : undefined}
           />
         ))}

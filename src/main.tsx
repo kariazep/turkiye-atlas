@@ -7,6 +7,7 @@ import { bindAppearance, platformAppearanceDeps } from './lib/appearance';
 import { watchBackgroundErrors } from './lib/backgroundError';
 import { boot } from './lib/boot';
 import { createPlatformPrefsController } from './lib/prefs/react';
+import { applyTextZoom, platformTextZoomDeps } from './lib/textZoom';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -21,6 +22,7 @@ const prefsController = createPlatformPrefsController();
 
 void boot({
   controller: prefsController,
+  measureTextZoom: () => applyTextZoom(platformTextZoomDeps()),
   bindAppearance: () => void bindAppearance(prefsController, platformAppearanceDeps()),
   render: () =>
     createRoot(rootElement).render(

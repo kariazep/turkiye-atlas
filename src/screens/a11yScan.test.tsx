@@ -2658,7 +2658,6 @@ describe('yazı boyu', () => {
   it('harita ve güzergâh parçaları yeni istisna istemez: liste satırları, bölüm sekmeleri ve alttan açılan sayfa', () => {
     expect(usedExceptions(textProblems, MAP_CASES)).toEqual([
       'Alttan açılan sayfa',
-      'Liste satırının ek bilgisi',
       'Liste satırının etiketleri',
       'İl sayfasının bölüm sekmeleri',
     ]);

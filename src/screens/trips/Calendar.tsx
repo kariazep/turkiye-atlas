@@ -143,7 +143,6 @@ function DayRow({ entry }: { entry: DayRecord }) {
       meta={withOwnMeta(record, text.rowMeta(provinces[plate - 1].name, recordKindName(entry)))}
       tags={statusTags(entry)}
       markable
-      wrapMeta
     />
   );
 }

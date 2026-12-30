@@ -132,7 +132,6 @@ function Item({ row, onCreate, rowRef }: ItemProps) {
       name={summary.trip.name}
       meta={row.kind === 'planned' ? plannedMeta(summary) : tripMeta(summary)}
       arrow
-      wrapMeta
       linkRef={rowRef}
     />
   );

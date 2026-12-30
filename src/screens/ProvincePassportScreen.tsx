@@ -14,6 +14,7 @@ import { useReadableJournal } from '../lib/journal/react';
 import { provinceHistory, provinceStamp, type ProvinceHistory, type StampPart } from '../lib/journal/stamps';
 import { Link } from '../lib/navigation';
 import { DEFAULT_SECTION } from '../lib/route';
+import { titleWordStyle } from '../lib/titleFit';
 import { formatDateTr, formatPlate, toUpperTr } from '../lib/turkish';
 import { useAtlas } from '../lib/useAtlas';
 import { visitDateText } from '../lib/visitDate';
@@ -33,7 +34,9 @@ export function ProvincePassportScreen({ province }: { province: Province }) {
           {strings.separator}
           {toUpperTr(province.region)}
         </LabelLine>
-        <h1 className="font-serif text-title font-semibold text-ink wrap-anywhere">{province.name}</h1>
+        <h1 className="title-word-fit font-serif text-title font-semibold text-ink wrap-anywhere" style={titleWordStyle(province.name)}>
+          {province.name}
+        </h1>
       </ScreenHeader>
       {journal ? <ProvincePassport plate={province.plate} journal={journal} /> : <JournalNotice />}
     </Screen>
@@ -116,7 +119,6 @@ function EntryRow({ entry }: { entry: JournalEntry }) {
       meta={withOwnMeta(entry.record, text.rowMeta(recordKindName(entry), visitDateText(entry.latest.date)))}
       tags={statusTags(entry)}
       markable
-      wrapMeta
     />
   );
 }

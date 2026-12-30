@@ -1,7 +1,13 @@
 // Tema renkleri kapalı bir listedir: yeni renk tasarım kararı olmadan eklenmez. Dört takım (açık "Kâğıt atlas", koyu
 // "Gece atlası" ve ikisinin yüksek kontrastı) ayrı ayrı denetlenir; yazı ölçeği ve hareket kuralı da buradadır.
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { PALETTE_SELECTORS, paletteOf, readRules, ruleOf, themeCss } from './themeCss.testHelper.mjs';
+import { provinces } from '../../src/data/provinces.ts';
+import { QUIZ_LENGTH } from '../../src/lib/quiz.ts';
+import { serifTextWidth } from '../../src/lib/stampGeometry.ts';
+import { widestWordEm } from '../../src/lib/titleFit.ts';
+import { strings } from '../../src/strings.ts';
+import { PALETTE_SELECTORS, paletteOf, pixelsOf, readRules, ruleOf, themeCss } from './themeCss.testHelper.mjs';
 
 const EXPECTED = {
   light: {
@@ -128,7 +134,14 @@ describe('yazı ölçeği', () => {
   const theme = ruleOf('@theme');
   // Ölçeklenen adlar: bugünkü boy ve satır yüksekliği (piksel).
   const SCALED = { item: [19, 24], hook: [16, 24], body: [14, 20], meta: [13, 18], label: [12, 16] };
-  const FIXED = { title: [44, 48], heading: [28, 34], nav: [12, 16] };
+  const FIXED = { heading: [28, 34] };
+  // Uygulamanın ayarıyla büyümez, sistemin yazı boyuyla büyür ama ekran genişliğinden çıkan tavanı geçmez.
+  const CAPPED = {
+    title: ['calc(min(44px * var(--text-zoom), var(--content-width) / var(--title-fit-em)) / var(--text-zoom))', '48 / 44'],
+    nav: ['calc(min(12px * var(--text-zoom), (var(--safe-width) - 16px) / 4 / var(--nav-fit-em)) / var(--text-zoom))', '16 / 12'],
+  };
+
+  const variables = { ...theme, ...ruleOf(':root') };
 
   // "calc(19px * var(--text-scale))" → ölçekteki piksel; başka biçim NaN verir.
   const pixels = (value, scale) => Number(/^calc\((\d+)px \* var\(--text-scale\)\)$/.exec(value)?.[1]) * scale;
@@ -149,6 +162,44 @@ describe('yazı ölçeği', () => {
     }
   });
 
+  // Ortak tavan bilerek yoktur: metin sistemin yazı boyuyla (yüzde 200 ve üstü) kısılmadan büyür.
+  it('ölçeklenen beş boy sistem çarpanına ve ekran genişliğine bağlı değildir', () => {
+    for (const name of Object.keys(SCALED)) {
+      for (const value of [theme[`--text-${name}`], theme[`--text-${name}--line-height`]]) {
+        expect(value.match(/var\(--[\w-]+/g), name).toEqual(['var(--text-scale']);
+        expect(value, name).not.toMatch(/vw|min\(|max\(/);
+      }
+    }
+  });
+
+  it('sığma genişlikleri güvenli alanı ekran gövdesinin ve alt gezinmenin yan dolgusu gibi düşer', () => {
+    const root = ruleOf(':root');
+    expect([root['--safe-width'], root['--content-width']]).toEqual([
+      'calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right))',
+      'calc(var(--safe-width) - 2 * var(--spacing-margin))',
+    ]);
+    for (const file of ['Screen', 'BottomNav']) {
+      const code = readFileSync(new URL(`../../src/components/${file}.tsx`, import.meta.url), 'utf8');
+      expect(code, file).toContain('pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]');
+    }
+  });
+
+  it.each([360, 800])('%ipx’te güvenli alan 0 iken genişlikler ekrandan yalnızca kenar boşluğu kadar dardır', (width) => {
+    const margin = Number.parseFloat(variables['--spacing-margin']);
+    expect(pixelsOf('--safe-width', width, variables)).toBe(width);
+    expect(pixelsOf('--content-width', width, variables)).toBe(width - 2 * margin);
+  });
+
+  it('güvenli alan başlığı ve alt gezinme etiketini daraltır', () => {
+    const insets = { left: 32, right: 32 };
+    const zoomed = { ...variables, '--text-zoom': '2' };
+    // Aynı boşluk kadar dar bir ekranla aynı sonuç.
+    for (const name of ['--text-title', '--text-nav']) {
+      expect(pixelsOf(name, 320, zoomed, insets), name).toBeCloseTo(pixelsOf(name, 256, zoomed), 5);
+      expect(pixelsOf(name, 320, zoomed, insets), name).toBeLessThan(pixelsOf(name, 320, zoomed));
+    }
+  });
+
   it('il adı, ayrıntı başlığı ve alt gezinme etiketi ölçeklenmez; başka yazı boyu adı yoktur', () => {
     for (const [name, [size, line]] of Object.entries(FIXED)) {
       expect(theme[`--text-${name}`], name).toBe(`${size}px`);
@@ -156,8 +207,29 @@ describe('yazı ölçeği', () => {
     }
     const names = Object.keys(theme).filter((property) => /^--text-[a-z]+$/.test(property));
     expect(names.map((property) => property.slice('--text-'.length)).sort()).toEqual(
-      [...Object.keys(SCALED), ...Object.keys(FIXED)].sort(),
+      [...Object.keys(SCALED), ...Object.keys(FIXED), ...Object.keys(CAPPED)].sort(),
     );
+    for (const [name, [size]] of Object.entries(CAPPED)) {
+      expect(theme[`--text-${name}`], name).not.toContain('--text-scale');
+      expect(theme[`--text-${name}`], name).toBe(size);
+    }
+  });
+
+  it('başlığın ve alt gezinme etiketinin satır yüksekliği boyuyla orantılıdır', () => {
+    for (const [name, [, ratio]] of Object.entries(CAPPED)) {
+      expect(theme[`--text-${name}--line-height`], name).toBe(`calc(var(--text-${name}) * ${ratio})`);
+    }
+  });
+
+  // Sistem çarpanı ölçülene kadar 1'dir; sığma sayıları tek yerde adlıdır.
+  it('sistem yazı boyu çarpanı varsayılanda 1’dir; başlık ve etiket için sığma genişlikleri adlıdır', () => {
+    const root = ruleOf(':root');
+    expect([root['--text-zoom'], root['--title-fit-em'], root['--nav-fit-em']]).toEqual(['1', '5.4', '5.2']);
+  });
+
+  it('plaka sütunu ve sayaç hücresi ch ile ölçülür', () => {
+    expect(theme['--spacing-plate']).toBe('3.6ch');
+    expect(theme['--grid-template-columns-counters']).toBe('repeat(auto-fit, minmax(5.2ch, 1fr))');
   });
 
   it('alt gezinme 68 pikseldir: öğe 52, üstte ve altta 8', () => {
@@ -258,6 +330,130 @@ describe('baskı', () => {
     expect(readRules().filter(({ selector }) => selector.startsWith('@page')).map(({ selector, parents, declarations }) => [selector, parents, declarations])).toEqual([
       ['@page', [], { margin: '16mm 17mm' }],
     ]);
+  });
+});
+
+// Sığma sayısı (--title-fit-em) sabit ekran başlıklarının en geniş sözcüğünü karşılamalıdır. İl sayfası ile ilin pasaport
+// sayfasının başlığı il adıdır; onlar adın kendi genişliğiyle sığar (title-word-fit). Gezi kitabının başlığı da
+// (BookTitle.tsx: gezi adı ya da yıl) kullanıcı verisidir ve h1'i sınıfı değişkenden alır.
+describe('ekran başlıkları tek satıra sığar', () => {
+  const src = new URL('../../src/', import.meta.url);
+  const sources = readdirSync(src, { recursive: true })
+    .map((name) => name.replaceAll('\\', '/'))
+    .filter((name) => name.endsWith('.tsx') && !/\.(test|testHelper)\.tsx$/.test(name) && name !== 'screens/book/BookTitle.tsx')
+    .map((name) => [name, readFileSync(new URL(name, src), 'utf8')]);
+  const headings = sources.flatMap(([file, code]) =>
+    [...code.matchAll(/<h1\b[^<]*?\btext-title\b[^<]*?>\s*\{([^<]+?)\}\s*<\/h1>/g)].map((match) => ({ file, code, expression: match[1] })),
+  );
+  // Başlığın ekranda yazabileceği dizgeler; il adı için boş. Tanınmayan bir ifade testi durdurur.
+  const textsOf = ({ file, code, expression }) => {
+    if (expression === 'province.name') {
+      return [];
+    }
+    if (expression === 'year') {
+      return ['2026'];
+    }
+    if (expression === 'text.score(score)') {
+      return [strings.quiz.score(QUIZ_LENGTH)];
+    }
+    const path = expression.startsWith('text.')
+      ? expression.replace('text', /^const text = (strings\.\w+);$/m.exec(code)?.[1])
+      : expression;
+    const value = /^strings(\.\w+)+$/.test(path) ? path.split('.').slice(1).reduce((item, key) => item?.[key], strings) : undefined;
+    if (typeof value !== 'string') {
+      throw new Error(`${file}: "${expression}" başlığının metni bulunamadı`);
+    }
+    return [value];
+  };
+
+  it('text-title kullanan her yer bu denetimin okuduğu bir h1’dir', () => {
+    const uses = sources.reduce((sum, [, code]) => sum + (code.match(/\btext-title\b/g)?.length ?? 0), 0);
+    expect(headings.length).toBeGreaterThan(20);
+    expect(headings).toHaveLength(uses);
+  });
+
+  // serifTextWidth başlığın yazı tipi ve kalınlığıdır (Source Serif 4, yarı kalın); gerçeğin altına inmez.
+  it('hiçbir sözcük em cinsinden --title-fit-em’i aşmaz', () => {
+    const limit = Number(ruleOf(':root')['--title-fit-em']);
+    const words = headings.flatMap(textsOf).flatMap((title) => title.split(/\s+/));
+    expect(words).toContain(strings.nearby.title);
+    expect(words.filter((word) => !(serifTextWidth(word, 1) <= limit))).toEqual([]);
+  });
+});
+
+describe('il adı başlığı tek satıra sığar', () => {
+  const variables = { ...ruleOf('@theme'), ...ruleOf(':root') };
+  const fitted = () => ruleOf('@media screen', ['@utility title-word-fit']);
+  const margin = Number.parseFloat(variables['--spacing-margin']);
+  const SCREENS = [320, 360, 412, 600].flatMap((width) => [0.85, 1, 1.3, 2].map((zoom) => [width, zoom]));
+  // Ekranda görünen başlık boyu; word verilmezse öteki ekranlarınki.
+  const titlePixels = (width, zoom, word, insets) => {
+    const set = { ...variables, '--text-zoom': String(zoom) };
+    const own = word === undefined ? {} : { ...fitted(), '--title-word-em': String(word) };
+    return pixelsOf('--text-title', width, { ...set, ...own }, insets) * zoom;
+  };
+
+  // Yatay tutuşta çentikli telefon: ekran gövdesi iki yandan da dolguludur.
+  it('güvenli alan iki yandan 32px iken 640, 740 ve 800px’te yüzde 200 büyütmede 81 ilin en geniş sözcüğü sığar', () => {
+    const insets = { left: 32, right: 32 };
+    const overflowing = [640, 740, 800].flatMap((width) =>
+      provinces
+        .filter(({ name }) => {
+          const word = Math.max(...name.split(/\s+/).map((part) => serifTextWidth(part, 1)));
+          return !(word * titlePixels(width, 2, widestWordEm(name), insets) <= width - 64 - 2 * margin + 1e-6);
+        })
+        .map(({ name }) => `${name} ${width}px`),
+    );
+    expect(overflowing).toEqual([]);
+  });
+
+  it('adın genişliği verilmezse boy kısa adlardakiyle, yani öteki başlıklarla aynıdır', () => {
+    for (const [width, zoom] of SCREENS) {
+      const set = { ...variables, '--text-zoom': String(zoom), ...fitted() };
+      expect(pixelsOf('--text-title', width, set) * zoom, `${width} ${zoom}`).toBeCloseTo(titlePixels(width, zoom), 5);
+    }
+  });
+
+  it('81 ilin her birinde adın en geniş sözcüğü her genişlikte ve büyütmede kutuya sığar', () => {
+    expect(provinces).toHaveLength(81);
+    const overflowing = provinces.flatMap(({ name }) =>
+      SCREENS.filter(([width, zoom]) => {
+        const word = Math.max(...name.split(/\s+/).map((part) => serifTextWidth(part, 1)));
+        return !(word * titlePixels(width, zoom, widestWordEm(name)) <= width - 2 * margin + 1e-6);
+      }).map(([width, zoom]) => `${name} ${width}px ${zoom}`),
+    );
+    expect(overflowing).toEqual([]);
+  });
+
+  it('sığan adda boy öteki başlıklarla aynıdır; 412px’te büyütme yokken Kahramanmaraş da 44px’tir', () => {
+    const fits = provinces.filter(({ name }) => widestWordEm(name) <= Number(variables['--title-fit-em']));
+    expect(fits.length).toBeGreaterThan(70);
+    for (const { name } of fits) {
+      for (const [width, zoom] of SCREENS) {
+        expect(titlePixels(width, zoom, widestWordEm(name)), name).toBeCloseTo(titlePixels(width, zoom), 5);
+      }
+    }
+    expect(titlePixels(412, 1, widestWordEm('Kahramanmaraş'))).toBe(44);
+    expect(titlePixels(360, 1, widestWordEm('Kahramanmaraş'))).toBeLessThan(40);
+  });
+
+  // Kâğıtta --text-title kökteki nokta ölçüsüdür; yardımcı sınıf onu ezmemelidir.
+  it('boy yalnızca ekranda yeniden hesaplanır; satır yüksekliği 48/44 oranındadır', () => {
+    expect(ruleOf('@utility title-word-fit')).toEqual({});
+    expect(Object.keys(fitted())).toEqual(['--text-title', '--text-title--line-height']);
+    expect(fitted()['--text-title--line-height']).toBe(variables['--text-title--line-height']);
+  });
+
+  it('il adını başlığa yazan iki ekran da yardımcı sınıfı ve adın ölçüsünü verir; başka ekran vermez', () => {
+    const src = new URL('../../src/screens/', import.meta.url);
+    const heading = /<h1 className="title-word-fit [^"]*\btext-title\b[^"]*" style=\{titleWordStyle\(province\.name\)\}>\s*\{province\.name\}\s*<\/h1>/;
+    const screens = readdirSync(src, { recursive: true }).filter((name) => name.endsWith('.tsx') && !name.includes('.test'));
+    const codes = screens.map((name) => [name, readFileSync(new URL(name.replaceAll('\\', '/'), src), 'utf8')]);
+    const titled = codes.filter(([, code]) => /<h1\b[^<]*>\s*\{province\.name\}/.test(code)).map(([name]) => name);
+    const fittedScreens = codes.filter(([, code]) => heading.test(code)).map(([name]) => name);
+    expect(titled.sort()).toEqual(['ProvincePassportScreen.tsx', 'ProvinceScreen.tsx']);
+    expect(fittedScreens.sort()).toEqual(titled);
+    expect(codes.filter(([, code]) => code.includes('title-word-fit')).map(([name]) => name).sort()).toEqual(titled);
   });
 });
 

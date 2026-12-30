@@ -322,7 +322,6 @@ function CorridorRow({ item: { entry, offKm, alongKm }, linkRef }: { item: Corri
           strings.corridor.rowMeta(Math.round(alongKm), formatDistance(offKm), recordKindName(entry)),
         ),
       )}
-      wrapMeta
       text={record.why}
       markable
       linkRef={linkRef}

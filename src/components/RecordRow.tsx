@@ -23,9 +23,6 @@ interface RecordRowProps {
   extra?: string;
   // Sağda durum dairesi gösterilsin mi (yalnızca kayıt rotasında).
   markable?: boolean;
-  // Ek bilgi tek satırda kesilmek yerine alt satıra geçsin (Defterim'de tarih ve puan, Yol üstü'nde uzaklıklar ve tür
-  // her zaman okunur).
-  wrapMeta?: boolean;
   // Sağda ok: satır bir kaydı değil, başka bir ekranı açar (gezi, liste).
   arrow?: boolean;
   // Satır açılırken, ekran değişmeden hemen önce.
@@ -43,9 +40,9 @@ export function RowArrow() {
   );
 }
 
-// Liste satırı: solda simge; ad, ek bilgi (wrapMeta yoksa tek satır), etiketler, iki satıra kısaltılmış metin ve
-// ek satır; isteğe bağlı sağda durum dairesi. Metin bölümü tek büyük bağlantıdır; düğme bağlantının içinde değil,
-// onunla yan yanadır.
+// Liste satırı: solda simge; ad, ek bilgi (sığmazsa alt satıra geçer), etiketler, iki satıra kısaltılmış metin ve
+// tek satırda kesilen ek satır; isteğe bağlı sağda durum dairesi. Metin bölümü tek büyük bağlantıdır; düğme
+// bağlantının içinde değil, onunla yan yanadır.
 export function RecordRow({
   to,
   name,
@@ -55,7 +52,6 @@ export function RecordRow({
   text,
   extra,
   markable = false,
-  wrapMeta = false,
   arrow = false,
   onOpen,
   linkRef,
@@ -74,7 +70,7 @@ export function RecordRow({
           {icon ? <span className="flex h-(--text-item--line-height) shrink-0 items-center">{icon}</span> : null}
           <span className="flex min-w-0 flex-1 flex-col justify-center">
             <span className="font-serif text-item font-semibold text-ink wrap-anywhere">{name}</span>
-            <span className={`${wrapMeta ? '' : 'truncate '}font-sans text-meta text-ink-muted`}>{meta}</span>
+            <span className="font-sans text-meta text-ink-muted wrap-anywhere">{meta}</span>
             {tags.length > 0 ? (
               <span className="my-1 flex flex-wrap gap-1.5 whitespace-nowrap">
                 {tags.map(({ text: label, tone }) => (

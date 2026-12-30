@@ -366,7 +366,6 @@ function AskedRow({ question }: { question: QuizQuestion }) {
       icon={<RecordIcon found={question} kindInText />}
       meta={[provinceName(plate), recordKindName(question)].join(strings.separator)}
       markable
-      wrapMeta
     />
   );
 }
