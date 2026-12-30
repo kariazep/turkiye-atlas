@@ -60,6 +60,8 @@ const UNKNOWN_DATE = 'Tarihi bilinmiyor';
 
 // Onay sorularında ve formlarda geri dönen düğme.
 const CANCEL = 'Vazgeç';
+// Rotam'daki düğme; Ayarlar'daki yedek açıklaması da adıyla anar.
+const MOVE_TO_TRIP = 'Geziye taşı';
 
 // Beş üzerinden puan: "4/5".
 const ratingOutOfFive = (rating: number) => `${rating}/5`;
@@ -652,7 +654,7 @@ export const strings = {
     // Kaydetme kapalıyken: durak eklenemez.
     emptyReadOnly: 'Bu gezinin rotası boş.',
     // Rotam'daki düğme ve açtığı sayfanın başlığı.
-    move: 'Geziye taşı',
+    move: MOVE_TO_TRIP,
     tooMany: (max: number) => `${max} duraktan fazla olur.`,
     close: 'Kapat',
   },
@@ -1434,8 +1436,8 @@ export const strings = {
   settings: {
     title: 'Ayarlar',
     backupLabel: 'YEDEK',
-    backupIntro:
-      "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+    // İçine girenleri sayan cümlenin hemen ardından girmeyen gelir.
+    backupIntro: `Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Rotam yedeğe girmez; saklamak için Rotam'daki “${MOVE_TO_TRIP}” ile bir geziye geçir. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.`,
     backupUnencrypted:
       'Yedek dosyası şifresizdir; notların ve kendi eklediğin yerler içinde açık metin olarak durur. Kaydedeceğin yeri buna göre seç.',
     backup: 'Yedek al',

@@ -147,7 +147,7 @@ describe('Ayarlar ekranı', () => {
     expect(main).toContain(`>${esc(strings.settings.title)}</h1>`);
     expect(main).toContain(
       esc(
-        "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
+        "Yedek; bütün ziyaret, istek ve notlarını, gezilerini, listelerini, kendi yerlerini, hedeflerini ve damga eşiğini tek bir dosyaya koyar. Rotam yedeğe girmez; saklamak için Rotam'daki “Geziye taşı” ile bir geziye geçir. Dosyayı Drive'a ya da Dosyalar'a kaydet; uygulamayı yeniden kurunca buradan geri yükleyebilirsin.",
       ),
     );
     const backup = buttonWithText(main, strings.settings.backup);
@@ -228,6 +228,15 @@ describe('Ayarlar ekranı', () => {
     expect(intro).toBeGreaterThan(-1);
     expect(warning).toBeGreaterThan(intro);
     expect(warning).toBeLessThan(main.indexOf(`>${strings.settings.backup}</button>`));
+  });
+
+  it('yedek bölümü, girenleri saydıktan hemen sonra Rotam\'ın girmediğini söyler; şifresiz uyarısı bunun altında', () => {
+    const main = mainRegion(render(<SettingsScreen />));
+    const route = esc(`Rotam yedeğe girmez; saklamak için Rotam'daki “${strings.tripRoute.move}” ile bir geziye geçir.`);
+    // "koyar." içerik cümlesinin sonudur; araya başka cümle girmez.
+    const at = main.indexOf(`tek bir dosyaya koyar. ${route}`);
+    expect(at).toBeGreaterThan(main.indexOf(`>${strings.settings.backupLabel}<`));
+    expect(main.indexOf(`>${esc(strings.settings.backupUnencrypted)}</p>`)).toBeGreaterThan(at);
   });
 
   it('10 kayıt ve hiç yedek yokken son yedek satırında bağlantı yok', () => {
