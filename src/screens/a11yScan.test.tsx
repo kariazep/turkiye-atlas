@@ -1105,6 +1105,28 @@ const COPY_SCREENS: Case[] = [
   ['silinemedi', await copiesScreen(COPY_FILES, { override: { removeCopy: failed }, taps: [strings.copies.delete, strings.copies.delete] })],
 ];
 
+// Kenara ayrılan dosyanın Defterim'deki ipucu: kopya listesi eşzamansız okunur, gerçek istemciyle çizilir.
+async function setAsideJournal(prefs: Prefs): Promise<Element> {
+  const controller = createJournalController({ storage: createJournalStorage(createMemoryAdapter(COPY_FILES)), initialState: emptyJournal });
+  const unmount = mount(
+    <JournalProvider controller={controller}>
+      <PrefsProvider initialPrefs={prefs}>
+        <JournalScreen />
+      </PrefsProvider>
+    </JournalProvider>,
+  );
+  await act(async () => void (await new Promise((resolve) => setTimeout(resolve, 0))));
+  const root = fromFake(page.body);
+  unmount();
+  controller.dispose();
+  return root;
+}
+const SET_ASIDE_HINTS: Case[] = [
+  ['ayrılan dosya ipucu', await setAsideJournal(EMPTY_PREFS)],
+  ['ayrılan dosya ipucu, en büyük yazı', await setAsideJournal(LARGEST)],
+];
+const LOSS_NOTICES = ['corrupt-set-aside', 'load-failed', 'migration-blocked'] as const;
+
 // Rota adıyla: yeni bir rota eklenip taranmazsa derleme hata verir.
 const SCREENS: Record<Route['name'], Case[]> = {
   nearby: [
@@ -1120,6 +1142,11 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['süzgeçle boş', draw(<NearbyScreen />, { journal: emptyJournal, location: located({ filters: { kind: 'all', status: 'wished' } }) })],
     ['yarıçapta kayıt yok', draw(<NearbyScreen />, { location: located({}, 0, 0) })],
     ['kendi yerinle', draw(<NearbyScreen />, { journal: mixed, location: located() })],
+    ...LOSS_NOTICES.map((notice): Case => [`uyarı (${notice})`, draw(<NearbyScreen />, { journal: readyState(EMPTY_JOURNAL, notice) })]),
+    [
+      'uyarı, konum var, en büyük yazı',
+      draw(<NearbyScreen />, { journal: readyState(EMPTY_JOURNAL, 'corrupt-set-aside'), location: located(), prefs: LARGEST }),
+    ],
   ],
   provinces: [['liste', draw(<ProvincesScreen />)]],
   map: [
@@ -1151,6 +1178,8 @@ const SCREENS: Record<Route['name'], Case[]> = {
     ['boş istek listesi', draw(<JournalScreen />, { journal: emptyJournal, view: 'wished' })],
     ['yükleniyor', draw(<JournalScreen />, { journal: LOADING_STATE })],
     ['okunamayan defter', draw(<JournalScreen />, { journal: readyState(EMPTY_JOURNAL, 'load-failed') })],
+    ['ayrılan dosya uyarısı', draw(<JournalScreen />, { journal: readyState(EMPTY_JOURNAL, 'corrupt-set-aside') })],
+    ...SET_ASIDE_HINTS,
     [
       'gecikmiş yedek',
       draw(<JournalScreen />, { prefs: { schemaVersion: 1, backup: { on: '2026-01-01', fingerprint: '1a2b3c4d' } } }),
@@ -1828,6 +1857,13 @@ describe('taranan ekranlar', () => {
     expect(texts('nearby: süzgeçle boş', 'button')).toContain(strings.search.resetFilters);
     expect(texts('nearby: harita', 'p')).toEqual(expect.arrayContaining([expect.stringMatching(/^\d+ KAYIT · \d+ İŞARET$/)]));
     expect(texts('search: süzgeçle sonuç yok', 'button')).toContain(strings.search.resetFilters);
+    expect(texts('journal: ayrılan dosya ipucu', 'p')).toContain(strings.journal.setAsideHint);
+    expect(texts('journal: ayrılan dosya ipucu', 'a')).toContain(strings.copies.title);
+    expect(texts('journal: ayrılan dosya uyarısı', 'a')).toContain(strings.copies.title);
+    expect(texts('nearby: uyarı (corrupt-set-aside)', 'a')).toContain(strings.copies.title);
+    for (const notice of ['corrupt-set-aside', 'load-failed', 'migration-blocked'] as const) {
+      expect(texts(`nearby: uyarı (${notice})`, 'p'), notice).toContain(strings.journal.notices[notice]);
+    }
     expect(texts('journal: kaydetme hatası', 'button')).toContain(strings.journal.retrySave);
     expect(texts('journal: geri al çubuğu', 'button')).toContain(strings.undo.action);
     expect(texts('journal: gecikmiş yedek', 'a')).toContain(strings.settings.backup);

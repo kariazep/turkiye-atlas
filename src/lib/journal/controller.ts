@@ -353,6 +353,21 @@ export function createJournalController({
     );
   }
 
+  // Son ayrılan dosya da silindiyse onu gösteren uyarı kalkar. Kalan liste okunamazsa uyarı durur.
+  async function dropSetAsideNotice() {
+    if (state.notice !== 'corrupt-set-aside') {
+      return;
+    }
+    try {
+      const copies = await storage.listCopies();
+      if (!copies.some((copy) => copy.kind === 'corrupt')) {
+        setState({ notice: null });
+      }
+    } catch {
+      // Silme başarılıdır; yalnız uyarının kalkıp kalkmayacağı bilinemez.
+    }
+  }
+
   async function flush(): Promise<Journal | null> {
     if (debounceTimer !== undefined) {
       clearDebounce();
@@ -577,7 +592,8 @@ export function createJournalController({
         }
       } while (state.journal !== copied);
       clearDebounce();
-      setState({ journal: next, undoable: null });
+      // Defter artık "boş başlatılmış" defter değil.
+      setState({ journal: next, undoable: null, ...(state.notice === 'corrupt-set-aside' && { notice: null }) });
       requestSave();
       while (writeLoop !== undefined) {
         await writeLoop;
@@ -587,7 +603,10 @@ export function createJournalController({
 
     listCopies: () => storage.listCopies(),
     readCopy: (name) => storage.readCopy(name),
-    removeCopy: (name) => storage.removeCopy(name),
+    async removeCopy(name) {
+      await storage.removeCopy(name);
+      await dropSetAsideNotice();
+    },
 
     dispose() {
       clearDebounce();

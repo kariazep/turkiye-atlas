@@ -748,6 +748,9 @@ export const strings = {
       'migration-blocked':
         'Defter yeni biçime geçirilemedi: eski dosyanın kopyası yazılamadı. Kayıtların duruyor ama değişiklikler kaydedilmiyor. Uygulamayı kapatıp yeniden aç.',
     } satisfies Record<JournalNotice, string>,
+    // Defterim'de, defter boşken ve okunamadığı için ayrılmış bir dosya duruyorken; altında "Eski kopyalar" bağlantısı.
+    setAsideHint:
+      'Daha önce okunamayan bir kayıt dosyası ayrılmıştı; defterin bu yüzden boş olabilir. Dosya “Eski kopyalar” ekranında duruyor.',
     // 'load-failed' uyarısındaki düğme ve sonuçsuz kalan denemenin durum satırı.
     retryLoad: 'Yeniden dene',
     retryLoadFailed: 'Dosya yine okunamadı.',

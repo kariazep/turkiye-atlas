@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import { useJournal } from '../lib/journal/react';
+import { Link } from '../lib/navigation';
 import { focusMain } from '../lib/overlay';
+import { COPIES_ROUTE } from '../lib/route';
 import { strings } from '../strings';
 import { SECONDARY_BUTTON } from './buttonClasses';
 import { Status, type StatusLine } from './Status';
@@ -10,17 +12,38 @@ const TEXT = 'font-sans text-body text-ink';
 
 // Defter dosyasının açılışta sorun çıkardığını söyleyen çerçeveli metin; sorun yoksa çizilmez. Kâğıda basılmaz.
 // textId: başka bir öğe metni açıklaması (aria-describedby) olarak gösterecekse yalnızca metne konan kimlik.
-export function JournalNotice({ textId }: { textId?: string }) {
+// seriousOnly: sağlam kopyanın yüklendiğini söyleyen ('from-new', 'from-previous') uyarılar çizilmez.
+export function JournalNotice({ textId, seriousOnly = false }: { textId?: string; seriousOnly?: boolean }) {
   const { notice } = useJournal();
-  if (!notice) {
+  if (!notice || (seriousOnly && (notice === 'from-new' || notice === 'from-previous'))) {
     return null;
   }
-  return notice === 'load-failed' ? (
-    <LoadFailed textId={textId} />
+  if (notice === 'load-failed') {
+    return <LoadFailed textId={textId} />;
+  }
+  return notice === 'corrupt-set-aside' ? (
+    <CopiesNotice text={strings.journal.notices[notice]} textId={textId} />
   ) : (
     <p id={textId} className={`${BOX} ${TEXT}`}>
       {strings.journal.notices[notice]}
     </p>
+  );
+}
+
+// Uyarı kutusu ve altında "Eski kopyalar" ekranına giden bağlantı.
+export function CopiesNotice({ text, textId }: { text: string; textId?: string }) {
+  return (
+    <div className={`${BOX} flex flex-col`}>
+      <p id={textId} className={TEXT}>
+        {text}
+      </p>
+      <Link
+        to={COPIES_ROUTE}
+        className="mt-inline inline-flex min-h-touch-min min-w-touch-min items-center self-start font-sans text-body font-semibold text-accent"
+      >
+        {strings.copies.title}
+      </Link>
+    </div>
   );
 }
 
