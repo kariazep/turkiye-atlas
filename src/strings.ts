@@ -1740,7 +1740,7 @@ export const strings = {
       {
         question: 'Rotam yedeğe giriyor mu?',
         answer:
-          "Hayır. Rotam yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. Bir gezinin rotası ise yedeğe girer: Rotam'daki “Geziye taşı” durakları geziye geçirir.",
+          `Hayır. Rotam yalnızca bu telefonda durur; yedek almak ya da geri yüklemek onu değiştirmez, uygulamayı silersen gider. Bir gezinin rotası ise yedeğe girer: Rotam'daki “${MOVE_TO_TRIP}” durakları geziye geçirir.`,
       },
       {
         question: 'Ziyaretim neden yanlış gezide?',
