@@ -50,10 +50,10 @@ describe('Yenilikler ekranı', () => {
     expect(markup).toContain('1.7.0 · veri tarihi 21.12.2026 · 74 yeni, 0 güncellenen kayıt');
   });
 
-  it('en üstte 1.35.1, hemen altında 1.35.0 ve 1.33.0 görünür', () => {
+  it('en üstte 1.35.2, hemen altında 1.35.1 ve 1.35.0 görünür', () => {
     const markup = renderToStaticMarkup(<WhatsNewScreen />);
     const versions = [...markup.matchAll(/(\d+\.\d+\.\d+) · veri tarihi/g)].map((match) => match[1]);
-    expect(versions.slice(0, 3)).toEqual(['1.35.1', '1.35.0', '1.33.0']);
+    expect(versions.slice(0, 3)).toEqual(['1.35.2', '1.35.1', '1.35.0']);
   });
 
   it("Ayarlar'da SÜRÜM satırının üstündeki bağlantı ekranı açar; geri düğmesi Ayarlar'a döner", () => {

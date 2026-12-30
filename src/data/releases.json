@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.35.2",
+    "dataDate": "2026-12-27",
+    "added": 0,
+    "updated": 0,
+    "notes": [
+      "Defter ve ayar dosyası yazılırken içerik, eski dosyanın yerine geçmeden önce depolamaya işlenir; telefonun ani kapanmasına karşı ek önlem.",
+      "Kayıt yarıda kesildikten sonraki açılışta son yazılan kopya yüklendiyse uyarı artık bunu söyler; \"bir önceki sağlam kopya yüklendi\" demez."
+    ]
+  },
+  {
     "version": "1.35.1",
     "dataDate": "2026-12-27",
     "added": 0,
