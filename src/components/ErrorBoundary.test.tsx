@@ -181,6 +181,39 @@ describe('ScreenErrorBoundary', () => {
     expect(text()).toContain('sağlam içerik');
   });
 
+  it('Yakınımda\'dayken "Yakınımda\'ya dön" giriş eklemez, odağı ana bölgeye verir', async () => {
+    unmount = mount(
+      <NavigationProvider>
+        <ScreenErrorBoundary>
+          <main tabIndex={-1}>
+            <Child />
+          </main>
+        </ScreenErrorBoundary>
+      </NavigationProvider>,
+    );
+    const length = window.history.length;
+    broken = false;
+    await act(async () => {
+      const button = all('BUTTON').find((node) => node.textContent === texts.goNearby);
+      button?.focus();
+      button?.dispatch('click');
+    });
+    expect(window.history.length).toBe(length);
+    expect(page.activeElement).toBe(all('MAIN')[0]);
+  });
+
+  it('başka ekrandan "Yakınımda\'ya dön" yeni giriş açar: geri bozulan ekrana döner', async () => {
+    unmount = show();
+    await goProvinces();
+    expect(all('H1')[0].textContent).toBe(texts.title);
+    const length = window.history.length;
+    broken = false;
+    await tap(texts.goNearby);
+    expect(window.history.length).toBe(length + 1);
+    await act(async () => window.history.back());
+    expect(window.location.hash).toBe(formatRoute(PROVINCES_ROUTE));
+  });
+
   it('"Kopyala" hata ayrıntısını panoya yazar; pano yoksa bunu bildirir', async () => {
     const writeText = vi.fn<Clipboard['writeText']>(async () => {});
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });

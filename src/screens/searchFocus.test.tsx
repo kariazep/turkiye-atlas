@@ -216,9 +216,12 @@ describe('gezinme: ekrana geri ya da ileri ile mi gelindi', () => {
     expect(last()).toEqual([ARA, true]);
     await enterAddress(DEFTERIM);
     expect(last()).toEqual([DEFTERIM, false]);
-    // Rota değişmeden de (kaydırmayı koruyan yeni giriş) bilgi yenilenir.
     await browserBack(ARA);
+    // Açık ekrana yeniden gidiş giriş açmaz: bilgi olduğu gibi kalır.
     await go(() => navigation.navigate(SEARCH_ROUTE, { keepScroll: true }));
+    expect(last()).toEqual([ARA, true]);
+    // Rota değişmeden de (girişi değiştiren gidiş) bilgi yenilenir.
+    await go(() => navigation.navigate(SEARCH_ROUTE, { replace: true, keepScroll: true }));
     expect(last()).toEqual([ARA, false]);
   });
 

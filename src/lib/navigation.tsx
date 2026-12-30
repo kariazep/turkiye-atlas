@@ -309,8 +309,15 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
   const navigate = useCallback(
     (route: Route, options: NavigateOptions = {}) => {
       const current = entryRef.current;
-      saveScroll(current.key);
       const replace = options.replace === true;
+      // Açık ekrana yeniden gidiş kopya giriş eklemez: eklese geri tuşu aynı ekranda kalır.
+      if (!replace && sameRoute(route, current.route)) {
+        if (options.keepScroll !== true) {
+          scrollToY(0);
+        }
+        return;
+      }
+      saveScroll(current.key);
       const next: Entry = replace
         ? { key: current.key, route, depth: current.depth }
         : { key: newKey(), route, depth: current.depth + 1 };

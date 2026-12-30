@@ -92,11 +92,12 @@ function ErrorDetails({ failure }: { failure: Failure }) {
 }
 
 function ScreenRecovery({ failure, reset }: { failure: Failure; reset: () => void }) {
-  const { navigate } = useNavigation();
+  const { route, navigate } = useNavigation();
   const bodyId = useId();
-  // Zaten Yakınımda'daysa rota değişmez; sınır burada da sıfırlanır.
+  // Zaten Yakınımda'daysa rota değişmez; sınır burada da sıfırlanır. replace: yeniden çizilen ekranda boşa düşen odak
+  // ana bölgeye verilir.
   const goNearby = () => {
-    navigate(NEARBY_ROUTE);
+    navigate(NEARBY_ROUTE, { replace: route.name === 'nearby' });
     reset();
   };
   return (
