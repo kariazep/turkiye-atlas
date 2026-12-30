@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.35.0",
+    "dataDate": "2026-12-27",
+    "added": 0,
+    "updated": 0,
+    "notes": [
+      "Kopyan varsa Ayarlar'da \"Eski kopyalar\" çıkar: geri yükleme öncesi kaydı ve ayrılan dosyayı paylaş; okunabiliyorsa geri yükle.",
+      "Yakınımda'ya \"Ayarları aç\", \"Konum ayarlarını aç\" ve haritada yeri olmayan mekânlara bağlantı geldi; konum varken günün kaydı altta.",
+      "\"Gittim\" ve \"Yedim\" kayıt sayfasında yukarıda, \"DEFTER\"de. Ayarlar'da sürümün altında derleme tarihi; 90 günü dolunca uyarı."
+    ]
+  },
+  {
     "version": "1.33.0",
     "dataDate": "2026-12-27",
     "added": 228,
