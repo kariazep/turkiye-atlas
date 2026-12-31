@@ -1269,6 +1269,11 @@
       "address": "Ak Plaza, Yaşam Caddesi No:7/4 (Söğütözü)",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.91353,
+        "lon": 32.8065,
+        "radius": 303
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "secki",
@@ -1277,7 +1282,8 @@
       "why": "Söğütözü çevresinde, Yaşam Caddesi'nde balık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor. MICHELIN Rehberi'nin 2027 seçkisinde de adı var.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "MICHELIN Rehberi"
+        "MICHELIN Rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
