@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 8,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Karagölleri, Gürcü kiliseleri, Kafkas arısının balı ve yatık döneriyle bilinir.",
   "intro": "Artvin, Çoruh vadisinin dik yamaçları ile Karadeniz kıyısı arasında uzanır. Borçka ve Şavşat'ta orman içi göller, Macahel'de Türkiye'nin ilk biyosfer rezervi, Hatila'da cam seyir terası vardır. Yusufeli, Ardanuç ve Şavşat'ta Gürcü krallıklarından kalma kiliseler ve kaleler görülür; İşhan ve Barhal'a girilebiliyor mu, gitmeden bakılmalı. Eski Yusufeli baraj gölünün altında kaldı. Sofrada yatık döner, puçuko ve kete, kıyıda hamsili ekmek yer alır; Hatila ve Arhavi balları tescillidir.",
@@ -764,6 +764,11 @@
       "address": "Çarşı Mahallesi, İnönü Caddesi, Aksakaloğlu İşhanı, kat 2",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.18024,
+        "lon": 41.8195,
+        "radius": 252
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "tek-yayin",
@@ -771,7 +776,8 @@
       "foods": [],
       "why": "Artvin çarşısında, bir işhanının ikinci katındaki et ve balık lokantası. obilet 2020'de kuzu şişi ve hamsi tavasıyla anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
       "sources": [
-        "obilet blog"
+        "obilet blog",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

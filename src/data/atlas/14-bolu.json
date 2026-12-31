@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 14,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Abant ve Yedigöller'le, aşçılarıyla, Mudurnu ve Göynük'ün ahşap konaklarıyla bilinir.",
   "intro": "Bolu'da göller ormanın içindedir: Abant, Yedigöller, Gölcük ve Sünnet Gölü yürüyüş ve piknik için gidilen yerlerdir. Mudurnu'da ahilik geleneği çarşıda sürer; Göynük'te ahşap konaklar, Akşemseddin'in türbesi ve merdivenle çıkılan Zafer Kulesi görülür. Kışın Kartalkaya'da kayak yapılır. Aşçılar diyarı diye anılan ilde kızılcık tarhanası, kabaklı gözleme, patatesli ekmek ve Mengen'in peyniri tescillidir.",
@@ -737,6 +737,11 @@
       "address": "Borazanlar Mahallesi, Mehmet Akif Ersoy Bulvarı No:12C",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.7313,
+        "lon": 31.58886,
+        "radius": 421
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "yazili",
@@ -745,7 +750,8 @@
       "why": "Borazanlar Mahallesi'nde, Osmanlı konakları denen yerdeki kebapçı. yemek.com kebap, fırın ve tava yemekleriyle, enuygun Yedigöller kebabıyla anıyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -756,6 +762,11 @@
       "address": "Karaçayır Mahallesi, PTT Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.73121,
+        "lon": 31.60697,
+        "radius": 145
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "yazili",
@@ -764,7 +775,8 @@
       "why": "Karaçayır Mahallesi'ndeki pideci. yemek.com odun ateşinde pişen pidesi ve her gün yapılan sulu yemekleriyle, enuygun çantıklı pidesiyle anıyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

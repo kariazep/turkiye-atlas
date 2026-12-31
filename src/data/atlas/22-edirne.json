@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 22,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Selimiye'si, Kırkpınar güreşleri, nehir köprüleri ve tava ciğeriyle bilinir.",
   "intro": "Edirne'de gezi Selimiye'nin çevresinde başlar; Eski Cami, Üç Şerefeli Cami ve müzeler yürüme uzaklığındadır. Tunca kıyısında II. Bayezid Külliyesi'nin sağlık müzesi, Meriç'in öte yakasında Karaağaç vardır. Kırkpınar güreşleri Sarayiçi'nde yapılır. Güneyde Uzunköprü'nün taş köprüsü, Gala Gölü ve Saros kıyısı uzanır. Sofrada tava ciğeri, ciğer sarma ve beyaz peynir, tatlıda badem ezmesi öne çıkar.",
@@ -867,6 +867,11 @@
       "address": "Dilaverbey Mahallesi, Osmaniye Caddesi No:69 (Balıkpazarı)",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.67352,
+        "lon": 26.55244,
+        "radius": 273
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "yazili",
@@ -878,7 +883,8 @@
       "sources": [
         "yemek.com",
         "Oggusto",
-        "Bengütürk"
+        "Bengütürk",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 26,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Odunpazarı'nın cumbalı evleri, Frig anıtları, çiböreği ve lületaşıyla bilinir.",
   "intro": "Eskişehir'de geziye başlamak için iyi bir yer, cumbalı evleriyle Odunpazarı'dır; çağdaş sanat müzesi de bu dokunun içindedir. Tepebaşı'nda Sazova Parkı ve ilk yerli otomobil Devrim'in müzesi vardır. Han'da Friglerin kaya cephesi Yazılıkaya, Sivrihisar'da Pessinus görülür. Sofrada Kırım Tatarlarından gelen çibörek ile balaban kebap, tatlıda met helvası öne çıkar. Lületaşından pipo ve takı yapılır.",
@@ -833,6 +833,11 @@
       "address": "Kurtuluş Mahallesi, Ziya Paşa Caddesi, Yolveren Sokak No:46/B",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.77269,
+        "lon": 30.52898,
+        "radius": 129
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "kanal",
@@ -846,7 +851,8 @@
         "YouTube: Ayaküstü Lezzetler",
         "Cumhuriyet",
         "Müthiş Yerler",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -883,6 +889,11 @@
       "address": "Arifiye Mahallesi, Porsuk Bulvarı, İletişim Sokak No:13/B",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.77556,
+        "lon": 30.5186,
+        "radius": 68
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "kanal",
@@ -893,7 +904,8 @@
       "why": "Arifiye'de, Porsuk Bulvarı'na açılan İletişim Sokak'ta çibörekçi. yemek.com kıymalı ve peynirli çeşitlerini anıyor; Atakan & Cemile'nin Kasım 2026 videosunda geçiyor.",
       "sources": [
         "YouTube: Atakan & Cemile",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -926,6 +938,11 @@
       "address": "Paşa Mahallesi, Kemal Zeytinoğlu Caddesi No:13/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.76281,
+        "lon": 30.52479,
+        "radius": 328
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -936,7 +953,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Oggusto",
         "YouTube: Atakan & Cemile",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1021,6 +1039,11 @@
       "address": "Paşa Mahallesi, Kemal Zeytinoğlu Caddesi No:15",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.76281,
+        "lon": 30.52479,
+        "radius": 328
+      },
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "secki",
@@ -1031,7 +1054,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Oggusto",
-        "Hürriyet Seyahat"
+        "Hürriyet Seyahat",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1042,6 +1066,11 @@
       "address": "Deliklitaş Mahallesi, Değirmen Sokak No:10",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.77393,
+        "lon": 30.5206,
+        "radius": 141
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1052,7 +1081,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Oggusto",
-        "Hürriyet Seyahat"
+        "Hürriyet Seyahat",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1101,6 +1131,11 @@
       "address": "Deliklitaş Mahallesi, Değirmen Sokak No:2",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.77393,
+        "lon": 30.5206,
+        "radius": 141
+      },
       "role": "satis",
       "kind": "urun",
       "basis": "secki",
@@ -1109,7 +1144,8 @@
       "why": "Değirmen Sokak'taki turşucu. Habertürk'ün Mayıs 2026 haberi, kentin lezzet noktaları arasında bu turşucunun sahibinin sözlerine yer veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "Habertürk"
+        "Habertürk",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

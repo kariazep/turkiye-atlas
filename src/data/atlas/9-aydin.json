@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 9,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Antik kentleri, pideleri, sarılop inciri ve Kuşadası kıyısıyla bilinir.",
   "intro": "Büyük Menderes havzasındaki Aydın, antik kentler ve kıyıyla gezilir. Afrodisias'ta heykel okulunun izleri, Didim'de yarım kalmış Apollon Tapınağı, Milet, Priene, Nysa ve Magnesia'da tiyatrolar, tapınaklar görülür. Kuşadası'nda Güvercinada Kalesi, Dilek Yarımadası'nda koylar ve delta vardır. Sofrada Nazilli, Bozdoğan, Yenipazar, Söke ve Karacasu'nun ayrı ayrı tescilli pideleri, Çine köftesi ve Dalama tandırı yer alır; incir, kestane, zeytinyağı ve Kuyucak portakalı ilin ürünleridir.",
@@ -878,6 +878,11 @@
       "address": "Çarşı Mahallesi, Yörük Ali Efe Caddesi No:24",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.82164,
+        "lon": 28.19107,
+        "radius": 440
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -888,7 +893,8 @@
       "why": "Yenipazar'ın Çarşı Mahallesi'nde, Yörük Ali Efe Caddesi üstünde bir pide salonu. Ayaküstü Lezzetler'in Aralık 2023 tarihli Aydın pide rehberinde Yenipazar pidesiyle geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

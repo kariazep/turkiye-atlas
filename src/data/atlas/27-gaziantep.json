@@ -1175,6 +1175,11 @@
       "address": "Dayı Ahmet Ağa Sokak No:42/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.06466,
+        "lon": 37.37996,
+        "radius": 143
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1185,7 +1190,8 @@
       "why": "Dayı Ahmet Ağa Sokak'taki katmerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com katmeri ve simit katmeriyle anıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -1224,6 +1230,11 @@
       "address": "Gaziler Caddesi No:1/C",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.06108,
+        "lon": 37.38359,
+        "radius": 327
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "yazili",
@@ -1237,7 +1248,8 @@
       "sources": [
         "oggusto",
         "yemek.com",
-        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı"
+        "Gaziantep Büyükşehir Belediyesi Coğrafi İşaret Portalı",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -1248,6 +1260,11 @@
       "address": "Karagöz Caddesi No:5",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.06323,
+        "lon": 37.38169,
+        "radius": 230
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1259,7 +1276,8 @@
       "why": "Karagöz Caddesi'ndeki baklavacı. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com, Güllüoğlu - Ömer Güllü adıyla baklava ve şöbiyetini anıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -1590,6 +1608,11 @@
       "address": "Sanayi Mahallesi, Göllüce Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.08209,
+        "lon": 37.43131,
+        "radius": 329
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1601,7 +1624,8 @@
         "Gurman Atlas",
         "bizevdeyokuz",
         "YouTube: Oğuz Yenihayat",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -1701,6 +1725,11 @@
       "address": "Pancarlı Mahallesi, 19019 Nolu Sokak No:3",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.0736,
+        "lon": 37.3486,
+        "radius": 318
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1709,7 +1738,8 @@
       "why": "Pancarlı Mahallesi'ndeki künefeci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. yemek.com künefe, billuriye ve hasır tatlısıyla anıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },

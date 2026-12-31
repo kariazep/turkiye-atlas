@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 3,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Kaymağı, sucuğu, termal suları ve Frig kaya anıtlarıyla tanınan gastronomi şehri.",
   "intro": "Afyonkarahisar'ın merkezi, tepesinde kale bulunan volkanik bir kayanın çevresindedir. Eteğindeki Ulu Cami kırk ahşap direğiyle UNESCO listesindedir; Uzun Çarşı'da kaymaklı ekmek kadayıfı veren lokantalar bulunur. Kuzeydeki İhsaniye'de Ayazini ile Göynüş Vadisi'nin Frig mezarları, Gazlıgöl'ün kaplıcaları gezilir. Güneydeki Kocatepe, Büyük Taarruz'un yönetildiği tepedir. Kaymağın, sucuğun, bükmenin ve Şuhut keşkeğinin tescili vardır; keçe ve Bayat kilimi tescilli el sanatlarındandır.",
@@ -808,6 +808,11 @@
       "address": "Burmalı Mahallesi, Millet Caddesi, Uzun Çarşı Geçidi No:27/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.75586,
+        "lon": 30.53806,
+        "radius": 116
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -818,7 +823,8 @@
       "why": "Uzun Çarşı geçidindeki lokanta sabah keşkek, çorba ve bal-kaymakla açılır; gün içinde tandır, sulu yemekler ve sade ya da vişneli kaymaklı ekmek kadayıfı verir. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -900,6 +906,11 @@
       "address": "Milli Egemenlik Caddesi No:6",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.75572,
+        "lon": 30.53934,
+        "radius": 156
+      },
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "yazili",
@@ -910,7 +921,8 @@
       "why": "Merkezdeki dönerci sucuk döneriyle 2018 ve 2026 tarihli yazılarda anılıyor; sucuk döner iskender ve yayık ayranı da var. Gitmeden bakılmalı.",
       "sources": [
         "Oggusto",
-        "Daily Sabah"
+        "Daily Sabah",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -1139,6 +1151,11 @@
       "address": "Burmalı Mahallesi, Ulu Güllük Caddesi No:71 (Benlioğlu Konağı)",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.75884,
+        "lon": 30.53278,
+        "radius": 315
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -1148,7 +1165,8 @@
       "sources": [
         "yemek.com",
         "Afyonkarahisar İl Kültür ve Turizm Müdürlüğü",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

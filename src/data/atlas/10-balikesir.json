@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 10,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Ayvalık, Kaz Dağı, Kuş Gölü, höşmerim, Susurluk tostu ve zeytinyağıyla bilinir.",
   "intro": "Balıkesir'in güneybatısında Ayvalık ve Cunda, eski Rum kiliseleri ve Şeytan Sofrası'ndan izlenen gün batımıyla öne çıkar. Edremit'te Kaz Dağı'nın göleti ve şelalesi, kuzeyde Bandırma'nın Kuşcenneti ile Erdek yakınındaki Kyzikos vardır. Kent merkezinde Zağnos Paşa Camii ve Kuvâ-yi Milliye Müzesi görülür. Sofrada tirit, tatlıda höşmerim, yol üstünde Susurluk tostu ile ayranı bulunur. Sındırgı'nın Yağcıbedir halısı tescillidir.",
@@ -982,6 +982,11 @@
       "address": "Fevzipaşa-Vehbibey Mahallesi, Talatpaşa Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.3185,
+        "lon": 26.69255,
+        "radius": 152
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "yazili",
@@ -994,7 +999,8 @@
       "sources": [
         "Oggusto",
         "bizevdeyokuz",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1155,6 +1161,11 @@
       "address": "Fevzipaşa-Vehbibey Mahallesi, Talatpaşa Caddesi No:26",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.3185,
+        "lon": 26.69255,
+        "radius": 152
+      },
       "role": "yeme-icme",
       "kind": "kofte",
       "basis": "kanal",
@@ -1163,7 +1174,8 @@
       "why": "Ayvalık merkezde, Talatpaşa Caddesi'nde köfte ile piyaz sunan köfteci. Oğuz Yenihayat'ın Ayvalık videosunda geçiyor; bir gezi blogunun Ayvalık yazısında da adresiyle anılıyor. Gitmeden bakılmalı.",
       "sources": [
         "YouTube: Oğuz Yenihayat",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1198,6 +1210,11 @@
       "address": "Cunda, Namık Kemal Mahallesi, Ayvalık Caddesi No:20",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.33264,
+        "lon": 26.65748,
+        "radius": 146
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -1208,7 +1225,8 @@
         "Gazete Oksijen",
         "yemek.com",
         "bizevdeyokuz",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

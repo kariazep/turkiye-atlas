@@ -961,6 +961,11 @@
       "address": "Elmalı Mahallesi, 17. Sokak 2/C",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.88843,
+        "lon": 30.70361,
+        "radius": 41
+      },
       "role": "yeme-icme",
       "kind": "kofte",
       "basis": "secki",
@@ -973,7 +978,8 @@
       "sources": [
         "National Geographic",
         "In Your Pocket",
-        "İncili Gastronomi Rehberi"
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1014,6 +1020,11 @@
       "address": "Sinan Mahallesi, Peker Caddesi, 1255. Sokak, Ay İşhanı",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.88623,
+        "lon": 30.7098,
+        "radius": 90
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1027,7 +1038,8 @@
         "yemek.com",
         "Sözcü",
         "Nomado Travel",
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1144,6 +1156,11 @@
       "address": "Tahılpazarı Mahallesi, 457. Sokak No:14/B",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.88986,
+        "lon": 30.70532,
+        "radius": 68
+      },
       "role": "yeme-icme",
       "kind": "corba",
       "basis": "secki",
@@ -1156,7 +1173,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
         "Muratpaşa Belediyesi",
-        "Sözcü"
+        "Sözcü",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1190,6 +1208,11 @@
       "address": "Kızılsaray Mahallesi, Milli Egemenlik Caddesi No:13",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.89027,
+        "lon": 30.6999,
+        "radius": 385
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -1202,7 +1225,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
-        "Sabah"
+        "Sabah",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1262,6 +1286,11 @@
       "address": "Çağlayan Mahallesi, 2055. Sokak 29/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.85065,
+        "lon": 30.77003,
+        "radius": 240
+      },
       "role": "yeme-icme",
       "kind": "meyhane",
       "basis": "secki",
@@ -1272,7 +1301,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
         "MICHELIN Rehberi",
-        "Gault&Millau Türkiye"
+        "Gault&Millau Türkiye",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1422,6 +1452,11 @@
       "address": "Şirinyalı Mahallesi, 1502. Sokak, Bektaş Apartmanı No:18/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.85667,
+        "lon": 30.74467,
+        "radius": 122
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -1431,7 +1466,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
-        "National Geographic"
+        "National Geographic",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1442,6 +1478,11 @@
       "address": "Yüksekalan Mahallesi, Fethi Okyar Caddesi No:16",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.89293,
+        "lon": 30.71233,
+        "radius": 294
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1451,7 +1492,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1534,6 +1576,11 @@
       "address": "Fener Mahallesi, Tekelioğlu Caddesi, 1963. Sokak No:56/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.85255,
+        "lon": 30.75036,
+        "radius": 78
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1543,7 +1590,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1580,6 +1628,11 @@
       "address": "Şekerhane Mahallesi, Eczacılar Sokak No:7",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.54496,
+        "lon": 31.99998,
+        "radius": 144
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1587,7 +1640,8 @@
       "foods": [],
       "why": "Şekerhane Mahallesi'nde, Eczacılar Sokak'ta bir lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
