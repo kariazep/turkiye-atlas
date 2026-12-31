@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 67,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Kömür ocakları, mağaraları, Karadeniz kıyısındaki antik kenti ve bastonuyla bilinir.",
   "intro": "Zonguldak'ın öyküsü taşkömürüyle iç içedir: merkezdeki maden müzesinde ocak galerileri gezilir, Uzun Mehmet Anıtı kömürün bulunuşunu anlatır. Filyos'ta antik Tios'un tiyatrosu ve denize bakan kalesi görülür. Ereğli'de Alemdar gemisinin kopyası, konak müzesi ve Herakles söylencesiyle anılan mağaralar vardır. Devrek'in baston ustaları kızılcık dalını işler. Sofrada malay, Ereğli pidesi ve Devrek'in beyaz baklavası yer alır; Osmanlı çileği, manda yoğurdu ve kestane balı tescillidir.",
@@ -950,6 +950,11 @@
       "address": "Filyos, Belediye Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.56103,
+        "lon": 32.02071,
+        "radius": 95
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "tek-yayin",
@@ -957,7 +962,8 @@
       "foods": [],
       "why": "Çaycuma'nın Filyos beldesinde, plajın yanındaki balık lokantası. obilet 2021'de mevsim balığı ve mezeleriyle anıyor; tek kaynak bu yazı. Gitmeden bakılmalı.",
       "sources": [
-        "obilet blog"
+        "obilet blog",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

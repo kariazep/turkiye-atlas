@@ -1693,6 +1693,11 @@
       "address": "Merkezefendi Mahallesi, Mevlevihane Caddesi, Zeytinburnu",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.0147,
+        "lon": 28.91609,
+        "radius": 465
+      },
       "role": "satis",
       "kind": "firin",
       "basis": "yazili",
@@ -1704,7 +1709,8 @@
       "sources": [
         "TRT Haber",
         "Anadolu Ajansı",
-        "CNBC-e"
+        "CNBC-e",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -1842,6 +1848,11 @@
       "address": "İskenderpaşa Mahallesi, Sofular Caddesi No:51/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.0145,
+        "lon": 28.94902,
+        "radius": 253
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1857,7 +1868,8 @@
         "Gurman Atlas",
         "Hürriyet",
         "İstiklal",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2001,6 +2013,11 @@
       "address": "Zeyrek Mahallesi, Ömer Efendi Sokak No:2",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.01805,
+        "lon": 28.95428,
+        "radius": 125
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -2013,7 +2030,8 @@
         "Atlas Obscura",
         "bizevdeyokuz",
         "yolcu360 blog",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2119,6 +2137,11 @@
       "address": "Nişancı Mahallesi, Defterdar Caddesi No:18",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.04246,
+        "lon": 28.93756,
+        "radius": 101
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -2126,7 +2149,8 @@
       "foods": [],
       "why": "Eyüpsultan'ın Nişancı Mahallesi'nde muhallebici. Bakanlığın Lezzet Noktaları listesinde yer alıyor; liste hangi tatlılarla öne çıktığını yazmıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2208,6 +2232,11 @@
       "address": "Cennet Mahallesi, Yahya Kemal Beyatlı Caddesi No:12",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.99207,
+        "lon": 28.77978,
+        "radius": 275
+      },
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "secki",
@@ -2217,7 +2246,8 @@
       "sources": [
         "Gurman Atlas",
         "Oggusto",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2228,6 +2258,11 @@
       "address": "Atatürk Mahallesi, Kordonboyu Caddesi, Cüneyt Arkın Sokağı No:57",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.01669,
+        "lon": 28.59244,
+        "radius": 83
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "secki",
@@ -2235,7 +2270,8 @@
       "foods": [],
       "why": "Büyükçekmece'nin Atatürk Mahallesi'nde, Kordonboyu Caddesi yakınında balık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2273,6 +2309,11 @@
       "address": "Gümüşsuyu, Mete Caddesi No:2, Atatürk Kültür Merkezi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.03851,
+        "lon": 28.98802,
+        "radius": 200
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -2287,7 +2328,8 @@
         "MICHELIN Rehberi",
         "Habertürk",
         "Atlas Obscura",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2298,6 +2340,11 @@
       "address": "Hüseyinağa Mahallesi, Dudu Odaları Sokak No:7",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.03427,
+        "lon": 28.97712,
+        "radius": 51
+      },
       "role": "satis",
       "kind": "urun",
       "basis": "secki",
@@ -2310,7 +2357,8 @@
         "Gurman Atlas",
         "İncili Gastronomi Rehberi",
         "Hürriyet",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2429,6 +2477,11 @@
       "address": "Karaköy, Arap Cami Mahallesi, Kardeşim Sokak No:45, Grifin Han kat 4",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.02279,
+        "lon": 28.97291,
+        "radius": 87
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -2440,7 +2493,8 @@
         "Gault&Millau Türkiye",
         "MICHELIN Rehberi",
         "Oggusto",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2731,6 +2785,11 @@
       "address": "Nişantaşı, Akkavak Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.05134,
+        "lon": 28.993,
+        "radius": 133
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -2742,7 +2801,8 @@
         "İncili Gastronomi Rehberi",
         "Gault&Millau Türkiye",
         "MICHELIN Rehberi",
-        "gzt"
+        "gzt",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2753,6 +2813,11 @@
       "address": "Teşvikiye Mahallesi, Prof. Dr. Orhan Ersek Sokak No:2/B",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.05166,
+        "lon": 28.99455,
+        "radius": 206
+      },
       "role": "satis",
       "kind": "urun",
       "basis": "secki",
@@ -2764,7 +2829,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
         "Time Out İstanbul",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -2841,6 +2907,11 @@
       "address": "Sinanpaşa Mahallesi, Köyiçi Caddesi No:6",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.04353,
+        "lon": 29.00517,
+        "radius": 84
+      },
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "secki",
@@ -2853,7 +2924,8 @@
         "yemek.com",
         "gzt",
         "Time Out İstanbul",
-        "Gurman Atlas"
+        "Gurman Atlas",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -3159,6 +3231,11 @@
       "address": "Beylerbeyi, Arabacılar Sokak No:4",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.04369,
+        "lon": 29.04586,
+        "radius": 164
+      },
       "role": "yeme-icme",
       "kind": "meyhane",
       "basis": "secki",
@@ -3169,7 +3246,8 @@
         "İncili Gastronomi Rehberi",
         "Gurman Atlas",
         "Time Out İstanbul",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -3325,6 +3403,11 @@
       "address": "Maslak Mahallesi, Dereboyu 2 Caddesi No:8/1",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.11313,
+        "lon": 29.02246,
+        "radius": 321
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -3335,7 +3418,8 @@
         "İncili Gastronomi Rehberi",
         "MICHELIN Rehberi",
         "Gault&Millau Türkiye",
-        "Time Out İstanbul"
+        "Time Out İstanbul",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -3441,6 +3525,11 @@
       "address": "Yalı Mahallesi, Beşçeşmeler Sokak No:12",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.92197,
+        "lon": 29.12909,
+        "radius": 67
+      },
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "secki",
@@ -3453,7 +3542,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

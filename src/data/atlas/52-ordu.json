@@ -794,6 +794,11 @@
       "address": "Bahçelievler Mahallesi, 274. Sokak No:3",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.98324,
+        "lon": 37.88761,
+        "radius": 51
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -803,7 +808,8 @@
       ],
       "why": "Kentin Bahçelievler Mahallesi'ndeki pideci. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -814,6 +820,11 @@
       "address": "Şarkiye Mahallesi, Süleyman Felek Caddesi No:63",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.98534,
+        "lon": 37.8796,
+        "radius": 481
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -825,7 +836,8 @@
       "why": "Çarşıdaki Süleyman Felek Caddesi'nde, 1990'da açılan aile işletmesi. Habertürk'ün Ağustos 2026 haberinde Ordu pidesiyle anılıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "Habertürk"
+        "Habertürk",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1120,6 +1132,11 @@
       "address": "Düz Mahallesi, Alanarası Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.98517,
+        "lon": 37.87644,
+        "radius": 151
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1128,7 +1145,8 @@
       "why": "Çarşıda, 1962'de açılan Buket Pastanesi'nin geleneğini sürdüren pastane. İstiklal Ağustos 2026'da fındıklı acıbademiyle anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "İstiklal"
+        "İstiklal",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

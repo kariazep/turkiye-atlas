@@ -952,6 +952,11 @@
       "address": "Palmiye Mahallesi, 1202. Sokak No:4",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.78397,
+        "lon": 34.61084,
+        "radius": 97
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -963,7 +968,8 @@
       "sources": [
         "MICHELIN Rehberi",
         "yemek.com",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -974,6 +980,11 @@
       "address": "Hürriyet Mahallesi, 1743. Sokak, Çekmez Apartmanı 292/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.79303,
+        "lon": 34.59982,
+        "radius": 44
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -985,7 +996,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1018,6 +1030,11 @@
       "address": "Mesudiye Mahallesi, 5117. Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.80444,
+        "lon": 34.62733,
+        "radius": 259
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1030,7 +1047,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
         "bizevdeyokuz",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1176,6 +1194,11 @@
       "address": "Eğriçam Mahallesi, 2201. Sokak, Safa Sitesi A Blok altı 8/D",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.77355,
+        "lon": 34.56948,
+        "radius": 179
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1184,7 +1207,8 @@
       "why": "Yenişehir'in Eğriçam Mahallesi'nde yerel lokanta. Oğuz Yenihayat'ın Mayıs 2026 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

@@ -1110,6 +1110,11 @@
       "address": "Sahabiye Mahallesi, İstasyon Caddesi 40/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.72682,
+        "lon": 35.48489,
+        "radius": 491
+      },
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "secki",
@@ -1122,7 +1127,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "bizevdeyokuz",
         "Posta",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1178,6 +1184,11 @@
       "address": "Cumhuriyet Mahallesi, Vatan Caddesi No:17",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.71868,
+        "lon": 35.48844,
+        "radius": 187
+      },
       "role": "satis",
       "kind": "urun",
       "basis": "secki",
@@ -1189,7 +1200,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Haber7",
         "Oggusto",
-        "Posta"
+        "Posta",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1200,6 +1212,11 @@
       "address": "Kiçiköy Mahallesi, Ali Saip Paşa Caddesi No:119",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.68976,
+        "lon": 35.5577,
+        "radius": 370
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1209,7 +1226,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yolcu360 blog",
-        "Ekonomi Gazetesi"
+        "Ekonomi Gazetesi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1220,6 +1238,11 @@
       "address": "Han Mahallesi, Çöl Sokak No:2",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.6877,
+        "lon": 35.56134,
+        "radius": 74
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1228,7 +1251,8 @@
       "why": "Talas'ın Han Mahallesi'nde Çerkes mutfağından kahvaltı sunan yer. Ekonomi Gazetesi'nin Kayseri yazısı günü burada Çerkes kahvaltısıyla açıyor; mekânın yemeklerini tek tek saymıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "Ekonomi Gazetesi"
+        "Ekonomi Gazetesi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1239,6 +1263,11 @@
       "address": "Sahabiye Mahallesi, Teoman Sokak No:8",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.72423,
+        "lon": 35.49169,
+        "radius": 102
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1247,7 +1276,8 @@
       "why": "Kocasinan'da, Sahabiye Mahallesi'ndeki lokanta; okunan kaynaklar belirli bir yemeğini yazmıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor, Ayaküstü Lezzetler'in Ocak 2026 Kayseri videosunda geçiyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1276,6 +1306,11 @@
       "address": "Cumhuriyet Mahallesi, Nazmi Toker Caddesi No:18",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.71963,
+        "lon": 35.48821,
+        "radius": 114
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "kanal",
@@ -1289,7 +1324,8 @@
         "Oggusto",
         "Posta",
         "Dünya",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

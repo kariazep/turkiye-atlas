@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 81,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Antik tiyatrosu, şelalesi, mağaraları, Akçakoca kıyısı, kestanesi ve fındığıyla bilinir.",
   "intro": "Düzce'de Konuralp'in antik tiyatrosu ve Roma köprüsü birbirine yakındır. Akçakoca kıyısında bir Ceneviz kalesi, köylerinde çivisiz ahşap camiler vardır; Yığılca'da Sarıkaya Mağarası, Gölyaka'da kuşlarıyla Efteni Gölü gezilir. Sofrada mısır unlu köfte, acıka, mancarlı pide ve melengücceği tatlısı yer alır. Konuralp pirinci, sarı fındık, kestane, kestane balı ve kestane kabağı tescillidir; el yapımı Düzce bıçağı da öyle.",
@@ -682,6 +682,11 @@
       "address": "Kültür Mahallesi, Namık Kemal Sokak No:42/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.84264,
+        "lon": 31.15727,
+        "radius": 283
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "kanal",
@@ -692,7 +697,8 @@
       "why": "1972'den beri börek yapan şehir merkezindeki börekçi su böreğiyle tanınır; karışık Boşnak böreği ve otlu kol böreği de yapar.",
       "sources": [
         "yemek.com",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
     },

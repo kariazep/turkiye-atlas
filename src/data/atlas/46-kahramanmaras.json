@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 46,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Dövme dondurması, tarhanası, kırmızı biberi ve Germanicia mozaikleriyle bilinir.",
   "intro": "Kahramanmaraş'ın 2023 depremlerinde hasar gören Ulu Camii ve kalesi onarılıp 2026'da yeniden açıldı. Arkeoloji müzesinde fil fosilleri ve Germanicia mozaikleri görülür; mozaiklerin yerinde korunduğu alan ise kapalı görünüyor. Kuzeyde Menzelet Baraj Gölü ve cam terası, Ahır Dağı'nda kayak merkezi vardır. Çarşıda yemeni ustaları ve ahşap oyma atölyeleri çalışır. Sofrada tarhana, kelle paça ve eli böğründe öne çıkar; ekşisi sumaktan, acısı Maraş biberinden gelir.",
@@ -861,6 +861,11 @@
       "address": "Kurtuluş Mahallesi, 42015. Sokak No:3/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.58393,
+        "lon": 36.92705,
+        "radius": 33
+      },
       "role": "yeme-icme",
       "kind": "corba",
       "basis": "secki",
@@ -870,7 +875,8 @@
       ],
       "why": "Kurtuluş Mahallesi'ndeki paçacı, Tarihi Kardeşler Lokantası adıyla da biliniyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

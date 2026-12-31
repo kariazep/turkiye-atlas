@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 70,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Kaya ambarları, Karamanoğlu yapıları ve obrukta olgunlaşan tulum peyniriyle bilinir.",
   "intro": "Karaman, adını taşıyan beyliğin medrese ve camileriyle gezilir: merkezde Hatuniye Medresesi ve Aktekke Camii, Ermenek'te Tol Medrese ve Ulu Cami. Merkezdeki kale Ekim 2026'da ziyarete kapalıydı. Karadağ'ın yamaçlarında Bizans kiliselerinin kalıntıları, Taşkale çevresinde kayaya oyulmuş tahıl ambarları, Manazan ve İncesu mağaraları vardır. Sofrada guymak tatlısı, calla ve şebit pilavı yer alır; Divle peyniri obruk mağarasında olgunlaşır.",
@@ -783,6 +783,11 @@
       "address": "1. İstasyon Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.18999,
+        "lon": 33.21451,
+        "radius": 340
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "tek-yayin",
@@ -790,7 +795,8 @@
       "foods": [],
       "why": "İstasyon Caddesi'nde künefeci ve tatlıcı. Bir bilet sitesinin 2020 tarihli yemek yazısında geçiyor. Gitmeden bakılmalı.",
       "sources": [
-        "obilet blog"
+        "obilet blog",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

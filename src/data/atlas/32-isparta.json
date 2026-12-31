@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 32,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Gülü, lavantası, halısı ve elmasıyla; Eğirdir Gölü ve Davraz kayak merkeziyle bilinir.",
   "intro": "Isparta'da göl kıyısı, kayak pistleri ve antik kentler aynı gezide görülür. Eğirdir'de kale, eski bir medrese ve suyu son yıllarda çekilen göl; Yalvaç'ta Pisidia Antiokheia, Sütçüler'de Adada ve Yazılı Kanyon görülür. Kışın Davraz'da kayılır, yazın Kuyucak'ta lavanta açar. Gül mayıstan temmuza toplanır; suyu, lokumu ve şerbeti yapılır. Sofrada kabune pilavı, Uluborlu banağı, fırın kebabı ve Yalvaç güllacı vardır.",
@@ -989,6 +989,11 @@
       "address": "Kutlubey Mahallesi, 1009. Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.76486,
+        "lon": 30.55534,
+        "radius": 32
+      },
       "role": "yeme-icme",
       "kind": "corba",
       "basis": "yazili",
@@ -997,7 +1002,8 @@
       "why": "Kent merkezinde kebap ve ızgara da yapan çorbacı. biletbayi kelle paça çorbasıyla, enuygun banakla anıyor. Gitmeden bakılmalı.",
       "sources": [
         "biletbayi",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

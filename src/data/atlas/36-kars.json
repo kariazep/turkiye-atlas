@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 36,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Ani'nin surları, sarıçamlar arasında kayak, gravyer ve kurutulmuş kaz etiyle bilinir.",
   "intro": "Kars, ortalama yüksekliği 1.971 metre olan ve kışı ekimden nisana uzanan bir platodadır. Kent merkezinde bazalt kale, eteğinde Kümbet Camii ile Taşköprü ve Rus döneminden kalma yapılar görülür. Arpaçay kıyısındaki Ani, surları ve kiliseleriyle UNESCO Dünya Mirası Listesi'ndedir. Sarıkamış'ta sarıçam ormanında kayılır, şehitlikler ziyaret edilir. Sofrada piti ve hangel vardır; kaz eti, kete, kaşar, gravyer ve bal tescillidir.",
@@ -750,6 +750,11 @@
       "address": "Yusufpaşa Mahallesi, Atatürk Caddesi No:1 (gitmeden sorulmalı)",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.60728,
+        "lon": 43.0944,
+        "radius": 463
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -768,7 +773,8 @@
         "YouTube: Ayaküstü Lezzetler",
         "obilet blog",
         "yemek.com",
-        "Turkey from the Inside"
+        "Turkey from the Inside",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-24"
     },
@@ -929,6 +935,11 @@
       "address": "Atatürk Caddesi No:276",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.60728,
+        "lon": 43.0944,
+        "radius": 463
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "yazili",
@@ -939,7 +950,8 @@
       "why": "Atatürk Caddesi'nde bir kebap lokantası. Hürriyet 2004'te ızgara, döner ve pidesiyle, Fodor's ali nazik, ejder kebabı ve kazıyla aynı adreste anıyor. Gitmeden bakılmalı.",
       "sources": [
         "Hürriyet",
-        "Fodor's"
+        "Fodor's",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },

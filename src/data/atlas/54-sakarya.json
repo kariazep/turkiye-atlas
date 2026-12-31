@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 54,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Sapanca Gölü, Justinianus Köprüsü, Taraklı evleri ve ıslama köftesiyle bilinir.",
   "intro": "Sakarya'da göl, longoz ve eski yerleşim aynı geziye sığar. Serdivan'da 6. yüzyıldan kalma Justinianus Köprüsü, Taraklı'da ahşap evler görülür. Doğa için Sapanca ve Poyrazlar gölleri, Karasu'da Acarlar Longozu ile nehrin Karadeniz'e döküldüğü kıyı vardır. Adapazarı'nda sofranın başında ıslama köfte durur, üstüne kabak tatlısı yenir. Geyve ayvasıyla, Kaynarca darıdan yapılan üre tatlısıyla anılır.",
@@ -871,6 +871,11 @@
       "address": "Çark Caddesi, Kanara Sokak No:1/B",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.779,
+        "lon": 30.39586,
+        "radius": 177
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -879,7 +884,8 @@
       "why": "Adapazarı merkezinde ev yemekleri yapan lokanta; Atakan & Cemile'nin Eylül 2026 videosunda geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "YouTube: Atakan & Cemile"
+        "YouTube: Atakan & Cemile",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1021,6 +1027,11 @@
       "address": "Hacımurat Mahallesi, Mimar Sinan Caddesi No:6",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.39832,
+        "lon": 30.49244,
+        "radius": 253
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1028,7 +1039,8 @@
       "foods": [],
       "why": "Taraklı'nın Hacımurat Mahallesi'nde, adında kuru fasulye geçen lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1039,6 +1051,11 @@
       "address": "Yeni Mahalle, İpsiz Recep Caddesi No:45",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.12076,
+        "lon": 30.64751,
+        "radius": 211
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "secki",
@@ -1046,7 +1063,8 @@
       "foods": [],
       "why": "Karasu'da, Yeni Mahalle'de balık lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
