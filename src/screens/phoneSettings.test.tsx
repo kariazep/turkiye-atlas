@@ -4,11 +4,12 @@ import { act, type ReactNode } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MarkSheetProvider } from '../components/MarkSheet';
+import { createCapacitorLocationSource } from '../lib/location/capacitor';
 import { EMPTY_JOURNAL } from '../lib/journal/model';
 import { readyState } from '../lib/journal/controller';
 import { JournalProvider } from '../lib/journal/react';
 import { IDLE_STATE, createLocationController, type LocationStatus } from '../lib/location/controller';
-import type { PermissionCheck } from '../lib/location/source';
+import type { LocationSource, PermissionCheck } from '../lib/location/source';
 import { LocationProvider } from '../lib/location/react';
 import { NavigationProvider } from '../lib/navigation';
 import { OwnDraftProvider } from '../lib/ownDrafts';
@@ -56,12 +57,13 @@ const SCREENS: readonly [string, Screen][] = [
 ];
 
 // settings verilmezse ekran platformun eklentisini kendisi arar (burada tarayıcı: yoktur).
-function start(screen: Screen, status: LocationStatus, settings?: PhoneSettingsApi | null) {
+// source verilirse denetleyici sahte kaynak yerine onu kullanır.
+function start(screen: Screen, status: LocationStatus, settings?: PhoneSettingsApi | null, source?: LocationSource) {
   const locate = vi.fn(() => new Promise<never>(() => {}));
   // Uygulama öne dönünce yapılan yoklamanın sonucu.
   let permission: PermissionCheck = 'prompt';
   const location = createLocationController({
-    source: { check: () => Promise.resolve(permission), locate },
+    source: source ?? { check: () => Promise.resolve(permission), locate },
     initialState: { ...IDLE_STATE, status },
   });
   unmount = mount(
@@ -279,5 +281,56 @@ describe('kendi yerin formu', () => {
       unmount();
     }
     unmount = () => {};
+  });
+});
+
+describe('konum kapalıyken yeniden istek (gerçek bağlayıcı, sahte eklenti)', () => {
+  // Google Play hizmeti olmayan telefon: konum isteği zaman aşımına düşer, yoklama "konum servisi kapalı" der.
+  function phone() {
+    // İki yöntemin çağrıları, yapıldıkları sırayla.
+    const calls: string[] = [];
+    const reject = (name: string, code: string) => async () => {
+      calls.push(name);
+      throw Object.assign(new Error('eklenti hatası'), { code });
+    };
+    const plugin = {
+      checkPermissions: vi.fn(reject('checkPermissions', 'OS-PLUG-GLOC-0007')),
+      getCurrentPosition: vi.fn(reject('getCurrentPosition', 'OS-PLUG-GLOC-0010')),
+    };
+    return { calls, source: createCapacitorLocationSource(async () => plugin) };
+  }
+
+  // Açılış yoklaması bittikten sonra basılır; yalnız basıştan sonraki çağrılar döner.
+  async function retry(screen: Screen, name: string) {
+    const { calls, source } = phone();
+    start(screen, 'off', fakeSettings(), source);
+    await act(async () => {});
+    const before = calls.length;
+    await tap(name);
+    return calls.slice(before);
+  }
+
+  it('Yakınımda: "Yeniden dene" kapalı konum ekranında bırakır', async () => {
+    await retry(SCREENS[0][1], nearby.off.action);
+    expect(shown()).toContain(nearby.off.title);
+    expect(shown()).toContain(nearby.off.phoneBody);
+    expect(button(LOCATION)).toBeDefined();
+    expect(button(nearby.off.action)).toBeDefined();
+    expect(shown()).not.toContain(nearby.error.title);
+  });
+
+  it('kendi yerin formu: "Bulunduğum yeri yaz" kapalı konumu söyler', async () => {
+    await retry(SCREENS[1][1], ownPlace.point.locate);
+    expect(shown()).toContain(nearby.off.title);
+    expect(shown()).toContain(ownPlace.point.offOnPhone);
+    expect(button(LOCATION)).toBeDefined();
+    expect(shown()).not.toContain(nearby.error.body);
+  });
+
+  it.each([
+    ['Yakınımda', SCREENS[0][1], nearby.off.action],
+    ['kendi yerin formu', SCREENS[1][1], ownPlace.point.locate],
+  ] as const)('%s: basış konumu bir kez ister, ardından bir kez yoklar', async (_, screen, name) => {
+    expect(await retry(screen, name)).toEqual(['getCurrentPosition', 'checkPermissions']);
   });
 });

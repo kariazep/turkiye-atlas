@@ -1,8 +1,9 @@
 // Capacitor bağlayıcısının eklenti kodu çevirisi; eklenti taklit edilir, gerçek eklenti yüklenmez.
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PermissionState } from '@capacitor/core';
 import type { Position } from '@capacitor/geolocation';
 import { POSITION_OPTIONS, createCapacitorLocationSource, mapLocateError, type GeolocationApi } from './capacitor';
+import { IDLE_STATE, LOCATE_TIMEOUT_MS, createLocationController, type LocationState } from './controller';
 import { LocationSourceError } from './source';
 
 function status(location: PermissionState, coarseLocation: PermissionState) {
@@ -145,5 +146,165 @@ describe('gerçek eklenti yükleyicisi', () => {
     } finally {
       clearTimeout(timer);
     }
+  });
+});
+
+const SERVICES_OFF = 'OS-PLUG-GLOC-0007';
+
+// İstek verilen kodla düşer; yoklama verilen işlemle yanıtlanır ve çağrıları sayılır.
+function failingPlugin(code: unknown, check: GeolocationApi['checkPermissions'] = rejectWithCode(SERVICES_OFF)) {
+  const checkPermissions = vi.fn(check);
+  const getCurrentPosition = vi.fn(rejectWithCode(code));
+  const { source } = fakePlugin({ checkPermissions, getCurrentPosition });
+  return { source, checkPermissions, getCurrentPosition };
+}
+
+describe('locate: konum servisi kapalıysa', () => {
+  it('zaman aşımından (0010) sonra yoklama 0007 derse off', async () => {
+    const { source } = failingPlugin('OS-PLUG-GLOC-0010');
+    await expect(source.locate()).rejects.toMatchObject({ kind: 'off' });
+  });
+
+  it.each(['OS-PLUG-GLOC-0002', 'OS-PLUG-GLOC-0014', 'OS-PLUG-GLOC-0015', 'OS-PLUG-GLOC-9999', undefined])(
+    'alınamayan konumdan (%s) sonra yoklama 0007 derse off',
+    async (code) => {
+      const { source } = failingPlugin(code);
+      await expect(source.locate()).rejects.toMatchObject({ kind: 'off' });
+    },
+  );
+
+  describe.each([
+    ['OS-PLUG-GLOC-0010', 'timeout'],
+    ['OS-PLUG-GLOC-0002', 'unavailable'],
+    [2, 'unavailable'],
+    [3, 'timeout'],
+  ] as const)('istek %s ile düşünce', (code, kind) => {
+    it.each([
+      ['granted', async () => status('granted', 'granted')],
+      ['prompt', async () => status('prompt', 'prompt')],
+      ['denied', async () => status('denied', 'denied')],
+      ['0007 dışında bir kodla ret', rejectWithCode('OS-PLUG-GLOC-0002')],
+    ])(`yoklama %s ise tür ${kind} kalır`, async (_, check) => {
+      const { source } = failingPlugin(code, check);
+      await expect(source.locate()).rejects.toMatchObject({ kind });
+    });
+  });
+
+  it.each([
+    ['OS-PLUG-GLOC-0003', 'denied'],
+    ['OS-PLUG-GLOC-0007', 'off'],
+    ['OS-PLUG-GLOC-0009', 'off'],
+    ['OS-PLUG-GLOC-0016', 'off'],
+    ['OS-PLUG-GLOC-0017', 'off'],
+  ])('istek %s ile düşünce (%s) yoklama yapılmaz', async (code, kind) => {
+    const { source, checkPermissions } = failingPlugin(code);
+    await expect(source.locate()).rejects.toMatchObject({ kind });
+    expect(checkPermissions).not.toHaveBeenCalled();
+  });
+
+  it('istek başarılıysa yoklama yapılmaz', async () => {
+    const checkPermissions = vi.fn(rejectWithCode(SERVICES_OFF));
+    const { source } = fakePlugin({ checkPermissions });
+    expect(await source.locate()).toEqual({ lat: 38.6748, lon: 39.2225, accuracy: 15 });
+    expect(checkPermissions).not.toHaveBeenCalled();
+  });
+
+  it('önce konum istenir, yoklama sonra ve birer kez yapılır', async () => {
+    const calls: unknown[][] = [];
+    const { source } = fakePlugin({
+      getCurrentPosition: (options) => {
+        calls.push(['getCurrentPosition', options]);
+        return rejectWithCode('OS-PLUG-GLOC-0010')();
+      },
+      checkPermissions: () => {
+        calls.push(['checkPermissions']);
+        return rejectWithCode(SERVICES_OFF)();
+      },
+    });
+    await expect(source.locate()).rejects.toMatchObject({ kind: 'off' });
+    expect(calls).toEqual([['getCurrentPosition', POSITION_OPTIONS], ['checkPermissions']]);
+  });
+});
+
+describe('denetleyiciyle zincir: istek zaman aşımı, yoklama 0007', () => {
+  function chain(initialState: LocationState) {
+    const { source } = failingPlugin('OS-PLUG-GLOC-0010');
+    const controller = createLocationController({ source, initialState });
+    const seen: string[] = [];
+    controller.subscribe(() => seen.push(controller.getState().status));
+    return { controller, seen };
+  }
+
+  const OFF: LocationState = { ...IDLE_STATE, status: 'off' };
+
+  it('request: locating, sonra off; arada error yok', async () => {
+    const { controller, seen } = chain(OFF);
+    await controller.request();
+    expect(seen).toEqual(['locating', 'off']);
+    expect(controller.getState().errorKind).toBe('off');
+  });
+
+  it('refresh: durum off olur, eldeki konum kalır', async () => {
+    const before = { lat: 38.6748, lon: 39.2225, accuracy: 15, at: 0 };
+    const { controller } = chain({ ...IDLE_STATE, status: 'ready', position: before });
+    await controller.refresh();
+    expect(controller.getState().status).toBe('off');
+    expect(controller.getState().position).toBe(before);
+  });
+
+  it('requestFresh: null döner, durum off olur', async () => {
+    const { controller } = chain(OFF);
+    expect(await controller.requestFresh()).toBeNull();
+    expect(controller.getState()).toMatchObject({ status: 'off', errorKind: 'off' });
+  });
+});
+
+describe('denetleyiciyle zincir: yoklama hiç dönmezse', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  // Konum istenir; istek hemen düşer, yoklama bekler. Emniyet süresinden 1 ms önceye gelinir.
+  async function almostTimedOut() {
+    let answerCheck = () => {};
+    const { source, getCurrentPosition } = failingPlugin(
+      'OS-PLUG-GLOC-0010',
+      () =>
+        new Promise<never>((_, reject) => {
+          answerCheck = () => reject(Object.assign(new Error('eklenti hatası'), { code: SERVICES_OFF }));
+        }),
+    );
+    const controller = createLocationController({ source, initialState: { ...IDLE_STATE, status: 'off' } });
+    void controller.request();
+    await vi.advanceTimersByTimeAsync(LOCATE_TIMEOUT_MS - 1);
+    expect(controller.getState().status).toBe('locating');
+    return { controller, getCurrentPosition, answerCheck: () => answerCheck() };
+  }
+
+  it('40. saniyede zaman aşımı sayılır', async () => {
+    const { controller } = await almostTimedOut();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(controller.getState()).toMatchObject({ status: 'error', errorKind: 'timeout' });
+  });
+
+  it('40. saniyeden sonra yeni istek açılabilir', async () => {
+    const { controller, getCurrentPosition } = await almostTimedOut();
+    await vi.advanceTimersByTimeAsync(1);
+    void controller.request();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(controller.getState().status).toBe('locating');
+    expect(getCurrentPosition).toHaveBeenCalledTimes(2);
+  });
+
+  it('40. saniyeden sonra gelen off durumu değiştirmez', async () => {
+    const { controller, answerCheck } = await almostTimedOut();
+    await vi.advanceTimersByTimeAsync(1);
+    answerCheck();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(controller.getState()).toMatchObject({ status: 'error', errorKind: 'timeout' });
   });
 });

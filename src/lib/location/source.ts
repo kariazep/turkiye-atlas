@@ -17,7 +17,7 @@ export interface LocationSource {
   // Yalnızca izni ve konum servisini yoklar; konum istemez, izin penceresi açmaz.
   check(): Promise<PermissionCheck>;
   // Konumu bir kez alır. Android'de izin yoksa sistem penceresi eklenti tarafından açılır.
-  // Hata durumunda LocationSourceError ile reddeder.
+  // Hata durumunda LocationSourceError ile reddeder; konum servisi kapalıysa türü off olur (izin reddi önce gelir: denied).
   locate(): Promise<Fix>;
 }
 

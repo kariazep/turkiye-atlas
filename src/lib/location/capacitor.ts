@@ -68,15 +68,18 @@ function loadPlugin(): Promise<GeolocationApi> {
 }
 
 export function createCapacitorLocationSource(load: () => Promise<GeolocationApi> = loadPlugin): LocationSource {
+  // Yoklama: check() ve locate() aynı kuralı kullanır.
+  async function check(): Promise<PermissionCheck> {
+    try {
+      const plugin = await load();
+      return mapPermissionStatus(await plugin.checkPermissions());
+    } catch (error) {
+      return errorCode(error) === CODE_SERVICES_OFF ? 'off' : 'prompt';
+    }
+  }
+
   return {
-    async check() {
-      try {
-        const plugin = await load();
-        return mapPermissionStatus(await plugin.checkPermissions());
-      } catch (error) {
-        return errorCode(error) === CODE_SERVICES_OFF ? 'off' : 'prompt';
-      }
-    },
+    check,
     async locate(): Promise<Fix> {
       try {
         const plugin = await load();
@@ -87,7 +90,13 @@ export function createCapacitorLocationSource(load: () => Promise<GeolocationApi
           accuracy: position.coords.accuracy,
         };
       } catch (error) {
-        throw new LocationSourceError(mapLocateError(error));
+        const kind = mapLocateError(error);
+        // Eklenti konum isterken konum servisine bakmaz: servis kapalıyken de zaman aşımı ya da alınamadı dönebilir.
+        // Nedeni yalnız yoklama söyler. "denied" yoklanmaz: yoklama izne bakmadan "off" der ve izin reddini ezer.
+        if ((kind === 'timeout' || kind === 'unavailable') && (await check()) === 'off') {
+          throw new LocationSourceError('off');
+        }
+        throw new LocationSourceError(kind);
       }
     },
   };
