@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 78,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Safranbolu konakları, safranı ve lokumu, kanyonu ve mozaikli antik kentiyle bilinir.",
   "intro": "Karabük gezisinin merkezi Safranbolu'dur: 1994'ten beri UNESCO Dünya Mirası Listesi'ndeki kentte konaklar, 17. yüzyıldan kalma han ve arastalar bir arada durur. Kentin kuzeyinde Tokatlı Kanyonu, su kemeri ve cam seyir terası, Bulak köyünde Mencilis Mağarası vardır. Eskipazar'daki Hadrianopolis hayvan figürlü mozaikleriyle tanınır. Sofrada peruhi, bükme ve kuyu kebabı yer alır; safran, lokum, Eflani hindi bandırması ve Yenice ıhlamur balı tescillidir.",
@@ -118,39 +118,51 @@
       "kind": "muze",
       "lat": 41.24413,
       "lon": 32.69423,
-      "hook": "Üç katlı konakta eski giysiler, mutfak eşyası ve ahşap işçiliği sergilenir.",
+      "hook": "Harem ve selamlığıyla eski bir Safranbolu evinin içi gezilir.",
       "priority": "vakit-varsa",
-      "why": "Selamlık ve harem bölümleri ile ikisi arasında yemek geçiren döner dolabı olan geleneksel bir Safranbolu evi; içinde hamam ve düğün sahneleri canlandırılır. 1979'da kamulaştırılıp onarıldı, bugün müze ev; son onarımı 2021'de bitti.",
+      "why": "Taş zemin katın üstünde, sofa çevresinde planlanmış ahşap çatkılı iki kat yükselir. Adı, sahibi kışla komutanı Hacı Mehmet Efendi'nin yarbaya denk kaymakam rütbesinden gelir. 19. yüzyıl başında yapıldığı sanılır; 1979'da kamulaştırıldı, onarılıp 1981'de açıldı; bugün müze evdir.",
       "ids": {
         "osm": "node/4460520394"
       },
       "sources": [
         "Haber7",
         "Posta",
-        "Lonely Planet",
         "Sözcü",
-        "Bengütürk"
+        "Bengütürk",
+        "Safranbolu Turizm Danışma Bürosu rehberi",
+        "Safranbolu Belediyesi",
+        "Karabük İl Kültür ve Turizm Müdürlüğü",
+        "Visit Karabük",
+        "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-31"
     },
     {
       "id": "78-hidirlik-tepesi",
       "name": "Hıdırlık Tepesi",
       "district": "Safranbolu",
       "kind": "seyir",
-      "lat": 41.24944,
-      "lon": 32.68333,
-      "hook": "Yağmur duasına çıkılan tepede manzaraya karşı çay molası verilir.",
+      "lat": 41.24376,
+      "lon": 32.69499,
+      "hook": "Bir zamanlar yağmur duasına çıkılan tepede bugün manzaraya karşı çay içilir.",
       "priority": "vakit-varsa",
-      "why": "Eski Çarşı'nın hemen üstündeki tepeden konakların çatıları ve çarşı bir bakışta görülür; tepede 18. ve 19. yüzyıldan kalma türbeler, aralarında Hasan Paşa Türbesi bulunur. Hıdırellez kutlamaları burada yapılır.",
+      "why": "Tarihî merkeze bakan tepeden eski Safranbolu bir bakışta görülür. Tepede Köstendil Kaymakamı Hasan Paşa'nın 1845 tarihli türbesi, Hızır Paşa'nın makamı ve iki namazgâh bulunur. Burası kente ilk gelen Türklerin yerleştiği, Hıdırellez'in kutlandığı yer olarak anılır.",
+      "ids": {
+        "osm": "node/3762782445"
+      },
       "sources": [
         "Sözcü (AA)",
         "enuygun",
         "yemek.com",
         "Bengütürk",
-        "yolcu360 blog"
+        "yolcu360 blog",
+        "goturkiye.com",
+        "Safranbolu Turizm Danışma Bürosu rehberi",
+        "Safranbolu Belediyesi",
+        "Visit Karabük",
+        "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-31"
     },
     {
       "id": "78-yoruk-koyu",
