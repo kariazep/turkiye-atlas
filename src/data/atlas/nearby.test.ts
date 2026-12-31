@@ -4,7 +4,7 @@ import { distanceKm } from '../../lib/distance';
 import type { Journal } from '../../lib/journal/model';
 import { RADIUS_OPTIONS } from '../../lib/location/controller';
 import { atlasByPlate } from './index';
-import { currentPlate, filterNearby, nearbyRecords, nearestRecord, recordsByDistance, unlocatedVenueCount, type NearbyFilters } from './nearby';
+import { currentPlate, filterNearby, locatedEntries, nearbyRecords, nearestRecord, recordsByDistance, unlocatedVenueCount, type NearbyFilters } from './nearby';
 import type { AtlasFile, AtlasFood, AtlasPlace, AtlasVenue } from './types';
 
 const BASE = { sources: ['test'], verifiedOn: '2026-12-13' };
@@ -46,6 +46,13 @@ const fakeSource: Record<number, AtlasFile> = {
     [venue('b-mekan-15km', 'Mekân On Beş', 39.135, 39.0)],
   ),
 };
+
+describe('yaklaşık konumlu mekân', () => {
+  it('konumsuz sayılır: konumlu kayıtlara girmez', () => {
+    const approx = { ...venue('a-yaklasik', 'Yaklaşık', null, null), approx: { lat: 39.0, lon: 39.0, radius: 100 } };
+    expect(locatedEntries({ 23: atlas(23, [], [approx]) })).toEqual([]);
+  });
+});
 
 describe('Yakınımda derlemesi (sahte iki il)', () => {
   it('yarıçap içindeki kayıtlar il fark etmeden, yakından uzağa listelenir', () => {

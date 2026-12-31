@@ -462,3 +462,15 @@ describe('rastgele defterlerde', () => {
     }
   });
 });
+
+describe('yaklaşık konumlu mekân', () => {
+  it('konumsuz sayılır: dosyaya girmez', () => {
+    const [venue] = atlasByPlate[23].venues;
+    const approx = { ...venue, status: undefined, lat: null, lon: null, approx: { lat: 38.68, lon: 39.22, radius: 100 } };
+    const source = { 23: { ...atlasByPlate[23], venues: [approx] } };
+    const set: PointSet = { id: 'x', name: 'x', file: { base: 'x', fallback: 'x' }, route: false, keys: [`mekan:${venue.id}`] };
+    const { points, skipped } = selectPoints(set, source, false);
+    expect(points).toEqual([]);
+    expect(skipped.unlocated).toBe(1);
+  });
+});

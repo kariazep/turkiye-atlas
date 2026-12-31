@@ -93,6 +93,11 @@ describe('kayda yazma', () => {
     expect(files[0].text).toBe(toText(expected));
   });
 
+  it('mekânın yaklaşık konumu boylamın hemen arkasındadır', () => {
+    const { venues } = RECORD_ORDER;
+    expect(venues[venues.indexOf('lon') + 1]).toBe('approx');
+  });
+
   it('mekânın türü ve yolu, rolün arkasında ve kuruluş yılının önündedir', () => {
     const { venues } = RECORD_ORDER;
     expect(venues.slice(venues.indexOf('role'), venues.indexOf('founded') + 1)).toEqual(['role', 'kind', 'basis', 'founded']);

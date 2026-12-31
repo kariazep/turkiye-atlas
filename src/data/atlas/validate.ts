@@ -27,6 +27,7 @@ import {
   VENUE_KINDS,
   VENUE_ROLES,
   VENUE_SELECTION_SOURCES,
+  type ApproxPosition,
   type AtlasBuy,
   type AtlasFile,
   type AtlasFood,
@@ -71,6 +72,11 @@ const MAX_BUY_SOURCES = 3;
 const MAX_BUY_SOURCE_NAME_LENGTH = 60;
 const MAX_BUY_SOURCE_NOTE_LENGTH = 90;
 const MIN_FOUNDED = 1000;
+// Yaklaşık konumun en kötü sapması (metre) ve koordinatının ondalık hanesi.
+const MAX_APPROX_RADIUS = 500;
+const APPROX_DECIMALS = 5;
+// Yaklaşık nokta sokak çizgisinden hesaplanır; kaynağı kayıtta yazar.
+const APPROX_SOURCE = 'OpenStreetMap';
 
 // Genel "en az iki kaynak" kuralının dışındaki yollar: ilk üçü tek kaynakla girer, "yazili"nin kendi sayımı checkBasis'tedir.
 const OWN_SOURCE_RULE_BASES: readonly unknown[] = ['secki', 'kanal', 'tek-yayin', 'yazili'] satisfies VenueBasis[];
@@ -171,6 +177,7 @@ const RECORD_FIELDS: { [S in SectionName]: Fields<SectionRecords[S]> } = {
     address: true,
     lat: true,
     lon: true,
+    approx: true,
     foods: true,
     why: true,
     founded: true,
@@ -181,6 +188,7 @@ const RECORD_FIELDS: { [S in SectionName]: Fields<SectionRecords[S]> } = {
   buys: { ...COMMON_FIELDS, kind: true, description: true, registration: true, whereToBuy: true },
 };
 const IDS_FIELDS: Fields<RecordIds> = { wikidata: true, osm: true };
+const APPROX_FIELDS: Fields<ApproxPosition> = { lat: true, lon: true, radius: true };
 const LINK_FIELDS: Fields<RecordLink> = { label: true, url: true };
 const REGISTRATION_FIELDS: Fields<Registration> = { no: true, date: true, holder: true, area: true, group: true };
 const BUY_SOURCE_FIELDS: Fields<BuySource> = { name: true, kind: true, district: true, note: true };
@@ -419,6 +427,45 @@ function checkBasis({ basis, sources, why }: Rec, err: Report) {
   }
   if (basis === 'tek-yayin' && !(typeof why === 'string' && why.endsWith(CHECK_FIRST_NOTE))) {
     err('why', `basis "tek-yayin" iken "${CHECK_FIRST_NOTE}" ile bitmeli`);
+  }
+}
+
+// Mekânın yaklaşık konumu; rec ve err kaydın, approx iç nesnenindir. Nokta 50 metre denetimine girmez: aynı sokaktaki
+// mekânlar aynı noktayı alır.
+function checkApprox(rec: Rec, err: Report, approx: FieldChecks, plate: number | null, contains: ValidateOptions['contains']) {
+  if (typeof rec.lat === 'number' || typeof rec.lon === 'number') err('approx', 'kesin koordinat varken yaklaşık konum durmaz');
+  approx.onlyFields(APPROX_FIELDS);
+
+  // Dönüş: il sınırı sınamasına girebilecek sayı; değilse null.
+  const coordinate = (field: 'lat' | 'lon', min: number, max: number): number | null => {
+    const value = approx.rec[field];
+    if (typeof value !== 'number' || !Number.isFinite(value)) {
+      approx.err(field, 'sayı olmalı');
+      return null;
+    }
+    const scale = 10 ** APPROX_DECIMALS;
+    if (Math.round(value * scale) / scale !== value) {
+      approx.err(field, `en çok ${APPROX_DECIMALS} ondalık hane olmalı`);
+    }
+    if (value < min || value > max) {
+      approx.err(field, `${value} Türkiye sınırları dışında (${min}..${max})`);
+      return null;
+    }
+    return value;
+  };
+  const lat = coordinate('lat', LAT_MIN, LAT_MAX);
+  const lon = coordinate('lon', LON_MIN, LON_MAX);
+  if (lat !== null && lon !== null && plate !== null && contains && !contains(plate, lat, lon)) {
+    approx.err('lat', `koordinat (${lat}, ${lon}) ${plate} plakalı ilin sınırı dışında`);
+  }
+
+  const { radius } = approx.rec;
+  if (!Number.isInteger(radius) || (radius as number) < 1 || (radius as number) > MAX_APPROX_RADIUS) {
+    approx.err('radius', `1 ile ${MAX_APPROX_RADIUS} arasında tam sayı olmalı`);
+  }
+
+  if (!(Array.isArray(rec.sources) && rec.sources.includes(APPROX_SOURCE))) {
+    err('sources', `approx varken "${APPROX_SOURCE}" kaynağı olmalı`);
   }
 }
 
@@ -784,6 +831,8 @@ export function validateAtlas(
       counts.venuesWithoutCoords += 1;
       c.warn('lat', 'mekânın koordinatı yok');
     }
+    const approx = c.optObject('approx');
+    if (approx) checkApprox(c.rec, c.err, approx, plate, options.contains);
     const venueFoods = c.rec.foods;
     if (!Array.isArray(venueFoods)) {
       c.err('foods', 'lezzet kimliklerinin dizisi olmalı');

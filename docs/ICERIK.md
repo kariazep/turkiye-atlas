@@ -149,6 +149,7 @@ Kaynaklar taranıp lezzetin satıldığı ya da yendiği yer bulunamadıysa `how
 | `district` | İlçe | İlçe adı ya da `Merkez` (bölüm 7); birden çok ilçe virgülle; en çok 280 | evet | `"Merkez"` |
 | `address` | Adres | Metin, en çok 280; bilinmiyorsa `""` | evet | `"Hürriyet Caddesi No:43"` |
 | `lat`, `lon` | Enlem ve boylam | İkisi birlikte sayı ya da ikisi birlikte `null` | evet | `38.67499`, `39.22246` |
+| `approx` | Adresteki sokaktan hesaplanan yaklaşık konum; kuralı 3.2'de | `lat`, `lon` (derece, en çok beş ondalık hane) ve `radius` (metre, tam sayı, 1–500); yalnız kayıttaki `lat` ve `lon` `null` iken | hayır | `{ "lat": 38.67499, "lon": 39.22246, "radius": 120 }` (biçim) |
 | `foods` | Burada bulunan lezzetler | Aynı dosyadaki lezzetlerin kimlikleri; boş olabilir (`[]`), o zaman `kind` zorunlu | evet | `["23-dolanger"]` |
 | `why` | Neden önerildiği | Metin, en çok 280 | evet | `"Çarşıdaki bu tatlıcı, kaymaklı ve sade dolangeri için öneriliyor."` |
 | `founded` | Kuruluş yılı | Tam sayı; en az 1000, en çok dosyanın `updatedOn` yılı | hayır | `1950` (biçim) |
@@ -345,6 +346,13 @@ Bu alanlara yalnızca aşağıdaki değerler yazılır. Yeni bir değere gerek d
 - Her kayıt birbirinden bağımsız en az iki kaynağa dayanır; mekânın kuralı bir sonraki maddededir. Yer kaydında bunların en az biri sınıf 1 ya da 2'dir.
 - Mekân dört yoldan biriyle girer; yol kaydın `basis` alanına yazılır. **Seçki** (`secki`): Bakanlığın Lezzet Noktaları listesinde, Gurman Atlas'ta, MICHELIN, Gault&Millau ya da İncili rehberinin son baskısında yer alan mekân tek kaynakla girer. **Kanal** (`kanal`): kanal listesindeki bir kanalın son iki takvim yılındaki videosunda adıyla geçen mekân tek kaynakla girer; daha eski video bir yazılı kaynakla birlikte yeter. **Yazılı** (`yazili`): birbirinden bağımsız iki yazılı kaynak gerekir. **Tek yayın** (`tek-yayin`): yalnızca ilk üç yoldan beşten az mekânı çıkan ilde, kurumlu tek bir yayın (gazete, ajans, il müdürlüğü ya da belediye, ulusal yemek ya da gezi sitesi, köklü gezi rehberi) yeter. Aynı metni taşıyan iki sayfa tek kaynaktır; işletmenin kendi sitesi, puan ve yorum siteleri kaynak değildir. Son iki yılda yayımlanmış kaynağı olmayan mekânın ve tek yayına dayanan her mekânın notu “Gitmeden bakılmalı.” ile biter; eski bir yazının “güncellendi” tarihi yayım tarihi sayılmaz. Kapandığını yazan güncel bir kaynak mekânı eler. Zincir şubesi, otel restoranı, dünya mutfağı ve alışveriş merkezi yemek katı girmez. Mekân bir lezzete ancak kaynak o lezzeti orada anıyorsa ya da mekânın adı lezzetin adını taşıyorsa bağlanır; bağlanmayan mekân türüyle (`kind`) girer. İl başına en çok 20 mekân yazılır; Adana, Ankara, Antalya, Bursa, Gaziantep, Hatay, İzmir ve Muğla'da 40, İstanbul'da 80. Seçki listelerinden kademe, puan, yıldız ya da sıra alınmaz.
 - Koordinat yalnızca OpenStreetMap, Wikidata ya da Vikipedi'den alınır. Google Haritalar'dan koordinat alınmaz.
+- Kesin koordinatı bulunamayan mekâna, adresindeki sokaktan hesaplanan yaklaşık konum `approx` alanına yazılabilir. Bu nokta mekânın koordinatı değildir: `lat` ve `lon` `null` kalır, mekân koordinatsız sayılır. Yalnız şunların hepsi sağlanınca yazılır:
+  1. Mekânın `lat` ve `lon` alanları `null`.
+  2. Adresteki sokak, mekânın kendi ilçesinde ya da yakınında OpenStreetMap'te tek sokak olarak bulunur: adının kökü ve türü (sokak, cadde, bulvar, yol) aynıdır, parçaları arasında 200 m ya da daha büyük boşluk yoktur.
+  3. En kötü sapma 500 m'yi geçmez. Bu, seçilen noktanın sokağın ilçedeki ya da ilçeye yakın bölümünün en uzak noktasına uzaklığıdır; metreye yukarı yuvarlanıp `radius` alanına yazılır (en az 1).
+  4. Adreste mahalle ya da semt adı varsa noktanın OpenStreetMap'teki mahallesi onunla aynıdır. Karşılaştırmada ters arama yanıtının yalnız dar alanları sayılır; `town`, `city` ve `municipality` sayılmaz. Adreste “X Mahallesi” diye açıkça yazılmamış, yalın hâlde geçen ilçe ya da il adı mahalle sayılmaz; açıkça yazılan mahalle adı ilçenin adıyla aynı olsa da karşılaştırılır. Adreste mahalle ya da semt adı yoksa (yalnız böyle yalın bir ilçe ya da il adı taşıyan adres de böyledir) bu koşul aranmaz.
+  5. Nokta OpenStreetMap'teki yol çizgisinden hesaplanır; Google Haritalar dahil başka kaynaktan alınmaz. Kaydın `sources` listesinde `OpenStreetMap` bulunur.
+  6. Kesin koordinat yazılırken `approx` aynı değişiklikte silinir.
 - `fee` ve `museumCard` yalnızca sınıf 1 kaynaktan yazılır (ör. DÖSİMM tablosu, 2.3). Böyle bir kaynak bulamazsan alanı yazma.
 
 ### 3.3 Kaynak kütüğü
@@ -429,8 +437,12 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Aynı bölümde aynı adı taşıyan iki kayıt. Türkçe büyük ve küçük harf farkına bakılmaz.
 - Kaynak kütüğünde olmayan kaynak adı.
 - Bir kaydın `sources` listesinde aynı adın iki kez geçmesi.
-- Şemada olmayan alan adı; dosya düzeyinde, kayıtta ve iç nesnelerde (`registration`, `whereToBuy`, `links`, `ids`).
+- Şemada olmayan alan adı; dosya düzeyinde, kayıtta ve iç nesnelerde (`registration`, `whereToBuy`, `links`, `ids`, `approx`).
 - İlinin sınırı dışına düşen koordinat. Haritadaki sınırlar kaba olduğu için sınıra yaklaşık 10 km'ye kadar yakın nokta kabul edilir.
+- `lat` ya da `lon` `null` değilken yazılan `approx`.
+- `approx` içinde `lat`, `lon` ve `radius` dışında alan, bu üçünden eksik ya da sayı olmayan değer, 1–500 arasında tam sayı olmayan `radius`.
+- `approx` noktasının Türkiye'nin ya da ilin sınırı dışında olması (il sınırında aynı pay geçerlidir) ya da beşten çok ondalık hane taşıması.
+- `approx` taşıyan kaydın `sources` listesinde `OpenStreetMap` olmaması.
 
 **Yalnızca düzey 2'de hata**
 - Tek kaynaklı kayıt. `basis` yazan mekân bunun dışındadır; ona yukarıdaki yol kuralları uygulanır.
@@ -451,4 +463,4 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Aynı dosyada birbirine 50 metreden yakın iki kayıt.
 - Bölüm 4'teki abartı sözcüklerinden biri.
 
-Kaynakların bağımsızlığını, mekân kaynaklarının tarihini, il başına mekân sınırını ve metnin özgünlüğünü doğrulayıcı denetlemez; bunlara incelemede bakılır.
+Kaynakların bağımsızlığını, mekân kaynaklarının tarihini, il başına mekân sınırını ve metnin özgünlüğünü doğrulayıcı denetlemez; bunlara incelemede bakılır. Yaklaşık konumda da sokağın tek sokak olduğu, mahallenin tuttuğu ve `radius` değerinin gerçekten en kötü sapma olduğu denetlenmez.

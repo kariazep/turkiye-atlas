@@ -307,3 +307,15 @@ describe('parçalı iş', () => {
     }
   });
 });
+
+describe('yaklaşık konumlu mekân', () => {
+  it('konumsuz sayılır: noktasındaki başka adlı nokta ona yakın sayılmaz', () => {
+    const [venue] = atlasByPlate[23].venues;
+    const spot = { lat: 38.68, lon: 39.22 };
+    const finderOf = (patch: object) => similarFinder({ 23: { ...atlasByPlate[23], places: [], venues: [{ ...venue, ...patch }] } });
+    const point = at(spot.lat, spot.lon, 'Bambaşka');
+    expect(finderOf({ lat: null, lon: null, approx: { ...spot, radius: 100 } })(point, 23)).toBeNull();
+    // Aynı nokta kesin koordinat olsaydı yakınlıkla eşleşirdi.
+    expect(finderOf(spot)(point, 23)).toMatchObject({ by: 'near', key: `mekan:${venue.id}` });
+  });
+});
