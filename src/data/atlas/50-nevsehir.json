@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 50,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Peribacaları, kaya kiliseleri, yeraltı şehirleri ve testi kebabıyla bilinir.",
   "intro": "Nevşehir, Kapadokya'nın tüf kayaları arasında gezilir. Göreme'de kayaya oyulmuş kiliseler, Paşabağları'nda çok başlı peribacaları, Kaymaklı ve Derinkuyu'da yeraltı şehirleri görülür. Uçhisar ve Ortahisar'da kale denen büyük kayalar yükselir; Hacıbektaş'ta Hacı Bektaş-ı Velî'nin dergâhı müzedir. Avanos'ta Kızılırmak'ın toprağından çömlek yapılır. Sofrada testi kebabı ve nohut mayalı simit, kilerde kabak çekirdeği ve üzüm turşusu yer alır.",
@@ -1025,6 +1025,11 @@
       "address": "Camicedit Mahallesi, Hastane Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.62434,
+        "lon": 34.71456,
+        "radius": 50
+      },
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "secki",
@@ -1033,7 +1038,8 @@
       "why": "Nevşehir kent merkezinde et dönerci. Bir yemek yazarı odun ateşinde pişen döneri ekmek arası, pilav üstü ve iskender olarak anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "Harbi Yiyorum"
+        "Harbi Yiyorum",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

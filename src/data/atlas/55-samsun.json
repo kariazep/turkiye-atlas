@@ -839,6 +839,11 @@
       "address": "Çağlayan Caddesi No:7",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.20769,
+        "lon": 36.97317,
+        "radius": 41
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -850,7 +855,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
-        "Hürriyet Seyahat"
+        "Hürriyet Seyahat",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

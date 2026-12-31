@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 80,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Hitit yazıtları, Kastabala, yer fıstığı, kömbe ve Zorkun Yaylası'yla bilinir.",
   "intro": "Osmaniye, Çukurova'nın doğusundadır. Karatepe-Aslantaş'ta Geç Hitit kalesinin aslanlı, yazıtlı kapıları yerinde durur; sütunlu caddesi ve tiyatrosu olan Kastabala ziyaretçi çeker. Kadirli'deki Ala Cami, deprem onarımının ardından Ocak 2026'da yeniden açıldı. Yazın Amanos Dağları'ndaki Zorkun Yaylası'na çıkılır. Sofrada Zorkun tava, Kadirli sucuk ekmek ve kömbe çeşitleri, tarlada yer fıstığı ile Kadirli turpu öne çıkar; bunların çoğu tescillidir.",
@@ -432,6 +432,11 @@
       "address": "Adnan Menderes Mahallesi, Muhsin Yazıcıoğlu Caddesi, 19524. Sokak No:5",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.06412,
+        "lon": 36.23475,
+        "radius": 139
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -443,7 +448,8 @@
       "sources": [
         "MICHELIN Rehberi",
         "İstiklal",
-        "Hasret Gazetesi"
+        "Hasret Gazetesi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

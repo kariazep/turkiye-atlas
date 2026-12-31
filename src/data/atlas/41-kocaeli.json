@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 41,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Pişmaniyesi, simidi, Kartepe'nin karı ve Kandıra'nın kayalık kıyılarıyla bilinir.",
   "intro": "Kocaeli'nin merkezi İzmit'te saat kulesi, Sultan Abdülaziz'in av köşkü ve eski SEKA fabrikasındaki kâğıt müzesi bulunur. Gebze'de Çoban Mustafa Paşa Külliyesi ile Ballıkayalar vadisi, Kartepe'de kayak alanı ve Ormanya görülür. Kandıra'da Kerpe ve Kefken Karadeniz'e bakar. Sofrada pişmaniye ve pekmezli İzmit simidi, ramazanda Karamürsel'in simit dolması vardır. Hereke halısı, Kandıra bezi ve Karamürsel sepeti yörenin el sanatlarıdır.",
@@ -691,6 +691,11 @@
       "address": "Yenişehir Mahallesi, Dönmez Sokak No:40",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.76557,
+        "lon": 29.96585,
+        "radius": 236
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "tek-yayin",
@@ -698,7 +703,8 @@
       "foods": [],
       "why": "İzmit'in Yenişehir Mahallesi'nde öğle ya da akşam yemeği için gidilen kebapçı. Bir yemek sitesinin İzmit yazısında ciğeri ve kebabıyla anılıyor. Gitmeden bakılmalı.",
       "sources": [
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -709,6 +715,11 @@
       "address": "Ömerağa Mahallesi, Latif Bey Sokak No:18",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.76255,
+        "lon": 29.92697,
+        "radius": 42
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "tek-yayin",
@@ -716,7 +727,8 @@
       "foods": [],
       "why": "İzmit merkezde, Ömerağa Mahallesi'ndeki balık lokantası. Bir yemek sitesinin İzmit yazısı günlük balığı ve klasik mezeleriyle anıyor. Gitmeden bakılmalı.",
       "sources": [
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -727,6 +739,11 @@
       "address": "Karabaş Mahallesi, Şehit Musa Sokak No:13/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.76395,
+        "lon": 29.93793,
+        "radius": 107
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "tek-yayin",
@@ -734,7 +751,8 @@
       "foods": [],
       "why": "İzmit'in Karabaş Mahallesi'nde mantı üzerine çalışan lokanta. Bir yemek sitesinin İzmit yazısında ev usulü mantısı ve hızlı servisiyle anılıyor. Gitmeden bakılmalı.",
       "sources": [
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

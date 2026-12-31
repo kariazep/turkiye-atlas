@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 45,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Lidya'nın başkenti, genç yanardağları, şehzade camileri ve mesir macunuyla bilinir.",
   "intro": "Manisa, Spil Dağı'nın eteğinden Kula'nın yanardağlarına uzanır. Kentte Osmanlı şehzadelik döneminin camileri, Spil'in yamacında Ağlayan Kaya ve Taş Suret görülür. Salihli'deki Sardes ile Bin Tepe tümülüsleri UNESCO Dünya Mirası Listesi'ndedir; Kula'da lav akıntıları, peribacaları ve eski evler vardır. Akhisar'daki Thyateira ile Alaşehir'deki Philadelphia, Vahiy kitabındaki yedi kilise kentindendir. Sofrada Manisa kebabı, odun köfte, Akhisar köftesi, taban simidi ve Kırkağaç kavunu öne çıkar.",
@@ -906,6 +906,11 @@
       "address": "75. Yıl Mahallesi, 5349. Sokak No:5/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.6148,
+        "lon": 27.38345,
+        "radius": 137
+      },
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "secki",
@@ -913,7 +918,8 @@
       "foods": [],
       "why": "Yunusemre'nin 75. Yıl Mahallesi'ndeki simitçi. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste simidinin türünü yazmıyor; tescilli taban simidi olup olmadığı sorulmalı.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1077,6 +1083,11 @@
       "address": "Altay Mahallesi, Cevdet Öktem Caddesi No:4",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 38.4995,
+        "lon": 27.71099,
+        "radius": 241
+      },
       "role": "yeme-icme",
       "kind": "kofte",
       "basis": "secki",
@@ -1084,7 +1095,8 @@
       "foods": [],
       "why": "Altay Mahallesi'ndeki köfteci. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Liste köftesinin türünü yazmıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

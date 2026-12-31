@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 42,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Mevlâna'nın türbesi, Selçuklu medreseleri, Çatalhöyük ve etliekmeğiyle bilinir.",
   "intro": "Konya'nın merkezinde Mevlâna'nın türbesi ile Selçuklu çağından kalan medreseler ve camiler gezilir. Ovada Neolitik köyler Çatalhöyük ve Boncuklu Höyük, Beyşehir'de ahşap direkli Eşrefoğlu Camii ile Hitit su anıtı Eflatunpınar vardır. Akşehir Nasreddin Hoca'nın türbesiyle anılır; Karapınar'daki Meke Gölü büyük ölçüde kurumuştur. Sofrada etliekmek, fırın kebabı, tirit ve bamya çorbası öne çıkar; hepsi tescillidir.",
@@ -906,6 +906,11 @@
       "address": "Aziziye Mahallesi, Aziziye Caddesi No:28",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.87061,
+        "lon": 32.50157,
+        "radius": 343
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -917,7 +922,8 @@
       "why": "Fırın kebabı yapan, kentte birden çok şubesi olan yerel kebapçı; bu adres Aziziye'deki şubenin. Bir restoran rehberi kuruluşunu 1929 olarak veriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1036,6 +1042,11 @@
       "address": "Havzan Mahallesi, Ebu Suud Efendi Caddesi No:5",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.86335,
+        "lon": 32.46921,
+        "radius": 472
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1049,7 +1060,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
-        "Habertürk"
+        "Habertürk",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1130,6 +1142,11 @@
       "address": "Aziziye Mahallesi, Aziziye Caddesi No:38/E",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.87061,
+        "lon": 32.50157,
+        "radius": 343
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1141,7 +1158,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Habertürk",
-        "The Konya News"
+        "The Konya News",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1152,6 +1170,11 @@
       "address": "Aziziye Mahallesi, Mengüç Caddesi No:49",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.86781,
+        "lon": 32.50469,
+        "radius": 187
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1165,7 +1188,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "MICHELIN Rehberi",
         "Oggusto",
-        "Türkiye Gazetesi"
+        "Türkiye Gazetesi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 58,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Selçuklu medreseleri, Divriği'nin taş kapıları, gölleri ve köftesiyle bilinir.",
   "intro": "Sivas'ın merkezinde Selçuklu ve İlhanlı yapıları birbirine yakındır; Ulu Cami, Buruciye ve Çifte Minareli'de onarım sürer. Sivas Kongresi'nin toplandığı bina müzedir. Divriği'de UNESCO listesindeki cami ve darüşşifa, Gürün'de Gökpınar, Zara ile Hafik'te iki göl, Kangal'da balıklı kaplıca bulunur. Şarkışla'nın Sivrialan köyünde Âşık Veysel'in evi gezilir. Sofrada etle tuzdan yapılan köfte, taş fırın kellesi, katmer ve üzümlü Divriği pilavı vardır.",
@@ -774,6 +774,11 @@
       "address": "Toptancılar Sitesi, 53-7. Sokak, 15. Blok No:50",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.73141,
+        "lon": 37.00077,
+        "radius": 68
+      },
       "role": "yeme-icme",
       "kind": "kofte",
       "basis": "yazili",
@@ -786,7 +791,8 @@
         "Folklor Akademi Dergisi (Genç ve Demren, 2026)",
         "yemek.com",
         "Pegasus şehir rehberi",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1016,6 +1022,11 @@
       "address": "Yeni Mahalle, Çiçekli Caddesi No:8/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.7484,
+        "lon": 37.00177,
+        "radius": 486
+      },
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "yazili",
@@ -1024,7 +1035,8 @@
       "why": "Çiçekli Caddesi'nde simit ve unlu mamul fırını. Bir yemek sitesi de bir gezi sitesi de kazan simidi için adını veriyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1035,6 +1047,11 @@
       "address": "Kızılırmak Mahallesi, Vatan Caddesi No:16/D",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.7376,
+        "lon": 37.0247,
+        "radius": 341
+      },
       "role": "yeme-icme",
       "kind": "kahvalti",
       "basis": "yazili",
@@ -1043,7 +1060,8 @@
       "why": "Kızılırmak Mahallesi'nde bahçeli kahvaltıcı; menemen, sahanda yumurta ve lorlu gözleme de var. Bir yemek sitesinin kahvaltı listesinde ve bir gezi sitesinde adı geçiyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

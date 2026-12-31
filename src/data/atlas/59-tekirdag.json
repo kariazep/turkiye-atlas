@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 59,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Köftesi, peynirli tatlıları, Rákóczi'nin sürgün evi ve Ganos kıyılarıyla bilinir.",
   "intro": "Tekirdağ'da geziye Süleymanpaşa'dan başlanır: Rákóczi'nin sürgün evi, Namık Kemal Evi ve Rüstem Paşa Camii bu ilçededir. Şarköy yönünde Uçmakdere yamaç paraşütüyle, Gaziköy eski Rum köyü dokusuyla öne çıkar. Marmaraereğlisi'nde Perinthos'un tiyatrosu kazılır. Sofrada Tekirdağ köftesinin ardından Hayrabolu tatlısı ya da peynir helvası yenir; kışın Velimeşe bozası içilir. Karacakılavuz dokuması yörenin tescilli el sanatıdır.",
@@ -848,6 +848,11 @@
       "address": "Hürriyet Mahallesi, Yapıncak Sokak No:25",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.97961,
+        "lon": 27.5329,
+        "radius": 314
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "yazili",
@@ -856,7 +861,8 @@
       "why": "Süleymanpaşa'da mezeli balık lokantası. yemek.com buradaki şubesini “Arda Cunda 2” adıyla anıyor, Pegasus şehir rehberi Tekirdağ yemekleri başlığında sayıyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

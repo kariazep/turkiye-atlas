@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 57,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Doğal limanı, müzeye dönüşen cezaevi, cevizli mantısı, nokulu ve lakerdasıyla bilinir.",
   "intro": "Sinop, surlarla çevrili bir yarımadanın üzerinde kuruludur; güneyindeki liman rüzgârdan korunur. Kale, 2025'te müze olarak açılan eski cezaevi, Pervane Medresesi ve arkeoloji müzesi merkezdedir. Batıda Hamsilos koyu ve Anadolu'nun en kuzey noktası sayılan İnceburun, güneyde Erfelek'in 28 şelalesi, Boyabat'ın kalesi ve bazalt sütunları gezilir. Sofrada cevizli mantı, nokul ve lakerda; el işinde ahşap kotra maketi ile Ayancık keteni öne çıkar.",
@@ -757,6 +757,11 @@
       "address": "Meydankapı Mahallesi, Bülent Ecevit Caddesi No:3 (iskele yakını)",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 42.02364,
+        "lon": 35.15105,
+        "radius": 88
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "kanal",
@@ -773,7 +778,8 @@
         "Pegasus şehir rehberi",
         "Small and Boutique Hotels",
         "sinanhamamsarilar.com",
-        "turna.com"
+        "turna.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -851,6 +857,11 @@
       "address": "Tuzcular Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 42.02496,
+        "lon": 35.14634,
+        "radius": 188
+      },
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "kanal",
@@ -859,7 +870,8 @@
       "why": "Merkezde Tuzcular Caddesi'ndeki simitçi. Bir yerel rehber şehrin simitçileri arasında sayıyor; Oğuz Yenihayat'ın Aralık 2025 Sinop videosunda da tersane simitçisi olarak geçiyor.",
       "sources": [
         "YouTube: Oğuz Yenihayat",
-        "sinanhamamsarilar.com"
+        "sinanhamamsarilar.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -870,6 +882,11 @@
       "address": "Yeni Mahalle, Anasu Sokak No:3",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 42.02145,
+        "lon": 35.15778,
+        "radius": 67
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -880,7 +897,8 @@
       "why": "Yeni Mahalle'deki küçük mantıcı. Bir yemek sitesi ince hamurunu ve cevizli tarafını anlatıyor, hazır mantı da satıldığını yazıyor; yerel bir rehber de mantı adresleri arasında sayıyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "sinanhamamsarilar.com"
+        "sinanhamamsarilar.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -978,6 +996,11 @@
       "address": "Meydankapı Mahallesi, İskele Caddesi No:2/D",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 42.02404,
+        "lon": 35.15011,
+        "radius": 34
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "yazili",
@@ -992,7 +1015,8 @@
         "sinanhamamsarilar.com",
         "İstiklal",
         "Hürriyet",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1087,6 +1111,11 @@
       "address": "Meydankapı Mahallesi, Kurtuluş Caddesi No:15",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 42.02454,
+        "lon": 35.14964,
+        "radius": 74
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "yazili",
@@ -1096,7 +1125,8 @@
       "sources": [
         "Hürriyet",
         "GZT",
-        "Sözcü"
+        "Sözcü",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

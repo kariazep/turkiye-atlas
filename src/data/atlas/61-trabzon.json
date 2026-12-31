@@ -735,6 +735,11 @@
       "address": "İnönü Mahallesi, Hasan Saka Caddesi No:14",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.00404,
+        "lon": 39.7021,
+        "radius": 219
+      },
       "role": "yeme-icme",
       "kind": "kofte",
       "basis": "secki",
@@ -745,7 +750,8 @@
       "why": "Trabzon şehir merkezinde, İnönü Mahallesi'nde Akçaabat köftesi yapan köfteci. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -799,6 +805,11 @@
       "address": "Kemerkaya Mahallesi, Meydan Hamam Sokak No:6/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.00527,
+        "lon": 39.72936,
+        "radius": 31
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -809,7 +820,8 @@
       "why": "Trabzon'un Meydan semtinde sütlaç üzerine çalışan tatlıcı; aynı adla Maçka'da da bir yer var. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -938,6 +950,11 @@
       "address": "Boztepe Mahallesi, İpekyolu Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.99315,
+        "lon": 39.7259,
+        "radius": 351
+      },
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "secki",
@@ -949,7 +966,8 @@
         "MICHELIN Rehberi",
         "Oggusto",
         "yemek.com",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -982,6 +1000,11 @@
       "address": "Kemerkaya Mahallesi, Hüsnü Aybay Sokak No:4",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 41.00605,
+        "lon": 39.7279,
+        "radius": 37
+      },
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "secki",
@@ -991,7 +1014,8 @@
       "why": "Maraş Caddesi çevresinde, 1940'tan beri çalışan dönerci; esnaf lokantası yemekleri de var. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1026,6 +1050,11 @@
       "address": "Merkez Mahallesi, Yılmaz Cebi Caddesi No:16/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.93881,
+        "lon": 40.05799,
+        "radius": 426
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1034,7 +1063,8 @@
       "why": "Araklı'nın içinde sulu yemek, haşlama ve döner yapan sade lokanta. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }
