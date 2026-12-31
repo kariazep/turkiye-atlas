@@ -1653,7 +1653,7 @@ export const strings = {
     gpx: {
       // Dosyanın açıklaması; atıfın sözü NOTICE.md'dekidir. withOwn: kendi yerin noktası da girdi.
       description: (withOwn: boolean) =>
-        `Türkiye Atlası'ndan. Konumlar: © ${OSM_CONTRIBUTORS} (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı yaklaşıktır.${
+        `Türkiye Atlası'ndan. Konumlar: © ${OSM_CONTRIBUTORS} (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı tam yeri göstermez.${
           withOwn ? ' Kendi eklediğim yerlerin konumu bu kaynaklardan değildir.' : ''
         }`,
       // Yalnızca kendi yerlerin girdiyse.

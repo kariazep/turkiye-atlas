@@ -474,7 +474,7 @@ describe('docs/KULLANIM.md', () => {
     expect(rules).toMatch(/Kendi yerlerinin adı ve ilçesi, gezilerinin ve listelerinin adı, lezzette “Nerede” bilgisi hep girer; bunların anahtarı yoktur\. Konum tabloya hiç girmez\./);
     expect(rules).toMatch(/\*\*Excel'de açmak\*\*: tablo bir Excel dosyasıdır \(\.xlsx\)\..*Google E-Tablolar.*süzer ve sıralarsın/);
     expect(rules).not.toMatch(/CSV|noktalı virgül|ayırıcı/);
-    expect(rules).toMatch(/\*\*Noktaların bir kısmı yaklaşıktır\*\*/);
+    expect(rules).toMatch(/\*\*Noktaların bir kısmı tam yeri göstermez\*\*/);
     expect(rules).toMatch(/\*\*Kendi yerlerin\*\* yalnızca “[^”]*” anahtarını açarsan.*kapalı gelir.*evin gibi.*Google Haritalar'dan.*kapalı bırak/);
     expect(rules).toMatch(/\*\*Haritada açmak\*\*.*Organic Maps ya da OsmAnd/);
     expect(rules).toMatch(/“PDF olarak kaydet”i seç.*bulut hizmetidir/);
