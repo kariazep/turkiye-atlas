@@ -39,6 +39,7 @@ Bilinen ve beklenen tek ihlal: Android'de `@capacitor/geolocation` 9.0.0 (`dist/
 | `npm run check:monthly -- --out <klasör> --state <dosya>` | Eskiyen kayıtları arar ve sonucu `<klasör>/sonuc.json` dosyasına yazar; ağ ister, depoyu değiştirmez ([Aylık kontrol](#aylık-kontrol)) |
 | `npm run apply:lists` | Resmî listelerden okunan alanları (`data-raw/liste/*.json`) atlasa yazar; `-- --check` yalnızca ayrılıkları gösterir |
 | `npm run match:osm` | Yer ve mekânların OpenStreetMap kimlik adaylarını (`data-raw/kimlik/osm-adaylari.json`) yeniden üretir |
+| `npm run find:osm` | Koordinatı olmayan kayıtlar için çekimde ada göre OpenStreetMap adayı arar ve yazdırır; dosya yazmaz (`-- --plates 35,34`, `-- --json`) |
 | `npm run build:map -- <geojson>` | Natural Earth dosyasından Türkiye haritasını (`src/data/turkey-map.json`) yeniden üretir; kaynak dosya depoda yoktur |
 | `npm run build:graph` | İl komşuluklarını ve il merkezlerini yeniden üretir |
 
