@@ -1,6 +1,7 @@
 // Yol üstü: il zinciri, güzergâha uzaklık, kayıtların seçimi, il grupları ve sıra.
 import { describe, expect, it } from 'vitest';
-import { rowsAlong } from '../data/atlas/atlasCount.testHelper';
+import { WITH_APPROXIMATE } from '../data/atlas/position';
+import { rowsAlong, rowsAlongWithApprox } from '../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { recordsByDistance } from '../data/atlas/nearby';
 import { centerOf, neighborsOf } from '../data/provinceGraph';
@@ -160,21 +161,30 @@ describe('güzergâha uzaklık', () => {
 
 describe('kayıtların seçimi', () => {
   it('yakınlık büyüdükçe küme yalnızca genişler; bilinen güzergâhlarda bağımsız hesabın bulduğu kayıtlardır', () => {
-    for (const { chain } of [EAST, WEST, THRACE]) {
-      const found = NEAR_OPTIONS.map((nearKm) => corridorRecords(chain, nearKm, atlasByPlate));
-      for (const [index, items] of found.entries()) {
-        const expected = rowsAlong(chain, NEAR_OPTIONS[index]);
-        expect(expected.length).toBeGreaterThan(index === 0 ? 0 : found[index - 1].length);
-        expect(items.map(({ entry }) => `${entry.type}:${entry.record.id}`).sort()).toEqual(expected.map(({ key }) => key).sort());
-        expect(items.every(({ offKm }) => offKm <= NEAR_OPTIONS[index])).toBe(true);
-        expect([...keysOf(items)].every((id) => index === 2 || keysOf(found[index + 1]).has(id))).toBe(true);
+    // Seçeneksiz çağrı yalnız kesin koordinatlıları, yaklaşık istenen çağrı onları da getirir.
+    for (const [options, rows] of [
+      [undefined, rowsAlong],
+      [WITH_APPROXIMATE, rowsAlongWithApprox],
+    ] as const) {
+      for (const { chain } of [EAST, WEST, THRACE]) {
+        const found = NEAR_OPTIONS.map((nearKm) => corridorRecords(chain, nearKm, atlasByPlate, options));
+        for (const [index, items] of found.entries()) {
+          const expected = rows(chain, NEAR_OPTIONS[index]);
+          expect(expected.length).toBeGreaterThan(index === 0 ? 0 : found[index - 1].length);
+          expect(items.map(({ entry }) => `${entry.type}:${entry.record.id}`).sort()).toEqual(expected.map(({ key }) => key).sort());
+          expect(items.every(({ offKm }) => offKm <= NEAR_OPTIONS[index])).toBe(true);
+          expect([...keysOf(items)].every((id) => index === 2 || keysOf(found[index + 1]).has(id))).toBe(true);
+        }
       }
     }
   });
 
   it('seçili yakınlığa eşit uzaklıktaki kayıt da girer; adaylar Yakınımda\'nınkidir', () => {
+    for (const options of [undefined, WITH_APPROXIMATE]) {
+      const candidates = recordsByDistance(centerOf(ELAZIG), atlasByPlate, options).map(({ entry }) => entry.record.id);
+      expect(keysOf(corridorRecords(EAST.chain, Infinity, atlasByPlate, options))).toEqual(new Set(candidates));
+    }
     const everything = corridorRecords(EAST.chain, Infinity, atlasByPlate);
-    expect(keysOf(everything)).toEqual(new Set(recordsByDistance(centerOf(ELAZIG), atlasByPlate).map(({ entry }) => entry.record.id)));
     const item = everything.find(({ offKm }) => offKm > 10) as CorridorItem;
     expect(keysOf(corridorRecords(EAST.chain, item.offKm, atlasByPlate))).toContain(item.entry.record.id);
     expect(keysOf(corridorRecords(EAST.chain, item.offKm - 1e-9, atlasByPlate))).not.toContain(item.entry.record.id);

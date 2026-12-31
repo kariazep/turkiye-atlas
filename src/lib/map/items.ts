@@ -1,4 +1,6 @@
 // Kayıtlardan harita öğeleri ve il haritasının taban kutusu (saf işlevler).
+import { recordCoordinates, type PositionOptions } from '../../data/atlas/position.ts';
+import type { ApproxPosition } from '../../data/atlas/types.ts';
 import { toMapPoint, turkeyMap } from '../../data/turkeyMap.ts';
 import type { Locatable } from '../distance.ts';
 import { MIN_DISTRICT_KM } from './constants.ts';
@@ -22,11 +24,11 @@ export interface MapItem<T = unknown> {
 
 // Atlas kaydı (AtlasRecordRef); lezzette konum alanı yoktur.
 interface RecordRef {
-  readonly record: { readonly name: string; readonly lat?: number | null; readonly lon?: number | null };
+  readonly record: { readonly name: string; readonly lat?: number | null; readonly lon?: number | null; readonly approx?: ApproxPosition };
 }
 
-export function recordPosition({ record: { lat = null, lon = null } }: RecordRef): Pick<Locatable, 'lat' | 'lon'> {
-  return { lat, lon };
+export function recordPosition({ record }: RecordRef, options?: PositionOptions): Pick<Locatable, 'lat' | 'lon'> {
+  return recordCoordinates(record, options);
 }
 
 // Konumlu kayıtları harita öğesine çevirir, konumsuzları (verilen sırayla) ayırır.
@@ -49,8 +51,9 @@ export function toMapItems<T extends Locatable>(
 }
 
 // Konumlu kayıtların harita birimindeki yerleri.
-export function recordPoints(records: readonly RecordRef[]): XY[] {
-  return records.map(recordPosition).flatMap(({ lat, lon }) => {
+export function recordPoints(records: readonly RecordRef[], options?: PositionOptions): XY[] {
+  return records.flatMap((ref) => {
+    const { lat, lon } = recordPosition(ref, options);
     if (lat === null || lon === null) {
       return [];
     }

@@ -9,6 +9,7 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { useTapGuard } from '../components/useTapGuard';
 import { ViewToggle } from '../components/ViewToggle';
+import { WITH_APPROXIMATE, isApproximate } from '../data/atlas/position';
 import { sortByName } from '../data/atlas/lookup';
 import { DEFAULT_FILTERS, NEARBY_KINDS, NEARBY_STATUSES, matchesNearby } from '../data/atlas/nearby';
 import { centerOf } from '../data/provinceGraph';
@@ -68,7 +69,7 @@ export function CorridorScreen() {
   const from = corridor.from === undefined ? position && provinceAt(position.lat, position.lon) : corridor.from;
 
   const source = useAtlas();
-  const near = chain.length === 0 ? [] : corridorRecords(chain, nearKm, source);
+  const near = chain.length === 0 ? [] : corridorRecords(chain, nearKm, source, WITH_APPROXIMATE);
   const groups = groupByProvince(near.filter(({ entry }) => matchesNearby(entry, journal, filters)));
   const items = groups.flatMap((group) => group.items);
 
@@ -100,7 +101,7 @@ export function CorridorScreen() {
         contextKey={mapContext(corridor)}
         entries={items.map((item) => ({ ...item, plate: item.entry.plate, found: item.entry }))}
         renderRow={(item) => <CorridorRow item={item} />}
-        baseBox={corridorBaseBox(chain, recordPoints(items.map(({ entry }) => entry)))}
+        baseBox={corridorBaseBox(chain, recordPoints(items.map(({ entry }) => entry), WITH_APPROXIMATE))}
         frame={corridorFrame(chain)}
         ground={{ type: 'auto' }}
         baseButton={{ label: strings.mapView.showAll }}
@@ -319,7 +320,7 @@ function CorridorRow({ item: { entry, offKm, alongKm }, linkRef }: { item: Corri
         record,
         withVisitsMeta(
           visitCount(journal, type, record.id),
-          strings.corridor.rowMeta(Math.round(alongKm), formatDistance(offKm), recordKindName(entry)),
+          strings.corridor.rowMeta(Math.round(alongKm), formatDistance(offKm), recordKindName(entry), isApproximate(record)),
         ),
       )}
       text={record.why}

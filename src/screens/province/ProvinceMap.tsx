@@ -2,6 +2,7 @@ import type { ReactNode, RefObject } from 'react';
 import { MapView, type MapEntry } from '../../components/MapView';
 import { useDistrictMaps } from '../../components/map/useDistrictMaps';
 import type { AtlasRecordRef } from '../../data/atlas/lookup';
+import { WITH_APPROXIMATE } from '../../data/atlas/position';
 import { findDistricts } from '../../data/districtMap';
 import { provinces } from '../../data/provinces';
 import type { Coordinates } from '../../lib/distance';
@@ -44,12 +45,15 @@ export function ProvinceMap({
   returnFocusRef,
 }: ProvinceMapProps) {
   const [drawing] = useDistrictMaps([plate]);
-  const points = recordPoints(records);
+  const points = recordPoints(records, WITH_APPROXIMATE);
   // Çizim yüklenirken kutular henüz belli değildir; harita bileşeni o sırada boş çerçeve çizer.
   const districtBox =
     district === null
       ? null
-      : districtBaseBox(drawing ? findDistricts(drawing, district, provinces[plate - 1].name) : [], recordPoints(items.map(({ found }) => found)));
+      : districtBaseBox(
+          drawing ? findDistricts(drawing, district, provinces[plate - 1].name) : [],
+          recordPoints(items.map(({ found }) => found), WITH_APPROXIMATE),
+        );
   return (
     <MapView
       mapId={mapId}

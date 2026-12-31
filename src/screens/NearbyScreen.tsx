@@ -25,6 +25,7 @@ import {
   type NearbyItem,
   type NearbyRecord,
 } from '../data/atlas/nearby';
+import { WITH_APPROXIMATE, isApproximate } from '../data/atlas/position';
 import { provinces } from '../data/provinces';
 import { provinceAt } from '../data/turkeyMap';
 import { recordOfTheDay, type DiscoverRecord } from '../lib/discover';
@@ -33,7 +34,7 @@ import { entryKey, todayIso, visitCount } from '../lib/journal/model';
 import { useJournal } from '../lib/journal/react';
 import { COARSE_ACCURACY_M, RADIUS_OPTIONS, type LocationPosition } from '../lib/location/controller';
 import { useLocation, type LocationApi } from '../lib/location/react';
-import { toMapItems } from '../lib/map/items';
+import { recordPoints } from '../lib/map/items';
 import { NEARBY_FRAME, nearbyBaseBox } from '../lib/map/nearby';
 import { useMapView } from '../lib/mapViewState';
 import { Link } from '../lib/navigation';
@@ -77,7 +78,9 @@ export function NearbyScreen({ phoneSettings = platformPhoneSettings() }: { phon
     location.resetFilters();
     countRef.current?.focus();
   };
-  const items = position ? filterNearby(nearbyRecords(position, location.radiusKm, source), journal, location.filters) : [];
+  const items = position
+    ? filterNearby(nearbyRecords(position, location.radiusKm, source, WITH_APPROXIMATE), journal, location.filters)
+    : [];
   return (
     <Screen nav="nearby">
       <ScreenHeader back={false}>
@@ -210,7 +213,7 @@ function NearbyList({ location, position, items, onResetFilters }: NearbyListPro
 function UnlocatedVenues({ position }: { position: LocationPosition }) {
   const source = useAtlas();
   const plate = currentPlate(position, source, provinceAt);
-  const count = plate === null ? 0 : unlocatedVenueCount(plate, source);
+  const count = plate === null ? 0 : unlocatedVenueCount(plate, source, WITH_APPROXIMATE);
   if (plate === null || count === 0) {
     return null;
   }
@@ -240,6 +243,7 @@ function NearbyRow({ item: { entry, distanceKm } }: { item: NearbyItem }) {
             formatDistance(distanceKm),
             provinceName(entry.plate),
             strings.sections[sectionForType(entry.type)],
+            isApproximate(entry.record),
           ),
         ),
       )}
@@ -258,7 +262,7 @@ interface NearbyMapProps {
 
 // Listedeki kayıtların haritası. Konumu ekran verir; harita konum istemez, yenilemez.
 function NearbyMap({ location: { radiusKm, filters }, position, items, toggleRef }: NearbyMapProps) {
-  const points = toMapItems(items.map(({ entry }) => entry.record), ({ id }) => id).items;
+  const points = recordPoints(items.map(({ entry }) => entry), WITH_APPROXIMATE);
   return (
     <MapView
       mapId={MAP_ID}
@@ -320,14 +324,14 @@ function PositionLine({ location, position, announce }: PositionLineProps) {
 }
 
 function EmptyRadius({ position }: { position: LocationPosition }) {
-  const nearest = nearestRecord(position, useAtlas());
+  const nearest = nearestRecord(position, useAtlas(), WITH_APPROXIMATE);
   return (
     <section className="border-t border-divider px-margin pt-5">
       <h2 className="font-serif text-item font-semibold text-ink">{strings.nearby.emptyTitle}</h2>
       <p className={`mt-2 ${BODY_MUTED}`}>{strings.nearby.emptyBody}</p>
       {nearest ? (
         <Link to={recordRoute(nearest.entry)} className={TEXT_LINK}>
-          {strings.nearby.nearest(nearest.entry.record.name, formatDistance(nearest.distanceKm))}
+          {strings.nearby.nearest(nearest.entry.record.name, formatDistance(nearest.distanceKm), isApproximate(nearest.entry.record))}
         </Link>
       ) : null}
     </section>

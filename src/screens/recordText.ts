@@ -2,6 +2,7 @@
 import type { RowTag } from '../components/RecordRow';
 import { isCentenarian, monthRanges } from '../data/atlas/derive';
 import { isOwnRecord, openVenuesForFood, type AtlasRecordRef } from '../data/atlas/lookup';
+import { isApproximate } from '../data/atlas/position';
 import type { AtlasFood, BuySource, Place, ProvinceRecords, Venue } from '../data/atlas/types';
 import { formatDistance } from '../lib/distance';
 import { sectionForType, type RankingKind } from '../lib/route';
@@ -48,8 +49,8 @@ export function venueDetailMeta(venue: Venue): string {
   return join([venueKindText(venue), venue.district, venue.founded === undefined ? undefined : strings.record.since(venue.founded)]);
 }
 
-// Liste satırının etiketleri; sırası öncelik, tescil ya da "Asırlık", durum. "Vakit varsa" ve "Meraklısına" yalnızca
-// kayıt sayfasında yazar. today: YYYY-AA-GG.
+// Liste satırının etiketleri; sırası öncelik, tescil ya da "Asırlık", durum, "yeri yaklaşık". "Vakit varsa" ve
+// "Meraklısına" yalnızca kayıt sayfasında yazar. today: YYYY-AA-GG.
 export function listTags(found: AtlasRecordRef, today: string): RowTag[] {
   const { type, record } = found;
   const tags: RowTag[] = [];
@@ -62,7 +63,8 @@ export function listTags(found: AtlasRecordRef, today: string): RowTag[] {
   if (type === 'mekan' && record.founded !== undefined && isCentenarian(record.founded, today)) {
     tags.push({ text: strings.record.centenarian });
   }
-  return [...tags, ...statusTags(found)];
+  const place: RowTag[] = isApproximate(record) ? [{ text: strings.record.approximateTag }] : [];
+  return [...tags, ...statusTags(found), ...place];
 }
 
 // Durumun yazısı: atlasın yazdığı ya da "Kapandı · senin notun".

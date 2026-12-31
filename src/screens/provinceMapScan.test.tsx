@@ -2,6 +2,7 @@
 // işaretler birbirinden uzak, adlı ve hedef sınıflıdır, listedeki konumlu kayıtların hepsini taşır.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { WITH_APPROXIMATE } from '../data/atlas/position';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { getAtlas } from '../data/atlas/lookup';
 import { loadDistricts } from '../data/districts';
@@ -44,7 +45,7 @@ function locatedCount(plate: number, section: MapSection): number {
     section === 'gezilecek'
       ? (atlas?.places ?? []).map((record) => ({ type: 'yer' as const, record }))
       : (atlas?.venues ?? []).map((record) => ({ type: 'mekan' as const, record }));
-  return recordPoints(found).length;
+  return recordPoints(found, WITH_APPROXIMATE).length;
 }
 
 describe('81 ilin haritası', () => {
@@ -55,7 +56,7 @@ describe('81 ilin haritası', () => {
       const root = drawMap(province, section);
       const marks = mapMarks(root);
       const names = marks.map(({ attrs }) => attrs['aria-label'] ?? '');
-      expect(names.filter((name) => !/^(?:\d+ kayıt, (?:yaklaş|listele)|.+, .+, gitmedim)$/.test(name)), state).toEqual([]);
+      expect(names.filter((name) => !/^(?:\d+ kayıt, (?:yaklaş|listele)|.+, .+, gitmedim(?:, yeri yaklaşık)?)$/.test(name)), state).toEqual([]);
       const members = names.reduce((sum, name) => sum + Number(/^(\d+) kayıt, /.exec(name)?.[1] ?? 1), 0);
       expect(members, state).toBe(locatedCount(province.plate, section));
       for (const scan of [markDistanceProblems, touchProblems, nameProblems, kindIconProblems, textProblems]) {

@@ -10,14 +10,28 @@ interface Point {
 
 const files = Object.values(atlasByPlate);
 
+interface Placed {
+  readonly lat: number | null;
+  readonly lon: number | null;
+  readonly approx?: Point;
+}
+
+// Kaydın noktası: kesin koordinat; withApprox istenir ve kesin yoksa adresten hesaplanan yaklaşık nokta; yoksa null.
+function pointOf({ lat, lon, approx }: Placed, withApprox: boolean): Point | null {
+  if (lat !== null && lon !== null) {
+    return { lat, lon };
+  }
+  return withApprox && approx ? { lat: approx.lat, lon: approx.lon } : null;
+}
+
 // Atlastaki yer, lezzet ve mekânların sayısı ("Ne alınır" kayıtları deftere girmez).
 export const RECORD_COUNT = files.reduce((sum, { places, foods, venues }) => sum + places.length + foods.length + venues.length, 0);
 
-// İlin mekânları: hepsi, konumu yazılı olanlar ve olmayanlar.
+// İlin mekânları: hepsi, haritada yeri olanlar (yaklaşık konumlular dahil) ve olmayanlar. İl haritasının sayıları.
 export function venueCount(plate: number): { total: number; located: number; unlocated: number } {
   const { venues } = atlasByPlate[plate];
-  const unlocated = venues.filter(({ lat, lon }) => lat === null && lon === null).length;
-  return { total: venues.length, located: venues.length - unlocated, unlocated };
+  const located = venues.filter((venue) => pointOf(venue, true) !== null).length;
+  return { total: venues.length, located, unlocated: venues.length - located };
 }
 
 export interface LocatedRow extends Point {
@@ -27,14 +41,20 @@ export interface LocatedRow extends Point {
   readonly isClosed: boolean;
 }
 
-// Konumu yazılı yerler ve mekânlar; kapananlar da vardır.
-export const LOCATED_ROWS: readonly LocatedRow[] = files.flatMap(({ province, places, venues }) =>
-  [...places.map((record) => ({ type: 'yer', record })), ...venues.map((record) => ({ type: 'mekan', record }))].flatMap(({ type, record }) => {
-    const { id, name, lat, lon, status } = record;
-    return lat === null || lon === null ? [] : [{ key: `${type}:${id}`, plate: province, name, lat, lon, isClosed: status === 'kapandi' }];
-  }),
-);
+const rowsOf = (withApprox: boolean): LocatedRow[] =>
+  files.flatMap(({ province, places, venues }) =>
+    [...places.map((record) => ({ type: 'yer', record })), ...venues.map((record) => ({ type: 'mekan', record }))].flatMap(({ type, record }) => {
+      const { id, name, status } = record;
+      const point = pointOf(record, withApprox);
+      return point === null ? [] : [{ key: `${type}:${id}`, plate: province, name, ...point, isClosed: status === 'kapandi' }];
+    }),
+  );
+
+// Kesin koordinatlı yerler ve mekânlar; kapananlar da vardır.
+export const LOCATED_ROWS: readonly LocatedRow[] = rowsOf(false);
 const openRows = LOCATED_ROWS.filter(({ isClosed }) => !isClosed);
+// Yaklaşık konumluların da katıldığı açık kayıtlar.
+const openRowsWithApprox = rowsOf(true).filter(({ isClosed }) => !isClosed);
 
 const RADIUS_KM = 6371.0088;
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
@@ -50,8 +70,12 @@ export function arcKm(a: Point, b: Point): number {
   return RADIUS_KM * Math.atan2(cross, ax * bx + ay * by + az * bz);
 }
 
-// Noktaya en çok radiusKm uzaktaki kapanmamış kayıtlar (Yakınımda).
-export const rowsWithin = (origin: Point, radiusKm: number): LocatedRow[] => openRows.filter((row) => arcKm(origin, row) <= radiusKm);
+const within = (rows: readonly LocatedRow[], origin: Point, radiusKm: number) => rows.filter((row) => arcKm(origin, row) <= radiusKm);
+
+// Noktaya en çok radiusKm uzaktaki kapanmamış, kesin koordinatlı kayıtlar; rowsWithinWithApprox yaklaşıkları da sayar
+// (Yakınımda ekranı).
+export const rowsWithin = (origin: Point, radiusKm: number): LocatedRow[] => within(openRows, origin, radiusKm);
+export const rowsWithinWithApprox = (origin: Point, radiusKm: number): LocatedRow[] => within(openRowsWithApprox, origin, radiusKm);
 
 export interface RowOnLine extends LocatedRow {
   readonly offKm: number;
@@ -74,10 +98,14 @@ function placeOnSegment(start: Point, end: Point, point: Point): { offKm: number
   return { offKm: Math.sqrt(Math.max(0, toStart ** 2 - foot ** 2)), share: foot / base };
 }
 
-// İl merkezlerini birleştiren çizgiye en çok nearKm uzaktaki kapanmamış kayıtlar (Yol üstü); yol sırasıyla, eşitlikte ada göre.
-export function rowsAlong(chain: readonly number[], nearKm: number): RowOnLine[] {
+// İl merkezlerini birleştiren çizgiye en çok nearKm uzaktaki kapanmamış kayıtlar (Yol üstü); yol sırasıyla, eşitlikte ada
+// göre. rowsAlong yalnız kesin koordinatlıları, rowsAlongWithApprox yaklaşıkları da sayar.
+export const rowsAlong = (chain: readonly number[], nearKm: number): RowOnLine[] => along(openRows, chain, nearKm);
+export const rowsAlongWithApprox = (chain: readonly number[], nearKm: number): RowOnLine[] => along(openRowsWithApprox, chain, nearKm);
+
+function along(source: readonly LocatedRow[], chain: readonly number[], nearKm: number): RowOnLine[] {
   const centers = chain.map(centerOf);
-  const rows = openRows.map((row): RowOnLine => {
+  const rows = source.map((row): RowOnLine => {
     let [offKm, alongKm, passed] = [Infinity, 0, 0];
     for (let index = 1; index < centers.length; index += 1) {
       const [start, end] = [centers[index - 1], centers[index]];

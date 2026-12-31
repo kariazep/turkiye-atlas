@@ -7,6 +7,7 @@ import { chipClass } from '../components/Chip';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { foodsForVenue, getAtlas, sortByName, venuesForFood } from '../data/atlas/lookup';
 import { filterNearby, nearbyRecords, nearestRecord, unlocatedVenueCount, type NearbyFilters } from '../data/atlas/nearby';
+import { WITH_APPROXIMATE } from '../data/atlas/position';
 import type { AtlasFile, Venue } from '../data/atlas/types';
 import { provinces, type Province } from '../data/provinces';
 import { provinceAt } from '../data/turkeyMap';
@@ -183,7 +184,7 @@ describe('Yakınımda: konum varken', () => {
   it('Elazığ merkezinde 20 km: sayı etiketi, yarıçap seçimi, sıralı ve mesafeli liste', () => {
     const markup = render(<NearbyScreen />, located());
     const main = mainRegion(markup);
-    const expected = nearbyRecords(CENTER, 20, atlasByPlate);
+    const expected = nearbyRecords(CENTER, 20, atlasByPlate, WITH_APPROXIMATE);
     expect(expected.length).toBeGreaterThan(0);
     expect(main).toContain(`>${strings.nearby.countLabel(20, expected.length)}</p>`);
     expect(strings.nearby.countLabel(20, 14)).toBe('20 KM İÇİNDE 14 KAYIT');
@@ -235,7 +236,7 @@ describe('Yakınımda: konum varken', () => {
   it('her yarıçapta sayı ve liste derlemeyle aynı', () => {
     for (const radius of RADIUS_OPTIONS) {
       const main = mainRegion(render(<NearbyScreen />, located({ radiusKm: radius })));
-      const expected = nearbyRecords(CENTER, radius, atlasByPlate);
+      const expected = nearbyRecords(CENTER, radius, atlasByPlate, WITH_APPROXIMATE);
       expect(main).toContain(`>${radius} KM İÇİNDE ${expected.length} KAYIT</p>`);
       expect(list(main, strings.nearby.listLabel).hrefs).toHaveLength(expected.length);
     }
@@ -267,9 +268,9 @@ describe('Yakınımda: konum varken', () => {
   it('yarıçapta kayıt yoksa: başlık, açıklama ve en yakın kayda bağlantı', () => {
     // En büyük yarıçap seçeneği 100 km.
     expect(Math.max(...RADIUS_OPTIONS)).toBe(100);
-    expect(nearbyRecords(FAR_FROM_TURKEY, 100, atlasByPlate)).toEqual([]);
+    expect(nearbyRecords(FAR_FROM_TURKEY, 100, atlasByPlate, WITH_APPROXIMATE)).toEqual([]);
     const main = mainRegion(render(<NearbyScreen />, located({ radiusKm: 100 }, FAR_FROM_TURKEY)));
-    const nearest = nearestRecord(FAR_FROM_TURKEY, atlasByPlate);
+    const nearest = nearestRecord(FAR_FROM_TURKEY, atlasByPlate, WITH_APPROXIMATE);
     expect(nearest).toBeDefined();
     expect(main).toContain('>100 KM İÇİNDE 0 KAYIT</p>');
     expect(main).toContain(`>${esc(strings.nearby.emptyTitle)}</h2>`);
@@ -365,7 +366,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
   const hrefs = (main: string) => list(main, strings.nearby.listLabel).hrefs;
 
   // Merkeze 20 km'deki ilk iki yer ve ilk iki mekân: biri gidilmiş, biri istekli.
-  const near = nearbyRecords(CENTER, 20, atlasByPlate);
+  const near = nearbyRecords(CENTER, 20, atlasByPlate, WITH_APPROXIMATE);
   const [visitedPlace, wishedPlace] = near.filter((item) => item.entry.type === 'yer');
   const [visitedVenue, wishedVenue] = near.filter((item) => item.entry.type === 'mekan');
   const entries: Record<string, JournalRecord> = {
@@ -436,7 +437,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
     press('50 km', 'Yarıçap');
     draw(location, journal, <ProvinceScreen province={elazig} section="gezilecek" />);
     const main = draw(location, journal);
-    const expected = filterNearby(nearbyRecords(CENTER, 50, atlasByPlate), journal.getState().journal, { kind: 'mekan', status: 'unvisited' });
+    const expected = filterNearby(nearbyRecords(CENTER, 50, atlasByPlate, WITH_APPROXIMATE), journal.getState().journal, { kind: 'mekan', status: 'unvisited' });
     expect(selected(main, 'Yarıçap')).toEqual(['50 km']);
     expect(selected(main, 'Tür')).toEqual(['Mekânlar']);
     expect(selected(main, 'Durum')).toEqual(['Gitmediklerim']);
@@ -464,7 +465,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
     expect(selected(main, 'Yarıçap')).toEqual(['50 km']);
     expect(selected(main, 'Tür')).toEqual(['Hepsi']);
     expect(selected(main, 'Durum')).toEqual(['Hepsi']);
-    expect(hrefs(main)).toEqual(nearbyRecords(CENTER, 50, atlasByPlate).map(hrefOf));
+    expect(hrefs(main)).toEqual(nearbyRecords(CENTER, 50, atlasByPlate, WITH_APPROXIMATE).map(hrefOf));
     expect(main).not.toContain('Süzgeçleri sıfırla');
   });
 
@@ -519,7 +520,7 @@ describe('Yakınımda: tür ve durum çipleri', () => {
 
 describe('Yakınımda: haritada yeri olmayan mekânlar satırı', () => {
   const HREF = `href="${formatRoute({ name: 'province', plate: 23, section: 'mekanlar' })}"`;
-  const unlocated = atlas.venues.filter(({ status, lat, lon }) => status !== 'kapandi' && (lat === null || lon === null));
+  const unlocated = atlas.venues.filter(({ status, lat, lon, approx }) => status !== 'kapandi' && (lat === null || lon === null) && approx === undefined);
   const line = (count: number, name = 'Elazığ') => esc(strings.nearby.unlocatedVenues(name, count));
   // Satırın değişmeyen kısmı: hiç çizilmediğini sınamak için.
   const FIXED = 'mekânın haritada yeri yok';
@@ -551,7 +552,7 @@ describe('Yakınımda: haritada yeri olmayan mekânlar satırı', () => {
     expect(at).toBeGreaterThan(main.indexOf(`aria-label="${esc(strings.nearby.listLabel)}"`));
     expect(at).toBeLessThan(main.indexOf(strings.nearby.straightLine));
     // Sonuç sayısına girmez.
-    expect(main).toContain(`>${strings.nearby.countLabel(20, nearbyRecords(CENTER, 20, atlasByPlate).length)}</p>`);
+    expect(main).toContain(`>${strings.nearby.countLabel(20, nearbyRecords(CENTER, 20, atlasByPlate, WITH_APPROXIMATE).length)}</p>`);
   });
 
   it('koordinatsız mekânı olmayan ilde satır yok', () => {
@@ -583,7 +584,7 @@ describe('Yakınımda: haritada yeri olmayan mekânlar satırı', () => {
     expect(filtered).toContain(line(unlocated.length));
     // Türkiye dışında provinceAt il bulamaz: en yakın kaydın ili kullanılır.
     const plate = nearestRecord(FAR_FROM_TURKEY, atlasByPlate)?.entry.plate ?? 0;
-    const count = unlocatedVenueCount(plate, atlasByPlate);
+    const count = unlocatedVenueCount(plate, atlasByPlate, WITH_APPROXIMATE);
     expect(count).toBeGreaterThan(0);
     const empty = draw(located({ radiusKm: 100 }, FAR_FROM_TURKEY));
     expect(empty).toContain(esc(strings.nearby.emptyTitle));
@@ -595,7 +596,7 @@ describe('Yakınımda: haritada yeri olmayan mekânlar satırı', () => {
     const border = { lat: 36.5, lon: 29.5 };
     expect(provinceAt(border.lat, border.lon)).toBe(7);
     expect(nearestRecord(border, atlasByPlate)?.entry.plate).toBe(48);
-    const count = unlocatedVenueCount(7, atlasByPlate);
+    const count = unlocatedVenueCount(7, atlasByPlate, WITH_APPROXIMATE);
     expect(count).toBeGreaterThan(0);
     const main = draw(located({}, border));
     expect(main).toContain(line(count, 'Antalya'));
@@ -709,13 +710,17 @@ describe('kayıt ayrıntısında mesafe', () => {
     ] as const) {
       for (const record of records) {
         const withFix = render(<RecordScreen province={elazig} type={type} id={record.id} />, located());
-        const expected = sortByDistance([record], CENTER)[0].distanceKm;
-        expect(expected === null, record.id).toBe(record.lat === null);
+        // Beklenen nokta kayıttan doğrudan okunur: uygulamanın konum işlevi kullanılmaz.
+        const approx = 'approx' in record ? record.approx : undefined;
+        const approximate = record.lat === null && approx !== undefined;
+        const point = { ...record, lat: record.lat ?? approx?.lat ?? null, lon: record.lon ?? approx?.lon ?? null };
+        const expected = sortByDistance([point], CENTER)[0].distanceKm;
+        expect(expected === null, record.id).toBe(record.lat === null && !approximate);
         if (expected === null) {
           expect(withFix, record.id).not.toContain('Kuş uçuşu');
           checked.unlocated += 1;
         } else {
-          expect(withFix, record.id).toContain(`>${esc(strings.record.distance(formatDistance(expected)))}</p>`);
+          expect(withFix, record.id).toContain(`>${esc(strings.record.distance(formatDistance(expected), approximate))}</p>`);
           checked.located += 1;
         }
         const without = render(<RecordScreen province={elazig} type={type} id={record.id} />, IDLE_STATE);

@@ -124,6 +124,7 @@ function AtlasRecord({ province, type, id, position }: RecordScreenProps & { pos
             query={mapsQueryFor(found.record, province.name)}
             lat={found.record.lat}
             lon={found.record.lon}
+            approx={found.type === 'mekan' ? found.record.approx : undefined}
           />
         ) : null}
         <ListsSection type={type} id={id} />

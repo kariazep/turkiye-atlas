@@ -109,6 +109,13 @@ interface FactText {
 // Ek bilgi satırında parçalar arasına konan ayraç.
 const SEPARATOR = ' · ';
 
+// Adresten hesaplanan yaklaşık konumun sözü. Telefonun kaba konumunu anlatan "Yaklaşık konum" ile karışmaz.
+const APPROXIMATE_PLACE = 'yeri yaklaşık';
+const distanceText = (distance: string, approximate: boolean) => (approximate ? `yaklaşık ${distance}` : distance);
+
+// Haritanın sözlü açıklaması; yaklaşık konumlu kayıt varken sonuna köşeli işaret eklenir.
+const LEGEND_SPOKEN = 'Boş daire gitmedim, köşesi noktalı daire istiyorum, dolu daire gittim, sayılı daire küme.';
+
 // Kaydın türü, tabloda ve kitapta.
 const RECORD_TYPES = { yer: 'Yer', lezzet: 'Lezzet', mekan: 'Mekân' } as const satisfies Record<RecordType, string>;
 
@@ -221,8 +228,8 @@ export const strings = {
     } satisfies Record<NearbyFilters['status'], string>,
     listLabel: 'Yakındaki kayıtlar',
     // "2,3 km · Elazığ · Gezilecek".
-    rowMeta: (distance: string, provinceName: string, sectionName: string) =>
-      `${distance}${SEPARATOR}${provinceName}${SEPARATOR}${sectionName}`,
+    rowMeta: (distance: string, provinceName: string, sectionName: string, approximate = false) =>
+      `${distanceText(distance, approximate)}${SEPARATOR}${provinceName}${SEPARATOR}${sectionName}`,
     lastFix: (time: string) => `Son konum: ${time}`,
     refresh: 'Yenile',
     refreshing: 'Konum yenileniyor…',
@@ -267,7 +274,7 @@ export const strings = {
     emptyTitle: 'Bu yarıçapta kayıt yok',
     emptyBody: 'Yarıçapı genişletebilirsin.',
     // "En yakın kayıt: Harput Kalesi, 134 km".
-    nearest: (name: string, distance: string) => `En yakın kayıt: ${name}, ${distance}`,
+    nearest: (name: string, distance: string, approximate = false) => `En yakın kayıt: ${name}, ${distanceText(distance, approximate)}`,
   },
   // Arayüz sözlüğündeki bölüm adları.
   sections: {
@@ -321,7 +328,10 @@ export const strings = {
     openInOtherMap: 'Başka harita uygulamasında aç',
     openInOtherMapLabel: (name: string) => `${name}: başka harita uygulamasında aç`,
     // "Kuş uçuşu 2,3 km".
-    distance: (distance: string) => `Kuş uçuşu ${distance}`,
+    distance: (distance: string, approximate = false) => `Kuş uçuşu ${distanceText(distance, approximate)}`,
+    // Yaklaşık konumlu mekân: satır etiketi ve uzaklık satırının altındaki açıklama.
+    approximateTag: APPROXIMATE_PLACE,
+    approximateNote: 'Yeri, adresindeki sokağa göre yaklaşık gösteriliyor.',
     whereToEat: 'Nerede yenir',
     noVenues: 'Bu lezzet için henüz mekân eklenmedi.',
     allVenuesClosed: 'Bu lezzetin atlastaki mekânları kapandı.',
@@ -589,12 +599,16 @@ export const strings = {
     states: { none: 'gitmedim', wished: 'istiyorum', visited: 'gittim' } satisfies Record<MarkState, string>,
     cluster: 'küme',
     mergedStops: 'birleşen duraklar',
-    legendSpoken: 'Boş daire gitmedim, köşesi noktalı daire istiyorum, dolu daire gittim, sayılı daire küme.',
+    legendSpoken: LEGEND_SPOKEN,
+    // Haritada yaklaşık konumlu kayıt varken: köşeli örneğin adı ve beş işaretli okunuş.
+    approximateMark: APPROXIMATE_PLACE,
+    approximateLegendSpoken: `${LEGEND_SPOKEN.slice(0, -1)}, köşeli işaret ${APPROXIMATE_PLACE}.`,
     stopLegendSpoken:
       'Boş daire gitmedim, köşesi noktalı daire istiyorum, dolu daire gittim, artı işaretli daire birleşen duraklar.',
     // İşaretlerin okunuşu: "Buzluk Mağarası, Mağara, gitmedim"; "14 kayıt, yaklaş"; "2. durak: Buzluk Mağarası";
     // "3 durak, ilki 1. durak, yaklaş".
-    pinLabel: (name: string, kind: string, state: string) => `${name}, ${kind}, ${state}`,
+    pinLabel: (name: string, kind: string, state: string, approximate = false) =>
+      `${name}, ${kind}, ${state}${approximate ? `, ${APPROXIMATE_PLACE}` : ''}`,
     clusterActions: { zoom: 'yaklaş', list: 'listele' } satisfies Record<Exclude<MarkAction, 'select'>, string>,
     clusterLabel: (count: number, action: string) => `${count} kayıt, ${action}`,
     stopLabel: (stop: number, name: string) => `${stop}. durak: ${name}`,
@@ -640,10 +654,10 @@ export const strings = {
     addLabel: (name: string) => `${name}: rotaya ekle`,
     removeLabel: (name: string) => `${name}: rotadan çıkar`,
     close: 'Kapat',
-    unlocated: 'Lezzetler ve haritada yeri olmayan mekânlar rotaya eklenemez.',
+    unlocated: 'Lezzetler ve kesin konumu olmayan mekânlar rotaya eklenemez.',
     full: (max: number) => `Rota en çok ${max} durak alır.`,
     noWishes:
-      "İstediklerinde haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup “Gitmek istiyorum”u seç.",
+      "İstediklerinde kesin konumu olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup “Gitmek istiyorum”u seç.",
   },
   // Gezinin rotası (ekranın geri kalanı Rotam'la ortaktır) ve Rotam'dan geziye taşıma.
   tripRoute: {
@@ -680,8 +694,8 @@ export const strings = {
     groupLabel: (name: string, count: number) => `${toUpperTr(name)}${SEPARATOR}${count}`,
     groupListLabel: (name: string) => `Yol üstü, ${name}`,
     // "81. km · güzergâhtan 1,4 km · Tarihî alan ve yapı".
-    rowMeta: (km: number, distance: string, kindName: string) =>
-      `${km}. km${SEPARATOR}güzergâhtan ${distance}${SEPARATOR}${kindName}`,
+    rowMeta: (km: number, distance: string, kindName: string, approximate = false) =>
+      `${km}. km${SEPARATOR}güzergâhtan ${distanceText(distance, approximate)}${SEPARATOR}${kindName}`,
     note: 'Güzergâh, il merkezlerini birleştiren çizgidir; gerçek yol değildir.',
     empty: 'Bu güzergâhta seçtiğin yakınlıkta kayıt yok.',
     widen: 'Yakınlığı 50 km yap',
@@ -1632,14 +1646,14 @@ export const strings = {
         dropped: (count: number) => `Atlastan çıkmış ${count} kayıt girmez.`,
         closed: (count: number) => `Kapandı dediğin ${count} durak girmez.`,
         foods: (count: number) => `Konumu olmayan ${count} lezzet girmez.`,
-        unlocated: (count: number) => `Konumu olmayan ${count} kayıt girmez.`,
+        unlocated: (count: number) => `Kesin konumu olmayan ${count} kayıt girmez.`,
         own: (count: number) => `Kendi eklediğin ${count} yer girmez.`,
       } satisfies Record<SkipReason, (count: number) => string>,
     },
     gpx: {
       // Dosyanın açıklaması; atıfın sözü NOTICE.md'dekidir. withOwn: kendi yerin noktası da girdi.
       description: (withOwn: boolean) =>
-        `Türkiye Atlası'ndan. Konumlar: © ${OSM_CONTRIBUTORS} (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı yaklaşıktır.${
+        `Türkiye Atlası'ndan. Konumlar: © ${OSM_CONTRIBUTORS} (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı tam yeri göstermez.${
           withOwn ? ' Kendi eklediğim yerlerin konumu bu kaynaklardan değildir.' : ''
         }`,
       // Yalnızca kendi yerlerin girdiyse.
@@ -1801,7 +1815,7 @@ export const strings = {
       },
       {
         name: 'OpenStreetMap',
-        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; yakın görünümlerde il ve ilçe sınırlarının çizimi. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
+        text: 'Yer ve mekânların bir kısmının koordinatı ve adresi; yakın görünümlerde il ve ilçe sınırlarının çizimi; yaklaşık konumlar sokak çizgilerinden hesaplanır. © OpenStreetMap katkıda bulunanlar, ODbL 1.0.',
       },
       {
         name: 'Wikidata',
@@ -1816,7 +1830,7 @@ export const strings = {
     content: [
       'Yer, lezzet ve mekân notları başka bir yerden kopyalanmadı; derlenen bilgiler kendi cümlelerimizle yazıldı.',
       'Atlastaki her kaydın kaynakları, kaydın ayrıntısında “Kaynaklar” satırında yazar.',
-      'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ve kayıtların koordinatlarından oluşur.',
+      'Uygulamanın içinde sokak haritası yoktur; haritalar sınır çizimi ile kayıtların koordinatlarından ve yaklaşık konumlarından oluşur.',
       "Google Haritalar uygulamanın içinde kullanılmaz; “Haritalar'da aç”, “Yol tarifi” ve Rotam'daki “Google Haritalar'da aç” yalnızca dış bağlantıdır ve Haritalar uygulamasında açılır. “Başka harita uygulamasında aç” da dış bağlantıdır; telefondaki harita uygulamana yalnızca kaydın adını ve koordinatını verir.",
     ],
     componentsLabel: 'AÇIK KAYNAK BİLEŞENLER',

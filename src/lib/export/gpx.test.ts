@@ -137,11 +137,11 @@ describe('rota', () => {
 });
 
 describe('atıf ve telif', () => {
-  const ATLAS = "Türkiye Atlası'ndan. Konumlar: © OpenStreetMap katkıda bulunanlar (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı yaklaşıktır.";
+  const ATLAS = "Türkiye Atlası'ndan. Konumlar: © OpenStreetMap katkıda bulunanlar (ODbL 1.0), Wikidata ve Vikipedi. Bir kısmı tam yeri göstermez.";
   const descOf = (points: readonly MapPoint[]) => childText(metadataOf(readXml(gpxText(LIST, points))), 'desc');
   const copyrightOf = (points: readonly MapPoint[]) => childrenNamed(metadataOf(readXml(gpxText(LIST, points))), 'copyright')[0];
 
-  it('atlas noktası taşıyan dosyada atıf ve ODbL telifi vardır; noktaların bir kısmının yaklaşık olduğu yazar', () => {
+  it('atlas noktası taşıyan dosyada atıf ve ODbL telifi vardır; noktaların bir kısmının tam yeri göstermediği yazar', () => {
     expect(descOf([point()])).toBe(ATLAS);
     const copyright = copyrightOf([point()]);
     expect(copyright.attributes).toEqual({ author: 'OpenStreetMap katkıda bulunanlar' });

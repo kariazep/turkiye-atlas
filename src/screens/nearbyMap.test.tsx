@@ -5,10 +5,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { MarkSheetProvider } from '../components/MarkSheet';
-import { arcKm, rowsWithin } from '../data/atlas/atlasCount.testHelper';
+import { arcKm, rowsWithinWithApprox } from '../data/atlas/atlasCount.testHelper';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { createDistrictReader, type DistrictReader } from '../data/districtMap';
 import { filterNearby, locatedEntries, nearbyRecords, type NearbyFilters } from '../data/atlas/nearby';
+import { WITH_APPROXIMATE } from '../data/atlas/position';
 import { provinces } from '../data/provinces';
 import { turkeyMap } from '../data/turkeyMap';
 import { formatDistance } from '../lib/distance';
@@ -134,7 +135,7 @@ describe('görünüm düğmesi', () => {
   it('konum varken açılışta "Liste" seçilidir ve liste çizilir', () => {
     const root = draw(located(), { store: createMapViewStore() });
     expect(toggle(root)).toEqual([[LIST, 'true'], [MAP, 'false']]);
-    expect(nearbyList(root)?.children).toHaveLength(nearbyRecords(ELAZIG, 20, atlasByPlate).length);
+    expect(nearbyList(root)?.children).toHaveLength(nearbyRecords(ELAZIG, 20, atlasByPlate, WITH_APPROXIMATE).length);
     expect(mapSvg(root)).toBeUndefined();
   });
 
@@ -174,7 +175,7 @@ describe('harita görünümü', () => {
   it.each([5, 20, 50, 100] as const)('%i km: kayıtlar listenin kayıtlarıdır; konum noktası çerçevededir', (radiusKm) => {
     const root = draw(located({ radiusKm }));
     // Öteki illerin de girdiği yarıçaplarda sayılar il dosyalarından ve çizilen işaretlerden gelir.
-    const records = rowsWithin(ELAZIG, radiusKm).length;
+    const records = rowsWithinWithApprox(ELAZIG, radiusKm).length;
     const sizes = markLabels(root).map((label) => Number(/^(\d+) kayıt, /.exec(label)?.[1] ?? 1));
     expect(sizes.reduce((sum, size) => sum + size, 0)).toBe(records);
     expect(texts(root)).toEqual(expect.arrayContaining([`${records} KAYIT · ${sizes.length} İŞARET`, `${radiusKm} KM İÇİNDE ${records} KAYIT`]));
@@ -201,7 +202,7 @@ describe('harita görünümü', () => {
   it('tür ve durum çipleri haritayı da listeyi süzdüğü gibi süzer', () => {
     const entries = { [`yer:${PIN.id}`]: { visits: [{ date: '2026-12-01' }] }, 'yer:23-harput-kalesi': { wish: '2026-12-02' } };
     const journal = { schemaVersion: 4, entries } as const;
-    const all = nearbyRecords(ELAZIG, 20, atlasByPlate);
+    const all = nearbyRecords(ELAZIG, 20, atlasByPlate, WITH_APPROXIMATE);
     for (const filters of [
       { kind: 'yer', status: 'all' },
       { kind: 'mekan', status: 'all' },
@@ -239,7 +240,7 @@ describe('harita görünümü', () => {
   it('Türkiye dışında ve denizde hatasız çizilir', () => {
     // Karadeniz, Trabzon açıkları; Halep.
     for (const origin of [{ lat: 41.3, lon: 39.7 }, { lat: 36.2, lon: 37.15 }]) {
-      expect(nearbyRecords(origin, 100, atlasByPlate).length).toBeGreaterThan(0);
+      expect(nearbyRecords(origin, 100, atlasByPlate, WITH_APPROXIMATE).length).toBeGreaterThan(0);
       const root = draw(located({ radiusKm: 100 }, origin));
       expect(mapSvg(root)).toBeDefined();
       expect(positionDot(root)).toBeDefined();
@@ -269,7 +270,7 @@ describe('altlık', () => {
     }
     expect(names(draw(located({ radiusKm: 50 })))).toContain('Elazığ');
     await readFiles([23, 44]);
-    const plates = (radiusKm: number) => new Set(nearbyRecords(ELAZIG, radiusKm, atlasByPlate).map(({ entry }) => entry.plate));
+    const plates = (radiusKm: number) => new Set(nearbyRecords(ELAZIG, radiusKm, atlasByPlate, WITH_APPROXIMATE).map(({ entry }) => entry.plate));
     for (const radiusKm of [5, 20, 50] as const) {
       const root = draw(located({ radiusKm }));
       expect(texts(root)).toContain(districtSource);
@@ -424,7 +425,7 @@ describe('dokunma ve duyuru', () => {
     await tap(PIN.label);
     expect(paragraphs()).toContain(selectedLabel);
     expect(rowOf(selectedRow())).toBe(inList);
-    const distance = nearbyRecords(ELAZIG, 20, atlasByPlate).find(({ entry }) => entry.record.id === PIN.id)?.distanceKm ?? 0;
+    const distance = nearbyRecords(ELAZIG, 20, atlasByPlate, WITH_APPROXIMATE).find(({ entry }) => entry.record.id === PIN.id)?.distanceKm ?? 0;
     expect(inList).toContain(`${formatDistance(distance)} · Elazığ · Gezilecek`);
 
     await press(selectedRow()?.querySelector('a') ?? undefined, PIN.name);
@@ -468,7 +469,7 @@ describe('konumun yenilenmesi', () => {
 
     locate.mockResolvedValue({ ...SOUTH, accuracy: 12 });
     await tap(strings.nearby.refresh);
-    expect(nearbyRecords(SOUTH, 20, atlasByPlate).some(({ entry }) => entry.record.id === PIN.id)).toBe(false);
+    expect(nearbyRecords(SOUTH, 20, atlasByPlate, WITH_APPROXIMATE).some(({ entry }) => entry.record.id === PIN.id)).toBe(false);
     expect(paragraphs()).not.toContain(selectedLabel);
     expect(mapCount()).toBeDefined();
     expect([pressed(LIST), pressed(MAP)]).toEqual(['false', 'true']);
@@ -484,7 +485,7 @@ describe('konum kayınca işaretler', () => {
     let [lost, dropped, kept] = [0, 0, 0];
     // 0,009 enlem derecesi yaklaşık 1 kilometredir.
     for (const [dLat, dLon] of [[0.009, 0], [-0.027, 0], [0, 0.035], [0, -0.035]]) {
-      const pins = [PIN.name, ...nearbyRecords(ELAZIG, 20, atlasByPlate).map(({ entry }) => entry.record.name)];
+      const pins = [PIN.name, ...nearbyRecords(ELAZIG, 20, atlasByPlate, WITH_APPROXIMATE).map(({ entry }) => entry.record.name)];
       for (const pin of new Set(pins)) {
         const { controller } = start();
         await tap(MAP);
@@ -535,7 +536,7 @@ describe('haritanın bütünüyle kalkması', () => {
 
   it('haritadaki son kayıt satırından “Gittim” diye işaretlenip süzgeçten düşerse sayfa kapanınca odak ana bölgededir', async () => {
     // Çevresinde 5 km içinde başka kayıt olmayan bir yer.
-    const alone = locatedEntries(atlasByPlate).find(({ entry, lat, lon }) => entry.type === 'yer' && nearbyRecords({ lat, lon }, 5, atlasByPlate).length === 1);
+    const alone = locatedEntries(atlasByPlate, WITH_APPROXIMATE).find(({ entry, lat, lon }) => entry.type === 'yer' && nearbyRecords({ lat, lon }, 5, atlasByPlate, WITH_APPROXIMATE).length === 1);
     const { type, record } = (alone as NonNullable<typeof alone>).entry;
     start(located({ radiusKm: 5, filters: { kind: 'all', status: 'unvisited' } }, { lat: alone?.lat ?? 0, lon: alone?.lon ?? 0 }));
     await tap(MAP);

@@ -7,6 +7,7 @@ import { RecordRow } from '../components/RecordRow';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
 import { Tag } from '../components/Tag';
 import { ViewToggle } from '../components/ViewToggle';
+import { WITH_APPROXIMATE } from '../data/atlas/position';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, foodsForVenue, getAtlas, isOwnRecord, sortByName, type AtlasRecordRef } from '../data/atlas/lookup';
 import type { AtlasBuy, AtlasFile, ProvinceRecords } from '../data/atlas/types';
@@ -303,7 +304,7 @@ function RecordSection({ plate, atlas, section }: { plate: number; atlas: Provin
   // Listede olmayan ilçe süzmez: görünmeyen süzgeç listeyi daraltmaz.
   const district = districts.some((option) => option.district === chosen) ? chosen : null;
   // Konumlu kaydı olmayan bölümde (ör. Lezzetler) harita ve görünüm seçimi yoktur.
-  const mappable = recordPoints(records).length > 0;
+  const mappable = recordPoints(records, WITH_APPROXIMATE).length > 0;
   const mode = (mappable && sectionViews[section]) || 'list';
   // Haritada sıra yoktur: listelenen birkaç satır ada göredir.
   const groups = arrangeRecords(inDistrict(records, district), mode === 'map' ? 'byName' : sort, position);
