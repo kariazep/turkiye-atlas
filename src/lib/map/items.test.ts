@@ -20,6 +20,11 @@ describe('kayıtlardan harita öğeleri', () => {
     expect(unlocated).toEqual([records[1], records[2]]);
     expect(records).toEqual(copy);
   });
+
+  it('yaklaşık konumlu mekân konumsuz sayılır', () => {
+    const approx = { id: 'd', name: 'Yaklaşık', lat: null, lon: null, approx: { lat: 38.7, lon: 39.3, radius: 100 } };
+    expect(toMapItems([approx], ({ id }) => id)).toEqual({ items: [], unlocated: [approx] });
+  });
 });
 
 describe('kaydın konumu', () => {

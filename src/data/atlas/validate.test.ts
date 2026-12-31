@@ -1098,3 +1098,107 @@ describe('mekân: tür ve yol', () => {
     expect(strictVenue({ basis: 'secki', sources: [SELECTION], why: CHECK_FIRST })).toEqual(PASSES);
   });
 });
+
+describe('yaklaşık konum (approx)', () => {
+  const APPROX = { lat: 38.68123, lon: 39.22456, radius: 120 };
+  // Kesin koordinatı olmayan, OpenStreetMap kaynaklı, yaklaşık konumlu mekân.
+  const approxVenue = (patch: Record<string, unknown> = {}) => ({
+    lat: null,
+    lon: null,
+    approx: APPROX,
+    sources: ['Kaynak A', 'OpenStreetMap'],
+    ...patch,
+  });
+  const WHERE_VENUE = WHERE.venue;
+  const errorsOf = (patch: Record<string, unknown>) => runWith('venue', approxVenue(patch)).errors;
+
+  it('geçerli approx hatasızdır; koordinatsız mekân uyarısı ve sayımı sürer', () => {
+    const result = runWith('venue', approxVenue());
+    expect(result.errors).toEqual([]);
+    expect(result.warnings).toEqual([`${WHERE_VENUE}.lat: mekânın koordinatı yok`]);
+    expect(result.counts.venuesWithoutCoords).toBe(1);
+  });
+
+  it('yarıçapın iki ucu ve beş ondalık hane geçer', () => {
+    for (const radius of [1, 500]) {
+      expect(errorsOf({ approx: { ...APPROX, radius } })).toEqual([]);
+    }
+  });
+
+  it('kesin koordinat varken yaklaşık konum durmaz', () => {
+    for (const patch of [{ lat: 38.68, lon: 39.22 }, { lat: 38.68 }, { lon: 39.22 }]) {
+      expect(errorsOf(patch)).toContain(`${WHERE_VENUE}.approx: kesin koordinat varken yaklaşık konum durmaz`);
+    }
+  });
+
+  it('lat ya da lon alanı eksik kayıtta yalnız koordinat hatası çıkar', () => {
+    for (const patch of [{ lat: undefined, lon: undefined }, { lat: undefined }, { lon: undefined }]) {
+      expect(errorsOf(patch)).toEqual([`${WHERE_VENUE}.lat: lat ve lon ikisi birlikte sayı ya da ikisi birlikte null olmalı`]);
+    }
+  });
+
+  it('nesne olmayan ya da null approx hatadır', () => {
+    expect(errorsOf({ approx: null })).toEqual([`${WHERE_VENUE}.approx: null olmamalı; bilinmeyen alan dosyaya yazılmaz`]);
+    expect(errorsOf({ approx: [38.68, 39.22] })).toEqual([`${WHERE_VENUE}.approx: nesne olmalı`]);
+  });
+
+  it.each<[string, Record<string, unknown>, string]>([
+    ['tanınmayan iç alan', { ...APPROX, kaynak: 'x' }, 'approx.kaynak: tanınmayan alan'],
+    ['eksik lat', { lon: 39.22456, radius: 120 }, 'approx.lat: sayı olmalı'],
+    ['eksik lon', { lat: 38.68123, radius: 120 }, 'approx.lon: sayı olmalı'],
+    ['eksik radius', { lat: 38.68123, lon: 39.22456 }, 'approx.radius: 1 ile 500 arasında tam sayı olmalı'],
+    ['sayı olmayan lat', { ...APPROX, lat: '38.68' }, 'approx.lat: sayı olmalı'],
+    ['null lon', { ...APPROX, lon: null }, 'approx.lon: sayı olmalı'],
+    ['sayı olmayan radius', { ...APPROX, radius: '120' }, 'approx.radius: 1 ile 500 arasında tam sayı olmalı'],
+    ['tam sayı olmayan radius', { ...APPROX, radius: 12.5 }, 'approx.radius: 1 ile 500 arasında tam sayı olmalı'],
+    ['sıfır radius', { ...APPROX, radius: 0 }, 'approx.radius: 1 ile 500 arasında tam sayı olmalı'],
+    ['büyük radius', { ...APPROX, radius: 501 }, 'approx.radius: 1 ile 500 arasında tam sayı olmalı'],
+    ['kutu dışı lat', { ...APPROX, lat: 34.9 }, 'approx.lat: 34.9 Türkiye sınırları dışında (35.5..42.5)'],
+    ['kutu dışı lon', { ...APPROX, lon: 45.5 }, 'approx.lon: 45.5 Türkiye sınırları dışında (25.5..45)'],
+    ['altı haneli lat', { ...APPROX, lat: 38.681234 }, 'approx.lat: en çok 5 ondalık hane olmalı'],
+    ['altı haneli lon', { ...APPROX, lon: 39.224561 }, 'approx.lon: en çok 5 ondalık hane olmalı'],
+  ])('%s', (_name, approx, message) => {
+    expect(errorsOf({ approx })).toEqual([`${WHERE_VENUE}.${message}`]);
+  });
+
+  it('OpenStreetMap kaynağı olmayan kayıt hatadır', () => {
+    expect(errorsOf({ sources: ['Kaynak A', 'Kaynak B'] })).toEqual([
+      `${WHERE_VENUE}.sources: approx varken "OpenStreetMap" kaynağı olmalı`,
+    ]);
+  });
+
+  it('il sınırı dışındaki nokta kesin koordinatla aynı sınamadan geçer', () => {
+    const f = fixture();
+    Object.assign(f.venues[0], approxVenue());
+    const calls: number[][] = [];
+    const contains = (...args: [number, number, number]) => {
+      calls.push(args);
+      return args[1] !== APPROX.lat;
+    };
+    expect(validateAtlas(f, PLATES, { contains }).errors).toEqual([
+      `${WHERE_VENUE}.approx.lat: koordinat (38.68123, 39.22456) 23 plakalı ilin sınırı dışında`,
+    ]);
+    expect(calls).toContainEqual([23, APPROX.lat, APPROX.lon]);
+  });
+
+  it('yerde, lezzette ve alınırda approx tanınmayan alandır', () => {
+    for (const target of ['place', 'food', 'buy'] as const) {
+      expect(runWith(target, { approx: APPROX }).errors).toEqual([`${WHERE[target]}.approx: tanınmayan alan`]);
+    }
+  });
+
+  it('aynı noktayı taşıyan iki approx ya da kesin kayda yakın approx yakınlık uyarısı vermez', () => {
+    const result = run((f) => {
+      Object.assign(f.venues[0], approxVenue());
+      // Yerin kesin noktası da approx noktasında.
+      f.places[0].lat = APPROX.lat;
+      f.places[0].lon = APPROX.lon;
+      f.venues.push({ ...f.venues[0], id: '23-ikinci', name: 'İkinci' });
+    });
+    expect(result.errors).toEqual([]);
+    expect(result.warnings).toEqual([
+      `${WHERE_VENUE}.lat: mekânın koordinatı yok`,
+      'venues[1] (23-ikinci).lat: mekânın koordinatı yok',
+    ]);
+  });
+});

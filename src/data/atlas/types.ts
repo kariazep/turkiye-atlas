@@ -262,12 +262,23 @@ export interface AtlasFood extends SourcedRecord {
   howToFind?: string;
 }
 
+// Adresteki sokaktan hesaplanan yaklaşık nokta (docs/ICERIK.md, 3.2). Kesin koordinat değildir.
+export interface ApproxPosition {
+  // Derece; en çok beş ondalık hane.
+  lat: number;
+  lon: number;
+  // En kötü sapma: metre, tam sayı, 1..500.
+  radius: number;
+}
+
 export interface AtlasVenue extends SourcedRecord {
   district: string;
   address: string;
   // İkisi birlikte sayı ya da ikisi birlikte null.
   lat: number | null;
   lon: number | null;
+  // Yalnızca lat ve lon null iken.
+  approx?: ApproxPosition;
   // Bu dosyadaki lezzet kimlikleri; boşsa kind zorunludur.
   foods: string[];
   why: string;

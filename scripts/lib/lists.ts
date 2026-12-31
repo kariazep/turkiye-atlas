@@ -131,6 +131,7 @@ export const RECORD_ORDER = {
     address: true,
     lat: true,
     lon: true,
+    approx: true,
     role: true,
     kind: true,
     basis: true,
