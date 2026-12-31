@@ -1,0 +1,15 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-31",
+  "roots": [
+    {"root":"19524","family":"sokak","rootOnly":0},
+    {"root":"5008","family":"sokak","rootOnly":0},
+    {"root":"5009","family":"sokak","rootOnly":0},
+    {"root":"muhsin yazicioglu","family":"cadde","rootOnly":0}
+  ],
+  "ways": [
+    {"id":"way/476954604","highway":"residential","name":"19524. Sokak","points":[[37.0634241,36.2334491],[37.0634978,36.2335795],[37.0643519,36.2351873],[37.06457,36.2355979],[37.0647558,36.2359475],[37.0648059,36.2360419]]},
+    {"id":"way/1164474761","highway":"residential","name":"5009 Sk","points":[[37.0770124,36.2542006],[37.0765109,36.2533416]]},
+    {"id":"way/1164492268","highway":"residential","name":"5009 Sk","points":[[37.0765109,36.2533416],[37.0760723,36.2525444]]}
+  ]
+}

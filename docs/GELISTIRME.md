@@ -40,6 +40,8 @@ Bilinen ve beklenen tek ihlal: Android'de `@capacitor/geolocation` 9.0.0 (`dist/
 | `npm run apply:lists` | Resmî listelerden okunan alanları (`data-raw/liste/*.json`) atlasa yazar; `-- --check` yalnızca ayrılıkları gösterir |
 | `npm run match:osm` | Yer ve mekânların OpenStreetMap kimlik adaylarını (`data-raw/kimlik/osm-adaylari.json`) yeniden üretir |
 | `npm run find:osm` | Koordinatı olmayan kayıtlar için çekimde ada göre OpenStreetMap adayı arar ve yazdırır; dosya yazmaz (`-- --plates 35,34`, `-- --json`) |
+| `npm run fetch:streets` | Adreslerdeki sokakların çizgilerini OpenStreetMap'ten çeker (`data-raw/sokak/`); ağ ister. `-- --plates 6,35`, `-- --force`; `-- --reverse [--sinama]` hesaplanan noktaların mahallesini Nominatim'e sorar ([ayrıntı](../data-raw/README.md#sokak-çizgileri-ve-ters-arama)) |
+| `npm run find:street` | Koordinatı olmayan mekânlar için sokaktan yaklaşık konum adayı hesaplar ve yazdırır; ağa çıkmaz, dosya yazmaz (`-- --plates 35,34`, `-- --json`, `-- --sinama`) |
 | `npm run build:map -- <geojson>` | Natural Earth dosyasından Türkiye haritasını (`src/data/turkey-map.json`) yeniden üretir; kaynak dosya depoda yoktur |
 | `npm run build:graph` | İl komşuluklarını ve il merkezlerini yeniden üretir |
 

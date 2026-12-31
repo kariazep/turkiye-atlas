@@ -6,6 +6,7 @@ Bu klasör, içerik hazırlarken başvurulan ham açık verileri tutar. Harita d
 - `ilce/<plaka>.json`: ilçe sınırı çiziminin köken kaydı (OpenStreetMap veri zamanı, ilişki kimlikleri, ilçe sayısı, sadeleştirme eşiği, tutan sorgu biçimi, ayıklanan komşu ilçeler, uyarılar). Çizimin kendisi `src/data/districts/<plaka>.json`'dadır; ham geometri kaydedilmez.
 - `kimlik/osm-adaylari.json`: atlastaki yer ve mekânların OpenStreetMap'teki karşılığı (aday). İş akışıyla çekilmez, `osm/` dosyalarından üretilir; aşağıda anlatılır.
 - `liste/*.json`: resmî listelerden okunup birçok ile birden işlenen alanlar (ör. tescil künyesi, ücret, uygun aylar); aşağıda anlatılır.
+- `sokak/<plaka>.json` ve `sokak/ters-arama.json`: adreslerde geçen sokakların çizgileri ve hesaplanan noktaların mahallesi. İş akışıyla değil, `npm run fetch:streets` ile çekilir; aşağıda anlatılır.
 
 Dosya adlarında plaka baştaki sıfırsız yazılır (Ağrı: `osm/4.json`); ISO kodu iki hanelidir (`TR-04`).
 
@@ -49,6 +50,22 @@ Her sorgu sunucu başına en çok iki kez (15 sn arayla) denenir; bir ile yenide
 
 Sayılar: `node scripts/district-report.mjs` (ilçe sayısı, boyut, eşleşmeyen adlar, ilçesinden uzak kayıtlar; `--plates 23,34` ile yalnızca o iller).
 
+## Sokak çizgileri ve ters arama
+Koordinatı bulunamayan mekânın yaklaşık konumu adresindeki sokaktan hesaplanır. Kaynak OpenStreetMap'tir; `sokak/` klasöründeki iki tür dosya da © OpenStreetMap katkıda bulunanlar, ODbL 1.0 lisanslıdır.
+
+- `sokak/<plaka>.json` (Overpass API): çekim günü (`fetchedOn`), sorulan sokaklar (`roots`: katlanmış kök, tür ailesi ve yalnız kökü tutan yol sayısı `rootOnly`) ve sorulan bir sokakla kök ve aile olarak eşleşen yollar (`ways`: kimlik, `highway`, adlar, köşeler). Eşleşmeyen yanıt saklanmaz.
+- `sokak/ters-arama.json` (Nominatim): kayıt kimliği başına sorulan nokta, çekim günü ve yanıtın `address` nesnesi.
+
+Çekim tarihi her dosyanın ve her yanıtın içinde yazılıdır. Sıra:
+
+1. `npm run fetch:streets` (`-- --plates 6,35` ile yalnız o iller): il başına tek sorgu, iller arası en az 90 saniye. Sorulacak sokaklarının hepsi dosyada olan il yeniden çekilmez; `-- --force` hepsini çeker. Komut bir il için “0 yol geldi” yazarsa sonuç denetlenir: dosyası boş yazılan il olağan çalıştırmada yeniden sorulmaz, `npm run fetch:streets -- --force --plates N` ile yeniden denenir.
+2. `npm run fetch:streets -- --reverse` (sınama kayıtları için ayrıca `--sinama`): yalnız tek sokak çıkan, belirsizliği 500 m ve altında olan ve adresinde mahalle adı bulunan noktalar sorulur.
+3. `npm run find:street`: ağa çıkmaz, dosya yazmaz; adayları ve `-- --sinama` ile sapma sayılarını yazdırır.
+
+Nominatim [kullanım koşulları](https://operations.osmfoundation.org/policies/nominatim/) bu komutta şöyle uygulanır: istekler arası en az 1,5 saniye, tek iş parçacığı, istemci adı `turkiye-atlasi-veri/0.1`; her nokta bir kez sorulur ve yanıtı hemen diske yazılır; önbellekteki noktadan 30 metreden az kayan nokta yeniden sorulmaz; 200 dışı ilk yanıtta komut durur. İsteklerde yalnız koordinat gider. Koşullar değişebilir: çekimden önce güncel metni okunur.
+
+Ters arama sürerken `find:street` çalıştırılmaz: Windows'ta önbellek dosyasının yeniden adlandırılması, dosya açıkken hata verebilir; komut durur, önceki yanıtlar kalır.
+
 ## Sunucular
 Ana Overpass sunucusu yoğun ya da hatalıysa betik, OSM vikisindeki listeden ikinci bir herkese açık sunucuya geçer; yanıt veren sunucu OSM dosyasındaki `servers` alanında yazılıdır.
 
@@ -57,7 +74,7 @@ Liste sorgusu başarısız olursa il, doğrudan alt birimlerine (ilçelere, gere
 OSM'de birleşik etiket sorgusu iki sunucuda da başarısız olursa dokuz etiket ifadesi ayrı ayrı sorulup birleştirilir; parçalardan biri bile başarısızsa adım başarısız sayılır (eksik dosya yazılmaz).
 Dosya biçimleri aynı kalır; yalnızca OSM dosyasına `tagQueryMode` alanı eklenir (`single`: tek sorgu, `split`: ifade ifade). Bölünmüş sorguda `servers.tag` yanıt veren sunucuları virgülle sayar.
 
-OpenStreetMap verisi (`osm/`, `ilce/` ve ondan türeyen `kimlik/`) © OpenStreetMap katkıda bulunanlar; ODbL 1.0 lisansıyla kullanılır.
+OpenStreetMap verisi (`osm/`, `ilce/`, `sokak/` ve ondan türeyen `kimlik/`) © OpenStreetMap katkıda bulunanlar; ODbL 1.0 lisansıyla kullanılır.
 Wikidata verisi CC0 1.0 lisanslıdır (Wikidata, CC0 1.0).
 Bu veri yalnızca başvuru içindir; atlas notları kendi cümlelerimizle yazılır.
 Bu klasör uygulamaya paketlenmez; uygulama kodu buradan hiçbir şey içe aktarmaz.

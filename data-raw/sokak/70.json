@@ -1,0 +1,17 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-31",
+  "roots": [
+    {"root":"1 istasyon","family":"cadde","rootOnly":0},
+    {"root":"1","family":"sokak","rootOnly":1},
+    {"root":"27","family":"sokak","rootOnly":0},
+    {"root":"istasyon","family":"cadde","rootOnly":0},
+    {"root":"kemal kaynas","family":"cadde","rootOnly":0},
+    {"root":"kendi","family":"cadde","rootOnly":0},
+    {"root":"samkapi","family":"cadde","rootOnly":0}
+  ],
+  "ways": [
+    {"id":"way/175582773","highway":"secondary","name":"1. İstasyon Caddesi","points":[[37.1929721,33.2148604],[37.1928044,33.2148439],[37.1916843,33.214734],[37.1901819,33.2144654],[37.1882028,33.2141115],[37.1872112,33.2139342],[37.1870298,33.2138662]]},
+    {"id":"way/175582780","highway":"secondary","name":"1. İstasyon Caddesi","points":[[37.1869912,33.2140504],[37.1871783,33.2140167],[37.1890813,33.2143538],[37.1893202,33.2143961],[37.1901718,33.214547],[37.1907661,33.2146496],[37.1926696,33.2149896],[37.1928654,33.2150389],[37.1930155,33.2150343]]}
+  ]
+}

@@ -173,10 +173,10 @@ function strongest(recordName: string, names: readonly FoldedName[]): NameHit | 
   return index === 0 ? { match } : { match, matchedName };
 }
 
-type StreetFamily = 'sokak' | 'cadde' | 'bulvar' | 'yol';
+export type StreetFamily = 'sokak' | 'cadde' | 'bulvar' | 'yol';
 
 // Sokak, cadde, bulvar ve yol sözcükleri (katlanmış biçim), ailesiyle.
-const STREET_WORDS = new Map<string, StreetFamily>([
+export const STREET_WORDS = new Map<string, StreetFamily>([
   ...['sokak', 'sokagi', 'sok', 'sk'].map((word) => [word, 'sokak'] as const),
   ...['cadde', 'caddesi', 'cad', 'cd'].map((word) => [word, 'cadde'] as const),
   ...['bulvar', 'bulvari', 'bulv', 'bul', 'blv'].map((word) => [word, 'bulvar'] as const),

@@ -1,0 +1,21 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-31",
+  "roots": [
+    {"root":"altug","family":"sokak","rootOnly":0},
+    {"root":"arasta arkasi","family":"sokak","rootOnly":0},
+    {"root":"arasta","family":"sokak","rootOnly":0},
+    {"root":"artunc","family":"cadde","rootOnly":0},
+    {"root":"celal bayar","family":"cadde","rootOnly":0},
+    {"root":"dibekonu","family":"cadde","rootOnly":0},
+    {"root":"eczaci hidayet derman","family":"sokak","rootOnly":0},
+    {"root":"han arkasi","family":"sokak","rootOnly":0},
+    {"root":"izzet pasa","family":"sokak","rootOnly":0},
+    {"root":"karabuk kastamonu","family":"yol","rootOnly":0},
+    {"root":"kastamonu","family":"yol","rootOnly":0},
+    {"root":"kaya erdem","family":"cadde","rootOnly":0},
+    {"root":"sadri artunc","family":"cadde","rootOnly":0},
+    {"root":"ulusoy","family":"cadde","rootOnly":0}
+  ],
+  "ways": []
+}
