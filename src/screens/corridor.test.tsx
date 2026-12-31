@@ -5,10 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserBack, mount, page, type FakeNode } from './dom.testHelper';
 import { App } from '../App';
 import { MarkSheetProvider } from '../components/MarkSheet';
-import { rowsAlong } from '../data/atlas/atlasCount.testHelper';
+import { rowsAlongWithApprox } from '../data/atlas/atlasCount.testHelper';
 import type * as Nearby from '../data/atlas/nearby';
 import { centerOf } from '../data/provinceGraph';
-import type { AtlasSource } from '../data/atlas/types';
 import { provinces } from '../data/provinces';
 import { suggestChain } from '../lib/corridor';
 import { createJournalController, readyState, type JournalController } from '../lib/journal/controller';
@@ -36,7 +35,7 @@ vi.mock('../data/atlas/nearby', async (importActual) => {
   const actual = await importActual<typeof Nearby>();
   return {
     ...actual,
-    locatedEntries: (source: AtlasSource) => actual.locatedEntries(source).filter(({ entry }) => candidates.only === null || entry.record.id === candidates.only),
+    locatedEntries: (...args: Parameters<typeof Nearby.locatedEntries>) => actual.locatedEntries(...args).filter(({ entry }) => candidates.only === null || entry.record.id === candidates.only),
   };
 });
 
@@ -46,8 +45,8 @@ const SUGGESTED = ['Elazığ', 'Malatya', 'Sivas', 'Yozgat', 'Kırıkkale', 'Ank
 const WEST = ['İstanbul', 'Kocaeli', 'Sakarya', 'Bilecik', 'Kütahya', 'Afyonkarahisar', 'Isparta', 'Antalya'];
 
 // Beklenen kayıtlar il dosyalarından, güzergâh hesabından bağımsız bulunur: atlasa kayıt eklenince beklenti de değişir.
-const [EAST_NEAR, EAST_ROWS, EAST_FAR] = [10, 25, 50].map((nearKm) => rowsAlong(SUGGESTED.map(plateOf), nearKm));
-const WEST_ROWS = rowsAlong(WEST.map(plateOf), 50);
+const [EAST_NEAR, EAST_ROWS, EAST_FAR] = [10, 25, 50].map((nearKm) => rowsAlongWithApprox(SUGGESTED.map(plateOf), nearKm));
+const WEST_ROWS = rowsAlongWithApprox(WEST.map(plateOf), 50);
 const COUNT = {
   default: `${EAST_ROWS.length} KAYIT · YAKLAŞIK 636 KM`,
   near: `${EAST_NEAR.length} KAYIT · YAKLAŞIK 636 KM`,
@@ -486,6 +485,7 @@ describe('harita görünümü', () => {
     const selected = named('ul', mapView.selectedListLabel)?.childNodes[0].textContent;
     expect(selected).toMatch(/\d+\. km · güzergâhtan /);
     await tap(viewToggle.list);
+    await showAllRows(EAST_ROWS.length);
     expect(rows().map((node) => node.textContent)).toContain(selected);
   });
 

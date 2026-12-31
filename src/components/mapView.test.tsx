@@ -160,7 +160,7 @@ describe('işaretler ve sayı satırı', () => {
   });
 
   it('konumlu kayıt yoksa çizim yerine metin gelir; konumsuzlar yine açılabilir', () => {
-    const missing = entriesOf(47, 'venues').filter(({ found }) => found.type === 'mekan' && found.record.lat === null);
+    const missing = entriesOf(47, 'venues').filter(({ found }) => found.type === 'mekan' && found.record.lat === null && found.record.approx === undefined);
     const root = draw(missing);
     expect(paragraphs(root)).toEqual(['', strings.mapView.empty]);
     expect(all(root, 'svg')).toEqual([]);

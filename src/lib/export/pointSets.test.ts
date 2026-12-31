@@ -218,7 +218,7 @@ describe('kovalar', () => {
     expect(selection.points.map(({ name }) => name)).toEqual(namesOf([KALE, CAMI], { ...journal, closed: undefined }));
     expect(selection.skipped).toEqual({ dropped: 1, closed: 0, foods: 2, unlocated: 2, own: 2 });
     expect(pointsSummary(selection)).toBe(
-      '2 nokta. Atlastan çıkmış 1 kayıt girmez. Konumu olmayan 2 lezzet girmez. Konumu olmayan 2 kayıt girmez. Kendi eklediğin 2 yer girmez.',
+      '2 nokta. Atlastan çıkmış 1 kayıt girmez. Konumu olmayan 2 lezzet girmez. Kesin konumu olmayan 2 kayıt girmez. Kendi eklediğin 2 yer girmez.',
     );
   });
 
@@ -228,7 +228,7 @@ describe('kovalar', () => {
     expect(selection.skipped).toEqual({ dropped: 1, closed: 2, foods: 0, unlocated: 2, own: 1 });
     expect(selection.ownPoints).toBe(1);
     expect(pointsSummary(selection)).toBe(
-      '2 nokta. Atlastan çıkmış 1 kayıt girmez. Kapandı dediğin 2 durak girmez. Konumu olmayan 2 kayıt girmez. Kendi eklediğin 1 yer girmez.',
+      '2 nokta. Atlastan çıkmış 1 kayıt girmez. Kapandı dediğin 2 durak girmez. Kesin konumu olmayan 2 kayıt girmez. Kendi eklediğin 1 yer girmez.',
     );
   });
 

@@ -110,6 +110,12 @@
   /* Köşe: çubuklar */
   --radius-bar: 2px;
 
+  /* Köşe: yaklaşık konumun köşeli iğnesi, seçili halkası (eş merkezli: iğnenin köşesi, halka boşluğu ve halkanın 2px
+     kenarı) ve açıklama satırındaki küçük örneği */
+  --radius-pin: 6px;
+  --radius-pin-ring: calc(var(--radius-pin) + var(--spacing-pin-ring) + 2px);
+  --radius-map-sample: 3px;
+
   /* Uygulamadaki tek hareket: mühür basışı (yeni gidilen kaydın dairesi, kutlamadaki damga) */
   --animate-stamp-press: stamp-press 250ms ease-out;
   @keyframes stamp-press {

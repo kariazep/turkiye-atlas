@@ -581,7 +581,7 @@ describe('docs/KULLANIM.md', () => {
   });
 
   it('düğmesi ya da bölümü koşula bağlı olanların koşulu yazar', () => {
-    expect(section('Kayıt sayfasında ne var')).toMatch(/“Başka harita uygulamasında aç” yalnızca kaydın haritada yeri biliniyorsa çıkar/);
+    expect(section('Kayıt sayfasında ne var')).toMatch(/“Başka harita uygulamasında aç” yalnızca kaydın kesin konumu biliniyorsa çıkar/);
     expect(section('Kayıt sayfasında ne var')).toContain('“Nerede yenir” ve “Ne yenir” yalnızca atlasta birbirine bağlı lezzet ve mekân varsa görünür');
     expect(section('Ekranlar')).toMatch(/Kaydı olan gezinin[^.]*noktalar için en az bir yer ya da mekân gerekir/);
     expect(section('Yakınımda ve konum izni')).toMatch(/elde bir konum yokken[^.]*“Konum ayarlarını aç” çıkar/);

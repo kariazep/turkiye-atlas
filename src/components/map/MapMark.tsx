@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AtlasRecordRef } from '../../data/atlas/lookup';
+import { isApproximate } from '../../data/atlas/position';
 import { useJournal } from '../../lib/journal/react';
 import type { MarkAction } from '../../lib/map/zoom';
 import { strings } from '../../strings';
@@ -15,12 +16,13 @@ const STATE_CLASS: Readonly<Record<MarkState, string>> = {
 };
 const STATE_TONE: Readonly<Record<MarkState, IconTone>> = { none: 'ink', wished: 'ink', visited: 'on-accent' };
 
-const CIRCLE = 'relative flex items-center justify-center rounded-full border-[1.5px] font-sans font-semibold';
+const CIRCLE = 'relative flex items-center justify-center border-[1.5px] font-sans font-semibold';
 
 // Durumun dairesi: iğnede ve açıklama satırındaki örnekte aynıdır. size en küçük ölçüdür; yazı büyürse daire de büyür.
-export function StateCircle({ state, size, children }: { state: MarkState; size: string; children?: ReactNode }) {
+// corner: köşe sınıfı; yaklaşık konumda köşeli iğne için verilir.
+export function StateCircle({ state, size, corner = 'rounded-full', children }: { state: MarkState; size: string; corner?: string; children?: ReactNode }) {
   return (
-    <span className={`${CIRCLE} ${size} text-label ${STATE_CLASS[state]}`}>
+    <span className={`${CIRCLE} ${corner} ${size} text-label ${STATE_CLASS[state]}`}>
       {children}
       {state === 'wished' ? <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-accent" /> : null}
     </span>
@@ -28,7 +30,7 @@ export function StateCircle({ state, size, children }: { state: MarkState; size:
 }
 
 export function ClusterCircle({ size, children }: { size: string; children: ReactNode }) {
-  return <span className={`${CIRCLE} ${size} border-ink bg-paper-alt text-ink`}>{children}</span>;
+  return <span className={`${CIRCLE} rounded-full ${size} border-ink bg-paper-alt text-ink`}>{children}</span>;
 }
 
 interface MapMarkProps {
@@ -51,15 +53,17 @@ export function MapMark({ left, top, found, stops, action, selected, onTap }: Ma
   const [first] = found;
   const state = markState(journal, first.type, first.record.id);
   const single = action === 'select';
+  // Köşeli iğne: tek kayıt, konumu yaklaşık. Küme hep dairedir; durakların konumu hep kesindir.
+  const approximate = single && !stops && isApproximate(first.record);
 
   let label: string;
   let shape: ReactNode;
   if (action === 'select') {
     label = stops
       ? strings.mapView.stopLabel(stops[0], first.record.name)
-      : strings.mapView.pinLabel(first.record.name, recordKindName(first), strings.mapView.states[state]);
+      : strings.mapView.pinLabel(first.record.name, recordKindName(first), strings.mapView.states[state], approximate);
     shape = (
-      <StateCircle state={state} size="min-h-pin min-w-pin">
+      <StateCircle state={state} size="min-h-pin min-w-pin" corner={approximate ? 'rounded-pin' : undefined}>
         {stops ? stops[0] : <RecordIcon found={first} tone={STATE_TONE[state]} />}
       </StateCircle>
     );
@@ -87,7 +91,7 @@ export function MapMark({ left, top, found, stops, action, selected, onTap }: Ma
       style={{ left, top }}
     >
       {/* Seçilince ikinci halka görünür; yeri hep ayrılıdır. */}
-      <span className={`rounded-full border-2 p-pin-ring ${selected ? 'border-ink' : 'border-transparent'}`}>{shape}</span>
+      <span className={`${approximate ? 'rounded-pin-ring' : 'rounded-full'} border-2 p-pin-ring ${selected ? 'border-ink' : 'border-transparent'}`}>{shape}</span>
     </button>
   );
 }

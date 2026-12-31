@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { AtlasRecordRef } from '../data/atlas/lookup';
+import { WITH_APPROXIMATE, isApproximate } from '../data/atlas/position';
 import type { Coordinates } from '../lib/distance';
 import { entryKey } from '../lib/journal/model';
 import { TEXT_SCALES } from '../lib/map/constants';
@@ -61,7 +62,7 @@ const percent = (part: number, whole: number) => `${(part / whole) * 100}%`;
 const NOTE = 'font-sans text-meta text-ink-muted';
 
 function locate<T extends MapEntry>(entry: T) {
-  return { name: entry.found.record.name, ...recordPosition(entry.found), entry };
+  return { name: entry.found.record.name, ...recordPosition(entry.found, WITH_APPROXIMATE), entry };
 }
 type Located<T extends MapEntry> = ReturnType<typeof locate<T>>;
 
@@ -257,7 +258,7 @@ export function MapView<T extends MapEntry>({
       <Selection zoom={zoom} items={items} renderRow={renderRow} />
       {items.length > 0 ? (
         <div className="px-margin">
-          <MapLegend numbered={numbered} />
+          <MapLegend numbered={numbered} approximate={!numbered && items.some(({ record }) => isApproximate(record.entry.found.record))} />
         </div>
       ) : null}
       {unlocated.length > 0 ? <Unlocated entries={unlocated.map(({ entry }) => entry)} renderRow={renderRow} /> : null}

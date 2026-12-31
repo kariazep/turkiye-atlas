@@ -473,14 +473,14 @@ describe('durak seçimi sayfası', () => {
     await start({ route: undefined, entries: wishes(SAMPLE.harput, FOOD) });
     await openSheet();
     expect(sheetLists()).toEqual([['Elazığ', [add(SAMPLE.harput)]]]);
-    expect(sheetTexts()).toContain('Lezzetler ve haritada yeri olmayan mekânlar rotaya eklenemez.');
+    expect(sheetTexts()).toContain('Lezzetler ve kesin konumu olmayan mekânlar rotaya eklenemez.');
     expect(sheetTexts()).not.toContain(text.noWishes);
     cleanup.splice(0).forEach((run) => run());
 
     await start({ route: undefined, entries: {} });
     await openSheet();
     expect(sheetTexts()).toEqual([
-      "İstediklerinde haritada yeri olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup “Gitmek istiyorum”u seç.",
+      "İstediklerinde kesin konumu olan kayıt yok. Bir yerin ya da mekânın dairesine dokunup “Gitmek istiyorum”u seç.",
     ]);
   });
 

@@ -1,3 +1,5 @@
+import { isApproximate, recordCoordinates, WITH_APPROXIMATE } from '../../data/atlas/position';
+import type { ApproxPosition } from '../../data/atlas/types';
 import { distanceKm, formatDistance, type Coordinates } from '../../lib/distance';
 import { buildGeoUri, buildMapsDirectionsUrl, buildMapsSearchUrl } from '../../lib/maps';
 import { strings } from '../../strings';
@@ -57,11 +59,12 @@ function MapsButtons({ name, query, lat, lon }: MapsButtonsProps) {
 
 // Uzaklık satırı ile harita düğmeleri tek öbek: defterin altında durur; ayırıcı (ekran okuyucuda görünmez başlık) onu
 // defterin parçası gibi göstermez. "sr-only" başlık akışın dışındadır, "gap" boşluğu üretmez.
-export function MapsSection({ position, ...buttons }: MapsButtonsProps & { position: Coordinates | null }) {
+// approx: atlas mekânının yaklaşık konumu; yalnız uzaklık satırı kullanır, düğmeler kesin koordinatla çalışır.
+export function MapsSection({ position, approx, ...buttons }: MapsButtonsProps & { position: Coordinates | null; approx?: ApproxPosition }) {
   return (
     <section className="flex flex-col gap-5 border-t border-divider pt-5">
       <h2 className="sr-only">{strings.record.mapsHeading}</h2>
-      <DistanceLine position={position} lat={buttons.lat} lon={buttons.lon} />
+      <DistanceLine position={position} record={{ lat: buttons.lat, lon: buttons.lon, approx }} />
       <MapsButtons {...buttons} />
     </section>
   );
@@ -70,14 +73,24 @@ export function MapsSection({ position, ...buttons }: MapsButtonsProps & { posit
 interface DistanceLineProps {
   // Bellekteki konum; kayıt ekranı verir (konum katmanını yalnızca ekranlar okur).
   position: Coordinates | null;
-  lat: number | null;
-  lon: number | null;
+  record: { lat: number | null; lon: number | null; approx?: ApproxPosition };
 }
 
-// "Kuş uçuşu 2,3 km": yalnızca bellekte konum ve kayıtta koordinat varsa.
-function DistanceLine({ position, lat, lon }: DistanceLineProps) {
+// "Kuş uçuşu 2,3 km": yalnızca bellekte konum ve kayıtta konum varsa. Yaklaşık konumda uzaklık "yaklaşık" yazılır ve
+// altına nedeni eklenir.
+function DistanceLine({ position, record }: DistanceLineProps) {
+  const { lat, lon } = recordCoordinates(record, WITH_APPROXIMATE);
   if (position === null || lat === null || lon === null) {
     return null;
   }
-  return <p className="font-sans text-body text-ink-muted">{strings.record.distance(formatDistance(distanceKm(position, { lat, lon })))}</p>;
+  const distance = formatDistance(distanceKm(position, { lat, lon }));
+  if (!isApproximate(record)) {
+    return <p className="font-sans text-body text-ink-muted">{strings.record.distance(distance)}</p>;
+  }
+  return (
+    <div className="font-sans text-body text-ink-muted">
+      <p>{strings.record.distance(distance, true)}</p>
+      <p>{strings.record.approximateNote}</p>
+    </div>
+  );
 }

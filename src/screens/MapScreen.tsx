@@ -3,6 +3,7 @@ import { Chip, ChipGroup } from '../components/Chip';
 import { RecordRow } from '../components/RecordRow';
 import { provinceClass } from '../components/provinceClass';
 import { LabelLine, Screen, ScreenHeader } from '../components/Screen';
+import { WITH_APPROXIMATE } from '../data/atlas/position';
 import { atlasByPlate } from '../data/atlas/index.ts';
 import { countRecords, getAtlas, sortByName } from '../data/atlas/lookup';
 import { stopsOf } from '../data/atlas/stops';
@@ -11,6 +12,7 @@ import { neighborsOf } from '../data/provinceGraph';
 import { provinces, type Province } from '../data/provinces';
 import { turkeyMap, type TurkeyMapProvince } from '../data/turkeyMap';
 import type { Locatable } from '../lib/distance';
+import { recordPoints } from '../lib/map/items';
 import { provinceProgress, visitedProvincePlates } from '../lib/journal/derived';
 import { useJournal, useReadableJournal } from '../lib/journal/react';
 import { TEXT_SCALES } from '../lib/map/constants';
@@ -30,7 +32,7 @@ const BUTTON = 'flex min-h-touch w-full items-center justify-center rounded-full
 
 const provinceOf = (plate: number): Province => provinces[plate - 1];
 const provinceRoute = (plate: number): Route => ({ name: 'province', plate, section: DEFAULT_SECTION });
-const locatedCount = (records: readonly Locatable[]) => records.filter(({ lat, lon }) => lat !== null && lon !== null).length;
+const locatedCount = (records: readonly Locatable[]) => recordPoints(records.map((record) => ({ record })), WITH_APPROXIMATE).length;
 
 // "Harita": gezdikçe boyanan Türkiye haritası; ile dokununca o ile ve komşularına yaklaşır. Üst düzey ekran; geri
 // düğmesi yok. Harita uygulamaya gömülüdür (internet gerektirmez), konum istemez, defteri yalnızca okur.

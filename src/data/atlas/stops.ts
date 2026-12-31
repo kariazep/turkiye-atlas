@@ -1,4 +1,5 @@
-// Rotaya girebilen kayıtlar (saf işlevler): Yakınımda'nınkiler, yani konumu olan ve kapanmamış yerler ile mekânlar.
+// Rotaya girebilen kayıtlar (saf işlevler): kesin konumu olan ve kapanmamış yerler ile mekânlar. Yaklaşık konumlu kayıt
+// Yakınımda'da listelenir, rotaya girmez.
 import { wishEntries } from '../../lib/journal/derived';
 import { entryKey, type Journal } from '../../lib/journal/model';
 import { compareTr } from '../../lib/turkish.ts';
@@ -43,7 +44,7 @@ export function stopsOf(keys: readonly string[], source: AtlasSource): Stop[] {
 export interface WishedStops {
   // İl adına göre; içinde kayıt adına göre.
   readonly groups: readonly { readonly name: string; readonly plate: number; readonly stops: readonly Stop[] }[];
-  // İstekler arasında haritada yeri olmayan (lezzet ya da koordinatsız yer ve mekân) var.
+  // İstekler arasında kesin konumu olmayan (lezzet ya da koordinatsız yer ve mekân) var.
   readonly hasUnlocated: boolean;
 }
 

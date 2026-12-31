@@ -1,6 +1,7 @@
 // Yol üstü'nün hesabı (saf işlevler): iki il arasında önerilen il zinciri, zinciri değiştirme, kayıtların güzergâha
 // uzaklığı ve sırası. Güzergâh, zincirdeki il merkezlerini sırayla birleştiren çizgidir; gerçek yol değildir.
 import { locatedEntries, type NearbyRecord } from '../data/atlas/nearby';
+import type { PositionOptions } from '../data/atlas/position';
 import type { AtlasSource } from '../data/atlas/types';
 import { centerOf, neighborsOf } from '../data/provinceGraph';
 import { KM_PER_DEGREE, distanceKm, type Coordinates } from './distance';
@@ -107,9 +108,9 @@ export interface CorridorItem extends LinePlace {
 }
 
 // Güzergâha en çok nearKm uzaktaki konumlu yerler ve mekânlar; adaylar Yakınımda'nınkidir.
-export function corridorRecords(chain: readonly number[], nearKm: number, source: AtlasSource): CorridorItem[] {
+export function corridorRecords(chain: readonly number[], nearKm: number, source: AtlasSource, options?: PositionOptions): CorridorItem[] {
   const line = chain.map(centerOf);
-  return locatedEntries(source)
+  return locatedEntries(source, options)
     .map((located) => ({ entry: located.entry, ...locateOnLine(line, located) }))
     .filter(({ offKm }) => offKm <= nearKm);
 }
