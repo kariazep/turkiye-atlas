@@ -79,6 +79,9 @@ export function findDistrict(map: DistrictMap, district: string, provinceName: s
   return central.length === 1 ? central[0] : null;
 }
 
+// Birden çok ilçe sayan alanın parçaları.
+const splitDistricts = (value: string) => value.split(/[/,]/).map((name) => name.trim());
+
 // Kaydın ilçe alanındaki bütün ilçelerin çizimleri, yazıldığı sırayla. Alan birden çok ilçe sayabilir ("Merkez / Ovacık",
 // "Tuşba, Edremit"); çizimi olmayan ad atlanır, hiçbiri yoksa boştur.
 export function findDistricts(map: DistrictMap, value: string, provinceName: string): DistrictShape[] {
@@ -86,8 +89,29 @@ export function findDistricts(map: DistrictMap, value: string, provinceName: str
   if (whole) {
     return [whole];
   }
-  const shapes = value.split(/[/,]/).map((name) => findDistrict(map, name.trim(), provinceName));
+  const shapes = splitDistricts(value).map((name) => findDistrict(map, name, provinceName));
   return [...new Set(shapes.filter((shape) => shape !== null))];
+}
+
+// Alanın çizimi bulunamayan parçaları (boş parça "" olarak); alanın bütünü bir ilçeyse boştur.
+export function unresolvedDistricts(map: DistrictMap, value: string, provinceName: string): string[] {
+  if (findDistrict(map, value, provinceName)) {
+    return [];
+  }
+  return splitDistricts(value).filter((name) => !findDistrict(map, name, provinceName));
+}
+
+// Doğrulayıcının ilçe seçeneği: plakadan çizime ve il adına gider.
+export function createDistrictCheck(
+  maps: readonly DistrictMap[],
+  provinces: readonly { plate: number; name: string }[],
+): (plate: number, value: string) => string[] {
+  const byPlate = new Map(maps.map((map) => [map.plate, map]));
+  const names = new Map(provinces.map(({ plate, name }) => [plate, name]));
+  return (plate, value) => {
+    const map = byPlate.get(plate);
+    return map ? unresolvedDistricts(map, value, names.get(plate) ?? '') : [];
+  };
 }
 
 export interface DistrictReader {

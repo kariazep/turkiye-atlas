@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { createDistrictCheck, parseDistrictMap, type DistrictMap } from '../districtMap';
 import { provinces } from '../provinces';
+import { getSourceRegistry } from '../sources';
 import { atlasByPlate, atlasFilesByPath } from './index';
 import { provinceContains } from '../turkeyMap';
 import {
@@ -22,9 +24,13 @@ import {
   VENUE_ROLES,
   VENUE_SELECTION_SOURCES,
 } from './types';
-import { validateAtlas } from './validate';
+import { validateAtlas, type ValidateOptions } from './validate';
 
 const PLATES = provinces.map((p) => p.plate);
+const districtFiles = import.meta.glob('../districts/*.json', { import: 'default', eager: true });
+const districtMaps = Object.entries(districtFiles).map(([path, data]) =>
+  parseDistrictMap(data, Number(/(\d+)\.json$/.exec(path)?.[1])),
+);
 
 // Uydurma, test amaçlı küçük ve geçerli bir dosya; gerçek içerik değildir.
 function fixture() {
@@ -780,14 +786,191 @@ describe('şema sürüm 2: uyarılar', () => {
   });
 });
 
+describe('ilçe adı', () => {
+  // Uydurma çizim; yalnızca adlar kullanılır.
+  const map: DistrictMap = {
+    plate: 23,
+    source: 'test',
+    osmBase: 'test',
+    outline: '',
+    districts: ['Elazığ Merkez', 'Kâhta', 'Sivrice'].map((name) => ({ name, d: '', lx: 0, ly: 0 })),
+  };
+  const options: ValidateOptions = { unresolvedDistricts: createDistrictCheck([map], provinces) };
+  const errorsOf = (change: (f: Fixture) => void, given: ValidateOptions = options) => {
+    const f = fixture();
+    change(f);
+    return validateAtlas(f, PLATES, given).errors;
+  };
+  const unknown = (where: string, part: string) => `${where}.district: "${part}" ilin ilçeleri arasında yok`;
+
+  it.each(['Sivrice', 'Kahta', 'Merkez', 'Merkez, Sivrice', 'Kâhta / Sivrice'])('"%s" geçer', (district) => {
+    expect(errorsOf((f) => (f.places[0].district = district))).toEqual([]);
+  });
+
+  it('merkez ilçesi olmayan ilde "Merkez" hata verir', () => {
+    const noCentre = { ...map, districts: ['Konak', 'Bornova'].map((name) => ({ name, d: '', lx: 0, ly: 0 })) };
+    const given: ValidateOptions = { unresolvedDistricts: createDistrictCheck([noCentre], provinces) };
+    expect(errorsOf((f) => (f.venues[0].district = 'Konak'), given)).toEqual([
+      unknown('places[0] (23-ornek-kale)', 'Merkez'),
+    ]);
+  });
+
+  it('bilinmeyen ad yer ve mekânda hatadır', () => {
+    expect(errorsOf((f) => (f.places[0].district = 'Yokköy'))).toEqual([unknown('places[0] (23-ornek-kale)', 'Yokköy')]);
+    expect(errorsOf((f) => (f.venues[0].district = 'Yokköy'))).toEqual([
+      unknown('venues[0] (23-ornek-lokanta)', 'Yokköy'),
+    ]);
+  });
+
+  it('listede yalnızca bilinmeyen adlar söylenir', () => {
+    expect(errorsOf((f) => (f.places[0].district = 'Merkez, Yokköy / Sivrice'))).toEqual([
+      unknown('places[0] (23-ornek-kale)', 'Yokköy'),
+    ]);
+  });
+
+  it.each(['Sivrice,', 'Merkez, / Sivrice'])('"%s" boş parça yüzünden hatadır', (district) => {
+    expect(errorsOf((f) => (f.places[0].district = district))).toEqual([
+      `places[0] (23-ornek-kale).district: "${district}" içinde boş ilçe adı var`,
+    ]);
+  });
+
+  it('boş ya da metin olmayan değerde ikinci hata çıkmaz', () => {
+    expect(errorsOf((f) => (f.places[0].district = '  '))).toEqual(['places[0] (23-ornek-kale).district: boş olmamalı']);
+    expect(errorsOf((f) => set(f.places[0], 'district', 5))).toEqual(['places[0] (23-ornek-kale).district: metin olmalı']);
+  });
+
+  it('whereToBuy[].district lezzet ve ne alınırda denetlenir; yazılmamışsa sessiz', () => {
+    const at = (district: string | undefined) =>
+      errorsOf((f) => {
+        const source = district === undefined ? BUY_SOURCE : { ...BUY_SOURCE, district };
+        set(f.foods[0], 'whereToBuy', [source]);
+        set(f, 'buys', [{ ...buy(), whereToBuy: [BUY_SOURCE, source] }]);
+      });
+    expect(at(undefined)).toEqual([]);
+    expect(at('Kahta')).toEqual([]);
+    expect(at('Yokköy')).toEqual([
+      'foods[0] (23-ornek-yemek).whereToBuy[0].district: "Yokköy" ilin ilçeleri arasında yok',
+      'buys[0] (23-ornek-bakir).whereToBuy[1].district: "Yokköy" ilin ilçeleri arasında yok',
+    ]);
+  });
+
+  it('seçenek verilmezse denetlenmez', () => {
+    expect(errorsOf((f) => (f.places[0].district = 'Yokköy'), {})).toEqual([]);
+  });
+});
+
+describe('yer kaydında kaynak sınıfı', () => {
+  const options: ValidateOptions = {
+    sourceClasses: new Map([
+      ['Resmî', { class: 1 }],
+      ['Açık veri', { class: 2 }],
+      ['Basın', { class: 3 }],
+      ['Blog', { class: 3 }],
+    ]),
+  };
+  const check = (sources: string[], contentLevel = 1) => {
+    const f = fixture();
+    f.contentLevel = contentLevel;
+    f.places[0].sources = sources;
+    return validateAtlas(f, PLATES, options).warnings.filter((w) => w.includes('sınıf'));
+  };
+  const WARNING = 'places[0] (23-ornek-kale).sources: en az bir kaynak sınıf 1 ya da 2 olmalı';
+
+  it('yalnızca sınıf 3 ve kütükte olmayan ad her düzeyde uyarıdır', () => {
+    expect(check(['Basın', 'Blog'])).toEqual([WARNING]);
+    expect(check(['Basın', 'Kütükte yok'])).toEqual([WARNING]);
+    expect(check(['Basın', 'Blog'], 2)).toEqual([WARNING]);
+    expect(validateAtlas({ ...fixture(), contentLevel: 2 }, PLATES, options).errors.join()).not.toContain('sınıf');
+  });
+
+  it('bir sınıf 1 ya da sınıf 2 kaynak yeter', () => {
+    expect(check(['Basın', 'Resmî'])).toEqual([]);
+    expect(check(['Basın', 'Açık veri'])).toEqual([]);
+  });
+
+  it('lezzet, mekân ve ne alınırda çalışmaz', () => {
+    const f = fixture();
+    const sources = ['Basın', 'Blog'];
+    f.places[0].sources = ['Resmî', 'Blog'];
+    f.foods[0].sources = sources;
+    f.venues[0].sources = sources;
+    set(f, 'buys', [{ ...buy(), sources }]);
+    expect(validateAtlas(f, PLATES, options).warnings).toEqual([]);
+  });
+
+  it('seçenek verilmezse denetlenmez', () => {
+    const f = fixture();
+    f.places[0].sources = ['Basın', 'Blog'];
+    expect(validateAtlas(f, PLATES).warnings).toEqual([]);
+  });
+});
+
+describe('tarih mantığı', () => {
+  // Fixture'ın updatedOn değeri 2026-12-12.
+  it('verifiedOn, updatedOn tarihinden sonra olamaz', () => {
+    for (const target of ['place', 'food', 'venue', 'buy'] as const) {
+      expectValid(target, { verifiedOn: '2026-12-12' });
+      expect(runWith(target, { verifiedOn: '2026-12-13' }).errors).toEqual([
+        `${WHERE[target]}.verifiedOn: updatedOn tarihinden (2026-12-12) sonra olamaz`,
+      ]);
+    }
+  });
+
+  it('registration.date, updatedOn tarihinden sonra olamaz', () => {
+    for (const target of ['food', 'buy'] as const) {
+      expectValid(target, { registration: { no: 1, date: '2026-12-12' } });
+      expect(runWith(target, { registration: { no: 1, date: '2026-12-13' } }).errors).toEqual([
+        `${WHERE[target]}.registration.date: updatedOn tarihinden (2026-12-12) sonra olamaz`,
+      ]);
+    }
+  });
+
+  it('updatedOn bugünden sonra olamaz; today verilmezse denetlenmez', () => {
+    const at = (today?: string) => validateAtlas(fixture(), PLATES, { today }).errors;
+    expect(at('2026-12-12')).toEqual([]);
+    expect(at('2026-12-11')).toEqual(['Dosya.updatedOn: bugünden (2026-12-11) sonra olamaz']);
+    expect(at()).toEqual([]);
+  });
+
+  it('bozuk tarihte sıra hatası ayrıca çıkmaz', () => {
+    const format = 'YYYY-AA-GG biçiminde geçerli bir tarih olmalı';
+    expect(runWith('food', { verifiedOn: '2026-99-99' }).errors).toEqual([`${WHERE.food}.verifiedOn: ${format}`]);
+    expect(runWith('food', { registration: { no: 1, date: '2027-02-30' } }).errors).toEqual([
+      `${WHERE.food}.registration.date: ${format}`,
+    ]);
+    const f = fixture();
+    f.updatedOn = '2026-99-99';
+    set(f.foods[0], 'registration', REGISTRATION);
+    expect(validateAtlas(f, PLATES, { today: '2026-12-12' }).errors).toEqual([`Dosya.updatedOn: ${format}`]);
+  });
+});
+
+// Kaynağı tamamlanan yer listeden çıkar; liste boşalınca kural hataya çevrilir.
+const WITHOUT_STRONG_SOURCE = [
+  '6-haymana-kaplicalari',
+  '74-cekiciler-carsisi',
+  '78-hidirlik-tepesi',
+  '78-kaymakamlar-muze-evi',
+];
+
 describe('gerçek atlas dosyaları', () => {
   it('src/data/atlas altındaki her dosya hatasız geçer (dosya yoksa da geçer)', () => {
+    const options: ValidateOptions = {
+      contains: provinceContains,
+      unresolvedDistricts: createDistrictCheck(districtMaps, provinces),
+      sourceClasses: getSourceRegistry(),
+    };
+    const withoutStrongSource: string[] = [];
     for (const [path, file] of Object.entries(atlasFilesByPath)) {
-      const result = validateAtlas(file, PLATES, { contains: provinceContains });
+      const result = validateAtlas(file, PLATES, options);
       expect(result.errors, path).toEqual([]);
+      for (const warning of result.warnings.filter((w) => w.includes('sınıf 1 ya da 2'))) {
+        withoutStrongSource.push(/\((.+?)\)/.exec(warning)?.[1] ?? warning);
+      }
       // Dosya adı "<plaka>-" ile başlamalı.
       expect(path.startsWith(`./${file.province}-`), path).toBe(true);
     }
+    expect(withoutStrongSource.sort()).toEqual(WITHOUT_STRONG_SOURCE);
     expect(Object.keys(atlasByPlate)).toHaveLength(Object.keys(atlasFilesByPath).length);
   });
 });

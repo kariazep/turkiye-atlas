@@ -5,7 +5,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateAtlas } from '../src/data/atlas/validate.ts';
+import { validateAtlas, type ValidateOptions } from '../src/data/atlas/validate.ts';
+import { createDistrictCheck, parseDistrictMap } from '../src/data/districtMap.ts';
 import { createProvinceContains, type ProvinceShapes } from '../src/data/provinceGeometry.ts';
 import { getSourceRegistry } from '../src/data/sources.ts';
 
@@ -13,7 +14,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const dir = resolve(process.argv[2] ?? join(root, 'src/data/atlas'));
 
 // İl plakaları uygulamanın kullandığı aynı listeden okunur.
-const provinceList = JSON.parse(readFileSync(join(root, 'src/data/provinces.json'), 'utf8')) as { plate: number }[];
+type Province = { plate: number; name: string };
+const provinceList = JSON.parse(readFileSync(join(root, 'src/data/provinces.json'), 'utf8')) as Province[];
 const plates = provinceList.map((p) => p.plate);
 
 // İl sınırı denetimi, uygulamanın haritasıyla yapılır.
@@ -21,7 +23,23 @@ const map = JSON.parse(readFileSync(join(root, 'src/data/turkey-map.json'), 'utf
 const contains = createProvinceContains(map);
 
 // Kayıtlardaki kaynak adları kaynak kütüğünde bulunmalı.
-const sourceNames = new Set(getSourceRegistry().keys());
+const registry = getSourceRegistry();
+
+// İlçe adları, uygulamanın il haritasının çizimleriyle eşlenir.
+const districtMaps = plates.map((plate) =>
+  parseDistrictMap(JSON.parse(readFileSync(join(root, `src/data/districts/${plate}.json`), 'utf8')), plate),
+);
+
+// GitHub denetimi UTC'de çalışır; gün Türkiye'ye göre alınmazsa gece bugün güncellenen dosya ileri tarihli görünür.
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul' }).format(new Date());
+
+const options: ValidateOptions = {
+  contains,
+  sourceNames: new Set(registry.keys()),
+  sourceClasses: registry,
+  unresolvedDistricts: createDistrictCheck(districtMaps, provinceList),
+  today,
+};
 
 let files: string[];
 try {
@@ -59,7 +77,7 @@ for (const name of files) {
   let summary = '';
   try {
     data = JSON.parse(readFileSync(path, 'utf8'));
-    const result = validateAtlas(data, plates, { contains, sourceNames });
+    const result = validateAtlas(data, plates, options);
     errors = result.errors;
     warnings = result.warnings;
     const c = result.counts;

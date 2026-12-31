@@ -75,7 +75,7 @@ Bu alanlar yer, lezzet, mekân ve ürün kayıtlarının hepsinde aynıdır.
 ### 2.3 Yer (`places`)
 | Alan | Anlamı | Biçimi ve sınırı | Zorunlu | Örnek |
 |---|---|---|---|---|
-| `district` | İlçe | Metin, en çok 280 | evet | `"Sivrice"` |
+| `district` | İlçe | İlçe adı ya da `Merkez` (bölüm 7); birden çok ilçe virgülle; en çok 280 | evet | `"Sivrice"` |
 | `kind` | Yerin türü | Kapalı liste (2.7) | evet | `"gol"` |
 | `lat`, `lon` | Enlem ve boylam | Sayı, derece; ilin sınırları içinde | evet | `38.48508`, `39.4043` |
 | `why` | Nasıl bir yer, neden gidilir | Metin, en çok 280 | evet | `"Dicle'nin kaynağı sayılan tektonik göl; …"` |
@@ -138,7 +138,7 @@ Kaynaklar taranıp lezzetin satıldığı ya da yendiği yer bulunamadıysa `how
 |---|---|---|---|---|
 | `name` | Satan yerin ya da kişinin adı | Metin, en çok 60 | evet | `"Satış yerinin adı"` (biçim) |
 | `kind` | Ne tür bir kaynak | Kapalı liste (2.7) | evet | `"carsi-pazar"` (biçim) |
-| `district` | İlçe | Metin, en çok 280 | hayır | `"Merkez"` (biçim) |
+| `district` | İlçe | İlçe adı ya da `Merkez` (bölüm 7); birden çok ilçe virgülle; en çok 280 | hayır | `"Merkez"` (biçim) |
 | `note` | Kısa not | Metin, en çok 90 | hayır | `"Kısa bir açıklama."` (biçim) |
 
 `kind` alanına `tescil-ettiren`, ancak kurumun ürünü sattığını yazan bir kaynak varsa yazılır: tescili almış olmak satış yeri olmak demek değildir.
@@ -146,7 +146,7 @@ Kaynaklar taranıp lezzetin satıldığı ya da yendiği yer bulunamadıysa `how
 ### 2.5 Mekân (`venues`)
 | Alan | Anlamı | Biçimi ve sınırı | Zorunlu | Örnek |
 |---|---|---|---|---|
-| `district` | İlçe | Metin, en çok 280 | evet | `"Merkez"` |
+| `district` | İlçe | İlçe adı ya da `Merkez` (bölüm 7); birden çok ilçe virgülle; en çok 280 | evet | `"Merkez"` |
 | `address` | Adres | Metin, en çok 280; bilinmiyorsa `""` | evet | `"Hürriyet Caddesi No:43"` |
 | `lat`, `lon` | Enlem ve boylam | İkisi birlikte sayı ya da ikisi birlikte `null` | evet | `38.67499`, `39.22246` |
 | `foods` | Burada bulunan lezzetler | Aynı dosyadaki lezzetlerin kimlikleri; boş olabilir (`[]`), o zaman `kind` zorunlu | evet | `["23-dolanger"]` |
@@ -413,6 +413,8 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Zorunlu alan eksik ya da kimlik biçimi bozuk; aynı kimlik iki kez geçiyor.
 - Kapalı listede olmayan değer.
 - Bozuk tarih.
+- Dosyanın `updatedOn` tarihinden sonraki `verifiedOn` ya da `registration.date`; bugünden sonraki `updatedOn`.
+- İlin ilçe haritasında bulunmayan ilçe adı ya da boş parça (`district` ve `whereToBuy` içindeki `district`). `Merkez` yalnız merkez ilçesi olan illerde yazılır; merkez ilçesi olmayan büyükşehirlerde ilçenin adı yazılır, `Merkez` hatadır. Birden çok ilçe virgülle (ya da `/`) ayrılır.
 - Lezzete bağlanmayan (`foods` boş) mekânda `kind` yok.
 - `kind` değeri `urun` ama `role` değeri `satis` değil.
 - `basis` değeri `secki` ama kaynakların arasında seçki kaynağı (2.7) yok.
@@ -444,6 +446,7 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Bir bölümde `mutlaka` etiketli kayıtlar dörtte biri aşıyor.
 - Raf ömrü dolmuş; süre dosyanın `updatedOn` tarihine göre hesaplanır.
 - Koordinatsız mekân.
+- Sınıf 1 ya da 2 kaynağı olmayan yer kaydı (3.2).
 - Aynı dosyada birbirine 50 metreden yakın iki kayıt.
 - Bölüm 4'teki abartı sözcüklerinden biri.
 
