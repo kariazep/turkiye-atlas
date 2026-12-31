@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 35,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Efes, Bergama, Saat Kulesi, Kemeraltı, boyoz, gevrek ve kumruyla bilinir.",
   "intro": "İzmir, körfezin çevresindeki kentle Ege kıyısının antik yerleşimlerini bir araya getirir. Merkezde Saat Kulesi, Kemeraltı Çarşısı ve Smyrna Agorası birbirine yakındır. Selçuk'ta Efes ile Meryem Ana Evi, Bergama'da akropol ile Asklepion, Seferihisar'da Teos gezilir. Çeşme, Alaçatı ve Foça kıyısıyla, Şirince ve Birgi eski evleriyle öne çıkar. Sofrada boyoz, gevrek, kumru, Tire ve Ödemiş köfteleri vardır.",
@@ -1105,8 +1105,8 @@
       "name": "Kumrucu Ömür",
       "district": "Karşıyaka",
       "address": "Girne Bulvarı, Bostanlı",
-      "lat": null,
-      "lon": null,
+      "lat": 38.4517175,
+      "lon": 27.1045876,
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -1115,9 +1115,13 @@
         "35-izmir-kumrusu"
       ],
       "why": "Bostanlı'da kumru ve kumpir satan yer, 2026 tarihli iki ayrı rehberde kumru için öneriliyor.",
+      "ids": {
+        "osm": "node/9610176457"
+      },
       "sources": [
         "yolcu360",
-        "Yerels"
+        "Yerels",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
     },
@@ -1524,19 +1528,23 @@
       "name": "Ayşa Boşnak Börekçisi",
       "district": "Konak",
       "address": "Kemeraltı, Anafartalar Caddesi No:228/Z-15, Abacıoğlu Hanı",
-      "lat": null,
-      "lon": null,
+      "lat": 38.4187781,
+      "lon": 27.1344485,
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
       "hook": "Boşnak böreğinin yanında mantı, sarma ve zeytinyağlılar.",
       "foods": [],
       "why": "Kemeraltı'nda, Abacıoğlu Hanı'nda börek ve ev yemekleri. Bakanlığın Lezzet Noktaları listesinde yer alıyor. MICHELIN 2027 seçkisinde de var.",
+      "ids": {
+        "osm": "node/12806599002"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "MICHELIN Rehberi",
         "Yerels",
-        "Cumhuriyet"
+        "Cumhuriyet",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
