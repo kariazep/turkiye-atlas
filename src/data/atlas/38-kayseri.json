@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 38,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Erciyes'i, Selçuklu yapıları, Kültepe tabletleri, mantısı ve pastırmasıyla bilinir.",
   "intro": "Kayseri'nin merkezinde kale, Hunat Hatun Külliyesi, Gevher Nesibe Darüşşifası ve Döner Kümbet gezilir. Tekir Yaylası'nda Erciyes'in kayak pistleri, kentin kuzeydoğusunda Asurlu tüccarların kenti Kültepe vardır. Yeşilhisar'da Soğanlı'nın kaya kiliseleri; Yeşilhisar, Develi ve Yahyalı arasında Sultan Sazlığı; Aladağlar'da Kapuzbaşı Şelaleleri görülür. Sofrada mantı, yağlama, pöç kebabı ve Develi cıvıklısı öne çıkar; pastırması Avrupa Birliği'nde de tescillidir.",
@@ -1343,8 +1343,8 @@
       "name": "Sultan Sofrası",
       "district": "Melikgazi",
       "address": "Camikebir Mahallesi, Park Bulvarı No:31",
-      "lat": null,
-      "lon": null,
+      "lat": 38.7213037,
+      "lon": 35.4835543,
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -1354,11 +1354,15 @@
         "38-kayseri-mantisi"
       ],
       "why": "Park Bulvarı'ndaki esnaf lokantası. Bizevdeyokuz Kayseri mantısıyla, Posta mercimek ve paça çorbasıyla, Oggusto kuru fasulye ve mantısıyla anıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/11077234534"
+      },
       "sources": [
         "Oggusto",
         "Posta",
         "bizevdeyokuz",
-        "yolcu360 blog"
+        "yolcu360 blog",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 33,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Tantunisi, kerebici, kıyıdaki kaleleri ve antik kentleriyle bilinir.",
   "intro": "Mersin'in kıyısı boyunca kaleler ve antik kentler sıralanır: Kızkalesi açığındaki ada kalesi, Soli Pompeiopolis'in sütunları, Anamur'da Mamure Kalesi ile Anemurium. Silifke çevresinde Cennet ve Cehennem obrukları, Uzuncaburç ve kuşlarıyla Göksu Deltası gezilir. Tarsus'ta Aziz Pavlus'un evine ait olduğuna inanılan avludaki kuyu ile yedi uyurlar anlatısına bağlanan mağara vardır. Sofrada tantuni, sıcak yenen humus, Tarsus kebabı, kerebiç, cezerye ve Silifke yoğurdu yer alır.",
@@ -1193,20 +1193,24 @@
       "name": "Tarsuslu Murat Usta",
       "district": "Akdeniz",
       "address": "Kiremithane Mahallesi, 4406. Sokak, Eraslan Apartmanı 16/B",
-      "lat": null,
-      "lon": null,
+      "lat": 36.7953209,
+      "lon": 34.6234672,
       "role": "yeme-icme",
       "kind": "corba",
       "basis": "secki",
       "hook": "Tarmer çorbasıyla anılan bir çorbacı.",
       "foods": [],
       "why": "Akdeniz'in Kiremithane Mahallesi'nde çorbacı; bir yemek rehberi tarmer çorbasını öneriyor. İlker Ayrık'ın Nisan 2026 ve Oğuz Yenihayat'ın Mayıs 2026 videolarında geçiyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/9661648269"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
         "YouTube: İlker Ayrık",
         "YouTube: Oğuz Yenihayat",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

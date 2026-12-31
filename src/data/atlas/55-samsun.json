@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 55,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Atatürk'ün karaya çıktığı kıyı, kuşlarıyla bir delta ve ilçe ilçe değişen pideler.",
   "intro": "Samsun, Karadeniz kıyısındadır; Kızılırmak burada geniş bir deltayla denize ulaşır. Merkezde 19 Mayıs 1919'un izleri, Onur Anıtı ve Amisos'un altın takıları görülür. Bafra'da kuş cenneti, Vezirköprü'de tekneyle gezilen Şahinkaya Kanyonu, Çarşamba'da 1206 dolayında yapılan ahşap cami vardır; cami 2026'da onarıma alındı. Pide Bafra'da kapalı, Terme'de açık yapılır; yol üstünde Çakallı menemeni, kışın da kaz tiridi yenir.",
@@ -900,8 +900,8 @@
       "name": "İstiklal Simit Fırını",
       "district": "İlkadım",
       "address": "Ulugazi Mahallesi, İstiklal Caddesi No:14",
-      "lat": null,
-      "lon": null,
+      "lat": 41.2790612,
+      "lon": 36.3436914,
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "secki",
@@ -910,9 +910,13 @@
         "55-samsun-simidi"
       ],
       "why": "İlkadım'da simit fırını. yemek.com tabanı çıtır, üstü yumuşak kazan simidini ve Samsun'a özgü atom tatlısını anıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/14141397917"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1077,8 +1081,8 @@
       "name": "Lezzet Döner 1925",
       "district": "İlkadım",
       "address": "Pazar Mahallesi, Şeyh Hamza Sokak No:3",
-      "lat": null,
-      "lon": null,
+      "lat": 41.2950787,
+      "lon": 36.3321528,
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "secki",
@@ -1086,12 +1090,16 @@
       "hook": "Odun ateşinde pişen döner yağlı pideyle verilir; 15.00'ten sonraya kalmaz.",
       "foods": [],
       "why": "İlkadım'da 1925'ten beri çalışan dönerci. Hürriyet Seyahat, Karayaka kuzusu kullandığını ve dönerin 15.00'ten sonraya kalmadığını yazıyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/11696404379"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Hürriyet Seyahat",
         "yemek.com",
         "Türkiye Gazetesi",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

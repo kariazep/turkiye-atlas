@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 7,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Antik kentleri, denize dökülen şelalesi, tahinli piyazı ve portakalıyla bilinir.",
   "intro": "Antalya, Akdeniz kıyısı boyunca Pamfilya ve Likya kentlerini bir araya getirir. Aspendos'un tiyatrosu, Myra'nın kaya mezarları ve UNESCO listesindeki Xanthos bunlardandır; Alanya'da Selçuklu kalesi, kent merkezinde surlarla çevrili Kaleiçi gezilir. Düden Çayı Lara'da denize dökülür, Köprülü Kanyon'da rafting yapılır. Sofrada şiş köfteyle tahinli piyaz, serpme börek ve kabak tatlısı yer alır; Alanya gülüklü çorbasıyla, Finike portakalıyla anılır.",
@@ -1767,17 +1767,21 @@
       "name": "Bi Lokma",
       "district": "Kaş",
       "address": "Andifli Mahallesi, Hükümet Caddesi No:2",
-      "lat": null,
-      "lon": null,
+      "lat": 36.1986539,
+      "lon": 29.6424994,
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
       "hook": "Kahvaltının yanında mantı, börek ve zeytinyağlı gibi ev yemekleri bulunur.",
       "foods": [],
       "why": "Kaş merkezinde kahvaltı ve ev yemekleri sunan yer; yemek.com ıspanaklı mantısını, mantarlı böreğini ve zeytinyağlılarını sayıyor, bizevdeyokuz akşamları Türk mutfağından günlük değişen yemekler çıktığını yazıyor. Gitmeden bakılmalı.",
+      "ids": {
+        "osm": "node/2752361251"
+      },
       "sources": [
         "bizevdeyokuz",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

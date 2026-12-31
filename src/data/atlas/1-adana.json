@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 1,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Zırhla kıyılan kebabı, sabah ciğeri, Taşköprü'sü ve Varda Köprüsü'yle bilinir.",
   "intro": "Adana, Seyhan Nehri kıyısında bir kenttir. Kent merkezinde Sabancı Merkez Camii, Büyük Saat Kulesi ve Roma döneminden kalan Taşköprü vardır. Karaisalı'da demiryolu Varda Köprüsü'yle vadiyi aşar, Kapıkaya Kanyonu'nda tırmanılır; ovada Yılankale, Kozan'da Anavarza Antik Kenti gezilir. Sofrada zırhla kıyılan kebap, sabah yenen ciğer, gece yenen şırdan ve şalgam vardır; yazın bici bici yenir, kışın Kozan portakalı toplanır.",
@@ -866,8 +866,8 @@
       "name": "Şırdancı Bedo",
       "district": "Seyhan",
       "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi No:8",
-      "lat": null,
-      "lon": null,
+      "lat": 36.9840517,
+      "lon": 35.3216975,
       "role": "yeme-icme",
       "kind": "corba",
       "basis": "secki",
@@ -876,12 +876,16 @@
         "1-adana-sirdan"
       ],
       "why": "Karacaoğlan Caddesi üzerindeki şırdancı, dört ayrı rehberde şırdanı için anılıyor; mumbar dolması da yapar.",
+      "ids": {
+        "osm": "node/4972610821"
+      },
       "sources": [
         "yolcu360 blog",
         "Oggusto",
         "enuygun",
         "Gurmex",
-        "İncili Gastronomi Rehberi"
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1352,8 +1356,8 @@
       "name": "Tatlıcı Köse",
       "district": "Çukurova",
       "address": "Yurt Mahallesi, Kasım Ener Caddesi No:31",
-      "lat": null,
-      "lon": null,
+      "lat": 37.0360709,
+      "lon": 35.2941229,
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1364,11 +1368,15 @@
         "1-adana-tas-kadayifi"
       ],
       "why": "1960'ta seyyar arabayla başlayan Adanalı tatlıcı; çok şubeli, çevre illerde de dükkânları var. Karakuş, halka tatlı ve taş kadayıfla anılıyor. Lezzet Noktaları listesinde Çukurova'daki şubesiyle, İncili rehberinin 2027 ekinde Seyhan ilçesiyle yer alıyor.",
+      "ids": {
+        "osm": "node/4997949822"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
         "yolcu360 blog",
-        "Sabah"
+        "Sabah",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1462,19 +1470,23 @@
       "name": "Ege Balık",
       "district": "Seyhan",
       "address": "Yenibaraj Mahallesi, 68012. Sokak, Damla Sitesi",
-      "lat": null,
-      "lon": null,
+      "lat": 37.0220803,
+      "lon": 35.3203259,
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "secki",
       "hook": "Kebap kentinde yalnızca deniz ürünü ve balık mezesi veren sofra.",
       "foods": [],
       "why": "Yenibaraj Mahallesi'nde, göl kıyısına yakın balık lokantası; taze balığı ve deniz ürünlü mezeleriyle anılıyor. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/5001008236"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
         "Milliyet",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 52,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Fındığı, pidesi ve tostuyla, tepelerdeki kaleleri ve yüksek yaylalarıyla bilinir.",
   "intro": "Ordu, Karadeniz kıyısından güneyde 2.000 metreye yaklaşan yaylalara uzanır. Kent merkezinin üstündeki Boztepe'ye teleferik kurulmuştur; kıyıda Yason Burnu, tepelerde Kurul ve Ünye kaleleri yer alır. İçeride Ulugöl ve Gaga Gölü, menderesleriyle Perşembe Yaylası ve kayak merkeziyle Çambaşı vardır. Sofrada taş fırın pidesi, dikdörtgen ekmekli tost, karalahana çorbası ile galdirik ve sakarca gibi yabani otlar öne çıkar; Çakıldak fındığı ve Akkuş fasulyesi tescillidir.",
@@ -743,8 +743,8 @@
       "name": "Aktaşlar Pide (Nelipide)",
       "district": "Altınordu",
       "address": "Durugöl Mahallesi, Soya Caddesi No:15",
-      "lat": null,
-      "lon": null,
+      "lat": 40.9764226,
+      "lon": 37.9289272,
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -754,11 +754,15 @@
         "52-ordu-pidesi"
       ],
       "why": "Durugöl'deki pideci; çarşıda, Şarkiye'de Fatih Caddesi'nde bir şubesi daha var. yemek.com geçmişini 1981'e götürüyor, Hürriyet yazarı da pide için burayı öneriyor. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/14464410833"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
         "İstiklal",
-        "Hürriyet"
+        "Hürriyet",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

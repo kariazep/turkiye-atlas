@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 61,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Kayaya kurulu manastırı, yaylaları, köftesi, kuymağı ve sütlacıyla bilinir.",
   "intro": "Trabzon'un merkezinde surların çevirdiği eski hisarlar, freskli Ayasofya, Kostaki Konağı'ndaki müze ve şehre yukarıdan bakan Boztepe bulunur. Maçka'nın sarp kayalığında Sümela Manastırı, Çaykara'da Uzungöl ile Sultan Murat Yaylası, Düzköy'de Çal Mağarası vardır. Sofrada Akçaabat köftesi, Sürmene pidesi, kuymak, hamsi ve Hamsiköy sütlacı yer alır; Vakfıkebir'in iri somunları ve Tonya'nın tereyağı tescillidir.",
@@ -658,8 +658,8 @@
       "name": "Uğur Usta Hamsiköy Sütlacı",
       "district": "Ortahisar",
       "address": "Fatih Mahallesi, Hacı Ziya Habiboğlu Caddesi No:37",
-      "lat": null,
-      "lon": null,
+      "lat": 41.003482,
+      "lon": 39.697444,
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -668,10 +668,14 @@
         "61-hamsikoy-sutlaci"
       ],
       "why": "Ortahisar'daki sütlaççı, bir yemek sitesinin Hamsiköy sütlacı listesinde “Ayasofya” ekiyle, Haziran 2026 tarihli bir festival haberinde ise şubesi belirtilmeden yer alır.",
+      "ids": {
+        "osm": "node/6856412918"
+      },
       "sources": [
         "Mynet",
         "yemek.com",
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
     },

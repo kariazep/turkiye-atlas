@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 27,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Fıstıklı baklavası, beyranı, bakır ustaları ve Zeugma mozaikleriyle bilinir.",
   "intro": "Gaziantep, sofrasıyla ve mozaikleriyle gezilen bir gastronomi şehridir. Kalenin çevresinde Bakırcılar Çarşısı, Zincirli Bedesten ve eski hamam bulunur; Zeugma'dan kurtarılan mozaikler kendi müzesinde sergilenir. Fırat kıyısında Rumkale ve Zeugma, İslahiye'de Yesemek heykel atölyesi vardır. Sabah beyran ya da katmer yenir; sofrada küşleme, alinazik, lahmacun, baklava ve şöbiyet yer alır. 2023 depreminde zarar gören yapıların bir bölümü yeniden açılmıştır.",
@@ -1309,8 +1309,8 @@
       "name": "Üçler Kebap Lahmacun",
       "district": "Şehitkamil",
       "address": "Sarıgüllük Mahallesi, Zübeyde Hanım Bulvarı No:16/C",
-      "lat": null,
-      "lon": null,
+      "lat": 37.0661959,
+      "lon": 37.3586887,
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1319,10 +1319,14 @@
         "27-antep-lahmacunu"
       ],
       "why": "Zübeyde Hanım Bulvarı'ndaki kebap ve lahmacun lokantası. Bakanlığın Lezzet Noktaları listesinde yer alıyor. Oggusto ve yolcu360 lahmacununu anıyor.",
+      "ids": {
+        "osm": "node/4461697694"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "oggusto",
-        "yolcu360 blog"
+        "yolcu360 blog",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
