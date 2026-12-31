@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 34,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Bizans ve Osmanlı anıtları, Boğaz kıyısı, simidi ve balık ekmeğiyle bilinir.",
   "intro": "Bizans'tan Ayasofya, Yerebatan Sarnıcı ve kara surları, Osmanlı'dan Topkapı Sarayı, Süleymaniye ve Kapalıçarşı Fatih'tedir. Beyoğlu'nda Galata Kulesi'nin balkonu kente bakar. Boğaz kıyısında Dolmabahçe Sarayı, Rumeli ve Anadolu hisarları, Üsküdar açığında Kız Kulesi vardır. Sofrada simit, balık ekmek ve kışın boza öne çıkar. Silivri'den yoğurt, Çatalca'dan pirinç, Şile'den kestane balı ve dokuma bez gelir.",
@@ -3202,8 +3202,8 @@
       "name": "Rumelihisarı İskele Restoran",
       "district": "Sarıyer",
       "address": "Rumelihisarı, Yahya Kemal Caddesi No:1",
-      "lat": null,
-      "lon": null,
+      "lat": 41.0882536,
+      "lon": 29.0568235,
       "role": "yeme-icme",
       "kind": "balik",
       "basis": "secki",
@@ -3212,12 +3212,16 @@
         "34-bogazici-luferi"
       ],
       "why": "Rumelihisarı'nda balık lokantası. Oggusto'nun Eylül 2026 yazısı lakerdasını, çirozunu ve lüferini anıyor. Gurman Atlas'ta, Lezzet Noktaları listesinde, İncili ve MICHELIN rehberlerinin 2027 seçkilerinde yer alıyor.",
+      "ids": {
+        "osm": "node/2773225859"
+      },
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
         "MICHELIN Rehberi",
         "Gurman Atlas",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

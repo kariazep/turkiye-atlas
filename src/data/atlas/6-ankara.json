@@ -1458,16 +1458,20 @@
       "name": "Beykoz İşkembecisi",
       "district": "Çankaya",
       "address": "Güzeltepe Mahallesi, Hoşdere Caddesi No:212",
-      "lat": null,
-      "lon": null,
+      "lat": 39.884752,
+      "lon": 32.8534031,
       "role": "yeme-icme",
       "kind": "corba",
       "basis": "secki",
       "hook": "Hoşdere Caddesi'nde işkembe çorbası.",
       "foods": [],
       "why": "Çankaya'da, Hoşdere Caddesi üzerinde işkembeci. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
+      "ids": {
+        "osm": "node/60581036"
+      },
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1595,17 +1599,21 @@
       "name": "Öz Kafeterya Kayseri Mantıcısı",
       "district": "Çankaya",
       "address": "Kızılay, Sakarya Caddesi No:19/12",
-      "lat": null,
-      "lon": null,
+      "lat": 39.9224955,
+      "lon": 32.8570768,
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
       "hook": "Kızılay'da Kayseri mantısı, bazlama ve gözleme.",
       "foods": [],
       "why": "Sakarya Caddesi'nde sade bir mantıcı. yemek.com Kayseri mantısı, bazlama ve gözlemeyle anlatıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde yer alıyor.",
+      "ids": {
+        "osm": "node/14155694801"
+      },
       "sources": [
         "İncili Gastronomi Rehberi",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

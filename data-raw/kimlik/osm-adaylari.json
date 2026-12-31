@@ -773,6 +773,16 @@
       "shared": false
     },
     {
+      "key": "mekan:6-beykoz-iskembecisi",
+      "osm": "node/60581036",
+      "fetchedOn": "2026-12-20",
+      "name": "Beykoz",
+      "lat": 39.884752,
+      "lon": 32.8534031,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:6-bogazici-lokantasi",
       "osm": "node/12057076369",
       "fetchedOn": "2026-12-20",
@@ -859,6 +869,16 @@
       "name": "Mutlu Döner",
       "lat": 39.9042944,
       "lon": 32.8529135,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:6-oz-kafeterya",
+      "osm": "node/14155694801",
+      "fetchedOn": "2026-12-20",
+      "name": "őz Kafeterya",
+      "lat": 39.9224955,
+      "lon": 32.8570768,
       "nameMatches": true,
       "shared": false
     },
@@ -6325,6 +6345,16 @@
       "shared": false
     },
     {
+      "key": "mekan:34-rumelihisari-iskele",
+      "osm": "node/2773225859",
+      "fetchedOn": "2026-12-21",
+      "name": "Iskele",
+      "lat": 41.0882536,
+      "lon": 29.0568235,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:34-sabirtasi-restoran",
       "osm": "node/9950496818",
       "fetchedOn": "2026-12-21",
@@ -6723,6 +6753,16 @@
       "shared": false
     },
     {
+      "key": "mekan:35-aysa-bosnak-borekcisi",
+      "osm": "node/12806599002",
+      "fetchedOn": "2026-12-14",
+      "name": "Ayşa",
+      "lat": 38.4187781,
+      "lon": 27.1344485,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:35-begendik-abi",
       "osm": "node/12810460901",
       "fetchedOn": "2026-12-14",
@@ -6760,6 +6800,16 @@
       "lat": 38.0661613,
       "lon": 27.7203026,
       "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:35-kumrucu-omur",
+      "osm": "node/9610176457",
+      "fetchedOn": "2026-12-14",
+      "name": "Ömür Lounge",
+      "lat": 38.4517175,
+      "lon": 27.1045876,
+      "nameMatches": false,
       "shared": false
     },
     {
