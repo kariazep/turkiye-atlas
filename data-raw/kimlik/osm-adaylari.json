@@ -138,6 +138,16 @@
       "shared": false
     },
     {
+      "key": "mekan:1-ege-balik",
+      "osm": "node/5001008236",
+      "fetchedOn": "2026-12-14",
+      "name": "Ege Balık Restoran",
+      "lat": 37.0220803,
+      "lon": 35.3203259,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:1-eyvan-kebap",
       "osm": "node/11422509468",
       "fetchedOn": "2026-12-14",
@@ -174,6 +184,26 @@
       "name": "Kazım Büfe",
       "lat": 37.0016329,
       "lon": 35.3270555,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-sirdanci-bedo",
+      "osm": "node/4972610821",
+      "fetchedOn": "2026-12-14",
+      "name": "bedo",
+      "lat": 36.9840517,
+      "lon": 35.3216975,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:1-tatlici-kose",
+      "osm": "node/4997949822",
+      "fetchedOn": "2026-12-14",
+      "name": "Tatlıcı Köse",
+      "lat": 37.0360709,
+      "lon": 35.2941229,
       "nameMatches": true,
       "shared": false
     },
@@ -1147,6 +1177,16 @@
       "name": "Arap Mehmet Kenap Salonu",
       "lat": 36.5421348,
       "lon": 31.9998566,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:7-bi-lokma",
+      "osm": "node/2752361251",
+      "fetchedOn": "2026-12-14",
+      "name": "bi lokma \"Mama's Kitchen\"",
+      "lat": 36.1986539,
+      "lon": 29.6424994,
       "nameMatches": true,
       "shared": false
     },
@@ -4687,6 +4727,16 @@
       "shared": false
     },
     {
+      "key": "mekan:27-ucler-kebap-lahmacun",
+      "osm": "node/4461697694",
+      "fetchedOn": "2026-12-14",
+      "name": "Üçler Kebap",
+      "lat": 37.0661959,
+      "lon": 37.3586887,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:27-udma-peynir-muzesi-restoran",
       "osm": "way/1143707470",
       "fetchedOn": "2026-12-14",
@@ -5493,6 +5543,16 @@
       "name": "Sofioğlu",
       "lat": 36.915168,
       "lon": 34.8955207,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:33-tarsuslu-murat-usta",
+      "osm": "node/9661648269",
+      "fetchedOn": "2026-12-14",
+      "name": "Murat usta",
+      "lat": 36.7953209,
+      "lon": 34.6234672,
       "nameMatches": true,
       "shared": false
     },
@@ -7278,6 +7338,16 @@
       "name": "GUBATE RESTAURANT",
       "lat": 38.7009497,
       "lon": 35.5530715,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:38-sultan-sofrasi",
+      "osm": "node/11077234534",
+      "fetchedOn": "2026-12-20",
+      "name": "Sultan Sofrası",
+      "lat": 38.7213037,
+      "lon": 35.4835543,
       "nameMatches": true,
       "shared": false
     },
@@ -9501,6 +9571,16 @@
       "shared": false
     },
     {
+      "key": "mekan:52-aktaslar-pide-nelipide",
+      "osm": "node/14464410833",
+      "fetchedOn": "2026-12-14",
+      "name": "Nelipide",
+      "lat": 40.9764226,
+      "lon": 37.9289272,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
       "key": "mekan:52-atabeyoglu",
       "osm": "node/5708145641",
       "fetchedOn": "2026-12-14",
@@ -9923,6 +10003,26 @@
       "name": "ikizler tandir",
       "lat": 41.2913674,
       "lon": 36.3339049,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:55-istiklal-simit-firini",
+      "osm": "node/14141397917",
+      "fetchedOn": "2026-12-14",
+      "name": "İstiklal Simit Fırını",
+      "lat": 41.2790612,
+      "lon": 36.3436914,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:55-lezzet-doner-1925",
+      "osm": "node/11696404379",
+      "fetchedOn": "2026-12-14",
+      "name": "Lezzet Doner",
+      "lat": 41.2950787,
+      "lon": 36.3321528,
       "nameMatches": true,
       "shared": false
     },
@@ -10856,6 +10956,16 @@
       "name": "Terminal Pide",
       "lat": 40.9962505,
       "lon": 39.7529733,
+      "nameMatches": true,
+      "shared": false
+    },
+    {
+      "key": "mekan:61-ugur-usta-hamsikoy-sutlaci",
+      "osm": "node/6856412918",
+      "fetchedOn": "2026-12-14",
+      "name": "Uğur Usta Hamsiköy Sütlacı",
+      "lat": 41.003482,
+      "lon": 39.697444,
       "nameMatches": true,
       "shared": false
     },
