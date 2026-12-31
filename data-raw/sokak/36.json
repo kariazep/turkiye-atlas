@@ -1,0 +1,25 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-31",
+  "roots": [
+    {"root":"ataturk","family":"cadde","rootOnly":0},
+    {"root":"belediye","family":"cadde","rootOnly":0},
+    {"root":"faik bey","family":"cadde","rootOnly":0},
+    {"root":"faikbey","family":"cadde","rootOnly":0},
+    {"root":"halit pasa","family":"cadde","rootOnly":0},
+    {"root":"halitpasa","family":"cadde","rootOnly":0},
+    {"root":"kazim karabekir","family":"cadde","rootOnly":0},
+    {"root":"kurtulus boy","family":"cadde","rootOnly":0}
+  ],
+  "ways": [
+    {"id":"way/189989648","highway":"residential","name":"Halit Paşa Caddesi","points":[[40.6092514,43.0943173],[40.6094167,43.0945357],[40.6096256,43.0948081],[40.6098351,43.0951046],[40.6101203,43.0956062],[40.6102885,43.0959021],[40.6103361,43.0960179],[40.610492,43.0963956],[40.6106086,43.0967053]]},
+    {"id":"way/671777659","highway":"tertiary","name":"Atatürk Caddesi","points":[[40.6103867,43.0907569],[40.6095659,43.0916564],[40.6092527,43.0920329],[40.6083928,43.0930582]]},
+    {"id":"way/779512555","highway":"residential","name":"Halit Paşa Caddesi","points":[[40.6116318,43.0979142],[40.6116909,43.0979691],[40.6119961,43.0980538]]},
+    {"id":"way/779512556","highway":"residential","name":"Halit Paşa Caddesi","points":[[40.6109697,43.0973268],[40.6111599,43.097458],[40.6114594,43.0977539],[40.6116318,43.0979142]]},
+    {"id":"way/1342359198","highway":"tertiary","name":"Atatürk Caddesi","points":[[40.6069918,43.0947504],[40.6060151,43.0959383],[40.6052406,43.0968803],[40.6043,43.09793]]},
+    {"id":"way/1342359200","highway":"tertiary","name":"Atatürk Caddesi","points":[[40.6083928,43.0930582],[40.6077543,43.093834],[40.6074488,43.0942012],[40.6072792,43.094405],[40.6069918,43.0947504]]},
+    {"id":"way/1342359201","highway":"residential","name":"Halit Paşa Caddesi","points":[[40.6061823,43.0897922],[40.6068913,43.0909327],[40.6076461,43.0920845],[40.6083928,43.0930582]]},
+    {"id":"way/1342359203","highway":"residential","name":"Halit Paşa Caddesi","points":[[40.6083928,43.0930582],[40.6085853,43.093345],[40.6087558,43.0935991],[40.6089182,43.0938411],[40.6090957,43.0940948],[40.6092514,43.0943173]]},
+    {"id":"way/1342359205","highway":"residential","name":"Halit Paşa Caddesi","points":[[40.6109697,43.0973268],[40.6107002,43.0967756],[40.6106086,43.0967053]]}
+  ]
+}

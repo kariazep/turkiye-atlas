@@ -1,0 +1,12 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-31",
+  "roots": [
+    {"root":"1 vidinli","family":"sokak","rootOnly":0},
+    {"root":"cavdar","family":"sokak","rootOnly":0}
+  ],
+  "ways": [
+    {"id":"way/492812030","highway":"residential","name":"1. Vidinli Sokak","points":[[38.678489,29.4059004],[38.6784908,29.4061999],[38.6784969,29.4066333],[38.6785134,29.4067361],[38.6785474,29.4069625],[38.6786015,29.4073523]]},
+    {"id":"way/1292243165","highway":"pedestrian","name":"1. Vidinli Sokak","points":[[38.6784246,29.4050978],[38.678489,29.4059004]]}
+  ]
+}

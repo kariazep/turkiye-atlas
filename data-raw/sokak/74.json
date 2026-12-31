@@ -1,0 +1,13 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "fetchedOn": "2026-12-31",
+  "roots": [
+    {"root":"buyuk liman","family":"cadde","rootOnly":0},
+    {"root":"hamam","family":"sokak","rootOnly":0},
+    {"root":"kucuk liman","family":"cadde","rootOnly":0},
+    {"root":"selahattin eyuce","family":"cadde","rootOnly":0}
+  ],
+  "ways": [
+    {"id":"way/370884935","highway":"residential","name":"Hamam Sokak","points":[[41.7477401,32.3860975],[41.7483199,32.3864246]]}
+  ]
+}

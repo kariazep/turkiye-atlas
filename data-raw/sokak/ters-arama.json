@@ -1,0 +1,5794 @@
+{
+  "attribution": "© OpenStreetMap katkıda bulunanlar, ODbL 1.0",
+  "records": {
+    "1-cigerci-mahmut": {
+      "lat": 36.9980253,
+      "lon": 35.3316113,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Reşatbey",
+        "city_district": "Reşatbey Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-cigerci-ulas": {
+      "lat": 37.0484287,
+      "lon": 35.2867344,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Toros Mahallesi",
+        "town": "Çukurova",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01170",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-baba-onbasilar-ciger": {
+      "lat": 37.047429120989996,
+      "lon": 35.290186496263246,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "78195. Sokak",
+        "suburb": "Toros Mahallesi",
+        "town": "Çukurova",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01170",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-kazim-bufe": {
+      "lat": 37.0019556,
+      "lon": 35.3292308,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Toros Caddesi",
+        "suburb": "Cemalpaşa",
+        "city_district": "Cemalpaşa Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-ceyhan-balkaymak-dondurma": {
+      "lat": 37.0361532,
+      "lon": 35.817451,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İnönü Bulvarı",
+        "residential": "Ceyhan",
+        "suburb": "Şahin Özbilen Mahallesi",
+        "city": "Ceyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01930",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "10-duzdag-tost": {
+      "lat": 39.91621390386148,
+      "lon": 28.15954473847747,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Garaj Caddesi",
+        "residential": "Susurluk",
+        "suburb": "Han Mahallesi",
+        "village": "Kayıkçı",
+        "town": "Susurluk",
+        "province": "Balıkesir",
+        "ISO3166-2-lvl4": "TR-10",
+        "region": "Marmara Bölgesi",
+        "postcode": "10600",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "10-guler-tatlihanesi": {
+      "lat": 39.3184847,
+      "lon": 26.692644,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Bedesten Sokak",
+        "suburb": "Fevzipaşa-Vehbibey",
+        "city_district": "Fevzipaşa-Vehbibey Mahallesi",
+        "town": "Ayvalık",
+        "province": "Balıkesir",
+        "ISO3166-2-lvl4": "TR-10",
+        "region": "Marmara Bölgesi",
+        "postcode": "10400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "10-cunda-karadeniz-pastanesi": {
+      "lat": 39.33194,
+      "lon": 26.65822,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Tarzan Balık",
+        "house_number": "17",
+        "road": "Çarşı Caddesi",
+        "suburb": "Namık Kemal",
+        "city_district": "Namık Kemal Mahallesi",
+        "town": "Ayvalık",
+        "province": "Balıkesir",
+        "ISO3166-2-lvl4": "TR-10",
+        "region": "Marmara Bölgesi",
+        "postcode": "10405",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-cicek-izgara-bursa-carsisi": {
+      "lat": 40.1840349,
+      "lon": 29.0643526,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Belediye Cadde",
+        "residential": "Hanlar Bölgesi",
+        "suburb": "Orhanbey",
+        "city_district": "Orhanbey Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-inanc-firin": {
+      "lat": 40.190832,
+      "lon": 29.0473982,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "2. Murat Caddesi",
+        "suburb": "Yahşibey Mahallesi",
+        "city_district": "Muradiye Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16104",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-abdal-simit-firini": {
+      "lat": 40.2218688,
+      "lon": 28.982239,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Fırın Sokağı",
+        "suburb": "İhsaniye",
+        "city_district": "İhsaniye Mahallesi",
+        "town": "Nilüfer",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16022",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-ulus-pastanesi": {
+      "lat": 40.18321605677575,
+      "lon": 29.064975870845334,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "62",
+        "road": "Atatürk Caddesi",
+        "suburb": "Orhanbey",
+        "city_district": "Orhanbey Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-hayat-lokantasi": {
+      "lat": 40.194246848582665,
+      "lon": 29.049310706535227,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Stadyum Caddesi",
+        "suburb": "Gaziakdemir",
+        "city_district": "Gaziakdemir Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16104",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-sardalye": {
+      "lat": 40.1468,
+      "lon": 26.4033219,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Küçük Hamam Sokak",
+        "suburb": "Kemalpaşa",
+        "city_district": "Kemalpaşa Mahallesi",
+        "city": "Çanakkale",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-yalova-restaurant": {
+      "lat": 40.149106,
+      "lon": 26.4000776,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Gümrük Sokak",
+        "suburb": "Fevzipaşa",
+        "city_district": "Fevzipaşa Mahallesi",
+        "city": "Çanakkale",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-cevahir-ev-yemekleri": {
+      "lat": 40.14933,
+      "lon": 26.40153,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Cevahir Ev Yemekleri",
+        "house_number": "12/B",
+        "road": "Fetvane Sokak",
+        "suburb": "Kemalpaşa",
+        "city_district": "Kemalpaşa Mahallesi",
+        "city": "Çanakkale",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-cicek-pastanesi-bozcaada": {
+      "lat": 39.8346545,
+      "lon": 26.0694526,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Emniyet Sokak",
+        "suburb": "Cumhuriyet",
+        "town": "Bozcaada",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17680",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "20-garson-sukru": {
+      "lat": 37.81001799129603,
+      "lon": 29.16235832625696,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atatürk Bulvarı",
+        "village": "Akhan",
+        "town": "Pamukkale",
+        "province": "Denizli",
+        "ISO3166-2-lvl4": "TR-20",
+        "region": "Ege Bölgesi",
+        "postcode": "20170",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "20-kebapci-halil-albas": {
+      "lat": 37.78460793009093,
+      "lon": 29.082562,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Kebapçı Mehmet Kodalak",
+        "house_number": "2",
+        "road": "357 Sokak",
+        "suburb": "Saraylar Mahallesi",
+        "town": "Merkezefendi",
+        "province": "Denizli",
+        "ISO3166-2-lvl4": "TR-20",
+        "region": "Ege Bölgesi",
+        "postcode": "20010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "20-varol-gurme": {
+      "lat": 37.7773211,
+      "lon": 29.0854763,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Gazi Mustafa Kemal Bulvarı",
+        "suburb": "Sırakapılar Mahallesi",
+        "town": "Merkezefendi",
+        "province": "Denizli",
+        "ISO3166-2-lvl4": "TR-20",
+        "region": "Ege Bölgesi",
+        "postcode": "20100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "21-kaburgaci-selim-amca": {
+      "lat": 37.91567287084488,
+      "lon": 40.232101533729946,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ali Emiri Caddesi",
+        "suburb": "Yenişehir Mahallesi",
+        "town": "Yenişehir",
+        "province": "Diyarbakır",
+        "ISO3166-2-lvl4": "TR-21",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "21300",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "22-aydin-tava-ciger": {
+      "lat": 41.6760118,
+      "lon": 26.5542009,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Yoğurtçular Sokak",
+        "suburb": "Sabuni Mahallesi",
+        "city": "Edirne Merkez",
+        "province": "Edirne",
+        "ISO3166-2-lvl4": "TR-22",
+        "region": "Marmara Bölgesi",
+        "postcode": "22100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "22-cicek-tava-ciger-salonu": {
+      "lat": 41.6749612,
+      "lon": 26.5540352,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Banka Sokak",
+        "suburb": "Sabuni Mahallesi",
+        "city": "Edirne Merkez",
+        "province": "Edirne",
+        "ISO3166-2-lvl4": "TR-22",
+        "region": "Marmara Bölgesi",
+        "postcode": "22100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "22-edirne-cigercisi-kemal-usta": {
+      "lat": 41.67573366230042,
+      "lon": 26.549924264375118,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "20",
+        "road": "Ortakapı Caddesi",
+        "suburb": "Mithat Paşa Mahallesi",
+        "city": "Edirne Merkez",
+        "province": "Edirne",
+        "ISO3166-2-lvl4": "TR-22",
+        "region": "Marmara Bölgesi",
+        "postcode": "22100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "22-cigerci-niyazi-usta": {
+      "lat": 41.67573366230042,
+      "lon": 26.549924264375118,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "20",
+        "road": "Ortakapı Caddesi",
+        "suburb": "Mithat Paşa Mahallesi",
+        "city": "Edirne Merkez",
+        "province": "Edirne",
+        "ISO3166-2-lvl4": "TR-22",
+        "region": "Marmara Bölgesi",
+        "postcode": "22100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "22-kofteci-osman": {
+      "lat": 41.6784963,
+      "lon": 26.568947,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kıyık Caddesi",
+        "suburb": "Barutluk Mahallesi",
+        "city": "Edirne Merkez",
+        "province": "Edirne",
+        "ISO3166-2-lvl4": "TR-22",
+        "region": "Marmara Bölgesi",
+        "postcode": "22100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "22-tadim-kahvalti-salonu": {
+      "lat": 41.6765113,
+      "lon": 26.5535876,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "office": "Avusturya Fahri Konsolosluğu",
+        "house_number": "9",
+        "road": "Yetimler Çarşısı Sokak",
+        "suburb": "Sabuni Mahallesi",
+        "city": "Edirne Merkez",
+        "province": "Edirne",
+        "ISO3166-2-lvl4": "TR-22",
+        "region": "Marmara Bölgesi",
+        "postcode": "22100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "23-balakgazi-tesisleri": {
+      "lat": 38.69153288126732,
+      "lon": 39.243667642083835,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ahmet Kabaklı Bulvarı",
+        "suburb": "Harput",
+        "city": "Elâzığ Merkez",
+        "province": "Elazığ",
+        "ISO3166-2-lvl4": "TR-23",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "23200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "23-karadaban-firin": {
+      "lat": 38.67067,
+      "lon": 39.2071915,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Elazığ Caddesi",
+        "suburb": "Olgunlar Mahallesi",
+        "city": "Elâzığ Merkez",
+        "province": "Elazığ",
+        "ISO3166-2-lvl4": "TR-23",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "23000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "23-elazig-mutfagi": {
+      "lat": 38.67120841970427,
+      "lon": 39.216690790742,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Şehit İdris Doğan Caddesi",
+        "suburb": "Kültür Mahallesi",
+        "city": "Elâzığ Merkez",
+        "province": "Elazığ",
+        "ISO3166-2-lvl4": "TR-23",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "23000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "23-divan": {
+      "lat": 38.61517543675497,
+      "lon": 39.09875207144308,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Malatya Caddesi",
+        "suburb": "Ataşehir Mahallesi",
+        "village": "Sarıçubuk",
+        "city": "Elâzığ Merkez",
+        "province": "Elazığ",
+        "ISO3166-2-lvl4": "TR-23",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "23150",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-gel-gor-cag-kebap": {
+      "lat": 39.91236686687328,
+      "lon": 41.27211864720018,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Orhan Şerifsoy Caddesi",
+        "residential": "Erzurum",
+        "suburb": "Kazım Karabekir Paşa Mahallesi",
+        "city": "Erzurum",
+        "town": "Yakutiye",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-erzurum-evleri": {
+      "lat": 39.90572784667394,
+      "lon": 41.275112987225604,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Erzurum Evleri",
+        "house_number": "27",
+        "road": "Yüzbaşı Reşit Bey Sokak",
+        "residential": "Erzurum",
+        "suburb": "Rabia Ana Mahallesi",
+        "city": "Erzurum",
+        "town": "Yakutiye",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-guzelyurt-lokantasi": {
+      "lat": 39.90597698152268,
+      "lon": 41.27262082266666,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Güzelyurt",
+        "house_number": "42",
+        "road": "Cumhuriyet Caddesi",
+        "residential": "Erzurum",
+        "suburb": "Lalapaşa Mahallesi",
+        "city": "Erzurum",
+        "town": "Yakutiye",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-abdusselam-balaban-kebap": {
+      "lat": 39.7723217,
+      "lon": 30.518813,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Belediye Sokak",
+        "suburb": "Arifiye Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-papagan-cigborek": {
+      "lat": 39.7751084,
+      "lon": 30.5184014,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Yalbı Sokak",
+        "suburb": "Arifiye Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-taninmis-helvaci": {
+      "lat": 39.773928943033155,
+      "lon": 30.520597211937947,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Değirmen Sokak",
+        "suburb": "Deliklitaş Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-eskisehir-ciborek-evi": {
+      "lat": 39.7648109,
+      "lon": 30.5003347,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atatürk Bulvarı",
+        "suburb": "Vişnelik Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-yunus-usta": {
+      "lat": 39.77102931907413,
+      "lon": 30.52822800492913,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ziya Paşa Caddesi",
+        "suburb": "Kurtuluş Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26026",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-doyuran-kahvalti-salonu": {
+      "lat": 39.77273142051521,
+      "lon": 30.516840015164473,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Demirciler Sokak",
+        "suburb": "İstiklal Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-mazlumlar-muhallebicisi": {
+      "lat": 39.781588,
+      "lon": 30.5133338,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Üniversite Caddesi",
+        "suburb": "Eskibağlar Mahallesi",
+        "town": "Tepebaşı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26130",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-tahmis-kahvesi": {
+      "lat": 37.05886658097904,
+      "lon": 37.38962031817201,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Bir Dünya Çeyiz - Şehitler Şubesi",
+        "house_number": "101",
+        "road": "Şehitler Caddesi",
+        "suburb": "Suyabatmaz Mahallesi",
+        "city": "Gaziantep",
+        "town": "Şahinbey",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-kocak-baklava": {
+      "lat": 37.07148430751608,
+      "lon": 37.36629192041232,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Gazi Muhtar Paşa Bulvarı",
+        "suburb": "Değirmiçem Mahallesi",
+        "town": "Şehitkamil",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27090",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-sakip-usta": {
+      "lat": 37.06370646094207,
+      "lon": 37.371059108599766,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kemal Köker Caddesi",
+        "suburb": "Alleben Mahallesi",
+        "city": "Gaziantep",
+        "town": "Şahinbey",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27220",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-orkide-pastanesi": {
+      "lat": 37.07148430751608,
+      "lon": 37.36629192041232,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Gazi Muhtar Paşa Bulvarı",
+        "suburb": "Değirmiçem Mahallesi",
+        "town": "Şehitkamil",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27090",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-yesemek-gaziantep-mutfagi": {
+      "lat": 37.06281921573269,
+      "lon": 37.3859736853337,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hamdi Kutlar Caddesi",
+        "suburb": "Türktepe Mahallesi",
+        "city": "Gaziantep",
+        "town": "Şahinbey",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-omac": {
+      "lat": 37.0644483,
+      "lon": 37.3828789,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Bozaga Sokak",
+        "suburb": "Karagöz Mahallesi",
+        "city": "Gaziantep",
+        "town": "Şahinbey",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-mutfak-sanatlari-merkezi": {
+      "lat": 37.0648903,
+      "lon": 37.3541578,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Zübeyde Hanım Bulvarı",
+        "suburb": "Sarıgüllük Mahallesi",
+        "town": "Şehitkamil",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-ikbal-lokantasi": {
+      "lat": 38.7558559,
+      "lon": 30.5380565,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "23. Sokak",
+        "suburb": "Burmalı",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-aftat": {
+      "lat": 38.7558559,
+      "lon": 30.5380565,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "23. Sokak",
+        "suburb": "Burmalı",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "32-kebapci-kadir": {
+      "lat": 37.761725432092334,
+      "lon": 30.55804629541421,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hasan Fehmi Caddesi",
+        "quarter": "Demirköprü",
+        "suburb": "Gazikemal Mahallesi",
+        "city": "Isparta Belediyesi",
+        "province": "Isparta",
+        "ISO3166-2-lvl4": "TR-32",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "32300",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "32-hacibenlioglu-kebap": {
+      "lat": 37.761725432092334,
+      "lon": 30.55804629541421,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hasan Fehmi Caddesi",
+        "quarter": "Demirköprü",
+        "suburb": "Gazikemal Mahallesi",
+        "city": "Isparta Belediyesi",
+        "province": "Isparta",
+        "ISO3166-2-lvl4": "TR-32",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "32300",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-memos-tantuni": {
+      "lat": 36.7937253,
+      "lon": 34.6227411,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Silifke Caddesi",
+        "suburb": "Kiremithane Mahallesi",
+        "city": "Mersin",
+        "town": "Akdeniz",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-yuru-kunefe-borek": {
+      "lat": 36.78758635539063,
+      "lon": 34.61256120500127,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Silifke Caddesi",
+        "suburb": "Pirireis Mahallesi",
+        "town": "Yenişehir",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-mersin-gastronomi-konagi": {
+      "lat": 36.79924516932253,
+      "lon": 34.6294971763112,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "5226. Sokak",
+        "suburb": "Cami Şerif Mahallesi",
+        "city": "Mersin",
+        "town": "Akdeniz",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-vefa-bozacisi": {
+      "lat": 41.0169099,
+      "lon": 28.9600811,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Vefa Caddesi",
+        "suburb": "Hacı Kadın Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34134",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-balikci-sabahattin": {
+      "lat": 41.0046237982522,
+      "lon": 28.9805285468494,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Balıkçı Sabahattin",
+        "house_number": "1",
+        "road": "Şehit Hasan Kuyu Sokağı",
+        "suburb": "Cankurtaran Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34122",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-cibalikapi-balikcisi": {
+      "lat": 41.02445871395803,
+      "lon": 28.95986623932751,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kadir Has Caddesi",
+        "quarter": "Unkapanı",
+        "suburb": "Cibali Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34083",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-kurukahveci-mehmet-efendi": {
+      "lat": 41.0165583,
+      "lon": 28.9703599,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hasırcılar Caddesi",
+        "suburb": "Rüstempaşa Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34116",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-develi-samatya": {
+      "lat": 40.99988829313175,
+      "lon": 28.931964081962533,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Develi1912 Samatya",
+        "house_number": "5",
+        "road": "Gümüş Yüksük Sokağı",
+        "quarter": "Samatya",
+        "suburb": "Koca Mustafapaşa Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34098",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-tarihi-sultanahmet-koftecisi-selim-usta": {
+      "lat": 41.0081223,
+      "lon": 28.9749514,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Cafe Grande",
+        "house_number": "44/A",
+        "road": "Molla Fenari Sokağı",
+        "suburb": "Alemdar Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34110",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-beyti": {
+      "lat": 40.97557811268634,
+      "lon": 28.795203265394502,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Orman Sokağı",
+        "quarter": "Florya",
+        "suburb": "Şenlikköy Mahallesi",
+        "town": "Bakırköy",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34153",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-haci-abdullah-lokantasi": {
+      "lat": 41.0355973,
+      "lon": 28.9801913,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "tourism": "Aria Palace Taksim Hotel",
+        "house_number": "11",
+        "road": "Atıf Yılmaz Caddesi",
+        "suburb": "Hüseyinağa",
+        "city_district": "Hüseyinağa Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34150",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-ficcin": {
+      "lat": 41.0325278,
+      "lon": 28.9756215,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Fıccın",
+        "house_number": "7",
+        "road": "Kallavi Sokağı",
+        "quarter": "İstiklal",
+        "suburb": "Asmalı Mescit",
+        "city_district": "Asmalı Mescit Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34430",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-zubeyir-ocakbasi": {
+      "lat": 41.0361055,
+      "lon": 28.9822412,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "safi kurutemizleme dry cleaning & laundry",
+        "house_number": "24/1",
+        "road": "Bekar Sokağı",
+        "suburb": "Şehit Muhtar",
+        "city_district": "Şehit Muhtar Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34435",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-karakoy-lokantasi": {
+      "lat": 41.0237,
+      "lon": 28.97888,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Octo",
+        "house_number": "49",
+        "road": "Kemankeş Caddesi",
+        "quarter": "Karaköy",
+        "suburb": "Kemankeş Karamustafa Paşa",
+        "city_district": "Kemankeş Karamustafa Paşa Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34425",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-antiochia": {
+      "lat": 41.0290582,
+      "lon": 28.9737602,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Antiochia",
+        "house_number": "3",
+        "road": "General Yazgan Sokağı",
+        "quarter": "Tünel",
+        "suburb": "Asmalı Mescit",
+        "city_district": "Asmalı Mescit Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34430",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-nato-lokantasi": {
+      "lat": 41.02453958089445,
+      "lon": 28.978133830114356,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Karanlık Fırın Sokak",
+        "quarter": "Karaköy",
+        "suburb": "Kemankeş Karamustafa Paşa",
+        "city_district": "Kemankeş Karamustafa Paşa Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34425",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-karakoy-gulluoglu": {
+      "lat": 41.0237,
+      "lon": 28.97888,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Octo",
+        "house_number": "49",
+        "road": "Kemankeş Caddesi",
+        "quarter": "Karaköy",
+        "suburb": "Kemankeş Karamustafa Paşa",
+        "city_district": "Kemankeş Karamustafa Paşa Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34425",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-sabirtasi-restoran": {
+      "lat": 41.0334083,
+      "lon": 28.9772607,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Galatasaray Meydanı",
+        "suburb": "Tomtom",
+        "city_district": "Tomtom Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34433",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-mahir-lokantasi": {
+      "lat": 41.05239521942579,
+      "lon": 28.986648656004334,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Kristal Ocakbaşı",
+        "house_number": "14",
+        "road": "Tavukçu Fethi Sokağı",
+        "neighbourhood": "Cumhuriyet Mahallesi",
+        "quarter": "Pangaltı",
+        "town": "Şişli",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34380",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-hunkar-lokantasi": {
+      "lat": 41.0487262,
+      "lon": 28.9915257,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mim Kemal Öke Caddesi",
+        "quarter": "Taşkışla",
+        "suburb": "Harbiye Mahallesi",
+        "town": "Şişli",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34367",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-7-8-hasanpasa-firini": {
+      "lat": 41.0442322,
+      "lon": 29.0044804,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Çarşı Eczanesi",
+        "house_number": "25",
+        "road": "Şehit Asım Caddesi",
+        "neighbourhood": "Sinanpaşa Mahallesi",
+        "quarter": "Akaretler",
+        "town": "Beşiktaş",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34022",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-yanyali-fehmi": {
+      "lat": 40.990650968669726,
+      "lon": 29.02537997627352,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Yanyalı Fehmi Lokantası",
+        "house_number": "1",
+        "road": "Yağlıkçı İsmail Sokağı",
+        "suburb": "Osmanağa Mahallesi",
+        "city": "Kadıköy",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34714",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-ciya-sofrasi": {
+      "lat": 40.9894824,
+      "lon": 29.0244596,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "41,41a,41b,41c",
+        "road": "Güneşlibahçe Sokağı",
+        "quarter": "Bahariye",
+        "suburb": "Caferağa Mahallesi",
+        "city": "Kadıköy",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34710",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-koco": {
+      "lat": 40.9847497,
+      "lon": 29.0246508,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "4",
+        "road": "Ağabey Sokağı",
+        "quarter": "Moda",
+        "suburb": "Caferağa Mahallesi",
+        "city": "Kadıköy",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34710",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-baylan": {
+      "lat": 40.99021676285534,
+      "lon": 29.024017867204467,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "12",
+        "road": "Muvakkıthane Caddesi",
+        "quarter": "Bahariye",
+        "suburb": "Caferağa Mahallesi",
+        "city": "Kadıköy",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34710",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-sekerci-cafer-erol": {
+      "lat": 40.9907251,
+      "lon": 29.0247304,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "21",
+        "road": "Yasa Caddesi",
+        "suburb": "Osmanağa Mahallesi",
+        "city": "Kadıköy",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34714",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-tarihi-kuzguncuk-firini": {
+      "lat": 41.03303161691058,
+      "lon": 29.032021834952914,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İcadiye Caddesi",
+        "suburb": "Kuzguncuk Mahallesi",
+        "town": "Üsküdar",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34674",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-gaziburma-mustafa": {
+      "lat": 40.87789525047951,
+      "lon": 29.232041463232125,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "36",
+        "road": "Dr. Orhan Maltepe Caddesi",
+        "suburb": "Batı Mahallesi",
+        "town": "Pendik",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34890",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-zeynel-ergin-gevrek-firini": {
+      "lat": 38.43862245309406,
+      "lon": 27.14513054157815,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Zeynel Ergin Gevrek Fırını",
+        "house_number": "2",
+        "road": "1466. Sokak",
+        "suburb": "Alsancak Mahallesi",
+        "city": "İzmir",
+        "town": "Konak",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35220",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-alsancak-dostlar-firini": {
+      "lat": 38.4384374,
+      "lon": 27.1436117,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Enver Dündar Başar Sokağı",
+        "suburb": "Alsancak Mahallesi",
+        "city": "İzmir",
+        "town": "Konak",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35220",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-dostol-kebap": {
+      "lat": 38.229227728192356,
+      "lon": 27.97260242743561,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hürriyet Caddesi",
+        "suburb": "Akıncılar",
+        "city_district": "Akıncılar Mahallesi",
+        "town": "Ödemiş",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35750",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-adil-muftuoglu-ugur-lokantasi": {
+      "lat": 38.3942049,
+      "lon": 27.0480791,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Paşahan Çorbası",
+        "house_number": "167",
+        "road": "Mithatpaşa Caddesi",
+        "suburb": "Korutürk Mahallesi",
+        "town": "Balçova",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35270",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-altin-kepce-bergama": {
+      "lat": 39.12064623629126,
+      "lon": 27.18017781530686,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hacı Yamak Sokak",
+        "suburb": "Turabey Mahallesi",
+        "town": "Bergama",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35700",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-gubate-restaurant": {
+      "lat": 38.69983492422933,
+      "lon": 35.55325265316632,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mehmet Akif Ersoy Caddesi",
+        "suburb": "Yenidoğan Mahallesi",
+        "town": "Talas",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38280",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "41-serpmekoy-trabzon-koy-kahvaltisi": {
+      "lat": 40.7660816,
+      "lon": 29.9681805,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Demokrasi Caddesi",
+        "suburb": "Yahyakaptan Mahallesi",
+        "city": "Kocaeli",
+        "town": "İzmit",
+        "state": "Kocaeli",
+        "ISO3166-2-lvl4": "TR-41",
+        "region": "Marmara Bölgesi",
+        "postcode": "41050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "41-cinaralti-kunefe": {
+      "lat": 40.7660816,
+      "lon": 29.9681805,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Demokrasi Caddesi",
+        "suburb": "Yahyakaptan Mahallesi",
+        "city": "Kocaeli",
+        "town": "İzmit",
+        "state": "Kocaeli",
+        "ISO3166-2-lvl4": "TR-41",
+        "region": "Marmara Bölgesi",
+        "postcode": "41050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-maruf-turbeonu-lokantasi": {
+      "lat": 37.8721353,
+      "lon": 32.5055157,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "tourism": "Dünya Mevlâna Vakfı Misafirhanesi",
+        "house_number": "10",
+        "road": "Şehit Nazım Bey Caddesi",
+        "suburb": "Aziziye Mahallesi",
+        "town": "Karatay",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-ali-baba-firin-kebap": {
+      "lat": 37.87256380708843,
+      "lon": 32.499969544615965,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Gökhan Teknik",
+        "house_number": "18/1",
+        "road": "Şeref Şirin Sokak",
+        "suburb": "Şemsitebrizi Mahallesi",
+        "town": "Karatay",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-sultan-somati": {
+      "lat": 37.86780814678046,
+      "lon": 32.50469241475092,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Sultan Somatı Restaurant",
+        "house_number": "41",
+        "road": "Mengüc Caddesi",
+        "suburb": "Aziziye Mahallesi",
+        "town": "Karatay",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "43-karavan-gozleme": {
+      "lat": 39.4243324,
+      "lon": 29.9893193,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Pasaport Pizza",
+        "house_number": "70/A",
+        "road": "Atatürk Bulvarı",
+        "suburb": "Servi Mahallesi",
+        "city": "Kütahya Merkez",
+        "province": "Kütahya",
+        "ISO3166-2-lvl4": "TR-43",
+        "region": "Ege Bölgesi",
+        "postcode": "43020",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "43-osmanli-kebap": {
+      "lat": 39.4177416,
+      "lon": 29.9831784,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Çamlıbahçe Sokak",
+        "suburb": "Alipaşa Mahallesi",
+        "city": "Kütahya Merkez",
+        "province": "Kütahya",
+        "ISO3166-2-lvl4": "TR-43",
+        "region": "Ege Bölgesi",
+        "postcode": "43000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "44-camlica-restoran": {
+      "lat": 38.3487481,
+      "lon": 38.2918958,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Sanat Sokağı",
+        "suburb": "İnönü Mahallesi",
+        "town": "Yeşilyurt",
+        "province": "Malatya",
+        "ISO3166-2-lvl4": "TR-44",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "44070",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "45-taylan-restoran": {
+      "lat": 38.61397920293604,
+      "lon": 27.38799065672298,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mimar Sinan Bulvarı",
+        "suburb": "Uncubozköy Mahallesi",
+        "town": "Yunus Emre",
+        "province": "Manisa",
+        "ISO3166-2-lvl4": "TR-45",
+        "region": "Ege Bölgesi",
+        "postcode": "45030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "47-cercis-murat-konagi": {
+      "lat": 37.3135273,
+      "lon": 40.7399894,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "249 Kumru Sokak",
+        "suburb": "Şar Mahallesi",
+        "city": "Mardin",
+        "town": "Artuklu",
+        "state": "Mardin",
+        "ISO3166-2-lvl4": "TR-47",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "47100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "47-midyat-saray-lokantasi": {
+      "lat": 37.4181697,
+      "lon": 41.3770589,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "35",
+        "road": "Cumhuriyet Caddesi",
+        "suburb": "Akçakaya Mahallesi",
+        "town": "Midyat",
+        "state": "Mardin",
+        "ISO3166-2-lvl4": "TR-47",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "47500",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "47-seyr-i-merdin": {
+      "lat": 37.3135273,
+      "lon": 40.7399894,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "249 Kumru Sokak",
+        "suburb": "Şar Mahallesi",
+        "city": "Mardin",
+        "town": "Artuklu",
+        "state": "Mardin",
+        "ISO3166-2-lvl4": "TR-47",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "47100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "47-cihan-et-lokantasi": {
+      "lat": 37.4127352,
+      "lon": 41.3741642,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "85",
+        "road": "Dursun Caddesi",
+        "suburb": "Gölcük Mahallesi",
+        "town": "Midyat",
+        "state": "Mardin",
+        "ISO3166-2-lvl4": "TR-47",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "47500",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "47-yorem-restoran": {
+      "lat": 37.1904603658014,
+      "lon": 40.594264145864955,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hastane Caddesi",
+        "suburb": "Cumhuriyet Mahallesi",
+        "town": "Kızıltepe",
+        "state": "Mardin",
+        "ISO3166-2-lvl4": "TR-47",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "47400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "48-edo-et-doner": {
+      "lat": 36.8551058,
+      "lon": 28.266652,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "21",
+        "road": "Orgeneral Mustafa Muğlalı Caddesi",
+        "suburb": "Kemeraltı",
+        "town": "Marmaris",
+        "province": "Muğla",
+        "ISO3166-2-lvl4": "TR-48",
+        "region": "Ege Bölgesi",
+        "postcode": "48706",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "48-kismet-lokantasi": {
+      "lat": 37.0380631,
+      "lon": 27.3763293,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atatürk Bulvarı",
+        "suburb": "Bitez",
+        "town": "Bodrum",
+        "province": "Muğla",
+        "ISO3166-2-lvl4": "TR-48",
+        "region": "Ege Bölgesi",
+        "postcode": "48470",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "48-kurul-bitez": {
+      "lat": 37.0380631,
+      "lon": 27.3763293,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atatürk Bulvarı",
+        "suburb": "Bitez",
+        "town": "Bodrum",
+        "province": "Muğla",
+        "ISO3166-2-lvl4": "TR-48",
+        "region": "Ege Bölgesi",
+        "postcode": "48470",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-sedef-restaurant": {
+      "lat": 38.6474766,
+      "lon": 34.8335779,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "office": "Romanya Fahri Konsolosluğu",
+        "house_number": "9",
+        "road": "Bilal Eroğlu Caddesi",
+        "residential": "Göreme",
+        "village": "Göreme Beldesi",
+        "county": "Nevşehir Merkez",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50180",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-topdeck-cave-restaurant": {
+      "lat": 38.6417237,
+      "lon": 34.8276499,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Topdeck Cave Restaurant",
+        "house_number": "15",
+        "road": "Hafiz Abdullah Efendi Sokak",
+        "residential": "Göreme",
+        "village": "Göreme Beldesi",
+        "county": "Nevşehir Merkez",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50180",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-gorgoli": {
+      "lat": 38.581648377330794,
+      "lon": 34.899243567610554,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Gorgoli Lounge & Eatery",
+        "house_number": "10",
+        "road": "Yılmaz Sokak",
+        "village": "Mustafapaşa",
+        "city": "Mustafapaşa Beldesi",
+        "municipality": "Ürgüp",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-seyyah-han": {
+      "lat": 38.667086,
+      "lon": 34.8402218,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Maltepe Sokak",
+        "village": "Çavuşin",
+        "city": "Çavuşin Köyü",
+        "district": "Avanos",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50580",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-meshur-pide": {
+      "lat": 40.98576172531385,
+      "lon": 37.87826296276006,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Meşhur Pide",
+        "house_number": "21/B",
+        "road": "Yıldız Sokak",
+        "suburb": "Düz Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-samata-cafe": {
+      "lat": 40.985335978463915,
+      "lon": 37.879602091546225,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Süleyman Felek Cadde",
+        "suburb": "Şarkiye Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-denizciler-dondurma": {
+      "lat": 40.9858895,
+      "lon": 37.8764203,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Samet Güngör Hair Design",
+        "house_number": "11/A",
+        "road": "Uygunluk Sokak",
+        "suburb": "Düz Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-atabeyoglu": {
+      "lat": 40.978719,
+      "lon": 37.8966518,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Erol Ataşan Bulvar",
+        "suburb": "Bahçelievler Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "54-meshur-kofteci-mustafa": {
+      "lat": 40.7689642668268,
+      "lon": 30.410624157089806,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Sakarya Caddesi",
+        "suburb": "Çukurahmediye Mahallesi",
+        "city": "Sakarya",
+        "town": "Adapazarı",
+        "province": "Sakarya",
+        "ISO3166-2-lvl4": "TR-54",
+        "region": "Marmara Bölgesi",
+        "postcode": "54000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "54-kofteci-ismail": {
+      "lat": 40.7728335,
+      "lon": 30.3747657,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kader Sokak",
+        "suburb": "İstiklal Mahallesi",
+        "town": "Serdivan",
+        "province": "Sakarya",
+        "ISO3166-2-lvl4": "TR-54",
+        "region": "Marmara Bölgesi",
+        "postcode": "54050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "55-sehir-lokantasi-carsamba": {
+      "lat": 41.200426793696,
+      "lon": 36.7276281746227,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Migros",
+        "house_number": "55",
+        "road": "Dr.Ata Giritli Caddesi",
+        "residential": "Çarşamba",
+        "suburb": "Orta Mahallesi",
+        "village": "Canlı",
+        "town": "Çarşamba",
+        "province": "Samsun",
+        "ISO3166-2-lvl4": "TR-55",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "55500",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "55-ikizler-tandir": {
+      "lat": 41.29261456212612,
+      "lon": 36.33359812849054,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kazımpaşa Caddesi",
+        "suburb": "Kale Mahallesi",
+        "city": "Samsun",
+        "town": "İlkadım",
+        "province": "Samsun",
+        "ISO3166-2-lvl4": "TR-55",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "55030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "57-teyzenin-yeri-manti-salonu": {
+      "lat": 42.0226053,
+      "lon": 35.1551963,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Gazi Cad.",
+        "suburb": "Yeni Mahallesi",
+        "city": "Sinop Merkez",
+        "province": "Sinop",
+        "ISO3166-2-lvl4": "TR-57",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "57000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "58-lezzetci": {
+      "lat": 39.751001801572066,
+      "lon": 37.01656169757756,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Ali Ağa Camii",
+        "house_number": "16",
+        "road": "Aliağa Camii Sokak",
+        "residential": "Sivas",
+        "quarter": "Eski Adliye Arkası",
+        "suburb": "Sularbaşı Mahallesi",
+        "city": "Sivas Belediyesi",
+        "county": "Sivas Merkez",
+        "province": "Sivas",
+        "ISO3166-2-lvl4": "TR-58",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "58040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "59-meshur-kofteci-abdi-ozcan": {
+      "lat": 40.9798697,
+      "lon": 27.5130636,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Emir Eczanesi",
+        "house_number": "35/A",
+        "road": "Kolordu Caddesi",
+        "suburb": "Ortacami Mahallesi",
+        "city": "Tekirdağ",
+        "town": "Süleymanpaşa",
+        "province": "Tekirdağ",
+        "ISO3166-2-lvl4": "TR-59",
+        "region": "Marmara Bölgesi",
+        "postcode": "59200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "59-etoba-restoran": {
+      "lat": 40.9835072187017,
+      "lon": 27.570475007175478,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Meriç Eczanesi",
+        "house_number": "30",
+        "road": "Büşra Sokak",
+        "suburb": "Cumhuriyet Mahallesi",
+        "city": "Tekirdağ",
+        "town": "Süleymanpaşa",
+        "province": "Tekirdağ",
+        "ISO3166-2-lvl4": "TR-59",
+        "region": "Marmara Bölgesi",
+        "postcode": "59010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "59-birtat-kofte": {
+      "lat": 41.16016456863466,
+      "lon": 27.79851476267284,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kumyol Caddesi",
+        "suburb": "Şeyhsinan Mahallesi",
+        "town": "Çorlu",
+        "province": "Tekirdağ",
+        "ISO3166-2-lvl4": "TR-59",
+        "region": "Marmara Bölgesi",
+        "postcode": "59860",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-bogazici-lokantasi": {
+      "lat": 39.9357642,
+      "lon": 32.8584533,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "A. Adnan Saygun Caddesi",
+        "quarter": "Opera",
+        "suburb": "Hacı Bayram Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-meydan-1957": {
+      "lat": 39.9374403,
+      "lon": 32.8664555,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atpazarı Sokak",
+        "quarter": "Samanpazarı",
+        "suburb": "Kale Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06230",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-ozcelik-aspava": {
+      "lat": 39.9095765,
+      "lon": 32.8633874,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "70",
+        "road": "Esat Caddesi",
+        "quarter": "Esat",
+        "suburb": "Barbaros Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06680",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-goksu-lokantasi": {
+      "lat": 39.923069722718665,
+      "lon": 32.8564663541909,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Cumhuriyet Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06420",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-uludag-kebapcisi": {
+      "lat": 39.9357642,
+      "lon": 32.8584533,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "A. Adnan Saygun Caddesi",
+        "quarter": "Opera",
+        "suburb": "Hacı Bayram Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-mutlu-doner": {
+      "lat": 39.9029635,
+      "lon": 32.8528357,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "22",
+        "road": "Güvenlik Caddesi",
+        "quarter": "Aşağı Ayrancı",
+        "suburb": "Ayrancı Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06680",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-trilye": {
+      "lat": 39.89469,
+      "lon": 32.8722284,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "office": "Kuzey Kıbrıs Türk Cumhuriyeti Büyükelçiliği",
+        "house_number": "20",
+        "road": "Rabat Sokak",
+        "suburb": "Kazım Özalp Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06680",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-cici-piknik": {
+      "lat": 39.9203884,
+      "lon": 32.8497105,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kumrular Caddesi",
+        "suburb": "Namık Kemal Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06420",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-kebap-49": {
+      "lat": 39.904972953545666,
+      "lon": 32.8633755293238,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Bülten Caddesi",
+        "suburb": "Barbaros Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06680",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-meshur-inegol-koftecisi": {
+      "lat": 39.965522,
+      "lon": 32.8113556,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Çalıkuşu",
+        "house_number": "29",
+        "road": "Taşkın Sokak",
+        "suburb": "Ragıp Tüzün Mahallesi",
+        "town": "Yenimahalle",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06170",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-muslum-kebap": {
+      "lat": 39.90379813386175,
+      "lon": 32.80917550368322,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1436. Sokak",
+        "quarter": "Çukurambar",
+        "suburb": "Kızılırmak Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06530",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-yelken-balik": {
+      "lat": 39.897162260152115,
+      "lon": 32.86965181319327,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "office": "Ruanda Büyükelçiliği",
+        "house_number": "62",
+        "road": "Reşit Galip Caddesi",
+        "suburb": "Kazım Özalp Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06680",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-rustunun-firini": {
+      "lat": 41.0079686,
+      "lon": 39.719221,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mesut Sokak",
+        "suburb": "Pazarkapı Mahallesi",
+        "city": "Trabzon",
+        "town": "Ortahisar",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61110",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-terminal-pide": {
+      "lat": 40.9955219,
+      "lon": 39.7531828,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Terminal Sokak",
+        "suburb": "Sanayi Mahallesi",
+        "city": "Trabzon",
+        "town": "Ortahisar",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "63-cevahir-han": {
+      "lat": 37.151773927433254,
+      "lon": 38.7863526854909,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "building": "FIRFIRLI KONAK",
+        "house_number": "no:96",
+        "road": "Vali Fuat Caddesi",
+        "suburb": "Yeni Mahallesi",
+        "town": "Eyyübiye",
+        "province": "Şanlıurfa",
+        "ISO3166-2-lvl4": "TR-63",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "63000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "63-gulbaba-lokantasi": {
+      "lat": 37.01955104327276,
+      "lon": 37.97335289564872,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ferit Aydın Mirkelam Caddesi",
+        "suburb": "Meydan Mahallesi",
+        "town": "Birecik",
+        "province": "Şanlıurfa",
+        "ISO3166-2-lvl4": "TR-63",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "65-sehr-i-van-sofrasi": {
+      "lat": 38.499373,
+      "lon": 43.3518371,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Eski Kale Yolu",
+        "suburb": "Halilağa Mahallesi",
+        "city": "Van",
+        "town": "İpekyolu",
+        "province": "Van",
+        "ISO3166-2-lvl4": "TR-65",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "65210",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "65-merkez-et-lokantasi": {
+      "lat": 38.5081657,
+      "lon": 43.3753878,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Alipaşa Mahallesi",
+        "city": "Van",
+        "town": "İpekyolu",
+        "province": "Van",
+        "ISO3166-2-lvl4": "TR-65",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "65210",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-7-mehmet": {
+      "lat": 36.892310714571465,
+      "lon": 30.664737105759468,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Dumlupınar Bulvarı",
+        "suburb": "Meltem Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07090",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-topcu-kebap": {
+      "lat": 36.8892181,
+      "lon": 30.7046857,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "4. Sokak",
+        "suburb": "Tahılpazarı Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-sisci-ibo": {
+      "lat": 36.877915984484765,
+      "lon": 30.655898940488424,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "600. Sokak",
+        "suburb": "Arapsuyu Mahallesi",
+        "town": "Konyaaltı",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07070",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-pacaci-semsi": {
+      "lat": 36.88808135871034,
+      "lon": 30.70403221699178,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Şehit Binbaşı Cengiz Toytunç Caddesi",
+        "suburb": "Elmalı Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-halis-erzurum-cag": {
+      "lat": 36.87690125184925,
+      "lon": 30.629190200890367,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Çamlık Caddesi",
+        "suburb": "Uluç Mahallesi",
+        "town": "Konyaaltı",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07075",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-vahap-usta": {
+      "lat": 36.8667714,
+      "lon": 30.6361106,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "437. Sokak",
+        "suburb": "Altınkum Mahallesi",
+        "town": "Konyaaltı",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07075",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-antalya-balik-evi": {
+      "lat": 36.85059,
+      "lon": 30.77267,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "2057 Sokak",
+        "suburb": "Çağlayan Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07230",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-esma-hanimin-yeri": {
+      "lat": 36.549062135859785,
+      "lon": 31.989347267554425,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Galatasaray Caddesi",
+        "suburb": "Saray Mahallesi",
+        "town": "Alanya",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-flash-alanya": {
+      "lat": 36.54633096614795,
+      "lon": 32.00494033447126,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "baklava dondurma best",
+        "house_number": "32",
+        "road": "Hacet Caddesi",
+        "suburb": "Şekerhane Mahallesi",
+        "town": "Alanya",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-mantar-evi": {
+      "lat": 37.0039038,
+      "lon": 30.3002802,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Antalya - Korkuteli Yolu",
+        "village": "Yazır",
+        "town": "Korkuteli",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07800",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-dudu-mutfak": {
+      "lat": 36.19911,
+      "lon": 29.64129,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Süleyman Sandıkçı Sokak",
+        "suburb": "Andifli",
+        "town": "Kaş",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07589",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-zaika-ocakbasi": {
+      "lat": 36.1903453,
+      "lon": 29.5987537,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Zaika Ocakbaşı",
+        "house_number": "26/1",
+        "road": "Demokrasi Caddesi",
+        "town": "Kaş",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07580",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-mahperi": {
+      "lat": 36.54082402055915,
+      "lon": 31.9996114473431,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Rıhtım Caddesi",
+        "suburb": "Çarşı Mahallesi",
+        "town": "Alanya",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "74000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "74-amasra-sofrasi": {
+      "lat": 41.74794732203179,
+      "lon": 32.38621440639289,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hamam Sokak",
+        "residential": "Kale İçi",
+        "city_district": "Amasra Merkez",
+        "town": "Amasra",
+        "province": "Bartın",
+        "ISO3166-2-lvl4": "TR-74",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "74300",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "77-yalova-sutlusu": {
+      "lat": 40.65897006419339,
+      "lon": 29.277513445147836,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Yalova Star AVM",
+        "house_number": "54/1",
+        "road": "Cengiz Koçal Caddesi",
+        "suburb": "Süleyman Bey Mahallesi",
+        "city_district": "Yalova Belediye sınırı",
+        "city": "Yalova Merkez",
+        "state": "Yalova",
+        "ISO3166-2-lvl4": "TR-77",
+        "region": "Marmara Bölgesi",
+        "postcode": "77100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "8-artvin-kultur-evi": {
+      "lat": 41.1816836,
+      "lon": 41.8248336,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Şen Sokak",
+        "suburb": "Orta",
+        "village": "Şehitlik",
+        "city": "Artvin Merkez",
+        "province": "Artvin",
+        "ISO3166-2-lvl4": "TR-08",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "08000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "9-kismet-pide-salonu": {
+      "lat": 37.905473,
+      "lon": 28.3225357,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "321 Sk.",
+        "suburb": "Karaçay",
+        "city_district": "Karaçay Mahallesi",
+        "town": "Nazilli",
+        "province": "Aydın",
+        "ISO3166-2-lvl4": "TR-09",
+        "region": "Ege Bölgesi",
+        "postcode": "09900",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "9-mikado-pide": {
+      "lat": 37.67138597326421,
+      "lon": 28.3116003145746,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Mikado Pide",
+        "house_number": "7",
+        "road": "Hükümet Caddesi",
+        "suburb": "Çarşı",
+        "town": "Bozdoğan",
+        "province": "Aydın",
+        "ISO3166-2-lvl4": "TR-09",
+        "region": "Ege Bölgesi",
+        "postcode": "09760",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "9-mezgit-restaurant": {
+      "lat": 37.865703129579714,
+      "lon": 27.263107204782678,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atatürk Bulvarı",
+        "suburb": "Türkmen Mahallesi",
+        "town": "Kuşadası",
+        "province": "Aydın",
+        "ISO3166-2-lvl4": "TR-09",
+        "region": "Ege Bölgesi",
+        "postcode": "90400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-kebapci-mesut": {
+      "lat": 36.98556,
+      "lon": 35.32141,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Karacaoğlan Caddesi",
+        "suburb": "Kocavezir",
+        "city_district": "Kocavezir Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-onbasilar-kebap": {
+      "lat": 37.05691,
+      "lon": 35.30066,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "82046 Sokak",
+        "suburb": "Karslılar Mahallesi",
+        "town": "Çukurova",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "10101",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-onur-kebap-sevket-usta": {
+      "lat": 37.0043,
+      "lon": 35.3276,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Cevat Yurdakul Caddesi",
+        "suburb": "Cemalpaşa",
+        "city_district": "Cemalpaşa Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-oz-adana-patlican-kebap": {
+      "lat": 36.98787,
+      "lon": 35.36247,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "2351. Sokak",
+        "suburb": "Özgür",
+        "city_district": "Özgür Mahallesi",
+        "town": "Yüreğir",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01260",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-eski-dostlar-kebap": {
+      "lat": 36.99832,
+      "lon": 35.32112,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ramazanoğlu Caddesi",
+        "suburb": "Kurtuluş Mahallesi",
+        "city_district": "Reşatbey Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01130",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-sirdanci-kemal": {
+      "lat": 36.98556,
+      "lon": 35.32141,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Karacaoğlan Caddesi",
+        "suburb": "Kocavezir",
+        "city_district": "Kocavezir Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-agacalti-tatlicisi": {
+      "lat": 36.98823,
+      "lon": 35.33787,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Karataş Bulvarı",
+        "suburb": "Sinanpaşa",
+        "city_district": "Sinanpaşa Mahallesi",
+        "town": "Yüreğir",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01220",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-karacizmeli-lahmacun": {
+      "lat": 37.00256,
+      "lon": 35.324,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "63004. Sokak",
+        "suburb": "Cemalpaşa",
+        "city_district": "Cemalpaşa Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-kale-meze-restoran": {
+      "lat": 36.99832,
+      "lon": 35.32112,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ramazanoğlu Caddesi",
+        "suburb": "Kurtuluş Mahallesi",
+        "city_district": "Reşatbey Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01130",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-salim-usta-uzun-carsi": {
+      "lat": 38.7558559,
+      "lon": 30.5380565,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "23. Sokak",
+        "suburb": "Burmalı",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-numan-usta": {
+      "lat": 38.7557,
+      "lon": 30.53865,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "22. Sokak",
+        "suburb": "Fakıpaşa",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-nur-lokantasi": {
+      "lat": 38.75516,
+      "lon": 30.5383,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "24. Sokak",
+        "suburb": "Fakıpaşa",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-musakka-restaurant": {
+      "lat": 38.75468,
+      "lon": 30.53405,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Adeyze Camii Caddesi",
+        "suburb": "Akmescit",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-kofteci-irfan": {
+      "lat": 38.75468,
+      "lon": 30.53405,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Adeyze Camii Caddesi",
+        "suburb": "Akmescit",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-kaymakcizade": {
+      "lat": 38.75468,
+      "lon": 30.53405,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Adeyze Camii Caddesi",
+        "suburb": "Akmescit",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-afyonkarahisar-gastronomi-konagi": {
+      "lat": 38.75884,
+      "lon": 30.53278,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ulu Güllük Caddesi",
+        "suburb": "Burmalı",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "3-nurzade-kofteci-mehmet-efendi": {
+      "lat": 38.75578,
+      "lon": 30.53862,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "22. Sokak",
+        "suburb": "Karaman",
+        "city": "Afyonkarahisar Merkez",
+        "province": "Afyonkarahisar",
+        "ISO3166-2-lvl4": "TR-03",
+        "region": "Ege Bölgesi",
+        "postcode": "03200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "5-galip-amasya-corekcisi": {
+      "lat": 40.6548,
+      "lon": 35.83637,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "24",
+        "road": "Habibi Sokak",
+        "suburb": "Pirinççi",
+        "city": "Pirinççi Mahallesi",
+        "county": "Amasya",
+        "province": "Amasya",
+        "ISO3166-2-lvl4": "TR-05",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "05200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-dogus-simit-firini": {
+      "lat": 39.9374403,
+      "lon": 32.8664555,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atpazarı Sokak",
+        "quarter": "Samanpazarı",
+        "suburb": "Kale Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06230",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-kebapci-emin-usta": {
+      "lat": 39.93597,
+      "lon": 32.86369,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Koyunpazarı Sokağı",
+        "quarter": "Samanpazarı",
+        "suburb": "Kale Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06230",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-kalbur": {
+      "lat": 39.84742,
+      "lon": 32.82177,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "29",
+        "road": "Rafet Canıtez Caddesi",
+        "residential": "Oran Sitesi İlk Etap",
+        "suburb": "Or-An Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06550",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-ustunel-koftecisi": {
+      "lat": 39.94886,
+      "lon": 32.85348,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "quarter": "Ulus",
+        "suburb": "Hacı Bayram Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-meshur-rumeli-koftecisi": {
+      "lat": 39.94847,
+      "lon": 32.8546,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Demir Caddesi",
+        "quarter": "Ulus",
+        "suburb": "Hacı Bayram Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-ozler-doner": {
+      "lat": 39.94442,
+      "lon": 32.85719,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "building": "ESYAV",
+        "house_number": "9",
+        "road": "Şehit Keskin Sokak",
+        "quarter": "Ulus",
+        "suburb": "Hacı Bayram Mahallesi",
+        "town": "Altındağ",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-volkan-sisci-kadirin-yeri": {
+      "lat": 36.91914,
+      "lon": 30.74405,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Altınova Caddesi",
+        "suburb": "Göksu Mahallesi",
+        "town": "Kepez",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07620",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-ozgul-kebap-sisci-ibo": {
+      "lat": 36.88843,
+      "lon": 30.70361,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "17. Sokak",
+        "suburb": "Elmalı Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-borekci-tevfik": {
+      "lat": 36.88623,
+      "lon": 30.7098,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Sinan Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-pacaci-saban": {
+      "lat": 36.88986,
+      "lon": 30.70532,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Tahılpazarı Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-sen-baba-kebap": {
+      "lat": 36.89027,
+      "lon": 30.6999,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Milli Egemenlik Caddesi",
+        "suburb": "Kızılsaray Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-zaruri": {
+      "lat": 36.85065,
+      "lon": 30.77003,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "2050 Sokak",
+        "suburb": "Çağlayan Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07160",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-kadirsinas-ocakbasi": {
+      "lat": 36.85667,
+      "lon": 30.74467,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1502. Sokak",
+        "suburb": "Şirinyalı Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07160",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-sakarya-pide-firini": {
+      "lat": 36.89293,
+      "lon": 30.71233,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Fethi Okyar Caddesi",
+        "suburb": "Yüksekalan Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-zamora-pastanesi": {
+      "lat": 36.85255,
+      "lon": 30.75036,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1963 Sokak",
+        "suburb": "Fener Mahallesi",
+        "city": "Antalya",
+        "town": "Muratpaşa",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07160",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-carsi-lokantasi-alanya": {
+      "lat": 36.54496,
+      "lon": 31.99998,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Eczacılar Sokak",
+        "suburb": "Şekerhane Mahallesi",
+        "town": "Alanya",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "74000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "8-cardak-restaurant": {
+      "lat": 41.18024,
+      "lon": 41.8195,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İnönü Caddesi",
+        "suburb": "Çarşı",
+        "city_district": "Çarşı Mahallesi",
+        "city": "Artvin Merkez",
+        "province": "Artvin",
+        "ISO3166-2-lvl4": "TR-08",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "08000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "8-dereboyu-alabalik": {
+      "lat": 41.17671,
+      "lon": 41.82203,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Yurttaş Saraç Caddesi",
+        "suburb": "Çarşı",
+        "village": "Şehitlik",
+        "city": "Artvin Merkez",
+        "province": "Artvin",
+        "ISO3166-2-lvl4": "TR-08",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "08000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "9-sumer-pide": {
+      "lat": 37.82164,
+      "lon": 28.19107,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Yörük Ali Efe Caddesi",
+        "suburb": "Çarşı",
+        "village": "Alhan",
+        "town": "Yenipazar",
+        "province": "Aydın",
+        "ISO3166-2-lvl4": "TR-09",
+        "region": "Ege Bölgesi",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "10-imren-pastanesi-ayvalik": {
+      "lat": 39.3185,
+      "lon": 26.69255,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Fatoş Kuaför",
+        "house_number": "49",
+        "road": "Talatpaşa Caddesi",
+        "suburb": "Fevzipaşa-Vehbibey",
+        "city_district": "Fevzipaşa-Vehbibey Mahallesi",
+        "town": "Ayvalık",
+        "province": "Balıkesir",
+        "ISO3166-2-lvl4": "TR-10",
+        "region": "Marmara Bölgesi",
+        "postcode": "10400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "10-aranan-kofteci": {
+      "lat": 39.3185,
+      "lon": 26.69255,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Fatoş Kuaför",
+        "house_number": "49",
+        "road": "Talatpaşa Caddesi",
+        "suburb": "Fevzipaşa-Vehbibey",
+        "city_district": "Fevzipaşa-Vehbibey Mahallesi",
+        "town": "Ayvalık",
+        "province": "Balıkesir",
+        "ISO3166-2-lvl4": "TR-10",
+        "region": "Marmara Bölgesi",
+        "postcode": "10400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "10-lal-girit-mutfagi": {
+      "lat": 39.33264,
+      "lon": 26.65748,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ayvalık Caddesi",
+        "suburb": "Namık Kemal",
+        "city_district": "Namık Kemal Mahallesi",
+        "town": "Ayvalık",
+        "province": "Balıkesir",
+        "ISO3166-2-lvl4": "TR-10",
+        "region": "Marmara Bölgesi",
+        "postcode": "10405",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "14-grand-kebap": {
+      "lat": 40.7313,
+      "lon": 31.58886,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mehmet Akif Ersoy Bulvarı",
+        "suburb": "Borazanlar Mahallesi",
+        "city": "Bolu Merkez",
+        "province": "Bolu",
+        "ISO3166-2-lvl4": "TR-14",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "14100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "14-kral-pide": {
+      "lat": 40.73121,
+      "lon": 31.60697,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "PTT Caddesi",
+        "suburb": "Karaçayır Mahallesi",
+        "city": "Bolu Merkez",
+        "province": "Bolu",
+        "ISO3166-2-lvl4": "TR-14",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "14100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "15-safak-pide": {
+      "lat": 37.71583,
+      "lon": 30.27856,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kışla Caddesi",
+        "suburb": "Burç Mahallesi",
+        "city": "Burdur Merkez",
+        "province": "Burdur",
+        "ISO3166-2-lvl4": "TR-15",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "15200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "15-gulkoy-pide-izgara": {
+      "lat": 37.45555,
+      "lon": 30.58349,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Yıldırım Perde Mefruşat",
+        "house_number": "7/2",
+        "road": "Aşağı Cadde",
+        "town": "Bucak",
+        "province": "Burdur",
+        "ISO3166-2-lvl4": "TR-15",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "15300",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-uludag-kebapcisi-cemal-cemil-usta": {
+      "lat": 40.19509,
+      "lon": 29.06138,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "16. Şirin Sokak",
+        "suburb": "Ulu",
+        "city_district": "Ulu Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-kebapci-idris-pideli-kofte": {
+      "lat": 40.18406,
+      "lon": 29.07057,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kayhan Caddesi",
+        "suburb": "Kayıhan",
+        "city_district": "Kayıhan Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-tuzhan-pideli-kofte": {
+      "lat": 40.1851,
+      "lon": 29.06556,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "2. Tuzpazarı Sokak",
+        "residential": "Hanlar Bölgesi",
+        "suburb": "Tuzpazarı",
+        "city_district": "Tuzpazarı Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-tarihi-tas-firin": {
+      "lat": 40.18933,
+      "lon": 29.06926,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Abdal Caddesi",
+        "suburb": "Demirtaşpaşa",
+        "city_district": "Demirtaşpaşa Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-kafkas-kestane-sekeri": {
+      "lat": 40.18217,
+      "lon": 29.06538,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Gelen Shop",
+        "house_number": "23",
+        "road": "Ressam Şefik Bursalı Caddesi",
+        "suburb": "Hocaalizade",
+        "city": "Bursa",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-abidin-usta-osmanli-sofrasi": {
+      "lat": 40.18506,
+      "lon": 29.06628,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Bayathane Caddesi",
+        "residential": "Hanlar Bölgesi",
+        "suburb": "Alacamescit",
+        "city_district": "Tuzpazarı Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-dondurmaci-ahmet": {
+      "lat": 40.03435,
+      "lon": 28.40965,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Balıkesir Caddesi",
+        "suburb": "Şeyhmüftü",
+        "town": "Mustafakemalpaşa",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-helvaci-ali-tuzpazari": {
+      "lat": 40.1840349,
+      "lon": 29.0643526,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Belediye Cadde",
+        "residential": "Hanlar Bölgesi",
+        "suburb": "Orhanbey",
+        "city_district": "Orhanbey Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-giritli-balik-mudanya": {
+      "lat": 40.37841,
+      "lon": 28.88255,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hükümet Sokak",
+        "suburb": "Hasanbey",
+        "town": "Mudanya",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16940",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "16-han-1426": {
+      "lat": 40.190832,
+      "lon": 29.0473982,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "2. Murat Caddesi",
+        "suburb": "Yahşibey Mahallesi",
+        "city_district": "Muradiye Mahallesi",
+        "town": "Osmangazi",
+        "province": "Bursa",
+        "ISO3166-2-lvl4": "TR-16",
+        "region": "Marmara Bölgesi",
+        "postcode": "16104",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-helvaci-kadir-usta": {
+      "lat": 40.14458,
+      "lon": 26.40537,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Arap İbrahim Paşa Caddesi",
+        "suburb": "Namık Kemal",
+        "city_district": "Namık Kemal Mahallesi",
+        "city": "Çanakkale",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-babalik-tekin-peynir-helvacisi": {
+      "lat": 40.14924,
+      "lon": 26.40057,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "63",
+        "road": "Yalı Caddesi",
+        "suburb": "Kemalpaşa",
+        "city_district": "Kemalpaşa Mahallesi",
+        "city": "Çanakkale",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-duzenli-borek": {
+      "lat": 40.14152,
+      "lon": 26.40232,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Plaj Caddesi",
+        "suburb": "Barbaros",
+        "city_district": "Barbaros Mahallesi",
+        "city": "Çanakkale",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-uskup-ciger": {
+      "lat": 40.14849,
+      "lon": 26.40237,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Tekke Sokak",
+        "suburb": "Kemalpaşa",
+        "city_district": "Kemalpaşa Mahallesi",
+        "city": "Çanakkale",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "17-barba-yorgo-taverna": {
+      "lat": 40.19047,
+      "lon": 25.83584,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "64",
+        "road": "Tepeköy İç Yolu",
+        "village": "Tepeköy",
+        "island": "Gökçeada",
+        "province": "Çanakkale",
+        "ISO3166-2-lvl4": "TR-17",
+        "region": "Marmara Bölgesi",
+        "postcode": "17762",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "18-haci-ali-restoran": {
+      "lat": 40.59317,
+      "lon": 33.62121,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Abdulhalik Renda",
+        "city_district": "Abdulhalik Renda Mahallesi",
+        "city": "Çankırı Merkez",
+        "province": "Çankırı",
+        "ISO3166-2-lvl4": "TR-18",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "18100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "19-iskilip-dolma-evi": {
+      "lat": 40.57065,
+      "lon": 34.93473,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Söğütlüevler Cd.",
+        "suburb": "Ulukavak Mahallesi",
+        "village": "Ömerbey",
+        "city": "Çorum Merkez",
+        "province": "Çorum",
+        "ISO3166-2-lvl4": "TR-19",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "19030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "19-kebapci-zade": {
+      "lat": 40.54891,
+      "lon": 34.95139,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Sürat Kargo Leblebiciler Şubesi",
+        "house_number": "63",
+        "road": "Taşhan Caddesi",
+        "suburb": "Çepni Mahallesi",
+        "city": "Çorum Merkez",
+        "province": "Çorum",
+        "ISO3166-2-lvl4": "TR-19",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "19040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "20-kebapci-dursun": {
+      "lat": 37.78460793009093,
+      "lon": 29.082562,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Kebapçı Mehmet Kodalak",
+        "house_number": "2",
+        "road": "357 Sokak",
+        "suburb": "Saraylar Mahallesi",
+        "town": "Merkezefendi",
+        "province": "Denizli",
+        "ISO3166-2-lvl4": "TR-20",
+        "region": "Ege Bölgesi",
+        "postcode": "20010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "21-nasir-usta": {
+      "lat": 37.94491,
+      "lon": 40.18048,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "250. Sokak",
+        "residential": "Diclekent Villaları",
+        "suburb": "Diclekent Mahallesi",
+        "town": "Kayapınar",
+        "province": "Diyarbakır",
+        "ISO3166-2-lvl4": "TR-21",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "21120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "21-dogan-sofra-salonu": {
+      "lat": 37.92562,
+      "lon": 40.18325,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "25",
+        "road": "Yeni Hal Caddesi",
+        "suburb": "Bağcılar Mahallesi",
+        "town": "Bağlar",
+        "province": "Diyarbakır",
+        "ISO3166-2-lvl4": "TR-21",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "21090",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "22-kazim-ve-ilhan-usta": {
+      "lat": 41.67352,
+      "lon": 26.55244,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Osmaniye Caddesi",
+        "suburb": "Dilaverbey Mahallesi",
+        "city": "Edirne Merkez",
+        "province": "Edirne",
+        "ISO3166-2-lvl4": "TR-22",
+        "region": "Marmara Bölgesi",
+        "postcode": "22100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "23-kadayifci-murat-usta": {
+      "lat": 38.66955,
+      "lon": 39.1791,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "160. Sokak",
+        "suburb": "Cumhuriyet Mahallesi",
+        "city": "Elâzığ Merkez",
+        "province": "Elazığ",
+        "ISO3166-2-lvl4": "TR-23",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "23040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-cinar-cag-kebap": {
+      "lat": 39.91439,
+      "lon": 41.26995,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İstasyon Caddesi",
+        "residential": "Erzurum",
+        "suburb": "Ömer Nasuhi Bilmen Mahallesi",
+        "city": "Erzurum",
+        "town": "Yakutiye",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-koc-cag-kebap": {
+      "lat": 39.8953,
+      "lon": 41.27291,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Abdulgafur Hocaefendi Caddesi",
+        "residential": "Erzurum",
+        "suburb": "Yunusemre",
+        "city_district": "Yunusemre Mahallesi",
+        "town": "Palandöken",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-kadayifci-harun-usta": {
+      "lat": 39.91127,
+      "lon": 41.27519,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Gürcükapı Caddesi",
+        "residential": "Erzurum",
+        "suburb": "Kazım Karabekir Paşa Mahallesi",
+        "city": "Erzurum",
+        "town": "Yakutiye",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-kadayifci-muammer-usta": {
+      "lat": 39.90865,
+      "lon": 41.25469,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Terminal Caddesi",
+        "residential": "Erzurum",
+        "suburb": "Lalapaşa Mahallesi",
+        "city": "Erzurum",
+        "town": "Yakutiye",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25700",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "25-hemsin-pastanesi": {
+      "lat": 39.90491,
+      "lon": 41.27192,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Bahçeler Sokak",
+        "residential": "Erzurum",
+        "suburb": "Muratpaşa Mahallesi",
+        "city": "Erzurum",
+        "town": "Yakutiye",
+        "province": "Erzurum",
+        "ISO3166-2-lvl4": "TR-25",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "25050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-kirim-tatar-kultur-ciborek-evi": {
+      "lat": 39.7634,
+      "lon": 30.52507,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Şeyh Şemsettin Sokak",
+        "suburb": "Paşa Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26249",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-sivrihisar-baklavacisi-zeliha-ana": {
+      "lat": 39.77026,
+      "lon": 30.52058,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İbrahim Karaoğlanoğlu Caddesi",
+        "suburb": "Arifiye Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-fahrettin-usta": {
+      "lat": 39.77269,
+      "lon": 30.52898,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Yolveren Sokak",
+        "suburb": "Kurtuluş Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26026",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-gondol-ciborek": {
+      "lat": 39.77556,
+      "lon": 30.5186,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İletişim Sokak",
+        "suburb": "Arifiye Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-ayten-usta-aynali-kahve": {
+      "lat": 39.76281,
+      "lon": 30.52479,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kemal Zeytinoğlu Caddesi",
+        "suburb": "Paşa Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26249",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-tarihi-odunpazari-tas-firin": {
+      "lat": 39.76281,
+      "lon": 30.52479,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kemal Zeytinoğlu Caddesi",
+        "suburb": "Paşa Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26249",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-trakya-lokantasi": {
+      "lat": 39.773928943033155,
+      "lon": 30.520597211937947,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Değirmen Sokak",
+        "suburb": "Deliklitaş Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-birsen-kebap": {
+      "lat": 39.79122,
+      "lon": 30.51584,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kısmet Sokak",
+        "suburb": "Fatih Mahallesi",
+        "town": "Tepebaşı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26170",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "26-eskisehir-tursu-evimiz": {
+      "lat": 39.773928943033155,
+      "lon": 30.520597211937947,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Değirmen Sokak",
+        "suburb": "Deliklitaş Mahallesi",
+        "city": "Eskişehir",
+        "town": "Odunpazarı",
+        "province": "Eskişehir",
+        "ISO3166-2-lvl4": "TR-26",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "26120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-citir-lahmacun": {
+      "lat": 37.06286,
+      "lon": 37.37369,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Sacır Sokak",
+        "suburb": "Alleben Mahallesi",
+        "city": "Gaziantep",
+        "town": "Şahinbey",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27220",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-tadim-lokantasi": {
+      "lat": 37.08209,
+      "lon": 37.43131,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Göllüce Caddesi",
+        "suburb": "Sanayi Mahallesi",
+        "town": "Şehitkamil",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27110",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "27-kunefehan": {
+      "lat": 37.0736,
+      "lon": 37.3486,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "19019. Sokak",
+        "suburb": "Pancarlı Mahallesi",
+        "town": "Şehitkamil",
+        "province": "Gaziantep",
+        "ISO3166-2-lvl4": "TR-27",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "27060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "32-bizim-sehir-lokantasi": {
+      "lat": 37.7646,
+      "lon": 30.55557,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1008. Sokak",
+        "quarter": "Kafeler",
+        "suburb": "Kutlubey Mahallesi",
+        "city": "Isparta Belediyesi",
+        "province": "Isparta",
+        "ISO3166-2-lvl4": "TR-32",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "32100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "32-corbana": {
+      "lat": 37.76486,
+      "lon": 30.55534,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1009. Sokak",
+        "quarter": "Kafeler",
+        "suburb": "Kutlubey Mahallesi",
+        "city": "Isparta Belediyesi",
+        "province": "Isparta",
+        "ISO3166-2-lvl4": "TR-32",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "32100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-borsa-tantuni": {
+      "lat": 36.78397,
+      "lon": 34.61084,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1202. Sokak",
+        "suburb": "Palmiye Mahallesi",
+        "town": "Yenişehir",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-mersinli-hasan-usta": {
+      "lat": 36.79303,
+      "lon": 34.59982,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1743. Sokak",
+        "suburb": "Hürriyet Mahallesi",
+        "town": "Yenişehir",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33120",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-kerebicci-hayri-usta": {
+      "lat": 36.80444,
+      "lon": 34.62733,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "5117. Sokak",
+        "suburb": "Mesudiye Mahallesi",
+        "city": "Mersin",
+        "town": "Akdeniz",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33070",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-bardakalti": {
+      "lat": 36.77355,
+      "lon": 34.56948,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "2201 Sk.",
+        "suburb": "Eğriçam Mahallesi",
+        "town": "Yenişehir",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33160",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-merkezefendi-tarihi-firini": {
+      "lat": 41.0147,
+      "lon": 28.91609,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mevlevihane Caddesi",
+        "suburb": "Merkezefendi Mahallesi",
+        "town": "Zeytinburnu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34015",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-kiztasi-muhallebicisi": {
+      "lat": 41.0145,
+      "lon": 28.94902,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Sofular Caddesi",
+        "suburb": "İskenderpaşa Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34080",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-siirt-seref-buryan": {
+      "lat": 41.01805,
+      "lon": 28.95428,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ömer Efendi Sokağı",
+        "suburb": "Zeyrek Mahallesi",
+        "city": "İstanbul",
+        "town": "Fatih",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34083",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-eyup-sihhat-muhallebicisi": {
+      "lat": 41.04246,
+      "lon": 28.93756,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Defterdar Caddesi",
+        "suburb": "Nişancı Mahallesi",
+        "town": "Eyüpsultan",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-surmene-doner": {
+      "lat": 40.99207,
+      "lon": 28.77978,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Şahinler İç Giyim Fabrika Satış Mağazası",
+        "house_number": "21/A",
+        "road": "Yahya Kemal Beyatlı Caddesi",
+        "suburb": "Cennet Mahallesi",
+        "town": "Küçükçekmece",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34290",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-ada-balik": {
+      "lat": 41.01669,
+      "lon": 28.59244,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Cüneyt Arkın Sokağı",
+        "suburb": "Atatürk Mahallesi",
+        "town": "Büyükçekmece",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34500",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-biz-istanbul": {
+      "lat": 41.03851,
+      "lon": 28.98802,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mete Caddesi",
+        "quarter": "Taksim",
+        "suburb": "Gümüşsuyu",
+        "city_district": "Gümüşsuyu Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34437",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-uc-yildiz-sekerleme": {
+      "lat": 41.03427,
+      "lon": 28.97712,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Sakarya Tatlicisi",
+        "house_number": "3",
+        "road": "Dudu Odaları Sokağı",
+        "suburb": "Hüseyinağa",
+        "city_district": "Hüseyinağa Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34435",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-ali-ocakbasi": {
+      "lat": 41.02279,
+      "lon": 28.97291,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Tersane Caddesi",
+        "quarter": "Azapkapı",
+        "suburb": "Arap Cami",
+        "city_district": "Arap Cami Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34421",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-petek-tursulari": {
+      "lat": 41.03427,
+      "lon": 28.97712,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Sakarya Tatlicisi",
+        "house_number": "3",
+        "road": "Dudu Odaları Sokağı",
+        "suburb": "Hüseyinağa",
+        "city_district": "Hüseyinağa Mahallesi",
+        "town": "Beyoğlu",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34435",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-tatbak": {
+      "lat": 41.05134,
+      "lon": 28.993,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Zeynel",
+        "house_number": "26 a",
+        "road": "Akkavak Sokağı",
+        "neighbourhood": "Teşvikiye Mahallesi",
+        "quarter": "Nişantaşı",
+        "town": "Şişli",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34365",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-cemilzade": {
+      "lat": 41.05166,
+      "lon": 28.99455,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Petra Roasting Co.",
+        "house_number": "18",
+        "road": "Prof. Dr. Orhan Ersek Sokağı",
+        "neighbourhood": "Teşvikiye Mahallesi",
+        "quarter": "Nişantaşı",
+        "town": "Şişli",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34365",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-karadeniz-doner-asim-usta": {
+      "lat": 41.04353,
+      "lon": 29.00517,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "building": "Caffè Nero",
+        "house_number": "1",
+        "road": "Köyiçi Caddesi",
+        "neighbourhood": "Sinanpaşa Mahallesi",
+        "quarter": "Akaretler",
+        "town": "Beşiktaş",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34353",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-inciralti-meyhanesi": {
+      "lat": 41.04369,
+      "lon": 29.04586,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Arabacılar Sokağı",
+        "suburb": "Beylerbeyi Mahallesi",
+        "town": "Üsküdar",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34676",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-ahmet-ustam-ocakbasi": {
+      "lat": 41.11313,
+      "lon": 29.02246,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Dereboyu 2 Caddesi",
+        "suburb": "Maslak Mahallesi",
+        "town": "Sarıyer",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34485",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-kanlica-ismailaga-kahvesi": {
+      "lat": 41.09388,
+      "lon": 29.06757,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Barış Manço Caddesi",
+        "suburb": "Kanlıca Mahallesi",
+        "town": "Beykoz",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34810",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "34-tarihi-bescesmeler-simit-firini": {
+      "lat": 40.92197,
+      "lon": 29.12909,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Beşçeşmeler Sokağı",
+        "city_district": "Yalı Mahallesi",
+        "town": "Maltepe",
+        "province": "İstanbul",
+        "ISO3166-2-lvl4": "TR-34",
+        "region": "Marmara Bölgesi",
+        "postcode": "34844",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-kumrucu-hikmet": {
+      "lat": 38.28631,
+      "lon": 26.37464,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Uğur Mumcu Caddesi",
+        "suburb": "Alaçatı Mahallesi",
+        "town": "Çeşme",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35937",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-balmumu-dukkan-lokanta": {
+      "lat": 38.43299,
+      "lon": 27.14182,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "Priam Brilliant Design",
+        "house_number": "9",
+        "road": "1388. Sokak",
+        "suburb": "Kültür Mahallesi",
+        "city": "İzmir",
+        "town": "Konak",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35220",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-celebi-unlu-mamuller": {
+      "lat": 38.4384374,
+      "lon": 27.1436117,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Enver Dündar Başar Sokağı",
+        "suburb": "Alsancak Mahallesi",
+        "city": "İzmir",
+        "town": "Konak",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35220",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-soguscum": {
+      "lat": 38.30579,
+      "lon": 26.36436,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "5065. Sokak",
+        "suburb": "Celal Bayar Mahallesi",
+        "town": "Çeşme",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35930",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-bizim-lokanta": {
+      "lat": 38.42118,
+      "lon": 27.13411,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "911. Sokak",
+        "quarter": "Kemeraltı",
+        "suburb": "Konak Mahallesi",
+        "city": "İzmir",
+        "town": "Konak",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35250",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "35-imren-tatlicisi": {
+      "lat": 38.28477,
+      "lon": 26.37497,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Köşe Kahve",
+        "house_number": "No:4",
+        "road": "Kemalpaşa Caddesi",
+        "suburb": "Alaçatı Mahallesi",
+        "town": "Çeşme",
+        "province": "İzmir",
+        "ISO3166-2-lvl4": "TR-35",
+        "region": "Ege Bölgesi",
+        "postcode": "35930",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "36-kars-kaz-evi": {
+      "lat": 40.60728,
+      "lon": 43.0944,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atatürk Caddesi",
+        "suburb": "Yusufpaşa Mahallesi",
+        "city": "Kars Merkez",
+        "province": "Kars",
+        "ISO3166-2-lvl4": "TR-36",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "36100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "36-kilicoglu-pastanesi": {
+      "lat": 40.60728,
+      "lon": 43.0944,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Atatürk Caddesi",
+        "suburb": "Yusufpaşa Mahallesi",
+        "city": "Kars Merkez",
+        "province": "Kars",
+        "ISO3166-2-lvl4": "TR-36",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "36100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-altindede-unlu-mamulleri": {
+      "lat": 38.72682,
+      "lon": 35.48489,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Prof. Fevzi Fevzioğlu Caddesi",
+        "suburb": "Sahabiye Mahallesi",
+        "town": "Kocasinan",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38015",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-tursucu-bayram-usta": {
+      "lat": 38.71868,
+      "lon": 35.48844,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Vatan Caddesi",
+        "neighbourhood": "Cumhuriyet Mahallesi",
+        "suburb": "Seyitgazi",
+        "city": "Kayseri",
+        "ISO3166-2-lvl15": "TR-38",
+        "town": "Melikgazi",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38110",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-tokana-yoresel-lezzetler": {
+      "lat": 38.68976,
+      "lon": 35.5577,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ali Saip Paşa Caddesi",
+        "suburb": "Kiçiköy Mahallesi",
+        "town": "Talas",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38280",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-kafkas-mutfak": {
+      "lat": 38.6877,
+      "lon": 35.56134,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Çöl Sokağı",
+        "suburb": "Han Mahallesi",
+        "town": "Talas",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38280",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-elvan-lokantasi": {
+      "lat": 38.72423,
+      "lon": 35.49169,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Teoman Sokak",
+        "suburb": "Sahabiye Mahallesi",
+        "town": "Kocasinan",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38015",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-altinsaray-poc-tandir": {
+      "lat": 38.71963,
+      "lon": 35.48821,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Denizbank",
+        "house_number": "19",
+        "road": "Nazmi Toker Caddesi",
+        "neighbourhood": "Cumhuriyet Mahallesi",
+        "suburb": "Seyitgazi",
+        "city": "Kayseri",
+        "ISO3166-2-lvl15": "TR-38",
+        "town": "Melikgazi",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38110",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-yaglamanti": {
+      "lat": 38.69983492422933,
+      "lon": 35.55325265316632,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mehmet Akif Ersoy Caddesi",
+        "suburb": "Yenidoğan Mahallesi",
+        "town": "Talas",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38280",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-pastirmaci-hayrullah": {
+      "lat": 38.69024,
+      "lon": 35.55036,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Park Caddesi",
+        "city_district": "Bahçelievler Mahallesi",
+        "town": "Talas",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38280",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "41-mehmet-kebap-ciger": {
+      "lat": 40.76557,
+      "lon": 29.96585,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Dönmez Sokak",
+        "suburb": "Yenişehir Mahallesi",
+        "city": "Kocaeli",
+        "town": "İzmit",
+        "state": "Kocaeli",
+        "ISO3166-2-lvl4": "TR-41",
+        "region": "Marmara Bölgesi",
+        "postcode": "41050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "41-balikci-asiye": {
+      "lat": 40.76255,
+      "lon": 29.92697,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Latif Bey Sokak",
+        "quarter": "Fethiye Caddesi",
+        "suburb": "Ömerağa Mahallesi",
+        "city": "Kocaeli",
+        "town": "İzmit",
+        "state": "Kocaeli",
+        "ISO3166-2-lvl4": "TR-41",
+        "region": "Marmara Bölgesi",
+        "postcode": "41300",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "41-sinanay-manti": {
+      "lat": 40.76395,
+      "lon": 29.93793,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Şehit Musa Sokak",
+        "quarter": "Adliye",
+        "suburb": "Karabaş Mahallesi",
+        "city": "Kocaeli",
+        "town": "İzmit",
+        "state": "Kocaeli",
+        "ISO3166-2-lvl4": "TR-41",
+        "region": "Marmara Bölgesi",
+        "postcode": "41040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-kebapci-dedeler-1929": {
+      "lat": 37.87061,
+      "lon": 32.50157,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Türkiye İş Bankası",
+        "house_number": "36",
+        "road": "Aziziye Caddesi",
+        "suburb": "Aziziye Mahallesi",
+        "town": "Karatay",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-haci-sukru-firin-kebap": {
+      "lat": 37.87386,
+      "lon": 32.48687,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Müneccimbaşı Sokak",
+        "suburb": "İhsaniye Mahallesi",
+        "city": "Konya",
+        "town": "Selçuklu",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-havzan-etliekmek": {
+      "lat": 37.86335,
+      "lon": 32.46921,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ebu Suud Efendi Caddesi",
+        "suburb": "Havzan Mahallesi",
+        "town": "Meram",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42090",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-bolu-lokantasi": {
+      "lat": 37.89374,
+      "lon": 32.51599,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "building": "Gözde Sitesi",
+        "house_number": "7",
+        "road": "Selimiye Sokak",
+        "suburb": "Ulubatlıhasan Mahallesi",
+        "town": "Karatay",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-tayyar-atiker-dugun-yemekleri": {
+      "lat": 37.87061,
+      "lon": 32.50157,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Türkiye İş Bankası",
+        "house_number": "36",
+        "road": "Aziziye Caddesi",
+        "suburb": "Aziziye Mahallesi",
+        "town": "Karatay",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "42-lokmahane": {
+      "lat": 37.86780814678046,
+      "lon": 32.50469241475092,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "amenity": "Sultan Somatı Restaurant",
+        "house_number": "41",
+        "road": "Mengüc Caddesi",
+        "suburb": "Aziziye Mahallesi",
+        "town": "Karatay",
+        "province": "Konya",
+        "ISO3166-2-lvl4": "TR-42",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "42030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "44-cigkofteci-mehmet-usta": {
+      "lat": 38.33436,
+      "lon": 38.27138,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Abdurrahman Gazi Caddesi",
+        "suburb": "Çilesiz Mahallesi",
+        "town": "Yeşilyurt",
+        "province": "Malatya",
+        "ISO3166-2-lvl4": "TR-44",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "44090",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "45-kebapci-ali": {
+      "lat": 38.61297,
+      "lon": 27.43056,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Dr. Sadık Ahmet Caddesi",
+        "suburb": "Çarşı Mahallesi",
+        "city": "Manisa",
+        "town": "Şehzadeler",
+        "province": "Manisa",
+        "ISO3166-2-lvl4": "TR-45",
+        "region": "Ege Bölgesi",
+        "postcode": "45010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "45-manisa-simit-dunyasi": {
+      "lat": 38.6148,
+      "lon": 27.38345,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "5349. Sokak",
+        "suburb": "75. Yıl Mahallesi",
+        "town": "Yunus Emre",
+        "province": "Manisa",
+        "ISO3166-2-lvl4": "TR-45",
+        "region": "Ege Bölgesi",
+        "postcode": "45030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "45-kasaba-koftecisi": {
+      "lat": 38.4995,
+      "lon": 27.71099,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Cevdet Öktem Caddesi",
+        "suburb": "Altay Mahallesi",
+        "town": "Turgutlu",
+        "province": "Manisa",
+        "ISO3166-2-lvl4": "TR-45",
+        "region": "Ege Bölgesi",
+        "postcode": "45400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "46-haci-milcan-et-lokantasi": {
+      "lat": 37.56877,
+      "lon": 36.93292,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hoca Ahmet Yesevi Bulvarı",
+        "suburb": "Egemenlik Mahallesi",
+        "city": "Kahramanmaraş",
+        "town": "Dulkadiroğlu",
+        "province": "Kahramanmaraş",
+        "ISO3166-2-lvl4": "TR-46",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "46060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "46-kardesler-paca": {
+      "lat": 37.58393,
+      "lon": 36.92705,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "42015 Sk",
+        "retail": "Kapalı Çarşı",
+        "suburb": "Kurtuluş",
+        "city_district": "Kurtuluş Mahallesi",
+        "town": "Dulkadiroğlu",
+        "province": "Kahramanmaraş",
+        "ISO3166-2-lvl4": "TR-46",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "36002",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "46-katiphan-maraj": {
+      "lat": 37.58393,
+      "lon": 36.92705,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "42015 Sk",
+        "retail": "Kapalı Çarşı",
+        "suburb": "Kurtuluş",
+        "city_district": "Kurtuluş Mahallesi",
+        "town": "Dulkadiroğlu",
+        "province": "Kahramanmaraş",
+        "ISO3166-2-lvl4": "TR-46",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "36002",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-kadineli-restaurant": {
+      "lat": 38.62826,
+      "lon": 34.79944,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Fatih Caddesi",
+        "village": "Uçhisar Beldesi",
+        "county": "Nevşehir Merkez",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50240",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-goreme-doner": {
+      "lat": 38.62434,
+      "lon": 34.71456,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hastane Caddesi",
+        "suburb": "Camicedit",
+        "city": "Nevşehir İl Merkezi",
+        "county": "Nevşehir Merkez",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-fatimanin-sofrasi": {
+      "lat": 38.71557,
+      "lon": 34.84748,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "town": "Avanos İlçe Merkezi",
+        "district": "Avanos",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50500",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-tandir-house": {
+      "lat": 38.63209,
+      "lon": 34.90757,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "tourism": "Dere Suites Kapadokya",
+        "house_number": "49",
+        "road": "Dereler Sokak",
+        "suburb": "Temenni Mah.",
+        "town": "Ürgüp İlçe Merkezi",
+        "municipality": "Ürgüp",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50400",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-sirin-tost": {
+      "lat": 40.985335978463915,
+      "lon": 37.879602091546225,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Süleyman Felek Cadde",
+        "suburb": "Şarkiye Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-digi-pide": {
+      "lat": 40.98324,
+      "lon": 37.88761,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "274 Sokak",
+        "suburb": "Bahçelievler Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52200",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-ispirli-pide": {
+      "lat": 40.985335978463915,
+      "lon": 37.879602091546225,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Süleyman Felek Cadde",
+        "suburb": "Şarkiye Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "52-hacizade-1962": {
+      "lat": 40.98517,
+      "lon": 37.87644,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Ongun Sokak",
+        "suburb": "Düz Mahallesi",
+        "city": "Ordu",
+        "town": "Altınordu",
+        "province": "Ordu",
+        "ISO3166-2-lvl4": "TR-52",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "52100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "54-park-et-meshur-kuru-fasulyeci": {
+      "lat": 40.39832,
+      "lon": 30.49244,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Mimar Sinan Caddesi",
+        "suburb": "Hacımurat",
+        "town": "Taraklı",
+        "province": "Sakarya",
+        "ISO3166-2-lvl4": "TR-54",
+        "region": "Marmara Bölgesi",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "54-kadirin-yeri-balikci": {
+      "lat": 41.12076,
+      "lon": 30.64751,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İpsiz Recep Caddesi",
+        "suburb": "Yeni Mahalle",
+        "town": "Karasu",
+        "province": "Sakarya",
+        "ISO3166-2-lvl4": "TR-54",
+        "region": "Marmara Bölgesi",
+        "postcode": "54500",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "57-sinop-ornek-manti": {
+      "lat": 42.02364,
+      "lon": 35.15105,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Bülent Ecevit Cad",
+        "suburb": "Meydankapı Mahallesi",
+        "city": "Sinop Merkez",
+        "province": "Sinop",
+        "ISO3166-2-lvl4": "TR-57",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "57000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "57-mantici-melahat": {
+      "lat": 42.02145,
+      "lon": 35.15778,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Doktor Ahmet Örs Cad.",
+        "suburb": "Yeni Mahallesi",
+        "city": "Sinop Merkez",
+        "province": "Sinop",
+        "ISO3166-2-lvl4": "TR-57",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "57000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "57-sekerci-mehmet-gurbuz": {
+      "lat": 42.02404,
+      "lon": 35.15011,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İskele Cad.",
+        "suburb": "Meydankapı Mahallesi",
+        "city": "Sinop Merkez",
+        "province": "Sinop",
+        "ISO3166-2-lvl4": "TR-57",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "57000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "57-okyanus-balik-evi": {
+      "lat": 42.02454,
+      "lon": 35.14964,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Kurtuluş Cad.",
+        "suburb": "Meydankapı Mahallesi",
+        "city": "Sinop Merkez",
+        "province": "Sinop",
+        "ISO3166-2-lvl4": "TR-57",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "57000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "58-sehitler-pide-salonu": {
+      "lat": 39.75163,
+      "lon": 37.01832,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "8/K",
+        "road": "Hikmet Işık Caddesi",
+        "residential": "Sivas",
+        "quarter": "Sebze Hali",
+        "suburb": "Sularbaşı Mahallesi",
+        "city": "Sivas Belediyesi",
+        "county": "Sivas Merkez",
+        "province": "Sivas",
+        "ISO3166-2-lvl4": "TR-58",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "58040",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "58-cicekli-simit-sarayi": {
+      "lat": 39.7484,
+      "lon": 37.00177,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Çiçekli Caddesi",
+        "residential": "Sivas",
+        "suburb": "Yeni Mahallesi",
+        "city": "Sivas Belediyesi",
+        "county": "Sivas Merkez",
+        "province": "Sivas",
+        "ISO3166-2-lvl4": "TR-58",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "58010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "58-pisi-kahvalti": {
+      "lat": 39.7376,
+      "lon": 37.0247,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Vatan Caddesi",
+        "residential": "Sivas",
+        "suburb": "Kızılırmak",
+        "city_district": "Kızılırmak Mahallesi",
+        "city": "Sivas Belediyesi",
+        "county": "Sivas Merkez",
+        "province": "Sivas",
+        "ISO3166-2-lvl4": "TR-58",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "58050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "59-arda-cunda-balik": {
+      "lat": 40.97961,
+      "lon": 27.5329,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Yapıncak Sokak",
+        "suburb": "Hürriyet Mahallesi",
+        "city": "Tekirdağ",
+        "town": "Süleymanpaşa",
+        "province": "Tekirdağ",
+        "ISO3166-2-lvl4": "TR-59",
+        "region": "Marmara Bölgesi",
+        "postcode": "59030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "60-mollaoglu": {
+      "lat": 40.34342,
+      "lon": 36.54274,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Geksi Caddesi 13. Sokak",
+        "suburb": "Karşıyaka",
+        "city_district": "Karşıyaka Mahallesi",
+        "city": "Tokat",
+        "province": "Tokat",
+        "ISO3166-2-lvl4": "TR-60",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "60100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-omer-usta-akcaabat-koftecisi": {
+      "lat": 41.00404,
+      "lon": 39.7021,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Spor Sokak",
+        "suburb": "İnönü Mahallesi",
+        "city": "Trabzon",
+        "town": "Ortahisar",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-metin-usta-hamsikoy-sutlaci-meydan": {
+      "lat": 41.00527,
+      "lon": 39.72936,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Meydan Hamam Sokak",
+        "suburb": "Kemerkaya Mahallesi",
+        "city": "Trabzon",
+        "town": "Ortahisar",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-bordo-mavi-balik": {
+      "lat": 40.99315,
+      "lon": 39.7259,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "İpekyolu Caddesi",
+        "suburb": "Boztepe Mahallesi",
+        "city": "Trabzon",
+        "town": "Ortahisar",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-muharrem-usta": {
+      "lat": 41.00605,
+      "lon": 39.7279,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hüsnü Aybay Sokak",
+        "suburb": "Kemerkaya Mahallesi",
+        "city": "Trabzon",
+        "town": "Ortahisar",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61050",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-devran-lokantasi": {
+      "lat": 40.93881,
+      "lon": 40.05799,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Yılmaz Çebi Caddesi",
+        "suburb": "Merkez",
+        "town": "Araklı",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61700",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "63-gobeklitepe-gastronomi-merkezi": {
+      "lat": 37.19264,
+      "lon": 38.79516,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Gap Bulvarı",
+        "suburb": "Batıkent Mahallesi",
+        "town": "Karaköprü",
+        "province": "Şanlıurfa",
+        "ISO3166-2-lvl4": "TR-63",
+        "region": "Güneydoğu Anadolu Bölgesi",
+        "postcode": "63000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "67-yakamoz-filyos": {
+      "lat": 41.56103,
+      "lon": 32.02071,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Belediye Sokak",
+        "neighbourhood": "Öteyüz Mah.",
+        "village": "Filyos",
+        "town": "Çaycuma",
+        "province": "Zonguldak",
+        "ISO3166-2-lvl4": "TR-67",
+        "region": "Karadeniz Bölgesi",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "70-almila-restaurant": {
+      "lat": 37.18999,
+      "lon": 33.21451,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "1. İstasyon Caddesi",
+        "suburb": "Nefise Sultan Mahallesi",
+        "city": "Karaman Merkez",
+        "province": "Karaman",
+        "ISO3166-2-lvl4": "TR-70",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "70100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "80-bozo-dayi-kebap": {
+      "lat": 37.06412,
+      "lon": 36.23475,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "shop": "MM Migros",
+        "house_number": "328 AVM No: 17",
+        "road": "19524. Sokak",
+        "suburb": "Adnan Menderes Mahallesi",
+        "city": "Osmaniye Merkez",
+        "province": "Osmaniye",
+        "ISO3166-2-lvl4": "TR-80",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "80010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "80-kavurmaci-ahmet-usta": {
+      "lat": 37.07651,
+      "lon": 36.25334,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "5009 Sk",
+        "suburb": "İstiklal",
+        "city": "Osmaniye Merkez",
+        "province": "Osmaniye",
+        "ISO3166-2-lvl4": "TR-80",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "80010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "81-tarihi-borekci-ismet-usta": {
+      "lat": 40.84264,
+      "lon": 31.15727,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Namık Kemal Sokak",
+        "suburb": "Kültür Mahallesi",
+        "city": "Düzce Merkez",
+        "province": "Düzce",
+        "ISO3166-2-lvl4": "TR-81",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "81000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-sirdanci-bedo": {
+      "lat": 36.98556,
+      "lon": 35.32141,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Karacaoğlan Caddesi",
+        "suburb": "Kocavezir",
+        "city_district": "Kocavezir Mahallesi",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "1-ege-balik": {
+      "lat": 37.02158,
+      "lon": 35.32045,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "house_number": "1",
+        "road": "68012. sokak",
+        "suburb": "Yenibaraj Mahallesi",
+        "city": "Adana",
+        "town": "Seyhan",
+        "province": "Adana",
+        "ISO3166-2-lvl4": "TR-01",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "01150",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "6-oz-kafeterya": {
+      "lat": 39.9225,
+      "lon": 32.85738,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "suburb": "Cumhuriyet Mahallesi",
+        "city": "Ankara",
+        "town": "Çankaya",
+        "province": "Ankara",
+        "ISO3166-2-lvl4": "TR-06",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "06420",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "7-bi-lokma": {
+      "lat": 36.19625,
+      "lon": 29.64589,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hükümet Caddesi",
+        "suburb": "Andifli",
+        "town": "Kaş",
+        "province": "Antalya",
+        "ISO3166-2-lvl4": "TR-07",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "07953",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "32-ferah-kebap-salonu": {
+      "lat": 37.76367,
+      "lon": 30.55744,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Zübeyde Hanım Caddesi",
+        "quarter": "Kafeler",
+        "suburb": "Kutlubey Mahallesi",
+        "city": "Isparta Belediyesi",
+        "province": "Isparta",
+        "ISO3166-2-lvl4": "TR-32",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "32100",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "33-tarsuslu-murat-usta": {
+      "lat": 36.79507,
+      "lon": 34.62369,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "4406. Sokak",
+        "suburb": "Kiremithane Mahallesi",
+        "city": "Mersin",
+        "town": "Akdeniz",
+        "province": "Mersin",
+        "ISO3166-2-lvl4": "TR-33",
+        "region": "Akdeniz Bölgesi",
+        "postcode": "33010",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "38-sultan-sofrasi": {
+      "lat": 38.72073,
+      "lon": 35.48291,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "neighbourhood": "Cumhuriyet Mahallesi",
+        "suburb": "Seyitgazi",
+        "city": "Kayseri",
+        "ISO3166-2-lvl15": "TR-38",
+        "town": "Melikgazi",
+        "province": "Kayseri",
+        "ISO3166-2-lvl4": "TR-38",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "38110",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "50-bizim-ev": {
+      "lat": 38.71751,
+      "lon": 34.84356,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Zafer Sk.",
+        "town": "Avanos İlçe Merkezi",
+        "district": "Avanos",
+        "province": "Nevşehir",
+        "ISO3166-2-lvl4": "TR-50",
+        "region": "İç Anadolu Bölgesi",
+        "postcode": "50500",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "55-lezzet-doner-1925": {
+      "lat": 41.29494,
+      "lon": 36.33099,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Şeyh Hamza Sokak",
+        "suburb": "Pazar Mahallesi",
+        "city": "Samsun",
+        "town": "İlkadım",
+        "province": "Samsun",
+        "ISO3166-2-lvl4": "TR-55",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "55030",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "61-ugur-usta-hamsikoy-sutlaci": {
+      "lat": 41.00279,
+      "lon": 39.69855,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Hacı Ziya Habiboğlu Caddesi",
+        "suburb": "Fatih Mahallesi",
+        "city": "Trabzon",
+        "town": "Ortahisar",
+        "province": "Trabzon",
+        "ISO3166-2-lvl4": "TR-61",
+        "region": "Karadeniz Bölgesi",
+        "postcode": "61060",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "62-zembul-kadin-kooperatifi": {
+      "lat": 39.10793,
+      "lon": 39.54626,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Cemal Gürsel Caddesi",
+        "suburb": "Moğultay Mahallesi",
+        "city": "Tunceli",
+        "county": "Tunceli Merkez",
+        "province": "Tunceli",
+        "ISO3166-2-lvl4": "TR-62",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "62000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    },
+    "62-celal-dogan-restaurant": {
+      "lat": 39.10634,
+      "lon": 39.54337,
+      "fetchedOn": "2026-12-31",
+      "address": {
+        "road": "Munzur Sokak",
+        "suburb": "Alibaba Mahallesi",
+        "city": "Tunceli",
+        "county": "Tunceli Merkez",
+        "province": "Tunceli",
+        "ISO3166-2-lvl4": "TR-62",
+        "region": "Doğu Anadolu Bölgesi",
+        "postcode": "62000",
+        "country": "Türkiye",
+        "country_code": "tr"
+      }
+    }
+  }
+}

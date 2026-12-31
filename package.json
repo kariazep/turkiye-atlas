@@ -22,6 +22,8 @@
     "check:monthly": "node scripts/kontrol/run.mjs",
     "match:osm": "node scripts/match-osm.ts",
     "find:osm": "node scripts/find-osm.ts",
+    "fetch:streets": "node scripts/fetch-streets.mjs",
+    "find:street": "node scripts/find-street.ts",
     "apply:lists": "node scripts/apply-lists.ts"
   },
   "dependencies": {
