@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 16,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Osmanlı külliyeleri, Uludağ, İznik ve İskender kebabıyla bilinir.",
   "intro": "Bursa'da gezi, Ulu Cami ile Koza Han'ın bulunduğu Hanlar Bölgesi'nden başlayabilir. Yeşil Türbe, Muradiye ve Tophane'deki Osman Gazi ile Orhan Gazi türbeleri Osmanlı'nın ilk dönemini anlatır; Cumalıkızık'ta eski köy evleri korunur. Kışın Uludağ'da kayılır. İznik'te surlar, Ayasofya ve göldeki bazilika, Mudanya'da Mütareke Evi görülür. Sofrada İskender kebabı, pideli köfte ve cantık, hediyelikte kestane şekeri öne çıkar.",
@@ -951,6 +951,11 @@
       "address": "Atatürk Caddesi No:60, Tayyare Kültür Merkezi yanı",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.18322,
+        "lon": 29.06498,
+        "radius": 450
+      },
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "secki",
@@ -964,7 +969,8 @@
         "İncili Gastronomi Rehberi",
         "Oggusto",
         "yemek.com",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1023,6 +1029,11 @@
       "address": "Ulu Mahallesi, Uluyol, 16. Şirin Sokak No:12",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.19509,
+        "lon": 29.06138,
+        "radius": 51
+      },
       "role": "yeme-icme",
       "kind": "doner",
       "basis": "secki",
@@ -1040,7 +1051,8 @@
         "YouTube: Atakan & Cemile",
         "Oggusto",
         "bizevdeyokuz",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1337,6 +1349,11 @@
       "address": "Hocaalizade Mahallesi, Ressam Şefik Bursalı Caddesi No:3",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.18217,
+        "lon": 29.06538,
+        "radius": 106
+      },
       "role": "satis",
       "kind": "urun",
       "basis": "secki",
@@ -1349,7 +1366,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
         "yemek.com",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1408,6 +1426,11 @@
       "address": "Alacamescit Mahallesi, Bayathane Caddesi No:8, Tuzpazarı",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.18506,
+        "lon": 29.06628,
+        "radius": 64
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1420,7 +1443,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Oggusto",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1523,6 +1547,11 @@
       "address": "Şeyhmüftü Mahallesi, Balıkesir Caddesi No:81",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.03435,
+        "lon": 28.40965,
+        "radius": 223
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "yazili",
@@ -1533,7 +1562,8 @@
       "why": "Mustafakemalpaşa'da, Balıkesir Caddesi'nde aile dondurmacısı ve tatlıcısı. yemek.com ve Biz Evde Yokuz Kemalpaşa tatlısı için burayı anıyor. Gitmeden bakılmalı.",
       "sources": [
         "yemek.com",
-        "bizevdeyokuz"
+        "bizevdeyokuz",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1587,6 +1617,11 @@
       "address": "Eski Bakırcılar Çarşısı, Dökmeciler Sokak No:5",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.18505,
+        "lon": 29.06061,
+        "radius": 37
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1596,7 +1631,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "Gurman Atlas",
-        "İncili Gastronomi Rehberi"
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1750,6 +1786,11 @@
       "address": "Muradiye Mahallesi, 2. Murat Caddesi No:36",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.19083,
+        "lon": 29.0474,
+        "radius": 151
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1758,7 +1799,8 @@
       "why": "Muradiye'de, 1426'da imaret olarak açılan yapıda lokanta. Habertürk Temmuz 2026'da üç yemeğini adıyla anlattı. Bakanlığın Lezzet Noktaları listesinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "Habertürk"
+        "Habertürk",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

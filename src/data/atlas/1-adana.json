@@ -844,6 +844,11 @@
       "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi No:49",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.98556,
+        "lon": 35.32141,
+        "radius": 272
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -857,7 +862,8 @@
         "Oggusto",
         "yolcu360 blog",
         "enuygun",
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -896,6 +902,11 @@
       "address": "Karslılar Mahallesi, 82046. Sokak No:24/A (Park Zirve)",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.05691,
+        "lon": 35.30066,
+        "radius": 234
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -911,7 +922,8 @@
         "MICHELIN Rehberi",
         "Gault&Millau Türkiye",
         "Oggusto",
-        "yolcu360 blog"
+        "yolcu360 blog",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -953,6 +965,11 @@
       "address": "Cemalpaşa Mahallesi, Cevat Yurdakul Caddesi, Kardeşler Apartmanı",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.0043,
+        "lon": 35.3276,
+        "radius": 450
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -965,7 +982,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1222,6 +1240,11 @@
       "address": "Özgür Mahallesi, 2351. Sokak No:15",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.98787,
+        "lon": 35.36247,
+        "radius": 217
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -1230,7 +1253,8 @@
       "why": "Yüreğir'in Özgür Mahallesi'nde, adını patlıcan kebabından alan kebap salonu. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "İncili Gastronomi Rehberi"
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1241,6 +1265,11 @@
       "address": "Kurtuluş Mahallesi, Ramazanoğlu Caddesi, Cem Apartmanı No:20/G",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.99832,
+        "lon": 35.32112,
+        "radius": 271
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -1251,7 +1280,8 @@
       "why": "Kurtuluş Mahallesi'ndeki kebapçı; kebaptan önce servis edilen içli köftesiyle anılıyor. İncili Gastronomi Rehberi'nin 2027 seçkisinde “Eski Dostlar” adıyla yer alıyor.",
       "sources": [
         "İncili Gastronomi Rehberi",
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1262,6 +1292,11 @@
       "address": "Kocavezir Mahallesi, Karacaoğlan Caddesi No:20",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.98556,
+        "lon": 35.32141,
+        "radius": 272
+      },
       "role": "yeme-icme",
       "kind": "corba",
       "basis": "secki",
@@ -1277,7 +1312,8 @@
         "YouTube: İlker Ayrık",
         "YouTube: Ayaküstü Lezzetler",
         "yemek.com",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1497,6 +1533,11 @@
       "address": "Cemalpaşa Mahallesi, 63004. Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.00256,
+        "lon": 35.324,
+        "radius": 51
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1506,7 +1547,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "İncili Gastronomi Rehberi",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1723,6 +1765,11 @@
       "address": "Kurtuluş Mahallesi, Ramazanoğlu Caddesi, Kutlu Apartmanı No:31/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 36.99832,
+        "lon": 35.32112,
+        "radius": 271
+      },
       "role": "yeme-icme",
       "kind": "meyhane",
       "basis": "secki",
@@ -1731,7 +1778,8 @@
       "why": "Kurtuluş Mahallesi'ndeki meyhane. Bakanlığın Lezzet Noktaları listesinde ve İncili rehberinin 2027 seçkisinde “Kale Restoran” adıyla yer alıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "İncili Gastronomi Rehberi"
+        "İncili Gastronomi Rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     }

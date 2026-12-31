@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 17,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Troya'sı, Boğaz'daki savaş anıtları ve iki adasıyla bilinir.",
   "intro": "Çanakkale'de Boğaz'ın bir yanında Troya, öbür yanında Gelibolu Yarımadası'nın anıtları ve kaleleri vardır. Tevfikiye'deki ören yeri ile Troya Müzesi birbirine yakındır; Şehitler Abidesi ve Conkbayırı Eceabat'tadır. Güneyde, dik bir tepede Assos'un Athena Tapınağı durur. Bozcaada'da kale ve bağlar, Gökçeada'da Rum köyü Zeytinliköy gezilir. Sofrada Ezine peyniri, tatlıda Gelibolu'nun peynir helvası öne çıkar.",
@@ -822,6 +822,11 @@
       "address": "Namık Kemal Mahallesi, Arap İbrahim Paşa Caddesi No:24",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.14458,
+        "lon": 26.40537,
+        "radius": 181
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -834,7 +839,8 @@
         "YouTube: Alp Yollarda",
         "YouTube: Ayaküstü Lezzetler",
         "Habertürk",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -845,6 +851,11 @@
       "address": "Kemalpaşa Mahallesi, Yalı Caddesi No:47",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.14924,
+        "lon": 26.40057,
+        "radius": 120
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -854,7 +865,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "YouTube: Oğuz Yenihayat",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1011,6 +1023,11 @@
       "address": "Barbaros Mahallesi, Plaj Caddesi No:17",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.14152,
+        "lon": 26.40232,
+        "radius": 184
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "secki",
@@ -1020,7 +1037,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "YouTube: Ayaküstü Lezzetler",
-        "Hürriyet"
+        "Hürriyet",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1031,6 +1049,11 @@
       "address": "Kemalpaşa Mahallesi, Tekke Sokak No:2",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.14849,
+        "lon": 26.40237,
+        "radius": 131
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -1039,7 +1062,8 @@
       "why": "Çanakkale merkezde, Kemalpaşa Mahallesi'nde ciğerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Oğuz Yenihayat'ın Eylül 2026 tarihli Çanakkale videosunda da ciğer için geçiyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "YouTube: Oğuz Yenihayat"
+        "YouTube: Oğuz Yenihayat",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1147,6 +1171,11 @@
       "address": "Tepeköy, Tepeköy İç Yolu No:189",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.19047,
+        "lon": 25.83584,
+        "radius": 331
+      },
       "role": "yeme-icme",
       "kind": "meyhane",
       "basis": "kanal",
@@ -1155,7 +1184,8 @@
       "why": "Gökçeada'nın Tepeköy'ünde canlı müzikli Rum tavernası; oğlak tandırı, yaprak ciğeri ve kendi ev şaraplarıyla anılıyor, en yoğun zamanı yaz geceleri. Ayaküstü Lezzetler'in Eylül 2023 videosunda ve 2026 tarihli bir ada rehberinde geçiyor.",
       "sources": [
         "YouTube: Ayaküstü Lezzetler",
-        "Oggusto"
+        "Oggusto",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
@@ -1204,6 +1234,11 @@
       "address": "Mücteba Şallı Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.22646,
+        "lon": 27.24106,
+        "radius": 115
+      },
       "role": "yeme-icme",
       "kind": "kofte",
       "basis": "yazili",
@@ -1212,7 +1247,8 @@
       "why": "Biga ilçesinde köfte ve piyaz yapan köfteci; bir gazete yazısı 2017'de yaklaşık elli yıllık olduğunu söylüyordu, bir gezi rehberi de Biga köftesi için anıyor. İki yazılı kaynakla girdi. Gitmeden bakılmalı.",
       "sources": [
         "Hürriyet",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

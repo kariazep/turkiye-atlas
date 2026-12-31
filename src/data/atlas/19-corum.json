@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 19,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Hitit başkenti Hattuşa, üç kez kavrulan leblebisi ve İskilip dolmasıyla bilinir.",
   "intro": "Çorum, Hititlerin başkentinin bulunduğu ildir. Boğazkale'de Hattuşa ile Yazılıkaya kaya tapınağı, Alaca'da Alacahöyük, Ortaköy'de Şapinuva gezilir; buluntuların bir bölümü Çorum ve Boğazköy müzelerindedir. İskilip'te kayaya oyulmuş mezarlar, Osmancık'ta Kızılırmak üzerinde II. Bayezid dönemi köprüsü vardır. Sofrada İskilip dolması, kuru mantı, tandır kebabı ve beyaz pişirilen ceviz dolu baklava öne çıkar; leblebi ve Kargı tulum peyniri eve götürülür.",
@@ -788,6 +788,11 @@
       "address": "Ulukavak Mahallesi, Söğütlüevler Caddesi No:1/A",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.57065,
+        "lon": 34.93473,
+        "radius": 438
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "yazili",
@@ -799,7 +804,8 @@
       "sources": [
         "yemek.com",
         "yolcu360",
-        "YouTube: Milliyiyici"
+        "YouTube: Milliyiyici",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-25"
     },

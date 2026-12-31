@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 25,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Medrese ve kümbetleri, kayak pistleri, Oltu taşı ve yatık şişteki cağ kebabıyla bilinir.",
   "intro": "Erzurum'un eski merkezi Yakutiye'de kale, Ulu Cami, medreseler ve kümbetler birbirine yakındır; Taşhan'da Oltu taşı satılır. Şehrin yanı başındaki Palandöken kışın kayak merkezidir. Kuzeyde Tortum Gölü'nün suyu şelaleden dökülür, vadilerde 10. yüzyıldan kalma Gürcü kiliseleri durur; Narman'da kızıl peribacaları yükselir. Sofrada cağ kebabı, su böreği, civil peyniri ve kadayıf dolması yer alır; çay, ağızda eritilen kıtlama şekeriyle içilir.",
@@ -806,6 +806,11 @@
       "address": "Ömer Nasuhi Bilmen Mahallesi, İstasyon Caddesi No:3",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.91439,
+        "lon": 41.26995,
+        "radius": 103
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -815,7 +820,8 @@
       ],
       "why": "Yakutiye'de, İstasyon Caddesi üzerinde bir cağ kebapçısı. Bakanlığın Lezzet Noktaları listesinde yer alıyor; listede menü yazmıyor.",
       "sources": [
-        "Türkiye Kültür Yolu Festivali Lezzet Noktaları"
+        "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -826,6 +832,11 @@
       "address": "Yunusemre Mahallesi, Yonca Sokak No:33/5",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.8953,
+        "lon": 41.27291,
+        "radius": 209
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -839,7 +850,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
-        "Pegasus şehir rehberi"
+        "Pegasus şehir rehberi",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -893,6 +905,11 @@
       "address": "Kazım Karabekir Paşa Mahallesi, Gürcükapı Caddesi",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.91127,
+        "lon": 41.27519,
+        "radius": 150
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -904,7 +921,8 @@
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
-        "YouTube: Ayaküstü Lezzetler"
+        "YouTube: Ayaküstü Lezzetler",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -1070,6 +1088,11 @@
       "address": "Muratpaşa Mahallesi, Bahçeler Sokak No:11",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 39.90491,
+        "lon": 41.27192,
+        "radius": 114
+      },
       "role": "yeme-icme",
       "kind": "tatli",
       "basis": "secki",
@@ -1078,7 +1101,8 @@
       "why": "Yakutiye'de, en az 2004'ten beri aynı sokakta görünen bir pastane. Bakanlığın Lezzet Noktaları listesinde yer alıyor; Hürriyet 2004'te vişneli dondurması ve köpüklü ayranıyla anıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "Hürriyet"
+        "Hürriyet",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 20,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Beyaz travertenleri, antik kentleri, Buldan dokuması ve tandır kebabıyla bilinir.",
   "intro": "Denizli'nin simgesi, sıcak suyun kireciyle oluşan Pamukkale travertenleri ile üstündeki Hierapolis'tir. Laodikeia'da kazı ve onarım sürer, Tripolis de gezilir. Kaklık ve Keloğlan mağaraları, Güney Şelalesi, Honaz Dağı ve nilüferli Işıklı Gölü doğayı sevenlere göredir. Buldan eski evleri ve dokumasıyla gezilir. Sofrada elle yenen kuzu tandır, Tavas baklavası ve yanık kokulu koyun yoğurdu vardır; Serinhisar'da yapılan Denizli leblebisi, Kale biberi ve Honaz kirazı da tescillidir.",
@@ -806,6 +806,11 @@
       "address": "Saraylar Mahallesi, 357. Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.78461,
+        "lon": 29.08256,
+        "radius": 115
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "yazili",
@@ -818,7 +823,8 @@
         "Haber20 Denizli",
         "Yeni Asır",
         "CNN Türk (AA)",
-        "Turna"
+        "Turna",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

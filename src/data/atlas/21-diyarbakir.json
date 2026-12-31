@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 21,
-  "updatedOn": "2026-12-26",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Bazalt surları, sabah ciğeri, burma kadayıfı ve Hevsel Bahçeleri'yle bilinir.",
   "intro": "Diyarbakır'ın eski kenti, Dicle'ye bakan bazalt surların içindedir; surlar ve Hevsel Bahçeleri UNESCO Dünya Mirası Listesi'ndedir. Sur ilçesinde Ulu Cami, İçkale'deki müzeler, hanlar ve kiliseler bulunur. Çınar'daki Zerzevan Kalesi, Silvan'daki Malabadi Köprüsü ve Ergani'deki Çayönü merkezin dışındadır. Sofrada ciğer kebabı, kaburga dolması, meftune ve duvaklı pilav öne çıkar; tatlıda burma kadayıf vardır. Kentin hasır bileziği ve kişnişli kolyesi de tescillidir.",
@@ -1026,6 +1026,11 @@
       "address": "194. Sokak No:16 (Dicle Halk Evi karşısı)",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.95412,
+        "lon": 40.1736,
+        "radius": 298
+      },
       "role": "yeme-icme",
       "kind": "kebap",
       "basis": "secki",
@@ -1036,7 +1041,8 @@
       "why": "Kayapınar'da, Dicle Halk Evi'nin karşısında bir ciğerci. Bakanlığın Lezzet Noktaları listesinde yer alıyor; enuygun ciğer kebabı ve cartlak kebabı için anıyor.",
       "sources": [
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },
@@ -1203,6 +1209,11 @@
       "address": "Bağcılar Mahallesi, Yeni Hal Caddesi No:3/C",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.92562,
+        "lon": 40.18325,
+        "radius": 469
+      },
       "role": "yeme-icme",
       "kind": "lokanta",
       "basis": "secki",
@@ -1213,7 +1224,8 @@
         "Türkiye Kültür Yolu Festivali Lezzet Noktaları",
         "yemek.com",
         "Pegasus şehir rehberi",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-26"
     },

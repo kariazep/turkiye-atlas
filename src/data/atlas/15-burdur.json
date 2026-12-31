@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 15,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Salda Gölü, Sagalassos ve Kibyra antik kentleri, Burdur şişi ve ceviz ezmesiyle bilinir.",
   "intro": "Burdur'da göller, antik kentler ve Selçuklu hanları aynı gezide görülür. Yeşilova'da Salda'nın beyaz kıyısı, Ağlasun'da Sagalassos, Gölhisar'da Kibyra, Bucak'ta Kremna ile İncir ve Susuz hanları vardır. Kentteki müzede Kremna'dan gelen heykeller sergilenir; Ulu Cami ile iki eski konak da gezilir. Haziran sonunda Akçaköy'de lavanta açar. Sofrada Burdur şişi, Gölhisar kavurması ve gazel böreği, tatlıda ceviz ezmesi ve haşhaş helvası, kışın Bucak salebi yer alır.",
@@ -724,6 +724,11 @@
       "address": "Burç Mahallesi, Kışla Caddesi No:12",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 37.71583,
+        "lon": 30.27856,
+        "radius": 333
+      },
       "role": "yeme-icme",
       "kind": "pide",
       "basis": "tek-yayin",
@@ -733,7 +738,8 @@
       ],
       "why": "Kent merkezinde, içeride ve dışarıda masası olan pideci. yemek.com Burdur şiş ve peynirli pideyle anıyor; çorba ve kadayıf da var. Gitmeden bakılmalı.",
       "sources": [
-        "yemek.com"
+        "yemek.com",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },

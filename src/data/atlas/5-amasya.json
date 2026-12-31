@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 5,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Kral mezarlarının altındaki ırmak evleri, misket elması ve çiçek bamyasıyla bilinir.",
   "intro": "Kent, Yeşilırmak'ın iki yakasında, Harşena Dağı'nın eteğinde kuruludur. Kayaya oyulmuş Pontus kral mezarları, kıyıdaki ahşap evler ve Osmanlı şehzadelerinden kalan yapılar birbirine yakındır. Taşova'da orman içindeki Borabay Gölü, Suluova'da göçmen kuşların uğradığı Yedikır, Merzifon'da resimli şadırvanıyla Kara Mustafa Paşa Camii gezilir. Sofrada baklalı dolma, toyga çorbası, keşkek ve nohut mayalı çörek yer alır; misket elması ile çiçek bamyası tescillidir.",
@@ -826,6 +826,11 @@
       "address": "Pirinçci Mahallesi, Habibi Sokak",
       "lat": null,
       "lon": null,
+      "approx": {
+        "lat": 40.6548,
+        "lon": 35.83637,
+        "radius": 127
+      },
       "role": "yeme-icme",
       "kind": "firin",
       "basis": "yazili",
@@ -839,7 +844,8 @@
         "Habertürk",
         "obilet blog",
         "Küçük Oteller",
-        "enuygun"
+        "enuygun",
+        "OpenStreetMap"
       ],
       "verifiedOn": "2026-12-27"
     },
