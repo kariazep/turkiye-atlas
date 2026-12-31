@@ -21,6 +21,7 @@
     "coverage": "node scripts/coverage.ts",
     "check:monthly": "node scripts/kontrol/run.mjs",
     "match:osm": "node scripts/match-osm.ts",
+    "find:osm": "node scripts/find-osm.ts",
     "apply:lists": "node scripts/apply-lists.ts"
   },
   "dependencies": {

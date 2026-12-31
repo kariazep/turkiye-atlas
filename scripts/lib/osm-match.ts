@@ -6,7 +6,7 @@ import { entryKey } from '../../src/lib/journal/keys.ts';
 import { foldTr } from '../../src/lib/turkish.ts';
 
 // Karşılaştırılan biçim: katlanır, harf ve rakam dışındaki her şey boşluk olur, boşluklar teke iner.
-const plain = (name: string): string =>
+export const plain = (name: string): string =>
   foldTr(name)
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();
