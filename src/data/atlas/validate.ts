@@ -588,10 +588,10 @@ export function validateAtlas(
           err(`sources[${i}]`, `"${source}" yineleniyor`);
         }
       });
-      // Dört yer bu kuralı henüz karşılamıyor; kaynakları tamamlanana kadar uyarı.
+      // Yer kaydının sınıf 1 ya da 2 kaynağı olmalı; düzeyi "en az iki kaynak" kuralıyla aynı.
       const classes = options.sourceClasses;
       if (section === 'places' && classes && !sources.some((source) => [1, 2].includes(classes.get(source)?.class ?? 0))) {
-        warn('sources', 'en az bir kaynak sınıf 1 ya da 2 olmalı');
+        (strict ? err : warn)('sources', 'en az bir kaynak sınıf 1 ya da 2 olmalı');
       }
       const hasOwnRule = section === 'venues' && OWN_SOURCE_RULE_BASES.includes(rec.basis);
       if (sources.length === 1 && !hasOwnRule) {

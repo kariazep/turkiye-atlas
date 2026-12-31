@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 74,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Amasra'nın surları ve salatası, Güzelcehisar'ın lav sütunları ve tel işlemesiyle bilinir.",
   "intro": "Bartın, Batı Karadeniz bölgesindedir. Amasra'da surlar, taş bir köprü, kiliseden çevrilmiş cami ve müze yürüyerek gezilir. Güzelcehisar'da lav sütunları kıyıda yükselir, İnkumu ve Çakraz'da kumsal uzanır; Kurucaşile'de ahşap tekne yapılır, Ulus'ta Ulukaya Şelalesi akar. Sofrada pirinçli mantı, yumurtalı ısput, beyaz baklava ve ağda tatlısı vardır; tel sarma ve telkırma tescilli el sanatlarıdır.",
@@ -124,18 +124,21 @@
       "kind": "carsi",
       "lat": 41.74919,
       "lon": 32.38672,
-      "hook": "2025'te 55 yıllık bir usta, on metrekarelik dükkânında hâlâ torna başındaydı.",
+      "hook": "Ihlamur, şimşir ve cevizden oyulan kâse ve kaşıklar bu çarşıda yapılır ve satılır.",
       "priority": "vakit-varsa",
-      "why": "Kale girişine yakın çarşıda yörede çekicilik denen ağaç tornacılığıyla ıhlamur, şimşir ve ceviz gibi ağaçlardan kâse, tabak ve süs eşyası yapılır. Zanaatın 17. yüzyıldan beri sürdüğü anlatılır; bugün usta azaldı, dükkânların çoğu hazır ürün satıyor.",
+      "why": "İlçe merkezindeki çarşı, adını ağacın el ve ayakla çekilen düzeneklerde oyulduğu günlerden alır; zanaata çekicilik denir, geçmişi 17. yüzyıla dayandırılır. Bugün çoğu ürün tornada biçimlenir; üretimin merkezi Ahatlar köyüne kaymış, çarşıda bazı ustaların atölyesi kalmıştır.",
       "ids": {
         "osm": "node/4912233372"
       },
       "sources": [
         "Sözcü",
         "CNN Türk",
-        "amasra.net"
+        "amasra.net",
+        "Bartın İl Kültür ve Turizm Müdürlüğü",
+        "Folklor Akademi Dergisi (Ayrıksa ve Etikan, 2020)",
+        "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-14"
+      "verifiedOn": "2026-12-31"
     },
     {
       "id": "74-cakraz-plaji",

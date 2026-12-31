@@ -872,20 +872,30 @@ describe('yer kaydında kaynak sınıfı', () => {
     const f = fixture();
     f.contentLevel = contentLevel;
     f.places[0].sources = sources;
-    return validateAtlas(f, PLATES, options).warnings.filter((w) => w.includes('sınıf'));
+    const { errors, warnings } = validateAtlas(f, PLATES, options);
+    const ofRule = (message: string) => message.includes('sınıf');
+    return { errors: errors.filter(ofRule), warnings: warnings.filter(ofRule) };
   };
-  const WARNING = 'places[0] (23-ornek-kale).sources: en az bir kaynak sınıf 1 ya da 2 olmalı';
+  const MESSAGE = 'places[0] (23-ornek-kale).sources: en az bir kaynak sınıf 1 ya da 2 olmalı';
+  const PASSES = { errors: [], warnings: [] };
 
-  it('yalnızca sınıf 3 ve kütükte olmayan ad her düzeyde uyarıdır', () => {
-    expect(check(['Basın', 'Blog'])).toEqual([WARNING]);
-    expect(check(['Basın', 'Kütükte yok'])).toEqual([WARNING]);
-    expect(check(['Basın', 'Blog'], 2)).toEqual([WARNING]);
-    expect(validateAtlas({ ...fixture(), contentLevel: 2 }, PLATES, options).errors.join()).not.toContain('sınıf');
+  it('düzey 2: yalnızca sınıf 3 ve kütükte olmayan ad hatadır', () => {
+    const fails = { errors: [MESSAGE], warnings: [] };
+    expect(check(['Basın', 'Blog'], 2)).toEqual(fails);
+    expect(check(['Basın', 'Kütükte yok'], 2)).toEqual(fails);
   });
 
-  it('bir sınıf 1 ya da sınıf 2 kaynak yeter', () => {
-    expect(check(['Basın', 'Resmî'])).toEqual([]);
-    expect(check(['Basın', 'Açık veri'])).toEqual([]);
+  it('düzey 1: yalnızca sınıf 3 ve kütükte olmayan ad uyarıdır', () => {
+    const warns = { errors: [], warnings: [MESSAGE] };
+    expect(check(['Basın', 'Blog'])).toEqual(warns);
+    expect(check(['Basın', 'Kütükte yok'])).toEqual(warns);
+  });
+
+  it('bir sınıf 1 ya da sınıf 2 kaynak her iki düzeyde yeter', () => {
+    for (const level of [1, 2]) {
+      expect(check(['Basın', 'Resmî'], level)).toEqual(PASSES);
+      expect(check(['Basın', 'Açık veri'], level)).toEqual(PASSES);
+    }
   });
 
   it('lezzet, mekân ve ne alınırda çalışmaz', () => {
@@ -895,13 +905,19 @@ describe('yer kaydında kaynak sınıfı', () => {
     f.foods[0].sources = sources;
     f.venues[0].sources = sources;
     set(f, 'buys', [{ ...buy(), sources }]);
-    expect(validateAtlas(f, PLATES, options).warnings).toEqual([]);
+    for (const contentLevel of [1, 2]) {
+      f.contentLevel = contentLevel;
+      const { errors, warnings } = validateAtlas(f, PLATES, options);
+      expect([...errors, ...warnings].filter((message) => message.includes('sınıf'))).toEqual([]);
+    }
   });
 
   it('seçenek verilmezse denetlenmez', () => {
     const f = fixture();
     f.places[0].sources = ['Basın', 'Blog'];
     expect(validateAtlas(f, PLATES).warnings).toEqual([]);
+    f.contentLevel = 2;
+    expect(validateAtlas(f, PLATES).errors.filter((message) => message.includes('sınıf'))).toEqual([]);
   });
 });
 
@@ -945,14 +961,6 @@ describe('tarih mantığı', () => {
   });
 });
 
-// Kaynağı tamamlanan yer listeden çıkar; liste boşalınca kural hataya çevrilir.
-const WITHOUT_STRONG_SOURCE = [
-  '6-haymana-kaplicalari',
-  '74-cekiciler-carsisi',
-  '78-hidirlik-tepesi',
-  '78-kaymakamlar-muze-evi',
-];
-
 describe('gerçek atlas dosyaları', () => {
   it('src/data/atlas altındaki her dosya hatasız geçer (dosya yoksa da geçer)', () => {
     const options: ValidateOptions = {
@@ -960,17 +968,13 @@ describe('gerçek atlas dosyaları', () => {
       unresolvedDistricts: createDistrictCheck(districtMaps, provinces),
       sourceClasses: getSourceRegistry(),
     };
-    const withoutStrongSource: string[] = [];
     for (const [path, file] of Object.entries(atlasFilesByPath)) {
       const result = validateAtlas(file, PLATES, options);
       expect(result.errors, path).toEqual([]);
-      for (const warning of result.warnings.filter((w) => w.includes('sınıf 1 ya da 2'))) {
-        withoutStrongSource.push(/\((.+?)\)/.exec(warning)?.[1] ?? warning);
-      }
+      expect(result.warnings.filter((w) => w.includes('sınıf 1 ya da 2')), path).toEqual([]);
       // Dosya adı "<plaka>-" ile başlamalı.
       expect(path.startsWith(`./${file.province}-`), path).toBe(true);
     }
-    expect(withoutStrongSource.sort()).toEqual(WITHOUT_STRONG_SOURCE);
     expect(Object.keys(atlasByPlate)).toHaveLength(Object.keys(atlasFilesByPath).length);
   });
 });

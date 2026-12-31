@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "province": 6,
-  "updatedOn": "2026-12-27",
+  "updatedOn": "2026-12-31",
   "contentLevel": 2,
   "tagline": "Anıtkabir'i, Hitit ve Frig eserleri, eski Beypazarı evleri ve ince simidiyle bilinir.",
   "intro": "Ankara'nın eski çekirdeği Ulus'ta, kalenin çevresindedir: Anadolu Medeniyetleri Müzesi, Roma Hamamı, Hacı Bayram ile Arslanhane camileri ve ilk Meclis birbirine yakındır. Çankaya'da Anıtkabir yükselir. İlçelere çıkınca Polatlı'da Frig başkenti Gordion, Beypazarı'nda eski evler ve İnözü Vadisi, Kızılcahamam'da çam ormanı, Nallıhan'da kuş cenneti görülür. Sofrada pilavlı Ankara tava, yaprak döner ve pekmezli simit; ilçelerde kuru, dolma ve turşu vardır.",
@@ -374,15 +374,18 @@
       "kind": "kaplica",
       "lat": 39.42862,
       "lon": 32.49847,
-      "hook": "İlçedeki onlarca tesise Eylül 2025'te bir termal kompleks daha eklendi.",
+      "hook": "İlçe merkezindeki kaplıcalara romatizma ve solunum yolu rahatsızlıkları için gelinir.",
       "priority": "meraklisina",
-      "why": "Ankara'nın güneyindeki Haymana'da 41-44 °C sıcaklıkta çıkan kaplıca suları; ilçede onlarca termal tesis var, en çok romatizma ve eklem ağrıları için gelinir. Tesisler kış sonrası bakıma girip bahar sezonuna hazırlanır. Gitmeden bakılmalı.",
+      "why": "Ankara'ya 73 kilometre uzaklıktaki Haymana, merkezindeki Cimcime Sultan, Medrese ve Seyran kaplıcalarıyla tanınır; ilçede onu aşkın termal otel ve tesis vardır. Kaplıca geleneği Hitit dönemine dayandırılır; her haziranda kaplıca festivali düzenlenir. Gitmeden bakılmalı.",
       "sources": [
         "Anadolu Ajansı",
         "Yeni Ankara",
-        "DHA"
+        "DHA",
+        "Ankara İl Kültür ve Turizm Müdürlüğü",
+        "Haymana Belediyesi",
+        "OpenStreetMap"
       ],
-      "verifiedOn": "2026-12-20"
+      "verifiedOn": "2026-12-31"
     },
     {
       "id": "6-nallihan-kus-cenneti",

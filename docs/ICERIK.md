@@ -437,6 +437,7 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Tescilli lezzette tescil künyesi (`registration.no` ve `registration.date`) yok. Künye yazıldıysa bu iki alan her düzeyde zorunludur.
 - Nasıl ulaşılacağı yazmayan lezzet: bağlı mekân, `whereToBuy` ve `howToFind` alanlarının hiçbiri yok.
 - `diger` türünde kayıt.
+- Sınıf 1 ya da 2 kaynağı olmayan yer kaydı (3.2).
 
 **Uyarı**
 - Tek kaynaklı kayıt (düzey 1'de; aynı mekânlar bunun dışındadır).
@@ -446,7 +447,7 @@ Her kaydın bir raf ömrü vardır. Süre `verifiedOn` tarihinden başlar.
 - Bir bölümde `mutlaka` etiketli kayıtlar dörtte biri aşıyor.
 - Raf ömrü dolmuş; süre dosyanın `updatedOn` tarihine göre hesaplanır.
 - Koordinatsız mekân.
-- Sınıf 1 ya da 2 kaynağı olmayan yer kaydı (3.2).
+- Sınıf 1 ya da 2 kaynağı olmayan yer kaydı (düzey 1'de; 3.2).
 - Aynı dosyada birbirine 50 metreden yakın iki kayıt.
 - Bölüm 4'teki abartı sözcüklerinden biri.
 
