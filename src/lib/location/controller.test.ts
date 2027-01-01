@@ -365,6 +365,555 @@ describe('öne gelme', () => {
     expect(withoutFix.controller.getState()).toMatchObject({ status: 'off', position: null });
   });
 
+  describe('dönüş yoklaması telefonun konumunu kapalı bulunca', () => {
+    type World = ReturnType<typeof setup>;
+
+    const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
+    // Eldeki konumun yaşı ve doğruluğu; eksi yaş saatin geri alınmasıdır.
+    const AGES = [
+      { ageLabel: '30 saniyelik', age: 30_000 },
+      { ageLabel: '60 saniyeyi 1 ms aşmış', age: STALE_AFTER_MS + 1 },
+      { ageLabel: '1 yıllık', age: YEAR_MS },
+      { ageLabel: 'saati 1 yıl geri alınmış', age: -YEAR_MS },
+    ];
+    const ACCURACIES = [
+      { accuracyLabel: '12 metrelik', accuracy: ELAZIG.accuracy },
+      { accuracyLabel: 'kaba (50 km)', accuracy: 50 * COARSE_ACCURACY_M },
+    ];
+    const POSITIONS = AGES.flatMap(({ ageLabel, age }) =>
+      ACCURACIES.map(({ accuracyLabel, accuracy }) => ({ label: `${ageLabel}, ${accuracyLabel}`, age, accuracy })),
+    );
+    type PositionRow = (typeof POSITIONS)[number];
+
+    // Bir konum isteğinin bitebileceği beş yol.
+    type Outcome = 'fix' | LocationErrorKind;
+    const OUTCOMES: { outcome: Outcome; ending: string }[] = [
+      { outcome: 'fix', ending: 'konumla biter' },
+      { outcome: 'timeout', ending: 'zaman aşımıyla biter' },
+      { outcome: 'unavailable', ending: 'konum alınamadan biter' },
+      { outcome: 'denied', ending: 'izin reddiyle biter' },
+      { outcome: 'off', ending: 'konum kapalı diye biter' },
+    ];
+
+    function finishRequest(fake: World['fake'], outcome: Outcome) {
+      if (outcome === 'fix') {
+        fake.resolveNext(HARPUT);
+      } else {
+        fake.rejectNext(outcome);
+      }
+    }
+
+    // İstek bittiğinde beklenen durum, hata türü ve konum.
+    function resultOf(outcome: Outcome, previous: LocationState['position'], now: number) {
+      if (outcome === 'fix') {
+        return { status: 'ready', errorKind: null, position: { ...HARPUT, at: now } };
+      }
+      const status = outcome === 'denied' || outcome === 'off' ? outcome : 'error';
+      return { status, errorKind: outcome, position: outcome === 'denied' ? null : previous };
+    }
+
+    // Bildirimleri sayar ve abonenin son gördüğü durumu saklar.
+    function track(controller: World['controller']) {
+      const log = { count: 0, last: controller.getState() };
+      controller.subscribe(() => {
+        log.count += 1;
+        log.last = controller.getState();
+      });
+      return log;
+    }
+
+    // Yarıçap ve süzgecin üçünü de varsayılan dışına çeker.
+    function chooseNonDefaults(controller: World['controller']) {
+      controller.setRadius(50);
+      controller.setKind('mekan');
+      controller.setStatus('wished');
+      expectChoicesKept(controller);
+    }
+
+    function expectChoicesKept(controller: World['controller']) {
+      expect(controller.getState().radiusKm).toBe(50);
+      expect(controller.getState().filters.kind).toBe('mekan');
+      expect(controller.getState().filters.status).toBe('wished');
+    }
+
+    // Durumun kendisini, içeriğini, konum nesnesini ve bildirim sayısını o anki hâliyle alır.
+    function snapshot(controller: World['controller'], log: ReturnType<typeof track>) {
+      const state = controller.getState();
+      return { state, copy: structuredClone(state), position: state.position, count: log.count };
+    }
+
+    function expectNothingWritten(
+      controller: World['controller'],
+      log: ReturnType<typeof track>,
+      before: ReturnType<typeof snapshot>,
+    ) {
+      expect(controller.getState()).toBe(before.state);
+      expect(controller.getState()).toEqual(before.copy);
+      expect(controller.getState().position).toBe(before.position);
+      expect(log.count).toBe(before.count);
+    }
+
+    // Beklenen değer canlı nesneden kurulmaz: yerinde değiştirilen durum onu da değiştirirdi.
+    function copyOfState(controller: World['controller']) {
+      return structuredClone(controller.getState());
+    }
+
+    function expectFix(world: World, fix: Fix, age: number) {
+      const { position } = world.controller.getState();
+      expect(position).toMatchObject(fix);
+      expect(world.clock.now() - (position?.at ?? Number.NaN)).toBe(age);
+    }
+
+    // Çizelgedeki doğrulukla konum alınmış denetleyici.
+    async function holdingFix(accuracy: number) {
+      const world = setup('granted');
+      const done = world.controller.init();
+      await settle();
+      world.fake.resolveNext({ ...ELAZIG, accuracy });
+      await done;
+      return world;
+    }
+
+    // Konum alınmış, sonraki yenileme verilen hatayla düşmüş.
+    async function afterFailedRefresh(accuracy: number, kind: LocationErrorKind) {
+      const world = await holdingFix(accuracy);
+      const refreshed = world.controller.refresh();
+      await settle();
+      world.fake.rejectNext(kind);
+      await refreshed;
+      return world;
+    }
+
+    // Saati çizelgedeki yaşa getirip döner; dönüşte hiçbir şey yazılmamalıdır.
+    async function expectReturnToWriteNothing(
+      world: World,
+      row: PositionRow,
+      status: LocationState['status'],
+      errorKind: LocationErrorKind | null,
+      locateCalls: number,
+    ) {
+      const { fake, clock, controller } = world;
+      const log = track(controller);
+      clock.advance(row.age);
+      fake.setPermission('off');
+      chooseNonDefaults(controller);
+      expect(controller.getState()).toMatchObject({ status, errorKind });
+      expectFix(world, { ...ELAZIG, accuracy: row.accuracy }, row.age);
+      expect(fake.calls.locate).toBe(locateCalls);
+      const checks = fake.calls.check;
+      const before = snapshot(controller, log);
+
+      const done = controller.handleVisible();
+      await settle();
+      expectNothingWritten(controller, log, before);
+      expect(controller.getState()).toMatchObject({ status, errorKind });
+      expect(fake.calls.locate).toBe(locateCalls);
+      expect(fake.calls.check).toBe(checks + 1);
+      await done;
+    }
+
+    it.each(POSITIONS)('elde konum varken durum ready kalır, hiçbir şey yazılmaz: $label konum', async (row) => {
+      const world = await holdingFix(row.accuracy);
+      await expectReturnToWriteNothing(world, row, 'ready', null, 1);
+    });
+
+    it.each((['timeout', 'unavailable'] as const).flatMap((kind) => POSITIONS.map((row) => ({ ...row, kind }))))(
+      'yenileme $kind ile düşmüşken durum error kalır, hiçbir şey yazılmaz: $label konum',
+      async (row) => {
+        const world = await afterFailedRefresh(row.accuracy, row.kind);
+        await expectReturnToWriteNothing(world, row, 'error', row.kind, 2);
+      },
+    );
+
+    it.each(POSITIONS)('yenileme off ile düşmüşken durum off kalır, hiçbir şey yazılmaz: $label konum', async (row) => {
+      const world = await afterFailedRefresh(row.accuracy, 'off');
+      await expectReturnToWriteNothing(world, row, 'off', 'off', 2);
+    });
+
+    it.each(OUTCOMES)(
+      'konum yokken yoklama beklenirken başlayan istek locating kalır ve sonra $ending',
+      async ({ outcome }) => {
+        const { fake, clock, controller } = setup('prompt');
+        const log = track(controller);
+        await controller.init();
+        expect(controller.getState()).toMatchObject({ status: 'prompt', errorKind: null, position: null });
+        const checks = fake.calls.check;
+        fake.holdCheck();
+        const done = controller.handleVisible();
+        const requested = controller.request();
+        await settle();
+        chooseNonDefaults(controller);
+        expect(controller.getState()).toMatchObject({ status: 'locating', errorKind: null, position: null });
+        const before = snapshot(controller, log);
+
+        fake.resolveCheck('off');
+        await settle();
+        expectNothingWritten(controller, log, before);
+        expect(controller.getState().status).toBe('locating');
+        expect(fake.calls.locate).toBe(1);
+        expect(fake.calls.check).toBe(checks + 1);
+
+        // Süren istek bırakılmamıştır: yeni basış onu bekler.
+        const again = controller.request();
+        expect(fake.calls.locate).toBe(1);
+
+        finishRequest(fake, outcome);
+        await Promise.all([requested, again, done]);
+        expect(controller.getState()).toMatchObject(resultOf(outcome, null, clock.now()));
+        expectChoicesKept(controller);
+        expect(log.last).toBe(controller.getState());
+      },
+    );
+
+    it.each([
+      ...POSITIONS.map((row) => ({ ...row, outcome: 'fix' as Outcome, ending: 'konumla biter' })),
+      ...OUTCOMES.filter(({ outcome }) => outcome !== 'fix').map((end) => ({
+        ...end,
+        label: '1 yıllık, 12 metrelik',
+        age: YEAR_MS,
+        accuracy: ELAZIG.accuracy,
+      })),
+    ])(
+      'elde konum varken yoklama beklenirken başlayan yenileme locating kalır: $label konum, yenileme $ending',
+      async ({ age, accuracy, outcome }) => {
+        const world = await holdingFix(accuracy);
+        const { fake, clock, controller } = world;
+        const log = track(controller);
+        clock.advance(age);
+        const checks = fake.calls.check;
+        fake.holdCheck();
+        const done = controller.handleVisible();
+        const refreshed = controller.refresh();
+        await settle();
+        chooseNonDefaults(controller);
+        expect(controller.getState()).toMatchObject({ status: 'locating', errorKind: null });
+        expectFix(world, { ...ELAZIG, accuracy }, age);
+        const before = snapshot(controller, log);
+
+        fake.resolveCheck('off');
+        await settle();
+        expectNothingWritten(controller, log, before);
+        expect(controller.getState().status).toBe('locating');
+        expect(controller.getState().position).not.toBeNull();
+        expect(fake.calls.locate).toBe(2);
+        expect(fake.calls.check).toBe(checks + 1);
+
+        const again = controller.request();
+        expect(fake.calls.locate).toBe(2);
+
+        finishRequest(fake, outcome);
+        await Promise.all([refreshed, again, done]);
+        expect(controller.getState()).toMatchObject(resultOf(outcome, before.copy.position, clock.now()));
+        expectChoicesKept(controller);
+        expect(log.last).toBe(controller.getState());
+      },
+    );
+
+    // Konum yokken error durumuna açılış isteğinin hatasıyla gelinir.
+    async function failedAtStart(kind: LocationErrorKind) {
+      const world = setup('granted');
+      const done = world.controller.init();
+      await settle();
+      world.fake.rejectNext(kind);
+      await done;
+      return world;
+    }
+
+    // Konum yokken yapılan istek hatayla biter.
+    async function failedRequest(kind: LocationErrorKind) {
+      const world = setup('prompt');
+      await world.controller.init();
+      const requested = world.controller.request();
+      await settle();
+      world.fake.rejectNext(kind);
+      await requested;
+      return world;
+    }
+
+    it.each<{
+      label: string;
+      status: LocationState['status'];
+      errorKind: LocationErrorKind | null;
+      arrange: () => Promise<World>;
+    }>([
+      { label: 'error (timeout)', status: 'error', errorKind: 'timeout', arrange: () => failedAtStart('timeout') },
+      {
+        label: 'error (unavailable)',
+        status: 'error',
+        errorKind: 'unavailable',
+        arrange: () => failedAtStart('unavailable'),
+      },
+      {
+        label: 'denied (istek reddedilmiş)',
+        status: 'denied',
+        errorKind: 'denied',
+        arrange: () => failedRequest('denied'),
+      },
+      {
+        label: 'denied (açılış yoklaması)',
+        status: 'denied',
+        errorKind: null,
+        arrange: async () => {
+          const world = setup('denied');
+          await world.controller.init();
+          return world;
+        },
+      },
+      {
+        label: 'prompt',
+        status: 'prompt',
+        errorKind: null,
+        arrange: async () => {
+          const world = setup('prompt');
+          await world.controller.init();
+          return world;
+        },
+      },
+    ])(
+      'konum yokken $label durumundan off olur; yalnız durum ve hata türü yazılır',
+      async ({ status, errorKind, arrange }) => {
+        const { fake, controller } = await arrange();
+        const log = track(controller);
+        const locateCalls = fake.calls.locate;
+        const checks = fake.calls.check;
+        fake.holdCheck();
+        const done = controller.handleVisible();
+        chooseNonDefaults(controller);
+        expect(controller.getState()).toMatchObject({ status, errorKind, position: null });
+        const before = copyOfState(controller);
+        const count = log.count;
+
+        fake.resolveCheck('off');
+        await settle();
+        expect(controller.getState()).toEqual({ ...before, status: 'off', errorKind: null });
+        expect(log.count).toBeGreaterThan(count);
+        expect(log.last).toBe(controller.getState());
+        expect(log.last.status).toBe('off');
+        expect(fake.calls.locate).toBe(locateCalls);
+        expect(fake.calls.check).toBe(checks + 1);
+        await done;
+      },
+    );
+
+    // Hiç yoklanmamış denetleyicide dönüş; seçim istenirse dönüşten önce yapılır.
+    async function returnBeforeInit(choose: boolean) {
+      const world = setup('off');
+      const log = track(world.controller);
+      if (choose) {
+        chooseNonDefaults(world.controller);
+      }
+      const before = copyOfState(world.controller);
+      const count = log.count;
+      const done = world.controller.handleVisible();
+      await settle();
+      return { ...world, log, before, count, done };
+    }
+
+    it.each([
+      {
+        label: 'hiç yoklanmamış denetleyici',
+        status: 'idle',
+        checkCalls: 1,
+        arrange: () => returnBeforeInit(false),
+      },
+      {
+        label: 'yoklama beklenirken prompt olmuş',
+        status: 'prompt',
+        checkCalls: 2,
+        arrange: async () => {
+          const world = setup('prompt');
+          const log = track(world.controller);
+          world.fake.holdCheck();
+          const initialized = world.controller.init();
+          const done = world.controller.handleVisible();
+          await settle();
+          expect(world.controller.getState().status).toBe('idle');
+          world.fake.resolveCheck('prompt');
+          await initialized;
+          const before = copyOfState(world.controller);
+          const count = log.count;
+          world.fake.resolveCheck('off');
+          await settle();
+          return { ...world, log, before, count, done };
+        },
+      },
+      {
+        label: 'hiç yoklanmamış denetleyici, seçimli',
+        status: 'idle',
+        checkCalls: 1,
+        arrange: () => returnBeforeInit(true),
+      },
+    ])('idle ile başlayan dönüş off yazar ve bildirir: $label', async ({ status, checkCalls, arrange }) => {
+      const { fake, controller, log, before, count, done } = await arrange();
+      expect(before).toMatchObject({ status, errorKind: null, position: null });
+      expect(controller.getState()).toEqual({ ...before, status: 'off', errorKind: null });
+      expect(log.count).toBeGreaterThan(count);
+      expect(log.last).toBe(controller.getState());
+      expect(log.last.status).toBe('off');
+      expect(fake.calls.locate).toBe(0);
+      expect(fake.calls.check).toBe(checkCalls);
+      await done;
+    });
+
+    it.each<{ label: string; errorKind: LocationErrorKind | null; arrange: () => Promise<World> }>([
+      {
+        label: 'konumsuz istek off ile bitmiş',
+        errorKind: 'off',
+        arrange: () => failedRequest('off'),
+      },
+      {
+        label: 'açılış yoklaması off demiş',
+        errorKind: null,
+        arrange: async () => {
+          const world = setup('off');
+          await world.controller.init();
+          return world;
+        },
+      },
+    ])('durum zaten off iken dönüşte off kalır, konum istenmez: $label', async ({ errorKind, arrange }) => {
+      const { fake, controller } = await arrange();
+      expect(controller.getState()).toMatchObject({ status: 'off', errorKind, position: null });
+      const locateCalls = fake.calls.locate;
+      const checks = fake.calls.check;
+      fake.holdCheck();
+      const done = controller.handleVisible();
+      chooseNonDefaults(controller);
+
+      fake.resolveCheck('off');
+      await settle();
+      expect(controller.getState().status).toBe('off');
+      expect(controller.getState().position).toBeNull();
+      expectChoicesKept(controller);
+      expect(fake.calls.locate).toBe(locateCalls);
+      expect(fake.calls.check).toBe(checks + 1);
+      await done;
+    });
+
+    // Yoklama beklenirken istek başlayıp biter; dönen söz henüz yanıtlanmamış dönüştür.
+    async function fixArrivesDuringCheck() {
+      const world = setup('prompt');
+      await world.controller.init();
+      const checks = world.fake.calls.check;
+      world.fake.holdCheck();
+      const done = world.controller.handleVisible();
+      const requested = world.controller.request();
+      await settle();
+      world.fake.resolveNext(ELAZIG);
+      await requested;
+      return { ...world, checks, done };
+    }
+
+    // Bir yıllık konum varken yoklama beklenirken yenileme başlayıp biter.
+    async function refreshEndsDuringCheck(outcome: Outcome) {
+      const world = await ready();
+      world.clock.advance(YEAR_MS);
+      const checks = world.fake.calls.check;
+      world.fake.holdCheck();
+      const done = world.controller.handleVisible();
+      const refreshed = world.controller.refresh();
+      await settle();
+      finishRequest(world.fake, outcome);
+      await refreshed;
+      return { ...world, checks, done };
+    }
+
+    it.each<{
+      label: string;
+      status: LocationState['status'];
+      errorKind: LocationErrorKind | null;
+      fix: Fix;
+      age: number;
+      locateCalls: number;
+      arrange: () => Promise<World & { checks: number; done: Promise<void> }>;
+    }>([
+      {
+        label: 'ilk konum alınır',
+        status: 'ready',
+        errorKind: null,
+        fix: ELAZIG,
+        age: 0,
+        locateCalls: 1,
+        arrange: fixArrivesDuringCheck,
+      },
+      {
+        label: 'yenileme yeni konum getirir',
+        status: 'ready',
+        errorKind: null,
+        fix: HARPUT,
+        age: 0,
+        locateCalls: 2,
+        arrange: () => refreshEndsDuringCheck('fix'),
+      },
+      {
+        label: 'yenileme zaman aşımıyla biter',
+        status: 'error',
+        errorKind: 'timeout',
+        fix: ELAZIG,
+        age: YEAR_MS,
+        locateCalls: 2,
+        arrange: () => refreshEndsDuringCheck('timeout'),
+      },
+      {
+        label: 'yenileme konum alamadan biter',
+        status: 'error',
+        errorKind: 'unavailable',
+        fix: ELAZIG,
+        age: YEAR_MS,
+        locateCalls: 2,
+        arrange: () => refreshEndsDuringCheck('unavailable'),
+      },
+      {
+        label: 'yenileme konum kapalı diye biter',
+        status: 'off',
+        errorKind: 'off',
+        fix: ELAZIG,
+        age: YEAR_MS,
+        locateCalls: 2,
+        arrange: () => refreshEndsDuringCheck('off'),
+      },
+    ])(
+      'yoklama beklenirken istek bitmişse off yanıtı hiçbir şey yazmaz: $label',
+      async ({ status, errorKind, fix, age, locateCalls, arrange }) => {
+        const world = await arrange();
+        const { fake, controller, checks, done } = world;
+        const log = track(controller);
+        chooseNonDefaults(controller);
+        expect(controller.getState()).toMatchObject({ status, errorKind });
+        expectFix(world, fix, age);
+        const before = snapshot(controller, log);
+
+        fake.resolveCheck('off');
+        await settle();
+        expectNothingWritten(controller, log, before);
+        expect(fake.calls.locate).toBe(locateCalls);
+        expect(fake.calls.check).toBe(checks + 1);
+        await done;
+      },
+    );
+
+    it('yoklama beklenirken izin reddiyle silinen konum off yanıtıyla geri gelmez', async () => {
+      const { fake, controller } = await ready();
+      fake.holdCheck();
+      const done = controller.handleVisible();
+      const refreshed = controller.refresh();
+      await settle();
+      fake.rejectNext('denied');
+      await refreshed;
+      expect(controller.getState()).toMatchObject({ status: 'denied', errorKind: 'denied', position: null });
+      chooseNonDefaults(controller);
+
+      fake.resolveCheck('off');
+      await settle();
+      expect(['off', 'denied']).toContain(controller.getState().status);
+      expect(controller.getState().position).toBeNull();
+      expectChoicesKept(controller);
+      expect(fake.calls.locate).toBe(2);
+      expect(fake.calls.check).toBe(2);
+      await done;
+    });
+  });
+
   it('konum isteği sürerken öne gelme yeni istek açmaz', async () => {
     const { fake, controller } = setup('granted');
     const a = controller.request();
