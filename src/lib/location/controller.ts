@@ -6,6 +6,7 @@
 //   alınan. Alınamazsa null döner; bellekteki eski ya da kaba konum hiçbir hâlde verilmez.
 // - handleVisible(): uygulama öne gelince izin yeniden yoklanır; izin geri alınmışsa konum silinir,
 //   izin varsa ve konum yoksa ya da 60 saniyeden eskiyse yeniden alınır.
+//   İzin varsa ve konum yeniden istenmiyorsa off durumu ready olur: yoklama konum servisini açık bulmuştur.
 // - Aynı anda tek konum isteği çalışır; üst üste çağrılar onu bekler.
 // - Yenileme başarısız olsa da son iyi konum bellekte kalır.
 // - Emniyet: açılış yoklaması 3 saniyede dönmezse düğme gösterilir (prompt); konum isteği 40 saniyede
@@ -248,6 +249,9 @@ export function createLocationController({
         const position = state.position;
         if (position === null || now() - position.at > STALE_AFTER_MS) {
           await locate();
+        } else if (state.status === 'off') {
+          // Konum servisi kapalıyken yoklama "izin var" demez: servis açık. Eldeki konum taze, yeniden istenmez.
+          setState({ status: 'ready', errorKind: null });
         }
         return;
       }

@@ -8,7 +8,12 @@ import { createCapacitorLocationSource } from '../lib/location/capacitor';
 import { EMPTY_JOURNAL } from '../lib/journal/model';
 import { readyState } from '../lib/journal/controller';
 import { JournalProvider } from '../lib/journal/react';
-import { IDLE_STATE, createLocationController, type LocationStatus } from '../lib/location/controller';
+import {
+  IDLE_STATE,
+  createLocationController,
+  type LocationPosition,
+  type LocationStatus,
+} from '../lib/location/controller';
 import type { LocationSource, PermissionCheck } from '../lib/location/source';
 import { LocationProvider } from '../lib/location/react';
 import { NavigationProvider } from '../lib/navigation';
@@ -58,13 +63,20 @@ const SCREENS: readonly [string, Screen][] = [
 
 // settings verilmezse ekran platformun eklentisini kendisi arar (burada tarayıcı: yoktur).
 // source verilirse denetleyici sahte kaynak yerine onu kullanır.
-function start(screen: Screen, status: LocationStatus, settings?: PhoneSettingsApi | null, source?: LocationSource) {
+// position eldeki konumdur. Denetleyici gerçek saati kullanır: anı 60 saniyeden eski verilirse öne dönüş konumu yeniden ister.
+function start(
+  screen: Screen,
+  status: LocationStatus,
+  settings?: PhoneSettingsApi | null,
+  source?: LocationSource,
+  position: LocationPosition | null = null,
+) {
   const locate = vi.fn(() => new Promise<never>(() => {}));
   // Uygulama öne dönünce yapılan yoklamanın sonucu.
   let permission: PermissionCheck = 'prompt';
   const location = createLocationController({
     source: source ?? { check: () => Promise.resolve(permission), locate },
-    initialState: { ...IDLE_STATE, status },
+    initialState: { ...IDLE_STATE, status, position },
   });
   unmount = mount(
     <JournalProvider initialState={readyState(EMPTY_JOURNAL)}>
@@ -104,6 +116,9 @@ const reachable = (node: FakeNode | null): boolean =>
     node.attributes.get('aria-hidden') !== 'true' &&
     !/(^|\s)(hidden|invisible|sr-only)(\s|$)/.test(node.attributes.get('class') ?? '') &&
     reachable(node.parentNode));
+
+// Eldeki taze ve kaba olmayan konum.
+const freshPosition = (): LocationPosition => ({ lat: 38.6748, lon: 39.2225, accuracy: 12, at: Date.now() });
 
 const buttons = () => page.descendants().filter((node) => node.nodeName === 'BUTTON' && reachable(node));
 const button = (name: string) => buttons().find((node) => node.textContent === name);
@@ -255,6 +270,15 @@ describe('kendi yerin formu: odak', () => {
     expect(button(APP)).toBeUndefined();
     expect(page.activeElement).toBe(page.body);
   });
+
+  it('konum açılıp dönülünce sökülen konum ayarları düğmesinin odağı "Bulunduğum yeri yaz"a geçer', async () => {
+    const { comeBack } = start(SCREENS[1][1], 'off', fakeSettings(), undefined, freshPosition());
+    button(LOCATION)?.focus();
+    expect(page.activeElement).toBe(button(LOCATION));
+    await comeBack('granted');
+    expect(button(LOCATION)).toBeUndefined();
+    expect(page.activeElement).toBe(button(ownPlace.point.locate));
+  });
 });
 
 describe('Yakınımda: "Yeniden dene"', () => {
@@ -281,6 +305,42 @@ describe('kendi yerin formu', () => {
       unmount();
     }
     unmount = () => {};
+  });
+
+  it('konum açılıp dönülünce kapalı konum yazısı ve düğmesi kalkar; nokta yeni konum istemeden yazılır', async () => {
+    const { locate, comeBack } = start(SCREENS[1][1], 'off', fakeSettings(), undefined, freshPosition());
+    expect(shown()).toContain(nearby.off.title);
+    expect(shown()).toContain(ownPlace.point.offOnPhone);
+    expect(button(LOCATION)).toBeDefined();
+    await comeBack('granted');
+    expect(shown()).not.toContain(nearby.off.title);
+    expect(shown()).not.toContain(ownPlace.point.offOnPhone);
+    expect(button(LOCATION)).toBeUndefined();
+    expect(locate).not.toHaveBeenCalled();
+    await tap(ownPlace.point.locate);
+    expect(shown()).toContain(ownPlace.point.located('38.67480, 39.22250', 12));
+    expect(locate).not.toHaveBeenCalled();
+    expect(shown()).not.toContain(nearby.off.title);
+  });
+
+  it('kapalı konumda bellekten yazılan nokta, konum açılıp dönülünce değişmez; kapalı konum yazısı ve düğmesi kalkar', async () => {
+    const { locate, comeBack } = start(SCREENS[1][1], 'off', fakeSettings(), undefined, freshPosition());
+    await tap(ownPlace.point.locate);
+    expect(shown()).toContain(ownPlace.point.located('38.67480, 39.22250', 12));
+    expect(shown()).toContain(nearby.off.title);
+    await comeBack('granted');
+    expect(shown()).toContain(ownPlace.point.located('38.67480, 39.22250', 12));
+    expect(shown()).not.toContain(nearby.off.title);
+    expect(button(LOCATION)).toBeUndefined();
+    expect(locate).not.toHaveBeenCalled();
+  });
+
+  it('konum hâlâ kapalıyken dönülünce kapalı konum yazısı ve düğmesi yerinde kalır', async () => {
+    const { comeBack } = start(SCREENS[1][1], 'off', fakeSettings(), undefined, freshPosition());
+    await comeBack('off');
+    expect(shown()).toContain(nearby.off.title);
+    expect(shown()).toContain(ownPlace.point.offOnPhone);
+    expect(button(LOCATION)).toBeDefined();
   });
 });
 
