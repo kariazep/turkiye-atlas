@@ -324,6 +324,26 @@ describe('konum satırı: yenileme başarısızken üstte de', () => {
     expect(locate).toHaveBeenCalledTimes(1);
   });
 
+  it('off: konum açılıp dönülünce, konum tazeyse satır üstten kalkar ve alttaki olağan hâline döner', async () => {
+    vi.setSystemTime(AT + 30_000);
+    show(located({ status: 'off', errorKind: 'off' }));
+    expect(failedLines()).toEqual({ above: ['düz'], below: ['düz'] });
+    await returnFromBackground(() => {});
+    expect(failedLines()).toEqual(NONE);
+    expect(fixLines()).toEqual({ above: [], below: ['düz'] });
+    expect(buttons(nearby.refresh)).toHaveLength(1);
+    expect(buttons(nearby.retry)).toHaveLength(0);
+    expect(locate).not.toHaveBeenCalled();
+  });
+
+  it('error: taze konumla dönüşte satır üstte ve altta kalır', async () => {
+    vi.setSystemTime(AT + 30_000);
+    show(located({ status: 'error', errorKind: 'timeout' }));
+    await returnFromBackground(() => {});
+    expect(failedLines()).toEqual({ above: ['düz'], below: ['düz'] });
+    expect(locate).not.toHaveBeenCalled();
+  });
+
   it('başarısız → locating: üst blok durur; iki "Konum yenileniyor…"dan yalnız üstteki durumdur', async () => {
     show(located({ status: 'error' }));
     nextFix();

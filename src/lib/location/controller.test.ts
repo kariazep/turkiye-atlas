@@ -374,6 +374,313 @@ describe('öne gelme', () => {
     await Promise.all([a, b]);
     expect(fake.calls.check).toBe(0);
   });
+
+  // Açılışta konum alınır, sonraki yenileme "konum servisi kapalı" diye biter: durum off, eldeki konum kalır.
+  async function offWithFix() {
+    const ctx = await ready();
+    const done = ctx.controller.refresh();
+    ctx.fake.rejectNext('off');
+    await done;
+    return ctx;
+  }
+
+  // Dönüşte yalnız durum düzelir: konum aynı nesnedir, yeni konum istenmez. İstek sayısı savından önce dönüş beklenmez;
+  // konum yeniden istenirse test asılı kalmadan düşer.
+  async function expectReadyWithoutRequest({ fake, controller }: Awaited<ReturnType<typeof ready>>) {
+    const position = controller.getState().position;
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(fake.calls.locate).toBe(requests);
+    expect(controller.getState().status).toBe('ready');
+    expect(controller.getState().errorKind).toBeNull();
+    expect(controller.getState().position).toBe(position);
+    await done;
+  }
+
+  it('konum servisi yeniden açıksa ve konum tazeyse yalnız durum ready olur; öbür alanlar aynı kalır', async () => {
+    const { fake, controller, clock, seen } = await offWithFix();
+    const takenAt = clock.now();
+    clock.advance(45_000);
+    controller.setRadius(50);
+    controller.setKind('mekan');
+    controller.setStatus('wished');
+    const before = controller.getState();
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(controller.getState()).toEqual({ ...before, status: 'ready', errorKind: null });
+    expect(controller.getState().position).toBe(before.position);
+    expect(controller.getState().position?.at).toBe(takenAt);
+    expect(fake.calls.locate).toBe(requests);
+    expect(seen.slice(-2)).toEqual(['off', 'ready']);
+    await done;
+  });
+
+  it('durum off ve konum tazeyken dönüşte abonelere tek bildirim gider ve bu bildirim son durumdur', async () => {
+    const { controller, clock } = await offWithFix();
+    clock.advance(30_000);
+    const before = controller.getState();
+    const notified: LocationState[] = [];
+    controller.subscribe(() => {
+      notified.push(controller.getState());
+    });
+    const done = controller.handleVisible();
+    await settle();
+    expect(notified).toEqual([{ ...before, status: 'ready', errorKind: null }]);
+    await done;
+  });
+
+  it('tam 60 saniyelik konum taze sayılır: durum off iken ready olur, konum istenmez', async () => {
+    const ctx = await offWithFix();
+    ctx.clock.advance(STALE_AFTER_MS);
+    await expectReadyWithoutRequest(ctx);
+  });
+
+  it('konum kaba ama tazeyse durum off iken ready olur, konum istenmez', async () => {
+    const ctx = setup('granted');
+    const initialized = ctx.controller.init();
+    await settle();
+    ctx.fake.resolveNext({ ...ELAZIG, accuracy: COARSE_ACCURACY_M + 500 });
+    await initialized;
+    const refreshed = ctx.controller.refresh();
+    ctx.fake.rejectNext('off');
+    await refreshed;
+    ctx.clock.advance(30_000);
+    await expectReadyWithoutRequest(ctx);
+  });
+
+  it('saat geri alınıp konumun yaşı eksi görünse de durum off iken ready olur, konum istenmez', async () => {
+    const ctx = await offWithFix();
+    ctx.clock.advance(-(STALE_AFTER_MS + 1));
+    await expectReadyWithoutRequest(ctx);
+  });
+
+  it('durum off iken konum 60 saniyeden eskiyse ready yazılmadan yeniden istenir', async () => {
+    const { fake, controller, clock, seen } = await offWithFix();
+    clock.advance(STALE_AFTER_MS + 1);
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(fake.calls.locate).toBe(requests + 1);
+    expect(seen.slice(-2)).toEqual(['off', 'locating']);
+    fake.resolveNext(HARPUT);
+    await done;
+    expect(controller.getState().status).toBe('ready');
+    expect(controller.getState().position).toEqual({ ...HARPUT, at: clock.now() });
+  });
+
+  it('durum off ve konum yokken izin varsa ready yazılmadan konum istenir', async () => {
+    const { fake, controller, seen } = setup('off');
+    await controller.init();
+    fake.setPermission('granted');
+    const done = controller.handleVisible();
+    await settle();
+    expect(fake.calls.locate).toBe(1);
+    expect(seen.slice(-2)).toEqual(['off', 'locating']);
+    fake.resolveNext(ELAZIG);
+    await done;
+    expect(controller.getState().status).toBe('ready');
+  });
+
+  it('konum servisi hâlâ kapalıysa durum hiç değişmez, konum istenmez', async () => {
+    const { fake, controller, clock } = await offWithFix();
+    clock.advance(30_000);
+    fake.setPermission('off');
+    const before = controller.getState();
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(controller.getState()).toBe(before);
+    expect(fake.calls.locate).toBe(requests);
+    await done;
+  });
+
+  it.each([
+    ['denied', 'denied'],
+    ['prompt', 'prompt'],
+    ['hata', 'prompt'],
+  ] as const)('durum off iken yoklama %s verirse durum %s olur, konum silinir', async (answer, status) => {
+    const { fake, controller, clock } = await offWithFix();
+    clock.advance(30_000);
+    if (answer === 'hata') {
+      fake.failCheck();
+    } else {
+      fake.setPermission(answer);
+    }
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(controller.getState()).toMatchObject({ status, position: null, errorKind: null });
+    expect(fake.calls.locate).toBe(requests);
+    await done;
+  });
+
+  it.each(['timeout', 'unavailable'] as const)('yenileme %s ile bittiyse error durumu taze konumla dönüşte değişmez', async (kind) => {
+    const { fake, controller, clock } = await ready();
+    const refreshed = controller.refresh();
+    fake.rejectNext(kind);
+    await refreshed;
+    clock.advance(30_000);
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(controller.getState().status).toBe('error');
+    expect(controller.getState().errorKind).toBe(kind);
+    expect(fake.calls.locate).toBe(requests);
+    await done;
+  });
+
+  it('durum error iken konum 60 saniyeden eskiyse dönüşte yeniden istenir', async () => {
+    const { fake, controller, clock } = await ready();
+    const refreshed = controller.refresh();
+    fake.rejectNext('timeout');
+    await refreshed;
+    clock.advance(STALE_AFTER_MS + 1);
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(fake.calls.locate).toBe(requests + 1);
+    expect(controller.getState().status).toBe('locating');
+    fake.resolveNext(HARPUT);
+    await done;
+    expect(controller.getState().status).toBe('ready');
+    expect(controller.getState().position).toEqual({ ...HARPUT, at: clock.now() });
+  });
+
+  it('durum zaten ready iken taze konumla dönüşte durum nesnesi aynı kalır, konum istenmez', async () => {
+    const { fake, controller, clock } = await ready();
+    clock.advance(30_000);
+    const before = controller.getState();
+    const requests = fake.calls.locate;
+    const done = controller.handleVisible();
+    await settle();
+    expect(controller.getState()).toBe(before);
+    expect(fake.calls.locate).toBe(requests);
+    await done;
+  });
+
+  it('yoklama beklenirken başlayan istek sürüyorsa durum locating kalır', async () => {
+    const { fake, controller } = await offWithFix();
+    fake.holdCheck();
+    const done = controller.handleVisible();
+    const refreshed = controller.refresh();
+    expect(controller.getState().status).toBe('locating');
+    const requests = fake.calls.locate;
+    fake.resolveCheck('granted');
+    await settle();
+    expect(controller.getState().status).toBe('locating');
+    expect(fake.calls.locate).toBe(requests);
+    fake.resolveNext(HARPUT);
+    await Promise.all([done, refreshed]);
+    expect(controller.getState().status).toBe('ready');
+  });
+
+  it('yoklama beklenirken başlayan istek zaman aşımıyla bitmişse durum error kalır', async () => {
+    const { fake, controller } = await offWithFix();
+    fake.holdCheck();
+    const done = controller.handleVisible();
+    const refreshed = controller.refresh();
+    fake.rejectNext('timeout');
+    await refreshed;
+    expect(controller.getState().status).toBe('error');
+    const requests = fake.calls.locate;
+    fake.resolveCheck('granted');
+    await settle();
+    expect(controller.getState().status).toBe('error');
+    expect(controller.getState().errorKind).toBe('timeout');
+    expect(fake.calls.locate).toBe(requests);
+    await done;
+  });
+
+  it('yoklama beklenirken yarıçap ve süzgeç değişirse durum yine off\'tan ready olur ve seçilenler kalır', async () => {
+    const { fake, controller } = await offWithFix();
+    const position = controller.getState().position;
+    const requests = fake.calls.locate;
+    fake.holdCheck();
+    const done = controller.handleVisible();
+    controller.setRadius(50);
+    controller.setKind('mekan');
+    fake.resolveCheck('granted');
+    await settle();
+    expect(controller.getState()).toMatchObject({ status: 'ready', errorKind: null, radiusKm: 50 });
+    expect(controller.getState().filters).toEqual({ kind: 'mekan', status: 'all' });
+    expect(controller.getState().position).toBe(position);
+    expect(fake.calls.locate).toBe(requests);
+    await done;
+  });
+
+  it('yoklama beklenirken konum 60 saniyeyi aşarsa dönüş ready yazmadan konumu yeniden ister', async () => {
+    const { fake, controller, clock, seen } = await offWithFix();
+    fake.holdCheck();
+    const done = controller.handleVisible();
+    clock.advance(STALE_AFTER_MS + 1);
+    const requests = fake.calls.locate;
+    fake.resolveCheck('granted');
+    await settle();
+    expect(fake.calls.locate).toBe(requests + 1);
+    expect(seen.slice(-2)).toEqual(['off', 'locating']);
+    fake.resolveNext(HARPUT);
+    await done;
+    expect(controller.getState().status).toBe('ready');
+  });
+
+  it('yoklama beklenirken yeni konum alındıysa dönüş onu yeniden istemez', async () => {
+    const { fake, controller, clock } = await ready();
+    clock.advance(STALE_AFTER_MS + 1);
+    fake.holdCheck();
+    const done = controller.handleVisible();
+    const refreshed = controller.refresh();
+    fake.resolveNext(HARPUT);
+    await refreshed;
+    const requests = fake.calls.locate;
+    fake.resolveCheck('granted');
+    await settle();
+    expect(fake.calls.locate).toBe(requests);
+    expect(controller.getState().status).toBe('ready');
+    expect(controller.getState().position).toEqual({ ...HARPUT, at: clock.now() });
+    await done;
+  });
+
+  it('eskimiş konum için dönüşte yapılan istek yine off ile biterse durum off kalır', async () => {
+    const { fake, controller, clock, seen } = await offWithFix();
+    clock.advance(STALE_AFTER_MS + 1);
+    const position = controller.getState().position;
+    const done = controller.handleVisible();
+    await settle();
+    fake.rejectNext('off');
+    await done;
+    expect(controller.getState()).toMatchObject({ status: 'off', errorKind: 'off' });
+    expect(controller.getState().position).toBe(position);
+    expect(seen.slice(seen.lastIndexOf('locating'))).toEqual(['locating', 'off']);
+  });
+
+  it('konum yokken dönüşte yapılan istek yine off ile biterse durum off kalır', async () => {
+    const { fake, controller, seen } = setup('off');
+    await controller.init();
+    fake.setPermission('granted');
+    const done = controller.handleVisible();
+    await settle();
+    fake.rejectNext('off');
+    await done;
+    expect(controller.getState()).toMatchObject({ status: 'off', errorKind: 'off', position: null });
+    expect(seen.slice(seen.lastIndexOf('locating'))).toEqual(['locating', 'off']);
+  });
+
+  it('dönüşün beklediği süren istek off ile biterse durum off kalır', async () => {
+    const { fake, controller, seen } = await offWithFix();
+    const position = controller.getState().position;
+    const checks = fake.calls.check;
+    const refreshed = controller.refresh();
+    const done = controller.handleVisible();
+    await settle();
+    fake.rejectNext('off');
+    await Promise.all([refreshed, done]);
+    expect(fake.calls.check).toBe(checks);
+    expect(controller.getState()).toMatchObject({ status: 'off', errorKind: 'off' });
+    expect(controller.getState().position).toBe(position);
+    expect(seen.slice(seen.lastIndexOf('locating'))).toEqual(['locating', 'off']);
+  });
 });
 
 describe('yarıçap', () => {
